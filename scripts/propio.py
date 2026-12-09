@@ -20,9 +20,10 @@ reemplaza el de thanosvibs (_propio.tv, o null si thanosvibs no lo tenía), y al
 puede correr las veces que haga falta sobre la misma bajada. Cuando thanosvibs publica lo mismo, compara: lo que coincide
 queda confirmado y lo que difiere va a work/propio.json, que auditar.py pone en docs/AUDITORIA.md (sección 13), junto con
 los campos que las fuentes no dicen (sin_confirmar). Las fuentes de cada dato tienen que estar en contenido/guia.json.
-Una fila propia de un adelanto de thanosvibs (una fila sin nombre, «???», que fetch_all.py deja fuera de
+Dos casos aparte: una fila propia de un adelanto de thanosvibs (una fila sin nombre, «???», que fetch_all.py deja fuera de
 work/characters.json y anota en work/adelantos.json) va con _propio.adelanto: thanosvibs la publica, con su retrato, pero
-se compara recién cuando tenga nombre y entre a work/.
+se compara recién cuando tenga nombre y entre a work/. Y una versión que thanosvibs ya tiene queda con su fecha y su nombre
+(lo propio la agrega solo si no está): se comparan y lo que difiere va al informe.
 Solo biblioteca estándar."""
 import copy, glob, json, os, re, shutil
 
@@ -197,10 +198,15 @@ def main():
         # un pote más y lo que trae con added_in de la versión del parche.
         mayor = v.get('dentro')
         e = next((x for x in ups if x['version'] == (mayor or v['version'])), None)
+        pote = next((x for x in e['potes'] if x['version'] == v['version']), None) if e else None
+        if pote:
+            d = diferencias({'name': v['subtitle'], 'date': v['fecha']}, {'name': pote['name'], 'date': pote['date']})
+            (informe['difiere'] if d else informe['confirmado']).append(
+                f'versión {v["version"]}' + (' (la app usa la de thanosvibs, que ya la tiene): ' + '; '.join(d) if d else ''))
         if mayor:
             if e is None:
                 raise SystemExit(f'fuentes/propio/personajes.json: la versión {v["version"]} va dentro de {mayor}, que no está')
-            if not any(x['version'] == v['version'] for x in e['potes']):
+            if pote is None:
                 e['potes'].append({'version': v['version'], 'name': v['subtitle'], 'date': v['fecha'], 'icon': '',
                                    'main': 'False', MARCA: {'tv': None}})
         elif e is None:
@@ -284,7 +290,7 @@ def main():
     print(f"contenido propio: {len(informe['aplicado'])} sin thanosvibs, {len(informe['confirmado'])} confirmados, "
           f"{len(informe['difiere'])} distintos de thanosvibs, {len(informe['sin_confirmar'])} sin confirmar")
     for x in informe['difiere']:
-        print('AVISO: contenido propio distinto de thanosvibs (manda lo propio):', x)
+        print('AVISO: contenido propio distinto de thanosvibs:', x)
 
 
 def retratos():
