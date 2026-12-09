@@ -1,0 +1,38 @@
+{
+ "nota": {
+  "es": "Colecciones de uniformes del juego (Universo Marvel › colección de uniformes), transcriptas de las notas para no perderlas. La app todavía no tiene dónde mostrarlas: nadie lee este archivo (pendiente, lo decide Ezequiel). Cada colección: los uniformes que pide, con el rango que pide de cada uno; el premio por completarla; el texto de la pantalla; la fuente y la imagen de la nota.",
+  "en": "In-game uniform collections (Marvel Universe › Uniform Collection), transcribed from the notes so they are not lost. The app has nowhere to show them yet: nothing reads this file (pending, Ezequiel decides)."
+ },
+ "colecciones": [
+  {
+   "nombre": "War of Kings",
+   "uniformes": [
+    {
+     "portrait": "blackbolt5",
+     "uniforme": "Black Bolt <War of Kings>",
+     "rango": "Mythic"
+    },
+    {
+     "portrait": "karnak2",
+     "uniforme": "Karnak <Deadly Hands>",
+     "rango": "Mythic"
+    }
+   ],
+   "condicion": "Collect all Uniforms that meet the requirements to get the reward.",
+   "premio": {
+    "objeto": "Soul of the Faltine",
+    "cantidad": 180
+   },
+   "texto": "A power-crazed Vulcan has finally become the Emperor of the most powerful empire in the universe. When two colossal empires turn their rage against one another, what sacrifices will those caught in the crossfire have to make? Join Lilandra on her journey to prevent a devastating cosmic war in the Epic Quest now!",
+   "fuente": [
+    "foro-1898569",
+    "cafe-3192248"
+   ],
+   "imagen": "https://hedwig-cf.netmarble.com/forum-common/mherosgb/futurefight_en/thumbnail/508cf146d52f4e7488ccdc780464a3d8_1796707721261_d.jpg",
+   "notas": [
+    "La imagen es una captura del juego de la sección «New Uniform Collection» de la nota: los dos uniformes con el marco «MYTHIC» (el rango que pide) y el premio «SOUL OF THE FALTINE X 180». La nota coreana dice lo mismo en texto («워 오브 킹즈 테마», premio sin detalle); su imagen no se bajó.",
+    "En la misma captura, la lista de colecciones del juego (de la cuenta de quien la sacó; los contadores no son datos): War of Kings, Darkness and Magic, Annihilation, Marvel Studios' Spider-Man: Brand New Day, Marvel Animation's X-Men '97 Season 2, Gods and the God Butcher, Marvel Rivals, Uncanny X-Men (cortada)."
+   ]
+  }
+ ]
+}

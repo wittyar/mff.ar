@@ -1,0 +1,333 @@
+{
+ "portrait": "karnak2",
+ "desde": "karnak",
+ "fuente": [
+  "foro-1898569",
+  "cafe-3192248"
+ ],
+ "notas": [
+  "Definitiva (One Blow) y liderazgo (Tower of Wisdom): los de la base; la ficha no los cambia.",
+  "La Tier-2 (Deadly Strike) reemplaza a Pressure Point Detection y la pasiva (Inhuman Strategist) a Deadly Blow. La ficha no dice duración ni recarga de las dos: van constantes, sin recarga.",
+  "Pasiva: la ficha dice «SUPER VILLAIN faction»; va con el marcador de facción de la API ($HEROSUBTYPE1, contenido/marcadores.csv, ids propios 991110201 y 991110202).",
+  "Tier-2: la ficha dice «70% chance to penetrate with SUPER ARMOR, BARRIER, SHIELD effect»; va en el orden de la API (Shield, Barrier, Super Armor).",
+  "Activas 3, 4 y 5: la ficha nombra los efectos que saca de la zona (HP RECOVERY, TIME FREEZING, SHIELD, BARRIER, ALL DAMAGE IMMUNE, REFLECT ALL ATTACKS); la API los escribe con un código («Removable Effects: 0», como en Captain Marvel y en el adelanto karnak2 de thanosvibs): va 0, sin confirmar que sea esa lista.",
+  "Striker: la ficha dice «Increases Skill damage dealt to targets with Mark effect by 120% (7 Sec.)»; va con la forma de la API para el mismo efecto del striker de Winter Soldier — Captain America: Brave New World («Natural Enemy», «targets with 577 effect»: 577 es la marca, contenido/codigos.json), que dice «damage» y no «Skill damage». Lo que sigue («Acquires the following effect for 7 sec.»: al asestar un crítico, marca al rival por 3 s) va como el «Give Power» de la API y una etapa con la marca (etiqueta «Mark», id 577, como el código).",
+  "La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada activa: cada activa va con un golpe y sin carga."
+ ],
+ "slots": {
+  "Uniform Passive": {
+   "type": "Uniform Passive",
+   "name": "Deadly Hands",
+   "cooldown": 15,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 206,
+       "ability": "Removes all Debuffs. ",
+       "description": "Removes all Debuffs.",
+       "duration": 5
+      }
+     ],
+     "activation": "when debuffed"
+    }
+   ]
+  },
+  "Tier-2 Passive": {
+   "type": "Tier-2 Passive",
+   "name": "Deadly Strike",
+   "cooldown": 0,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 44,
+       "ability": "GUARANTEED CRITICAL RATE ↑",
+       "description": "Increases Guaranteed Critical Rate by <b>25%</b>"
+      },
+      {
+       "abilityId": 112,
+       "ability": "IGNORE DODGE",
+       "description": "Ignores target's Dodge Rate by <b>25%</b>."
+      },
+      {
+       "abilityId": 120,
+       "ability": "PIERCE",
+       "description": "<b>70%</b> chance to penetrate with <b>Shield, Barrier, Super Armor</b> effect."
+      }
+     ]
+    }
+   ]
+  },
+  "Passive": {
+   "type": "Passive",
+   "name": "Inhuman Strategist",
+   "cooldown": 0,
+   "stages": [
+    {
+     "abils": [
+      {
+       "id": 991110201,
+       "abilityId": 299,
+       "ability": "Increases basic damage based on character's faction",
+       "description": "Increases basic damage dealt to $HEROSUBTYPE1 faction by <b>45%</b>."
+      },
+      {
+       "id": 991110202,
+       "abilityId": 300,
+       "ability": "Decreases basic damage based on character's faction",
+       "description": "Decreases basic damage received from $HEROSUBTYPE1 faction by <b>35%</b>."
+      }
+     ],
+     "target": "Inhuman Allies"
+    }
+   ]
+  },
+  "Active 1": {
+   "type": "Active 1",
+   "name": "Lethal Knife-Hand",
+   "cooldown": 6,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>90%</b> of Physical Attack.<br>Additional <b>162</b> Physical Damage."
+      },
+      {
+       "abilityId": 107,
+       "ability": "BLEED",
+       "description": "Bleed: Deals additional <b>30%</b> Damage every <b>1</b> sec. (Removes Elasticity)",
+       "duration": 3
+      },
+      {
+       "abilityId": 209,
+       "ability": "SILENCE",
+       "description": "Silence",
+       "duration": 3
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  },
+  "Active 2": {
+   "type": "Active 2",
+   "name": "Knife-Hand Slam",
+   "cooldown": 7,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>80%</b> of Physical Attack.<br>Additional <b>124</b> Physical Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  },
+  "Active 3": {
+   "type": "Active 3",
+   "name": "Inhuman Martial Arts",
+   "cooldown": 12,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 8,
+       "ability": "DODGE ↑",
+       "description": "Dodge Rate increases by <b>20%</b>.",
+       "duration": 5
+      },
+      {
+       "abilityId": 206,
+       "ability": "Removes all Debuffs. ",
+       "description": "Removes all Debuffs.",
+       "duration": 4
+      },
+      {
+       "abilityId": 252,
+       "ability": "FRENZY",
+       "description": "Increases all Basic Attacks and Defense by <b>50%</b>, all speed by <b>1%</b>, and Critical Rate by <b>25%</b>, removes Incapacitation",
+       "duration": 6
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>70%</b> of Physical Attack.<br>Additional <b>116</b> Physical Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      },
+      {
+       "abilityId": 318,
+       "ability": "AREA DISABLED",
+       "description": "Has a <b>100%</b> chance to remove the enemy's special effects zone(Removable Effects: <b>0</b>) (Excludes Tier-4 Striker Skill)",
+       "duration": 3
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  },
+  "Active 4": {
+   "type": "Active 4",
+   "name": "Rock Fragments",
+   "cooldown": 12,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 258,
+       "ability": "ALL DAMAGE IMMUNE",
+       "description": "<b>100%</b> chance to grant All Damage Immunity",
+       "duration": 5
+      },
+      {
+       "abilityId": 309,
+       "ability": "ACCUMULATE PURE DMG DEALT",
+       "description": "Accumulates <b>10%</b> of pure damage when attacking (Max 100%)",
+       "duration": 6
+      },
+      {
+       "abilityId": 310,
+       "ability": "STAT ↑ PROPORTIONAL TO TOTAL DMG",
+       "description": "<b>1%</b> Increase of <b>All Basic Attacks</b> each 1% of pure damage accumulated",
+       "duration": 6
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>100%</b> of Physical Attack.<br>Additional <b>231</b> Physical Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      },
+      {
+       "abilityId": 318,
+       "ability": "AREA DISABLED",
+       "description": "Has a <b>100%</b> chance to remove the enemy's special effects zone(Removable Effects: <b>0</b>) (Excludes Tier-4 Striker Skill)",
+       "duration": 3
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  },
+  "Active 5": {
+   "type": "Active 5",
+   "name": "Vital Point Strike",
+   "cooldown": 15,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 103,
+       "ability": "IGNORE DEFENSE",
+       "description": "<b>20%</b> Ignore Defense",
+       "duration": 10
+      },
+      {
+       "abilityId": 202,
+       "ability": "INVINCIBLE",
+       "description": "Invincible",
+       "duration": 5
+      },
+      {
+       "abilityId": 284,
+       "ability": "SKILL DAMAGE ↑",
+       "description": "Increases basic damage by <b>100%</b> for <b>1</b> attack(s).",
+       "duration": 7
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>95%</b> of Physical Attack.<br>Additional <b>179</b> Physical Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      },
+      {
+       "abilityId": 209,
+       "ability": "SILENCE",
+       "description": "Silence",
+       "duration": 3
+      },
+      {
+       "abilityId": 318,
+       "ability": "AREA DISABLED",
+       "description": "Has a <b>100%</b> chance to remove the enemy's special effects zone(Removable Effects: <b>0</b>) (Excludes Tier-4 Striker Skill)",
+       "duration": 3
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  },
+  "Striker Skill": {
+   "type": "Striker Skill",
+   "name": "Flaw Detection",
+   "cooldown": 1,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 576,
+       "ability": "Natural Enemy",
+       "description": "Increases damage dealt to targets with <b>577</b> effect by <b>120%</b>",
+       "duration": 7
+      },
+      {
+       "abilityId": 578,
+       "ability": "Give Power",
+       "description": "Acquires the following effect for $TIME sec.",
+       "duration": 7
+      }
+     ],
+     "activation": "When Striker Skill is used"
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 577,
+       "ability": "Mark",
+       "description": "Mark",
+       "duration": 3
+      }
+     ],
+     "activation": "when dealing Critical Attack"
+    }
+   ]
+  }
+ }
+}

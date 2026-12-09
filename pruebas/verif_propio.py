@@ -1,7 +1,9 @@
 """Contenido propio (fuentes/propio/, scripts/propio.py; Ezequiel, 13 de octubre de 2026): lo que se carga de las notas del
 juego antes de que thanosvibs lo publique. Agatha Harkness, Vulcan, Lilandra y Deathbird (personajes nuevos), los uniformes Wiccan — Young Avengers y
-Morgan Le Fay — Classic, sus Tier-4 y el artefacto de Morgan cambiado: en el roster, en la ficha (retrato de thanosvibs, marca
-«propio», skills con su marca, el artefacto sin puntaje) y en la comparativa por potenciador. Lo que se espera sale de
+Morgan Le Fay — Classic, sus Tier-4 y el artefacto de Morgan cambiado; Dormammu y Clea (27 de octubre); Black Bolt — War of
+Kings, Karnak — Deadly Hands y la Tier-4 de Karnak (8 de diciembre de 2026, adelantos sin nombre en thanosvibs): en el roster,
+en la ficha (retrato de thanosvibs, marca «propio», skills con su marca, el artefacto sin puntaje), en el histórico y en la
+comparativa por potenciador. Lo que se espera sale de
 fuentes/propio/, no de app.js."""
 import json, os, re, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
@@ -121,6 +123,53 @@ try:
         pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
         txt = pg.locator('.skill', has_text='Gate of Chandilar').first.inner_text()
         ok('3c Lilandra, Activa 2: el sangrado con la baja del índice de recuperación (50%)', 'recuperación' in txt and '50' in txt, txt[:300])
+
+        # 3d. el parche del 8 de diciembre de 2026 (foro-1898569): los uniformes Black Bolt <War of Kings> y Karnak <Deadly
+        # Hands> (adelantos sin nombre en thanosvibs: entra la fila propia, con el retrato de thanosvibs), la Tier-4 de Karnak
+        # (el striker en todos sus retratos) y el ignorar objetivo de la definitiva de Black Bolt (en la nota; la app no tiene
+        # dónde mostrarlo: es un atributo que se marca a mano). Lo que se espera sale de fuentes/propio/.
+        H = datos_js('MFF_HISTORICO')['MFF_HISTORICO']
+        ok('3d la 12.4.5 es la versión más nueva del histórico, con la nota del 8 de diciembre',
+           H['versiones'][0][0] == '12.4.5' and 1898569 in H['versiones'][0][3], H['versiones'][0])
+        for nombre, p, uni, defin, striker in (('Black Bolt', 'blackbolt5', 'War of Kings', "Fallen King's Scream", 'Celestial Sound'),
+                                               ('Karnak', 'karnak2', 'Deadly Hands', 'One Blow', 'Flaw Detection')):
+            c = por_nombre[nombre]; fila = FILAS[p]
+            u = next((u for u in c['uniforms'] if u['p'] == p), None)
+            ok(f'3d {nombre} trae {uni}, T4 y marcado propio', c['t'] == 'T4' and u is not None and u['name'] == uni
+               and u.get('pr') == fila['fuente'], u and (u['name'], u.get('pr')))
+            ok(f'3d {nombre}: el uniforme una sola vez', sum(1 for x in c['uniforms'] if x['p'] == p) == 1)
+            pg.click('[data-a="back"]'); pg.fill('#q', nombre); pg.wait_for_timeout(300)
+            carta = pg.locator(f'.ccard[data-cid="{c["id"]}"][data-uid="{u["id"]}"]')
+            src = carta.locator('img').first.get_attribute('src') if carta.locator('img').count() else ''
+            nat = pg.evaluate("(s) => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(0); i.src = s; })", src) if src else 0
+            ok(f'3d {uni}: en el roster, con el retrato de thanosvibs, que carga', (src or '').endswith(f'images/{p}.png')
+               and nat == 256, (src, nat))
+            carta.click(); pg.wait_for_selector('.fcab')
+            ok(f'3d {uni}: la cabecera dice «propio»', pg.locator('.fcab .propio').count() == 1)
+            pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
+            nombres = pg.evaluate("[...document.querySelectorAll('.skill .nm')].map(x => x.textContent)")
+            slots = json.load(open(os.path.join(PROP, 'skills', p + '.json'), encoding='utf-8'))['slots']
+            ok(f'3d {uni}: las skills de la ficha, la definitiva y el striker', all(any(s['name'] in n for n in nombres)
+               for s in slots.values()) and any(defin in n for n in nombres) and any(striker in n for n in nombres), nombres)
+            pg.screenshot(path=f'{SALIDA}/propio_{p}_1300.png')
+        # El striker de Karnak en la base y en All-New, All-Different, y la marca en sus efectos.
+        ka = por_nombre['Karnak']
+        pg.click('[data-a="back"]'); pg.fill('#q', 'Karnak'); pg.wait_for_timeout(300)
+        pg.click(f'.ccard[data-cid="{ka["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
+        pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
+        sk = pg.locator('.skill', has_text='Flaw Detection')
+        txt = sk.first.inner_text() if sk.count() else ''
+        ok('3d Karnak (base): el striker de Tier-4, con el daño contra los marcados (120%) y la marca', '120' in txt
+           and 'Marca' in txt, txt[:400])
+        uid = next(u['id'] for u in ka['uniforms'] if u['p'] == 'karnak1')
+        pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(300)
+        nombres = pg.evaluate("[...document.querySelectorAll('.skill .nm')].map(x => x.textContent)")
+        ok('3d Karnak — All-New, All-Different: también el striker', any('Flaw Detection' in n for n in nombres), nombres)
+        # Black Bolt: el cambio de la definitiva (ignorar objetivo) entra al histórico con la nota; las skills no cambian.
+        bb = por_nombre['Black Bolt']
+        ok('3d Black Bolt: el ignorar objetivo de la definitiva de Tier-3, en el histórico',
+           any(h[0] == bb['id'] and h[1] == 'balance' and h[3] == 1898569 and any('Ignore Targeting' in x for x in h[4])
+               for h in H['hechos']))
 
         # 4. la comparativa por potenciador con Agatha
         pg.click('[data-a="back"]'); pg.click('[data-a="pickMode"]'); pg.wait_for_timeout(200)

@@ -1,0 +1,49 @@
+{
+ "portrait": "karnak1",
+ "desde": "karnak1",
+ "fuente": [
+  "foro-1898569",
+  "cafe-3192248"
+ ],
+ "notas": [
+  "La Tier-4 es del personaje: el striker va en todos sus retratos (la nota da los valores de Lv.6).",
+  "Striker: la ficha dice «Increases Skill damage dealt to targets with Mark effect by 120% (7 Sec.)»; va con la forma de la API para el mismo efecto del striker de Winter Soldier — Captain America: Brave New World («Natural Enemy», «targets with 577 effect»: 577 es la marca, contenido/codigos.json), que dice «damage» y no «Skill damage». Lo que sigue («Acquires the following effect for 7 sec.»: al asestar un crítico, marca al rival por 3 s) va como el «Give Power» de la API y una etapa con la marca (etiqueta «Mark», id 577, como el código)."
+ ],
+ "slots": {
+  "Striker Skill": {
+   "type": "Striker Skill",
+   "name": "Flaw Detection",
+   "cooldown": 1,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 576,
+       "ability": "Natural Enemy",
+       "description": "Increases damage dealt to targets with <b>577</b> effect by <b>120%</b>",
+       "duration": 7
+      },
+      {
+       "abilityId": 578,
+       "ability": "Give Power",
+       "description": "Acquires the following effect for $TIME sec.",
+       "duration": 7
+      }
+     ],
+     "activation": "When Striker Skill is used"
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 577,
+       "ability": "Mark",
+       "description": "Mark",
+       "duration": 3
+      }
+     ],
+     "activation": "when dealing Critical Attack"
+    }
+   ]
+  }
+ }
+}

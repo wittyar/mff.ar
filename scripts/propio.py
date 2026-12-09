@@ -14,6 +14,8 @@ todavía no publica o publica distinto, en sus mismas formas:
                     (valores), que thanosvibs no publica; y las colecciones, que lee cromos.py.
   retratos/<p>.png  el retrato, de la ficha de la nota, solo mientras thanosvibs no publica el suyo: el de thanosvibs
                     tiene el fondo transparente de los demás, el de la ficha es blanco (Ezequiel, 16 de octubre de 2026).
+  colecciones_uniformes.json  las colecciones de uniformes de las notas, transcriptas: la app todavía no tiene dónde
+                    mostrarlas y este script no las lee.
 
 Lo propio manda: este script lo pone en work/ antes del build (build.py lo corre primero), guardando en cada dato que
 reemplaza el de thanosvibs (_propio.tv, o null si thanosvibs no lo tenía), y al empezar deshace lo de la vez anterior: se

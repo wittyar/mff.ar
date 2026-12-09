@@ -91,6 +91,38 @@
     "El nivel máximo de Hulk y de Vulcan pasa de 80 a 90 (la nota); la app no tiene dónde mostrarlo.",
     "La nota no da el número de versión: 12.4 es la que sigue a la 12.3.5."
    ]
+  },
+  {
+   "version": "12.4.5",
+   "dentro": "12.4",
+   "subtitle": "War of Kings (Part 2)",
+   "fecha": "December 8, 2026",
+   "fuente": [
+    "foro-1898569",
+    "cafe-3192248"
+   ],
+   "sin_confirmar": [
+    "version",
+    "subtitle"
+   ],
+   "characters": [],
+   "uniforms": [
+    "blackbolt5",
+    "karnak2"
+   ],
+   "t3s": [],
+   "t4s": [
+    "karnak",
+    "karnak1",
+    "karnak2"
+   ],
+   "notas": [
+    "La nota no da número ni nombre: 12.4.5 y «War of Kings (Part 2)» son los de thanosvibs, que ya trae a blackbolt5 y karnak2 en esa versión.",
+    "Fecha: la del título de la nota (12/8, PST; el parche terminó el 9 de diciembre a las 02:56 UTC). thanosvibs la fecha el 3 de diciembre: como con la 12.4 (la nota del 17 de noviembre, thanosvibs el 19) y la 12.3.5 (27 y 28 de octubre), si thanosvibs ya tiene la versión queda su fecha; la diferencia va a docs/AUDITORIA.md (sección 13).",
+    "El nivel máximo de Black Bolt pasa de 80 a 90 (la nota); la app no tiene dónde mostrarlo (la Guía lo lista).",
+    "La colección de uniformes War of Kings (Black Bolt <War of Kings> y Karnak <Deadly Hands> en Mítico; premio: 180 Soul of the Faltine) está transcripta en fuentes/propio/colecciones_uniformes.json; la app no tiene colecciones de uniformes.",
+    "Los dos uniformes salen a 875 cristales (50% de 1750) durante el evento «2026 Black Friday»; después, a 1750 en Universo Marvel y en la sala de uniformes."
+   ]
   }
  ],
  "filas": [
@@ -437,6 +469,101 @@
     "La nota no dice su categoría nativa: va Tier-1, lo más común. Con el paquete Deluxe de la búsqueda épica se consigue con 6★."
    ],
    "base_portrait": "deathbird"
+  },
+  {
+   "character": "Black Bolt",
+   "uniform": "War of Kings",
+   "uniformed": "True",
+   "portrait": "blackbolt5",
+   "type": "Universal",
+   "allies": "Inhuman",
+   "gender": "Male",
+   "side": "Super Hero",
+   "instinct": "Order",
+   "native": "Tier-1",
+   "ability": [
+    "Fast Movement",
+    "Energy Projection"
+   ],
+   "original": "Comic",
+   "skill6": "Tier-3",
+   "tier-4": "True",
+   "new": "True",
+   "id": "38",
+   "striker_skill": 5,
+   "world_boss_ability": "Energy Projection",
+   "stats": {
+    "recovery_rate": "1.00",
+    "fire_resist": "0.00",
+    "cold_resist": "0.00",
+    "lightning_resist": "0.00",
+    "poison_resist": "0.00",
+    "mind_resist": "0.00"
+   },
+   "tuc": [],
+   "base_portrait": "blackbolt",
+   "uniform_id": "10500038",
+   "uniform_cost": "1750 Crystals",
+   "fuente": [
+    "foro-1898569",
+    "cafe-3192248"
+   ],
+   "sin_confirmar": [
+    "portrait",
+    "uniform_id",
+    "stats",
+    "original",
+    "striker_skill",
+    "world_boss_ability",
+    "native"
+   ]
+  },
+  {
+   "character": "Karnak",
+   "uniform": "Deadly Hands",
+   "uniformed": "True",
+   "portrait": "karnak2",
+   "type": "Speed",
+   "allies": "Inhuman",
+   "gender": "Male",
+   "side": "Super Hero",
+   "instinct": "Order",
+   "native": "Tier-1",
+   "ability": [
+    "Heightened Senses"
+   ],
+   "original": "Comic",
+   "skill6": "Transcended",
+   "tier-4": "True",
+   "new": "True",
+   "id": "111",
+   "striker_skill": 0,
+   "world_boss_ability": "Heightened Senses",
+   "stats": {
+    "recovery_rate": "1.00",
+    "fire_resist": "0.00",
+    "cold_resist": "0.00",
+    "lightning_resist": "0.00",
+    "poison_resist": "0.00",
+    "mind_resist": "0.00"
+   },
+   "tuc": [],
+   "base_portrait": "karnak",
+   "uniform_id": "10200111",
+   "uniform_cost": "1750 Crystals",
+   "fuente": [
+    "foro-1898569",
+    "cafe-3192248"
+   ],
+   "sin_confirmar": [
+    "portrait",
+    "uniform_id",
+    "stats",
+    "original",
+    "striker_skill",
+    "world_boss_ability",
+    "native"
+   ]
   }
  ],
  "cambios": [
@@ -532,6 +659,28 @@
     "foro-1897450",
     "cafe-3188979"
    ]
+  },
+  {
+   "portrait": "karnak",
+   "campos": {
+    "tier-4": "True",
+    "new": "True"
+   },
+   "fuente": [
+    "foro-1898569",
+    "cafe-3192248"
+   ]
+  },
+  {
+   "portrait": "karnak1",
+   "campos": {
+    "tier-4": "True",
+    "new": "True"
+   },
+   "fuente": [
+    "foro-1898569",
+    "cafe-3192248"
+   ]
   }
  ],
  "uniformes": {
@@ -581,6 +730,30 @@
    "fuente": [
     "foro-1897450",
     "cafe-3188979"
+   ]
+  },
+  "blackbolt5": {
+   "cost": "1750 Crystals",
+   "update": "12.4.5",
+   "flags": [
+    "Crystal1750"
+   ],
+   "opciones_normal": "All Basic Attacks Increase +15% / All Basic Defenses Increase +15%",
+   "fuente": [
+    "foro-1898569",
+    "cafe-3192248"
+   ]
+  },
+  "karnak2": {
+   "cost": "1750 Crystals",
+   "update": "12.4.5",
+   "flags": [
+    "Crystal1750"
+   ],
+   "opciones_normal": "All Basic Attacks Increase +15% / All Basic Defenses Increase +15%",
+   "fuente": [
+    "foro-1898569",
+    "cafe-3192248"
    ]
   }
  }

@@ -1,0 +1,235 @@
+{
+ "portrait": "blackbolt5",
+ "desde": "blackbolt4",
+ "fuente": [
+  "foro-1898569",
+  "cafe-3192248"
+ ],
+ "notas": [
+  "Definitiva (Fallen King's Scream), pasiva (Cosmic Awareness), Tier-2 (Silent King), liderazgo (Kingly Might) y striker (Celestial Sound): los de Black Bolt — Fallen Soul (blackbolt4) en thanosvibs, que la ficha repite cifra por cifra (definitiva: parálisis que ignora inmunidad 5 s; 80% de perforar superarmadura, barrera, escudo, inmunidad a todo el daño e invencibilidad, invencible y +33% de daño básico en 1 ataque, todo por 7 s; 150% del ataque de energía y 75 adicionales. Pasiva: al estar mermado, le saca las mermas por 12 s y apunta a quien ignora el objetivo por 5 s, recarga 20 s. Tier-2: +30% de daño por golpes encadenados, +50% de daño de skill y +45% de daño adicional. Liderazgo: los aliados Inhumanos, +65% a todos los ataques básicos). La ficha nombra la definitiva «Fallen King's Scream» con la skill original «Fury of the Midnight King».",
+  "La ficha no dice si el ignorar objetivo que el parche le agrega a la definitiva de Tier-3 de Black Bolt (foro-1898569, «Other Improvements») vale también para esta: la app no tiene dónde mostrarlo (es un atributo de la skill que la API no publica; se marca a mano).",
+  "Active 2: la ficha dice «Move using the V-Pad while using a Skill.» (se mueve con el pad mientras la usa); la API no tiene una etiqueta para eso y no va.",
+  "La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada activa: cada activa va con un golpe y sin carga."
+ ],
+ "slots": {
+  "Uniform Passive": {
+   "type": "Uniform Passive",
+   "name": "War of Kings",
+   "cooldown": 0,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 44,
+       "ability": "GUARANTEED CRITICAL RATE ↑",
+       "description": "Increases Guaranteed Critical Rate by <b>25%</b>"
+      },
+      {
+       "abilityId": 314,
+       "ability": "Decreases all basic damage",
+       "description": "Decreases basic damage received by <b>25%</b>."
+      }
+     ]
+    }
+   ]
+  },
+  "Active 1": {
+   "type": "Active 1",
+   "name": "Emperor's Strikes",
+   "cooldown": 8,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>80%</b> of Energy Attack <br>Additional <b>1692</b> Energy Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  },
+  "Active 2": {
+   "type": "Active 2",
+   "name": "Emperor's Roar",
+   "cooldown": 10,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 284,
+       "ability": "SKILL DAMAGE ↑",
+       "description": "Increases basic damage by <b>33%</b> for <b>1</b> attack(s).",
+       "duration": 5
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>110%</b> of Energy Attack <br>Additional <b>564</b> Energy Damage."
+      },
+      {
+       "abilityId": 204,
+       "ability": "SNARE",
+       "description": "Snare",
+       "duration": 3
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  },
+  "Active 3": {
+   "type": "Active 3",
+   "name": "Emperor's Resolve",
+   "cooldown": 15,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 258,
+       "ability": "ALL DAMAGE IMMUNE",
+       "description": "<b>100%</b> chance to grant All Damage Immunity",
+       "duration": 5
+      },
+      {
+       "abilityId": 309,
+       "ability": "ACCUMULATE PURE DMG DEALT",
+       "description": "Accumulates <b>10%</b> of pure damage when attacking (Max 100%)",
+       "duration": 10
+      },
+      {
+       "abilityId": 310,
+       "ability": "STAT ↑ PROPORTIONAL TO TOTAL DMG",
+       "description": "<b>1%</b> Increase of <b>All Basic Attacks</b> each 1% of pure damage accumulated",
+       "duration": 10
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>75%</b> of Energy Attack <br>Additional <b>170</b> Energy Damage."
+      },
+      {
+       "abilityId": 108,
+       "ability": "SHOCK",
+       "description": "Shock: Deals additional <b>30%</b> Lightning Damage every <b>1</b> sec.",
+       "duration": 4
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  },
+  "Active 4": {
+   "type": "Active 4",
+   "name": "Imperial Command",
+   "cooldown": 15,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 252,
+       "ability": "FRENZY",
+       "description": "Increases all Basic Attacks and Defense by <b>40%</b>, all speed by <b>1%</b>, and Critical Rate by <b>40%</b>, removes Incapacitation",
+       "duration": 9
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>60%</b> of Energy Attack <br>Additional <b>282</b> Energy Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      },
+      {
+       "abilityId": 204,
+       "ability": "SNARE",
+       "description": "Snare",
+       "duration": 3
+      },
+      {
+       "abilityId": 31060,
+       "ability": "Decreases all Basic Defenses (Can stack, ignores immunity)",
+       "description": "Decreases all Basic Defenses by <b>5%</b>. (Stacks up to <b>60%</b>, ignores immunity)",
+       "duration": 7
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  },
+  "Active 5": {
+   "type": "Active 5",
+   "name": "Emperors of Two Empires",
+   "cooldown": 15,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 18,
+       "ability": "HP RECOVERY",
+       "description": "Recovers <b>30%</b> of HP.",
+       "duration": 1,
+       "tick": 1
+      },
+      {
+       "abilityId": 202,
+       "ability": "INVINCIBLE",
+       "description": "Invincible",
+       "duration": 5
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>75%</b> of Energy Attack <br>Additional <b>242</b> Energy Damage."
+      },
+      {
+       "abilityId": 104,
+       "ability": "BURN",
+       "description": "Burn: Deals additional <b>30%</b> Flame Damage every <b>1</b> sec.",
+       "duration": 3
+      },
+      {
+       "abilityId": 330,
+       "ability": "Fracture",
+       "description": "Fracture",
+       "duration": 3
+      },
+      {
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "description": "Paralysis (Ignores immunity)",
+       "duration": 3
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  }
+ }
+}
