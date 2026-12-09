@@ -16,13 +16,15 @@ import catalogo
 import propio
 # Los retratos propios (fuentes/propio/retratos/) van con su imagen; los demás, con la de thanosvibs (imagenes.py). Un
 # personaje o uniforme propio que thanosvibs todavía no publica (_propio.tv null) no tiene retrato allá: sin uno propio, va
-# sin retrato (la app dice «SIN RETRATO»), no con una imagen que no existe.
+# sin retrato (la app dice «SIN RETRATO»), no con una imagen que no existe. Uno que thanosvibs publica como adelanto sin
+# nombre (_propio.adelanto, propio.py) sí: el retrato es el de esa fila.
 _RETRATOS_PROPIOS = propio.retratos()
 def retrato(r):
     p = r['portrait']
     if p in _RETRATOS_PROPIOS:
         return f'images/propio/{p}.png'
-    return None if r.get('_propio', {}).get('tv', True) is None else f'images/{p}.png'
+    m = r.get('_propio', {})
+    return None if m.get('tv', True) is None and not m.get('adelanto') else f'images/{p}.png'
 def slug(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii','ignore').decode()
     return re.sub(r'[^a-z0-9]+','-', s.lower()).strip('-')

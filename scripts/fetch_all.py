@@ -51,7 +51,8 @@ chars = get_json(TV + '/api/characters')
 # el 19 de noviembre de 2026, blackbolt5 y karnak2, de la 12.4.5, con una copia de las skills de la base o con una pasiva
 # de uniforme «???»). No entran a work/ (ni sus skills): no son del roster hasta que tengan nombre, y una fila que entra a
 # medias deja tablas con un retrato que el roster no tiene. Van a work/adelantos.json, que el build lista con aviso
-# (auditar.py, docs/AUDITORIA.md sección 4).
+# (auditar.py, docs/AUDITORIA.md sección 4). Si el contenido propio trae esa fila (las notas del juego ya la nombran), entra
+# la propia (propio.py, _propio.adelanto), y se compara con la de thanosvibs cuando tenga nombre.
 adelantos = [r for r in chars if re.fullmatch(r'\?+', r['uniform'] or '') or re.fullmatch(r'\?+', r['character'] or '')]
 chars = [r for r in chars if r not in adelantos]
 json.dump(chars, open('work/characters.json', 'w'))

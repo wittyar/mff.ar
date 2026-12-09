@@ -20,6 +20,9 @@ reemplaza el de thanosvibs (_propio.tv, o null si thanosvibs no lo tenía), y al
 puede correr las veces que haga falta sobre la misma bajada. Cuando thanosvibs publica lo mismo, compara: lo que coincide
 queda confirmado y lo que difiere va a work/propio.json, que auditar.py pone en docs/AUDITORIA.md (sección 13), junto con
 los campos que las fuentes no dicen (sin_confirmar). Las fuentes de cada dato tienen que estar en contenido/guia.json.
+Una fila propia de un adelanto de thanosvibs (una fila sin nombre, «???», que fetch_all.py deja fuera de
+work/characters.json y anota en work/adelantos.json) va con _propio.adelanto: thanosvibs la publica, con su retrato, pero
+se compara recién cuando tenga nombre y entre a work/.
 Solo biblioteca estándar."""
 import copy, glob, json, os, re, shutil
 
@@ -131,6 +134,10 @@ def main():
     C = cargar(os.path.join(PROPIO, 'cromos.json'))
     S = {os.path.basename(f)[:-5]: cargar(f) for f in sorted(glob.glob(os.path.join(PROPIO, 'skills', '*.json')))}
     informe = {'aplicado': [], 'confirmado': [], 'difiere': [], 'sin_confirmar': []}
+    adelantos = {r['portrait'] for r in cargar(os.path.join(W, 'adelantos.json'))}
+    def sin_tv(p, que, lo='lo'):
+        return (f'{que} {p} (thanosvibs {lo} publica en un adelanto sin nombre: se compara cuando lo tenga)' if p in adelantos
+                else f'{que} {p} (thanosvibs no {lo} publica)')
 
     # Las fuentes de todo, en la guía.
     def fuentes(x, donde):
@@ -156,8 +163,8 @@ def main():
             (informe['difiere'] if d else informe['confirmado']).append(f'personaje {p}' + (': ' + '; '.join(d) if d else ''))
             filas[por_p[p]] = {**nueva, MARCA: {'tv': tv}}
         else:
-            filas.append({**nueva, MARCA: {'tv': None}})
-            informe['aplicado'].append(f'personaje {p} (thanosvibs no lo publica)')
+            filas.append({**nueva, MARCA: {'tv': None, 'adelanto': p in adelantos}})
+            informe['aplicado'].append(sin_tv(p, 'personaje'))
     for c in P['cambios']:
         p = c['portrait']
         fuentes(c, f'cambio en {p}')
@@ -238,7 +245,7 @@ def main():
                 else:
                     informe['aplicado'].append(f'{sl} de {p} (thanosvibs no lo publica)')
         else:
-            informe['aplicado'].append(f'skills de {p} (thanosvibs no las publica)')
+            informe['aplicado'].append(sin_tv(p, 'skills de', 'las'))
         for n in s.get('notas', []):
             informe['sin_confirmar'].append(f'skills de {p}: {n}')
         salida[p] = {'portrait': p, 'skills': skills, MARCA: {'tv': tv}}
