@@ -145,11 +145,11 @@ Para bajarlas: la página del álbum trae las primeras 300 (`["AF1Qip…",["http
 token `AH_uQ4…` de la página, por `photos.google.com/_/PhotosUi/data/batchexecute` (rpc `snAcKc`, `[álbum, token, null,
 key]`). Cada foto en tamaño original: `<url>=w<ancho>-h<alto>`.
 
-## Estado (23 de noviembre de 2026)
+## Estado (9 de diciembre de 2026)
 
 - Publicadas: de la 1.0.14 a la 1.0.40 (la 1.0.13 no se publicó; las notas de la 1.0.14 anuncian su Glosario; tampoco la
-  1.0.56: las notas de la 1.0.57 anuncian sus Objetos). La 1.0.59 (formato 21)
-  **todavía no**: va en dos vueltas (ver su entrada). La
+  1.0.56: las notas de la 1.0.57 anuncian sus Objetos). La 1.0.59 (formato 21), publicada (con los datos de
+  «Datos actualizados 2026-11-24», e1071d1). La 1.0.60, sin publicar (ver su entrada). La
   1.0.26 (a65f7c4): la lista de la izquierda con la búsqueda y los filtros del roster, también en Equipos. La 1.0.27
   (3aa6beb), primera parte de #24 (la ficha): el Resumen con dónde rinde, qué le da al equipo y qué necesita arriba;
   cinco pestañas (Análisis fuera hasta #33, Progreso dentro de Armado, Más → Fuentes); las explicaciones a un «?»
@@ -719,7 +719,7 @@ key]`). Cada foto en tamaño original: `<url>=w<ancho>-h<alto>`.
     estándar, quién no se repite desde Leyenda (`mffguide-jm`) y qué topes marca ella como dato de la comunidad. Lo demás:
     la guía del juego (crecimiento de personaje, capturas 50 a 65 de `crudo/en`; contenidos y objetos en español), las
     guías 1, 3 y 4 de thanosvibs, su Alliance Battle y sus tier lists, la wiki y las notas oficiales del nivel 90
-    (foro-1896956, foro-1897450 y foro-1897819: 3.er potencial en Leyenda+ o más, Cosmic Seed de Galactus o más, hasta 300
+    (foro-1896956, foro-1897450 y foro-1897819, y desde la 1.0.60 foro-1898569: 3.er potencial en Leyenda+ o más, Cosmic Seed de Galactus o más, hasta 300
     por día).
   - **No elige en silencio** (≠): Definitivo (la guía del juego, «es ideal» para Tier-2 o más; mffguide, 6★), la bendición
     de Odín (una por pieza según el foro; una, sin decir por pieza, según la guía del juego; una del mismo tipo por pieza
@@ -742,6 +742,59 @@ key]`). Cada foto en tamaño original: `<url>=w<ancho>-h<alto>`.
   - Entrega (formato nuevo, dos vueltas): «1. Código» (el bundle con el commit de esta versión, y `git push`), «2. Datos»
     (`actualizar_datos.py`: «Datos actualizados» de formato 21 en `datos/21/`); recién entonces Claude, con `git fetch`, arma
     la release sobre ese commit de datos, y Ezequiel corre «3. Release» con el commit que le dé.
+
+- La 1.0.60 (sin cambio de formato, 21; la release va sobre el commit de versión), 9 de diciembre de 2026. Pedido de
+  Ezequiel, literal: «Revisa todos los foros y actualiza la aplicacion con lo nuevo.»
+  - **Relevado**: el foro oficial (una sola nota nueva desde el 17 de noviembre: «12/8 Patch Details (Completed)»,
+    foro-1898569, aplicada el 9 de diciembre a las 02:56 UTC), su par del café coreano (cafe-3192248, el mismo texto; sin
+    las tablas, que en las dos son imágenes) y thanosvibs (`/api/updates` sigue con la 12.4.5 «War of Kings (Part 2)» del
+    3 de diciembre; `/api/characters` trae blackbolt5 y karnak2 como adelantos «???», blackbolt5 ya con `uniform_id`
+    10500038; publica los retratos de los dos; `/api/artifacts` ya trae los artefactos de Vulcan, Lilandra y Deathbird, sin
+    sus íconos; no los cromos de War of Kings ni el C.T.P. de Ascenso).
+  - **El parche como contenido propio** (como la 1.0.46; las fichas son imágenes de la nota, transcriptas): los uniformes
+    Black Bolt <War of Kings> (`blackbolt5`, desde blackbolt4: definitiva, pasiva, Tier-2, liderazgo y striker son los de
+    Fallen Soul, que la ficha repite cifra por cifra; efecto de uniforme y las cinco activas, de la ficha) y Karnak <Deadly
+    Hands> (`karnak2`, desde la base: efecto de uniforme, Tier-2 Deadly Strike, pasiva Inhuman Strategist con marcadores
+    propios 991110201/2, las cinco activas), los dos a 1750 cristales (875 en el Black Friday), +15%/+15%; la Tier-4 de Karnak
+    (striker Flaw Detection de Lv.6 en karnak, karnak1 y karnak2: daño contra los marcados +120% con la forma de la API del
+    striker de Winter Soldier, «Natural Enemy» y el código 577, y la marca al asestar un crítico); la 12.4.5 dentro de la 12.4.
+    Mismos retratos-clave que thanosvibs. Retratos: los de thanosvibs (256x256, fondo transparente; vistos sobre fondo claro y
+    oscuro): no hay propios. En el catálogo, el efecto «Marca al rival» (`marca`, etiqueta «Mark»); traducciones de «Mark» y
+    de la perforación de escudo, barrera y superarmadura.
+  - **Los adelantos** (la causa): una fila propia de un adelanto entraba como algo que thanosvibs no publica, sin retrato.
+    `propio.py` la marca `_propio.adelanto` (de `work/adelantos.json`) y `_core.retrato` usa el de thanosvibs; el informe y la
+    auditoría (sección 4) dicen que entra con lo propio y se compara cuando tenga nombre: entonces entra a `work/` y la
+    comparación es la de siempre. Sin duplicados (una fila por retrato, las skills de thanosvibs del adelanto se borran).
+  - **La fecha** (no se eligió en silencio): la nota no da número ni nombre; 12.4.5 y «War of Kings (Part 2)» son los de
+    thanosvibs. Como con la 12.4 (nota del 17 de noviembre, thanosvibs 19) y la 12.3.5 (27 y 28 de octubre), si thanosvibs ya
+    tiene la versión queda su fecha (3 de diciembre); lo propio dice la de la nota (8 de diciembre, PST). Antes esa
+    diferencia no se decía: `propio.py` compara ahora fecha y nombre de cada versión propia con la de thanosvibs y la
+    diferencia va a `docs/AUDITORIA.md` sección 13 (12.3.5, 12.4 y 12.4.5; 12.3 coincide). Cuál manda lo decide Ezequiel.
+  - **Lo que no entra**: el ignorar objetivo que la nota le suma a la definitiva de Tier-3 de Black Bolt («Ignore All
+    Targeting» en el tooltip) es un atributo de la skill que la API no publica y que la app marca a mano (`ATRIBUTOS`): va
+    al histórico con la nota, no a las skills; la ficha de War of Kings no dice si vale para su definitiva. «Move using the
+    V-Pad while using a Skill» de la Activa 2 de Black Bolt (sin etiqueta en la API). La colección de uniformes War of Kings
+    (los dos en Mítico; premio 180 Soul of the Faltine): la app no tiene colecciones de uniformes; transcripta en
+    `fuentes/propio/colecciones_uniformes.json`, que nadie lee. El nivel 90 de Black Bolt (la nota, 80 → 90): la app no
+    tiene dónde por personaje; la Guía (punto «Nivel 90») lo suma, con la nota. Lista del nivel 90 hasta hoy: Spider-Man,
+    Ghost Rider, Dormammu, Hulk, Vulcan y Black Bolt.
+  - **thanosvibs cambió solo**: publica los artefactos de Vulcan, Lilandra y Deathbird (ids 274 y siguientes, valores de 3★
+    a 6★): lo propio sigue mandando y la auditoría (sección 13) lista las diferencias (valores solo de 6★ en lo propio; de
+    Lilandra, el nombre «Shi'Ar» y el texto); los íconos no los publica (404): con la fila de thanosvibs, la app los pide.
+    Ya no queda Karnak como Tier-4 sin striker (sección 4). Sin cambio: cromos de War of Kings y C.T.P. de Ascenso (siguen
+    propios).
+  - Pruebas: `verif_propio` con los dos uniformes, la Tier-4 de Karnak con su striker y el cambio de Black Bolt en el
+    histórico. La secuencia de datos (`fetch_all.py --no-portraits`, `parse_instinto.py`, `foro.py`, `cafe.py`, `build.py`)
+    terminó con 0; datos armados en `/home/claude/mff-datos` (formato 21). Con esos datos (`MFF_DATOS`), sin fallas: propio,
+    ficha, analisis, historico, kit, recorrido, guia, roster, planificador, cromos, objetos, capa y datos; imagenes y formato,
+    con los datos puestos en el repo (después, sacados). Falla humo (1): la ficha del cuarto del roster es ahora Lilandra y
+    pide `images/items/artifact_lilandra.png`, que da 404: thanosvibs publica la fila de su artefacto y no el ícono (lo de
+    Galactus, Dormammu y Agatha; no es del código de esta versión). No se corrieron las que fallaban desde antes.
+  - Pendiente / a decidir: las diferencias de lo propio contra thanosvibs (las de antes y las de las versiones y los tres
+    artefactos); qué fecha manda en las versiones; cómo mostrar el nivel 90, las colecciones de uniformes y el ignorar
+    objetivo; los nombres en español de las skills nuevas; el código de los efectos que quita de la zona Karnak (va 0, como
+    Captain Marvel). Visto y sin tocar: un «Give Power» con `$TIME` se lee «durante 7 s s.» en la app (el de Winter Soldier
+    también).
 
 ## Pendiente
 
