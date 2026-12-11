@@ -70194,37 +70194,6 @@
    ]
   },
   {
-   "id": "vulcan",
-   "name": "Vulcan",
-   "c": "Detonación",
-   "f": "Supervillano",
-   "r": [
-    "Control",
-    "Daño"
-   ],
-   "ins": "Destrucción",
-   "race": "Mutante",
-   "gender": "Masculino",
-   "t": "T4",
-   "abilities": [
-    "Proyección de Energía",
-    "Maldad Pura"
-   ],
-   "origin": "Cómic",
-   "tuc": [],
-   "stats": {},
-   "striker": null,
-   "wba": "Proyección de Energía",
-   "trans": false,
-   "new": true,
-   "p": "vulcan",
-   "uniforms": [],
-   "pr": [
-    "foro-1897819",
-    "cafe-3190031"
-   ]
-  },
-  {
    "id": "lilandra",
    "name": "Lilandra",
    "c": "Velocidad",
@@ -70283,6 +70252,37 @@
    "trans": false,
    "new": true,
    "p": "deathbird",
+   "uniforms": [],
+   "pr": [
+    "foro-1897819",
+    "cafe-3190031"
+   ]
+  },
+  {
+   "id": "vulcan",
+   "name": "Vulcan",
+   "c": "Detonación",
+   "f": "Supervillano",
+   "r": [
+    "Control",
+    "Daño"
+   ],
+   "ins": "Destrucción",
+   "race": "Mutante",
+   "gender": "Masculino",
+   "t": "T4",
+   "abilities": [
+    "Proyección de Energía",
+    "Maldad Pura"
+   ],
+   "origin": "Cómic",
+   "tuc": [],
+   "stats": {},
+   "striker": null,
+   "wba": "Proyección de Energía",
+   "trans": false,
+   "new": true,
+   "p": "vulcan",
    "uniforms": [],
    "pr": [
     "foro-1897819",
@@ -74452,6 +74452,9 @@
    "venom::venom-10600042": [
     "tier-s"
    ],
+   "deathbird::base": [
+    "tier-s"
+   ],
    "ares::ares-10100237": [
     "tier-s"
    ],
@@ -74659,6 +74662,9 @@
    "jubilee::jubilee-10100194": [
     "tier-1787290079605"
    ],
+   "agatha-harkness::base": [
+    "tier-1787290079605"
+   ],
    "ebony-maw::ebony-maw-10300077": [
     "tier-1787290079605"
    ],
@@ -74679,6 +74685,9 @@
    ],
    "kahhori::base": [
     "tier-1787290079605"
+   ],
+   "vulcan::base": [
+    "tier-b"
    ],
    "adam-warlock::adam-warlock-10200152": [
     "tier-b"
@@ -74762,6 +74771,9 @@
     "tier-1787290079605"
    ],
    "nick-fury::nick-fury-10300185": [
+    "tier-1787290059970"
+   ],
+   "lilandra::base": [
     "tier-1787290059970"
    ],
    "white-fox::white-fox-10300178": [
@@ -75545,6 +75557,9 @@
    "drax::drax-10300022": [
     "tier-d"
    ],
+   "vulcan::base": [
+    "tier-b"
+   ],
    "madelyne-pryor::madelyne-pryor-10100267": [
     "tier-b"
    ],
@@ -75588,6 +75603,9 @@
     "tier-1787634920294"
    ],
    "dazzler::dazzler-10100229": [
+    "tier-1787634920294"
+   ],
+   "agatha-harkness::base": [
     "tier-1787634920294"
    ],
    "weapon-hex::weapon-hex-10100172": [
@@ -75688,6 +75706,9 @@
     "tier-a"
    ],
    "crescent::crescent-10300176": [
+    "tier-a"
+   ],
+   "deathbird::base": [
     "tier-a"
    ],
    "winter-soldier::winter-soldier-10500031": [
@@ -75803,6 +75824,9 @@
     "tier-1787634920294"
    ],
    "nick-fury::nick-fury-10300185": [
+    "tier-1787634920294"
+   ],
+   "lilandra::base": [
     "tier-1787634920294"
    ],
    "green-goblin::green-goblin-10400018": [
@@ -80708,6 +80732,9 @@
    "wiccan::wiccan-10100084": [
     "tier-1789112904075"
    ],
+   "agatha-harkness::base": [
+    "tier-1789112904075"
+   ],
    "morgan-le-fay::morgan-le-fay-10200177": [
     "tier-1789112904075"
    ]
@@ -82460,6 +82487,9 @@
    "jubilee::jubilee-10100194": [
     "tier-1789871846243"
    ],
+   "agatha-harkness::base": [
+    "tier-1789871846243"
+   ],
    "wiccan::wiccan-10100084": [
     "tier-1789871846243"
    ],
@@ -83001,6 +83031,9 @@
     "tier-d"
    ],
    "polaris::polaris-10100256": [
+    "tier-d"
+   ],
+   "agatha-harkness::base": [
     "tier-d"
    ],
    "weapon-hex::weapon-hex-10100172": [
@@ -83836,6 +83869,9 @@
     "tier-s"
    ],
    "black-swan::base": [
+    "tier-s"
+   ],
+   "agatha-harkness::base": [
     "tier-s"
    ],
    "captain-america::captain-america-10200001": [
@@ -85880,9 +85916,9 @@
   "portrait-annihilus": "images/annihilus.png",
   "portrait-galactus": "images/galactus.png",
   "portrait-agatha-harkness": "images/agathaharkness.png",
-  "portrait-vulcan": "images/vulcan.png",
   "portrait-lilandra": "images/lilandra.png",
   "portrait-deathbird": "images/deathbird.png",
+  "portrait-vulcan": "images/vulcan.png",
   "icon-Agente": "images/icons/agent.png",
   "icon-Agilidad": "images/icons/agility.png",
   "icon-Aniquiladores": "images/icons/annihilators.png",
@@ -85990,7 +86026,6 @@
   "art-ultron": "images/items/artifact_ultron.png",
   "art-echo": "images/items/artifact_echo.png",
   "art-thanos": "images/items/artifact_thanos.png",
-  "art-katebishop": "images/items/artifact_katebishop.png",
   "art-hawkeye": "images/items/artifact_hawkeye.png",
   "art-deadpool": "images/items/artifact_deadpool.png",
   "art-gwenpool": "images/items/artifact_gwenpool.png",
@@ -86011,13 +86046,9 @@
   "art-ironman": "images/items/artifact_ironman.png",
   "art-blackwidow": "images/items/artifact_blackwidow.png",
   "art-blade": "images/items/artifact_blade.png",
-  "art-robbiereyes": "images/items/artifact_robbiereyes.png",
-  "art-nadiavandyne": "images/items/artifact_nadiavandyne.png",
-  "art-samalexander": "images/items/artifact_samalexander.png",
   "art-moonknight": "images/items/artifact_moonknight.png",
   "art-elektra": "images/items/artifact_elektra.png",
   "art-thor": "images/items/artifact_thor.png",
-  "art-janefoster": "images/items/artifact_janefoster.png",
   "art-valkyrie": "images/items/artifact_valkyrie.png",
   "art-angela": "images/items/artifact_angela.png",
   "art-destroyer": "images/items/artifact_destroyer.png",
@@ -86036,11 +86067,9 @@
   "art-toxin": "images/items/artifact_toxin.png",
   "art-scream": "images/items/artifact_scream.png",
   "art-agentvenom": "images/items/artifact_agentvenom.png",
-  "art-gorr1": "images/items/artifact_gorr1.png",
   "art-carnage": "images/items/artifact_carnage.png",
   "art-blackbolt": "images/items/artifact_blackbolt.png",
   "art-morganlefay": "images/items/artifact_morganlefay.png",
-  "art-mbaku1": "images/items/artifact_mbaku1.png",
   "art-namor": "images/items/artifact_namor.png",
   "art-shuri": "images/items/artifact_shuri.png",
   "art-ironheart": "images/items/artifact_ironheart.png",
@@ -86102,8 +86131,6 @@
   "art-ghostrider": "images/items/artifact_ghostrider.png",
   "art-captainmarvel": "images/items/artifact_captainmarvel.png",
   "art-spectrum": "images/items/artifact_spectrum.png",
-  "art-nickfury1": "images/items/artifact_nickfury1.png",
-  "art-minn-erva": "images/items/artifact_minn-erva.png",
   "art-korath": "images/items/artifact_korath.png",
   "art-loki": "images/items/artifact_loki.png",
   "art-sylvie": "images/items/artifact_sylvie.png",
@@ -86120,7 +86147,6 @@
   "art-rachelsummers": "images/items/artifact_rachelsummers.png",
   "art-kidomega": "images/items/artifact_kidomega.png",
   "art-mystique": "images/items/artifact_mystique.png",
-  "art-wendellvaughn": "images/items/artifact_wendellvaughn.png",
   "art-ikon": "images/items/artifact_ikon.png",
   "art-betaraybill": "images/items/artifact_betaraybill.png",
   "art-gladiator": "images/items/artifact_gladiator.png",
@@ -86155,7 +86181,6 @@
   "art-rescue": "images/items/artifact_rescue.png",
   "art-wiccan": "images/items/artifact_wiccan.png",
   "art-hulkling": "images/items/artifact_hulkling.png",
-  "art-x-23": "images/items/artifact_x-23.png",
   "art-daken": "images/items/artifact_daken.png",
   "art-apocalypse": "images/items/artifact_apocalypse.png",
   "art-okoye": "images/items/artifact_okoye.png",
@@ -86171,7 +86196,6 @@
   "art-bullseye": "images/items/artifact_bullseye.png",
   "art-gambit": "images/items/artifact_gambit.png",
   "art-leader": "images/items/artifact_leader.png",
-  "art-joaquintorres": "images/items/artifact_joaquintorres.png",
   "art-redhulk": "images/items/artifact_redhulk.png",
   "art-redshehulk": "images/items/artifact_redshehulk.png",
   "art-wintersoldier": "images/items/artifact_wintersoldier.png",
@@ -86196,7 +86220,6 @@
   "art-blackknight": "images/items/artifact_blackknight.png",
   "art-daisyjohnson": "images/items/artifact_daisyjohnson.png",
   "art-mockingbird": "images/items/artifact_mockingbird.png",
-  "art-sharoncarter": "images/items/artifact_sharoncarter.png",
   "art-mephisto": "images/items/artifact_mephisto.png",
   "art-slapstick": "images/items/artifact_slapstick.png",
   "art-warwolf": "images/items/artifact_warwolf.png",
@@ -86205,9 +86228,7 @@
   "art-hercules": "images/items/artifact_hercules.png",
   "art-zeus": "images/items/artifact_zeus.png",
   "art-athena": "images/items/artifact_athena.png",
-  "art-venus": "images/items/artifact_venus.png",
   "art-hades": "images/items/artifact_hades.png",
-  "art-amadeuscho": "images/items/artifact_amadeuscho.png",
   "art-ares": "images/items/artifact_ares.png",
   "art-hellcat": "images/items/artifact_hellcat.png",
   "art-marvelboy": "images/items/artifact_marvelboy.png",
@@ -86223,14 +86244,6 @@
   "art-morph": "images/items/artifact_morph.png",
   "art-whiplash": "images/items/artifact_whiplash.png",
   "art-ulyssesklaue": "images/items/artifact_ulyssesklaue.png",
-  "art-annihilus": "images/items/artifact_annihilus.png",
-  "art-galactus": "images/items/artifact_galactus.png",
-  "art-redskull": "images/items/artifact_redskull.png",
-  "art-agathaharkness": "images/items/artifact_agathaharkness.png",
-  "art-dormammu": "images/items/artifact_dormammu.png",
-  "art-lilandra": "images/items/artifact_lilandra.png",
-  "art-deathbird": "images/items/artifact_deathbird.png",
-  "art-vulcan": "images/items/artifact_vulcan.png",
   "cromo-1": "images/cards/1872.png",
   "cromo-2": "images/cards/armorwars.png",
   "cromo-3": "images/cards/carolcorps.png",

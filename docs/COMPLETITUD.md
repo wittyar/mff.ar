@@ -27,7 +27,7 @@ Una variante está completa si no le falta nada de esto. Lo del personaje (insti
 
 ## Resumen
 
-263 de 898 variantes completas (29%); 57 de 294 personajes con todas sus variantes completas.
+261 de 898 variantes completas (29%); 57 de 294 personajes con todas sus variantes completas.
 
 Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo que falta en el personaje cuenta en todas sus variantes):
 
@@ -41,6 +41,7 @@ Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo 
 | [Bonos de equipo que faltan](#bonos-de-equipo-que-faltan) | 37 | 36 | 36 | la wiki (sección Team Bonus), capturas del juego o foros |
 | [Facción, tipo, raza o habilidad sin resolver ($HEROSUBTYPE1)](#facción-tipo-raza-o-habilidad-sin-resolver-herosubtype1) | 31 | 18 | 42 | el juego o foros, y a mano en scripts/contenido/marcadores.csv |
 | [Sin el C.T.P. de su contexto en la guía de armado](#sin-el-ctp-de-su-contexto-en-la-guía-de-armado) | 29 | 27 | 31 | la guía de armado o foros |
+| [Retrato o ícono](#retrato-o-ícono) | 26 | 24 | 27 | thanosvibs (imágenes) |
 | [Valores del artefacto incompletos](#valores-del-artefacto-incompletos) | 23 | 11 | 11 | la wiki (página Artifact) o el juego |
 | [ISO-8 u obelisco sin dato en la guía de armado](#iso-8-u-obelisco-sin-dato-en-la-guía-de-armado) | 23 | 6 | 6 | la guía de armado o foros |
 | [Nombre en Leads & Supports distinto del de la skill](#nombre-en-leads--supports-distinto-del-de-la-skill) | 15 | 14 | 16 | el juego o foros |
@@ -48,16 +49,14 @@ Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo 
 | [Soporte que Leads & Supports no publica](#soporte-que-leads--supports-no-publica) | 6 | 4 | 6 | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | [Stats](#stats) | 4 | 4 | 4 | thanosvibs |
 | [Activa sin recarga](#activa-sin-recarga) | 4 | 2 | 4 | la wiki o el juego |
-| [Sin fila en la Ideal CTP List](#sin-fila-en-la-ideal-ctp-list) | 4 | 4 | 4 | thanosvibs (Ideal CTP List) |
 | [Sin lugar en la tier list General](#sin-lugar-en-la-tier-list-general) | 4 | 4 | 4 | thanosvibs (tier list General) |
-| [Retrato o ícono](#retrato-o-ícono) | 4 | 2 | 4 | thanosvibs (imágenes) |
 | [Bono de equipo sin nombre](#bono-de-equipo-sin-nombre) | 4 | 2 | 2 | capturas del juego o foros |
 | [Objetivo sin nombre (Target ID)](#objetivo-sin-nombre-target-id) | 3 | 3 | 3 | thanosvibs (Leads & Supports) o foros |
 | [Sin C.T.P. en la guía de armado](#sin-ctp-en-la-guía-de-armado) | 3 | 2 | 2 | la guía de armado o foros |
 | [Datos del uniforme](#datos-del-uniforme) | 2 | 2 | 4 | thanosvibs (uniformes) |
 | [Skill que falta](#skill-que-falta) | 1 | 1 | 5 | thanosvibs (API de skills), la wiki o foros |
 
-Sin casos: Dato de identidad vacío; Efecto que el catálogo no clasifica; Duración sin publicar ($TIME); Código en lugar de un nombre; Artefacto que falta; Perfil de combate o roles.
+Sin casos: Dato de identidad vacío; Efecto que el catálogo no clasifica; Duración sin publicar ($TIME); Código en lugar de un nombre; Artefacto que falta; Sin fila en la Ideal CTP List; Perfil de combate o roles.
 
 ### Lo que ya se sabía que no cierra
 
@@ -484,17 +483,6 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Thor (Jane Foster) (sus 2 variantes) | el bono con Titania no tiene nombre en ninguna página de la wiki | capturas del juego o foros |
 | Titania (sus 2 variantes) | el bono con Thor (Jane Foster) no tiene nombre en ninguna página de la wiki | capturas del juego o foros |
 
-### Sin fila en la Ideal CTP List
-
-4 casos en 4 personajes. La Ideal CTP List ubica a cada personaje en la fila de su C.T.P.
-
-| Personaje | Qué falta | De dónde podría salir |
-|---|---|---|
-| Agatha Harkness | no está en la Ideal CTP List (CrisisCardio) | thanosvibs (Ideal CTP List) |
-| Deathbird | no está en la Ideal CTP List (CrisisCardio) | thanosvibs (Ideal CTP List) |
-| Lilandra | no está en la Ideal CTP List (CrisisCardio) | thanosvibs (Ideal CTP List) |
-| Vulcan | no está en la Ideal CTP List (CrisisCardio) | thanosvibs (Ideal CTP List) |
-
 ### Sin C.T.P. en la guía de armado
 
 2 casos en 2 personajes. La fila del personaje en la guía de armado está hecha pero no trae ningún C.T.P., y ni la guía ni la Ideal CTP List dicen que no vale la pena: las tarjetas de equipo dicen «sin dato en la guía». La ficha muestra el de la Ideal CTP List.
@@ -545,13 +533,13 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 | Personaje | Qué falta | De dónde podría salir |
 |---|---|---|
-| Agatha Harkness | la guía de armado no tiene su fila | la guía de armado o foros |
+| Agatha Harkness | la guía de armado no tiene su fila | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
 | Annihilus | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Competition» |
 | Apocalypse (sus 4 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
 | Athena | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
 | Baron Mordo (sus 3 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
 | Black Knight | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
-| Deathbird | la guía de armado no tiene su fila | la guía de armado o foros |
+| Deathbird | la guía de armado no tiene su fila | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Rage» |
 | Echo (sus 3 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
 | Falcon (sus 7 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Energy» |
 | Galactus | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
@@ -563,7 +551,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Ironheart (sus 3 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
 | Jeff the Land Shark | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
 | Killmonger (sus 2 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
-| Lilandra | la guía de armado no tiene su fila | la guía de armado o foros |
+| Lilandra | la guía de armado no tiene su fila | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
 | Madelyne Pryor (sus 2 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
 | Man-Thing | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
 | Marvel Boy | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
@@ -579,7 +567,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | U.S. Agent | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
 | Ultron (sus 6 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Destruction» |
 | Venus (Aphrodite) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
-| Vulcan | la guía de armado no tiene su fila | la guía de armado o foros |
+| Vulcan | la guía de armado no tiene su fila | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
 | Zeus | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Competition» |
 
 ### ISO-8 u obelisco sin dato en la guía de armado
@@ -608,12 +596,34 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 ### Retrato o ícono
 
-4 casos en 2 personajes y 4 variantes. La app baja lo que publica datos.json; sin el archivo, no muestra el retrato o el ícono. El ícono del bando Neutral no lo baja el build: que thanosvibs tenga uno es [Conjetura].
+27 casos en 24 personajes y 26 variantes. La app baja lo que publica datos.json; sin el archivo, no muestra el retrato o el ícono. El ícono del bando Neutral no lo baja el build: que thanosvibs tenga uno es [Conjetura].
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
-| Agatha Harkness | el ícono de «Neutral» no está en datos.json | thanosvibs (imágenes) |
+| Agatha Harkness | el ícono de «Neutral» no está en datos.json; el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Agent 13 | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Annihilus | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Deathbird | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Destroyer (sus 3 variantes) | el ícono de «Neutral» no está en datos.json | thanosvibs (imágenes) |
+| Dormammu | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Falcon (Joaquin Torres) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Galactus | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Ghost Rider (Robbie Reyes) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Gorr | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Hawkeye (Kate Bishop) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Hulk (Amadeus Cho) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Lilandra | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| M'Baku | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Minn-Erva | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Nick Fury | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Nova (Sam Alexander) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Quasar (Wendell Vaughn) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Red Skull | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Thor (Jane Foster) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Venus (Aphrodite) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Vulcan | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Wasp (Nadia Van Dyne) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| X-23 | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 
 ### Rotación
 
@@ -762,14 +772,14 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 <details><summary>Agatha Harkness: 9 faltantes, 1 de 1 variante incompleta</summary>
 
-- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; Ideal CTP List; fila vacía en la guía de armado; tier list General
+- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
 - **Base:** retrato o ícono: Neutral; rotación
 
 </details>
 
-<details><summary>Agent 13: 2 faltantes, 2 de 2 variantes incompletas</summary>
+<details><summary>Agent 13: 3 faltantes, 2 de 2 variantes incompletas</summary>
 
-- **Base:** rotación
+- **Base:** retrato o ícono; rotación
 - **Marvel Studios' Captain America: Civil War:** rotación
 
 </details>
@@ -802,10 +812,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Annihilus: 4 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>Annihilus: 5 faltantes, 1 de 1 variante incompleta</summary>
 
 - **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Base:** rotación
+- **Base:** retrato o ícono; rotación
 
 </details>
 
@@ -1029,7 +1039,8 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 <details><summary>Deathbird: 7 faltantes, 1 de 1 variante incompleta</summary>
 
-- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; Ideal CTP List; fila vacía en la guía de armado; tier list General
+- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
+- **Base:** retrato o ícono
 
 </details>
 
@@ -1074,9 +1085,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Dormammu: 2 faltantes, 3 de 3 variantes incompletas</summary>
+<details><summary>Dormammu: 3 faltantes, 3 de 3 variantes incompletas</summary>
 
 - **Personaje:** valores del artefacto
+- **Base:** retrato o ícono
 - **The Living Dark Planet:** rotación
 
 </details>
@@ -1153,9 +1165,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Falcon (Joaquin Torres): 2 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>Falcon (Joaquin Torres): 3 faltantes, 1 de 1 variante incompleta</summary>
 
 - **Personaje:** strikers; bonos de equipo
+- **Base:** retrato o ícono
 
 </details>
 
@@ -1177,10 +1190,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Galactus: 4 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>Galactus: 5 faltantes, 1 de 1 variante incompleta</summary>
 
 - **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Base:** rotación
+- **Base:** retrato o ícono; rotación
 
 </details>
 
@@ -1220,10 +1233,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Ghost Rider (Robbie Reyes): 2 faltantes, 2 de 2 variantes incompletas</summary>
+<details><summary>Ghost Rider (Robbie Reyes): 3 faltantes, 2 de 2 variantes incompletas</summary>
 
 - **Personaje:** strikers
-- **Base:** rotación
+- **Base:** retrato o ícono; rotación
 
 </details>
 
@@ -1253,10 +1266,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Gorr: 7 faltantes, 2 de 2 variantes incompletas</summary>
+<details><summary>Gorr: 8 faltantes, 2 de 2 variantes incompletas</summary>
 
 - **Personaje:** strikers
-- **Base:** «Give Power» vacío: Pasiva, Pasiva T2, Liderazgo
+- **Base:** «Give Power» vacío: Pasiva, Pasiva T2, Liderazgo; retrato o ícono
 - **The God Butcher:** «Give Power» vacío: Pasiva, Pasiva T2, Liderazgo
 
 </details>
@@ -1307,8 +1320,9 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Hawkeye (Kate Bishop): 1 faltante, 1 de 3 variantes incompletas</summary>
+<details><summary>Hawkeye (Kate Bishop): 2 faltantes, 2 de 3 variantes incompletas</summary>
 
+- **Base:** retrato o ícono
 - **Young Avengers:** rotación
 
 </details>
@@ -1357,9 +1371,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Hulk (Amadeus Cho): 1 faltante, 4 de 4 variantes incompletas</summary>
+<details><summary>Hulk (Amadeus Cho): 2 faltantes, 4 de 4 variantes incompletas</summary>
 
 - **Personaje:** fila vacía en la guía de armado
+- **Base:** retrato o ícono
 
 </details>
 
@@ -1551,7 +1566,8 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 <details><summary>Lilandra: 7 faltantes, 1 de 1 variante incompleta</summary>
 
-- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; Ideal CTP List; fila vacía en la guía de armado; tier list General
+- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
+- **Base:** retrato o ícono
 
 </details>
 
@@ -1578,10 +1594,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>M'Baku: 2 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>M'Baku: 3 faltantes, 1 de 1 variante incompleta</summary>
 
 - **Personaje:** strikers
-- **Base:** C.T.P. de su contexto: PvP
+- **Base:** retrato o ícono; C.T.P. de su contexto: PvP
 
 </details>
 
@@ -1670,9 +1686,9 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Minn-Erva: 1 faltante, 1 de 2 variantes incompletas</summary>
+<details><summary>Minn-Erva: 2 faltantes, 1 de 2 variantes incompletas</summary>
 
-- **Base:** rotación
+- **Base:** retrato o ícono; rotación
 
 </details>
 
@@ -1755,8 +1771,9 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Nick Fury: 3 faltantes, 2 de 4 variantes incompletas</summary>
+<details><summary>Nick Fury: 4 faltantes, 3 de 4 variantes incompletas</summary>
 
+- **Base:** retrato o ícono
 - **Marvel Studios' Captain Marvel:** skill sin efectos: Pasiva de uniforme
 - **Secret Avengers:** rotación; C.T.P. de su contexto: PvP
 
@@ -1776,9 +1793,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Nova (Sam Alexander): 1 faltante, 1 de 1 variante incompleta</summary>
+<details><summary>Nova (Sam Alexander): 2 faltantes, 1 de 1 variante incompleta</summary>
 
 - **Personaje:** strikers
+- **Base:** retrato o ícono
 
 </details>
 
@@ -1846,10 +1864,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Quasar (Wendell Vaughn): 3 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>Quasar (Wendell Vaughn): 4 faltantes, 1 de 1 variante incompleta</summary>
 
 - **Personaje:** strikers; bonos de equipo
-- **Base:** «Give Power» vacío: Liderazgo
+- **Base:** «Give Power» vacío: Liderazgo; retrato o ícono
 
 </details>
 
@@ -1874,9 +1892,9 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Red Skull: 9 faltantes, 4 de 4 variantes incompletas</summary>
+<details><summary>Red Skull: 10 faltantes, 4 de 4 variantes incompletas</summary>
 
-- **Base:** marcador sin resolver: Pasiva T2 (2); rotación
+- **Base:** marcador sin resolver: Pasiva T2 (2); retrato o ícono; rotación
 - **Secret Wars: Red Skull:** marcador sin resolver: Pasiva T2 (2); rotación
 - **Hydra Armor:** marcador sin resolver: Pasiva T2 (2)
 - **The Crimson Fall:** rotación
@@ -2199,9 +2217,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Thor (Jane Foster): 2 faltantes, 2 de 2 variantes incompletas</summary>
+<details><summary>Thor (Jane Foster): 3 faltantes, 2 de 2 variantes incompletas</summary>
 
 - **Personaje:** strikers; bono sin nombre
+- **Base:** retrato o ícono
 
 </details>
 
@@ -2265,9 +2284,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Venus (Aphrodite): 3 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>Venus (Aphrodite): 4 faltantes, 1 de 1 variante incompleta</summary>
 
 - **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
+- **Base:** retrato o ícono
 
 </details>
 
@@ -2292,8 +2312,8 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 <details><summary>Vulcan: 8 faltantes, 1 de 1 variante incompleta</summary>
 
-- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; Ideal CTP List; fila vacía en la guía de armado; tier list General
-- **Base:** rotación
+- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
+- **Base:** retrato o ícono; rotación
 
 </details>
 
@@ -2319,9 +2339,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Wasp (Nadia Van Dyne): 1 faltante, 1 de 1 variante incompleta</summary>
+<details><summary>Wasp (Nadia Van Dyne): 2 faltantes, 1 de 1 variante incompleta</summary>
 
 - **Personaje:** strikers
+- **Base:** retrato o ícono
 
 </details>
 
@@ -2385,9 +2406,10 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>X-23: 1 faltante, 4 de 4 variantes incompletas</summary>
+<details><summary>X-23: 2 faltantes, 4 de 4 variantes incompletas</summary>
 
 - **Personaje:** strikers
+- **Base:** retrato o ícono
 
 </details>
 

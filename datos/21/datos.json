@@ -4,12 +4,12 @@
  "generado": "2026-12-11",
  "archivos": {
   "data.js": {
-   "sha256": "34b7acff3780ccb982aaca7b324c0c09a55d26f5bae13a36d4581cc1c94ccc53",
-   "bytes": 6992354
+   "sha256": "dbeb0b0392c651fad76958e7e7c5a16cf004bf9b769c6994c269e52521e18406",
+   "bytes": 6991530
   },
   "docs/AUDITORIA.md": {
-   "sha256": "5445dcc3d80c3b0ebaee08adbfdd7d3d605ffd51ac50d534b10274bf540a090f",
-   "bytes": 225353
+   "sha256": "b4710687544726d97b6abaef722e85e83bea69bc027ea80f5fb19fce3aa8d040",
+   "bytes": 225205
   }
  },
  "imagenes": [
@@ -2538,16 +2538,8 @@
    "https://thanosvibs.money/images/items/artifact_aero.png"
   ],
   [
-   "images/items/artifact_agathaharkness.png",
-   "https://thanosvibs.money/images/items/artifact_agathaharkness.png"
-  ],
-  [
    "images/items/artifact_agentvenom.png",
    "https://thanosvibs.money/images/items/artifact_agentvenom.png"
-  ],
-  [
-   "images/items/artifact_amadeuscho.png",
-   "https://thanosvibs.money/images/items/artifact_amadeuscho.png"
   ],
   [
    "images/items/artifact_americachavez.png",
@@ -2564,10 +2556,6 @@
   [
    "images/items/artifact_angela.png",
    "https://thanosvibs.money/images/items/artifact_angela.png"
-  ],
-  [
-   "images/items/artifact_annihilus.png",
-   "https://thanosvibs.money/images/items/artifact_annihilus.png"
   ],
   [
    "images/items/artifact_antiman.png",
@@ -2718,10 +2706,6 @@
    "https://thanosvibs.money/images/items/artifact_deadpool.png"
   ],
   [
-   "images/items/artifact_deathbird.png",
-   "https://thanosvibs.money/images/items/artifact_deathbird.png"
-  ],
-  [
    "images/items/artifact_destroyer.png",
    "https://thanosvibs.money/images/items/artifact_destroyer.png"
   ],
@@ -2744,10 +2728,6 @@
   [
    "images/items/artifact_domino.png",
    "https://thanosvibs.money/images/items/artifact_domino.png"
-  ],
-  [
-   "images/items/artifact_dormammu.png",
-   "https://thanosvibs.money/images/items/artifact_dormammu.png"
   ],
   [
    "images/items/artifact_drax.png",
@@ -2798,10 +2778,6 @@
    "https://thanosvibs.money/images/items/artifact_franklinrichards.png"
   ],
   [
-   "images/items/artifact_galactus.png",
-   "https://thanosvibs.money/images/items/artifact_galactus.png"
-  ],
-  [
    "images/items/artifact_gambit.png",
    "https://thanosvibs.money/images/items/artifact_gambit.png"
   ],
@@ -2844,10 +2820,6 @@
   [
    "images/items/artifact_gorillaman.png",
    "https://thanosvibs.money/images/items/artifact_gorillaman.png"
-  ],
-  [
-   "images/items/artifact_gorr1.png",
-   "https://thanosvibs.money/images/items/artifact_gorr1.png"
   ],
   [
    "images/items/artifact_greengoblin.png",
@@ -2958,20 +2930,12 @@
    "https://thanosvibs.money/images/items/artifact_ironman.png"
   ],
   [
-   "images/items/artifact_janefoster.png",
-   "https://thanosvibs.money/images/items/artifact_janefoster.png"
-  ],
-  [
    "images/items/artifact_jeangrey.png",
    "https://thanosvibs.money/images/items/artifact_jeangrey.png"
   ],
   [
    "images/items/artifact_jeffthelandshark.png",
    "https://thanosvibs.money/images/items/artifact_jeffthelandshark.png"
-  ],
-  [
-   "images/items/artifact_joaquintorres.png",
-   "https://thanosvibs.money/images/items/artifact_joaquintorres.png"
   ],
   [
    "images/items/artifact_jubilee.png",
@@ -3000,10 +2964,6 @@
   [
    "images/items/artifact_karnak.png",
    "https://thanosvibs.money/images/items/artifact_karnak.png"
-  ],
-  [
-   "images/items/artifact_katebishop.png",
-   "https://thanosvibs.money/images/items/artifact_katebishop.png"
   ],
   [
    "images/items/artifact_katy.png",
@@ -3052,10 +3012,6 @@
   [
    "images/items/artifact_leader.png",
    "https://thanosvibs.money/images/items/artifact_leader.png"
-  ],
-  [
-   "images/items/artifact_lilandra.png",
-   "https://thanosvibs.money/images/items/artifact_lilandra.png"
   ],
   [
    "images/items/artifact_lincolncampbell.png",
@@ -3110,10 +3066,6 @@
    "https://thanosvibs.money/images/items/artifact_maximus.png"
   ],
   [
-   "images/items/artifact_mbaku1.png",
-   "https://thanosvibs.money/images/items/artifact_mbaku1.png"
-  ],
-  [
    "images/items/artifact_medusa.png",
    "https://thanosvibs.money/images/items/artifact_medusa.png"
   ],
@@ -3124,10 +3076,6 @@
   [
    "images/items/artifact_milesmorales.png",
    "https://thanosvibs.money/images/items/artifact_milesmorales.png"
-  ],
-  [
-   "images/items/artifact_minn-erva.png",
-   "https://thanosvibs.money/images/items/artifact_minn-erva.png"
   ],
   [
    "images/items/artifact_misterfantastic.png",
@@ -3178,10 +3126,6 @@
    "https://thanosvibs.money/images/items/artifact_mystique.png"
   ],
   [
-   "images/items/artifact_nadiavandyne.png",
-   "https://thanosvibs.money/images/items/artifact_nadiavandyne.png"
-  ],
-  [
    "images/items/artifact_namor.png",
    "https://thanosvibs.money/images/items/artifact_namor.png"
   ],
@@ -3192,10 +3136,6 @@
   [
    "images/items/artifact_negasonicteenagewarhead.png",
    "https://thanosvibs.money/images/items/artifact_negasonicteenagewarhead.png"
-  ],
-  [
-   "images/items/artifact_nickfury1.png",
-   "https://thanosvibs.money/images/items/artifact_nickfury1.png"
   ],
   [
    "images/items/artifact_nova.png",
@@ -3258,20 +3198,12 @@
    "https://thanosvibs.money/images/items/artifact_redshehulk.png"
   ],
   [
-   "images/items/artifact_redskull.png",
-   "https://thanosvibs.money/images/items/artifact_redskull.png"
-  ],
-  [
    "images/items/artifact_rescue.png",
    "https://thanosvibs.money/images/items/artifact_rescue.png"
   ],
   [
    "images/items/artifact_rhino.png",
    "https://thanosvibs.money/images/items/artifact_rhino.png"
-  ],
-  [
-   "images/items/artifact_robbiereyes.png",
-   "https://thanosvibs.money/images/items/artifact_robbiereyes.png"
   ],
   [
    "images/items/artifact_rocketraccoon.png",
@@ -3288,10 +3220,6 @@
   [
    "images/items/artifact_sabretooth.png",
    "https://thanosvibs.money/images/items/artifact_sabretooth.png"
-  ],
-  [
-   "images/items/artifact_samalexander.png",
-   "https://thanosvibs.money/images/items/artifact_samalexander.png"
   ],
   [
    "images/items/artifact_sandman.png",
@@ -3340,10 +3268,6 @@
   [
    "images/items/artifact_shangchi.png",
    "https://thanosvibs.money/images/items/artifact_shangchi.png"
-  ],
-  [
-   "images/items/artifact_sharoncarter.png",
-   "https://thanosvibs.money/images/items/artifact_sharoncarter.png"
   ],
   [
    "images/items/artifact_sharonrogers.png",
@@ -3510,10 +3434,6 @@
    "https://thanosvibs.money/images/items/artifact_venom.png"
   ],
   [
-   "images/items/artifact_venus.png",
-   "https://thanosvibs.money/images/items/artifact_venus.png"
-  ],
-  [
    "images/items/artifact_victorious.png",
    "https://thanosvibs.money/images/items/artifact_victorious.png"
   ],
@@ -3524,10 +3444,6 @@
   [
    "images/items/artifact_volstagg.png",
    "https://thanosvibs.money/images/items/artifact_volstagg.png"
-  ],
-  [
-   "images/items/artifact_vulcan.png",
-   "https://thanosvibs.money/images/items/artifact_vulcan.png"
   ],
   [
    "images/items/artifact_vulture.png",
@@ -3562,10 +3478,6 @@
    "https://thanosvibs.money/images/items/artifact_weaponhex.png"
   ],
   [
-   "images/items/artifact_wendellvaughn.png",
-   "https://thanosvibs.money/images/items/artifact_wendellvaughn.png"
-  ],
-  [
    "images/items/artifact_wenwu.png",
    "https://thanosvibs.money/images/items/artifact_wenwu.png"
   ],
@@ -3596,10 +3508,6 @@
   [
    "images/items/artifact_wong.png",
    "https://thanosvibs.money/images/items/artifact_wong.png"
-  ],
-  [
-   "images/items/artifact_x-23.png",
-   "https://thanosvibs.money/images/items/artifact_x-23.png"
   ],
   [
    "images/items/artifact_yelenabelova.png",
