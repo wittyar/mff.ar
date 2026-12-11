@@ -26,6 +26,11 @@ queda confirmado y lo que difiere va a work/propio.json, que auditar.py pone en 
 los campos que las fuentes no dicen (sin_confirmar); la salida del build lo resume en una línea (el total, por tipo y lo
 nuevo o cambiado desde la corrida anterior, que se lee del work/propio.json de esa corrida). Las fuentes de cada dato
 tienen que estar en contenido/guia.json.
+Lo que thanosvibs publica y Ezequiel decidió que mande se saca de fuentes/propio/ (no hay una regla para eso acá). Una
+diferencia en la que decidió que mande lo propio se declara donde está el dato, en «esperado» (la fila, la versión, o
+en skills/<p>.json por slot): {"motivo": por qué manda lo propio, "thanosvibs": lo que thanosvibs publicaba al decidirlo,
+campo por campo de lo que se compara}. Si thanosvibs publica eso mismo, va a «decidido» (aparte en la auditoría y fuera
+del aviso); si publica otra cosa, vuelve a «difiere», como diferencia nueva.
 Dos casos aparte: una fila propia de un adelanto de thanosvibs (una fila sin nombre, «???», que fetch_all.py deja fuera de
 work/characters.json y anota en work/adelantos.json) va con _propio.adelanto: thanosvibs la publica, con su retrato, pero
 se compara recién cuando tenga nombre y entre a work/. Y una versión que thanosvibs ya tiene queda con su fecha y su nombre
@@ -39,9 +44,9 @@ W = os.path.join(RAIZ, 'work')
 IMAGENES = os.path.join(RAIZ, 'images', 'propio')
 GUIA = os.path.join(RAIZ, 'scripts', 'contenido', 'guia.json')
 MARCA = '_propio'
-# Lo que el contenido propio agrega a una fila y que thanosvibs no tiene: sin_confirmar y notas no entran en la fila; la
-# fuente sí (la app dice de dónde sale lo propio), pero no se compara.
-META = ('sin_confirmar', 'notas')
+# Lo que el contenido propio agrega a una fila y que thanosvibs no tiene: sin_confirmar, notas y esperado no entran en la
+# fila; la fuente sí (la app dice de dónde sale lo propio), pero no se compara.
+META = ('sin_confirmar', 'notas', 'esperado')
 
 
 def cargar(ruta):
@@ -126,9 +131,24 @@ def huella_skill(sk):
     return {'name': sk.get('name'), 'cooldown': sk.get('cooldown'), 'fx': fx}
 
 
+def distintos_campos(propio, tv, campos=None):
+    return [k for k in (campos or sorted(set(propio) | set(tv))) if k != 'fuente' and propio.get(k) != tv.get(k)]
+
+
 def diferencias(propio, tv, campos=None):
-    ks = [k for k in (campos or sorted(set(propio) | set(tv))) if k != 'fuente']
-    return [f'{k}: propio {propio.get(k)!r}, thanosvibs {tv.get(k)!r}' for k in ks if propio.get(k) != tv.get(k)]
+    return [f'{k}: propio {propio.get(k)!r}, thanosvibs {tv.get(k)!r}' for k in distintos_campos(propio, tv, campos)]
+
+
+def como_json(x):
+    """x como queda escrito en un JSON (las tuplas de huella_skill, listas), para compararlo con lo declarado."""
+    return json.loads(json.dumps(x))
+
+
+def validar_esperado(e, donde):
+    if not (isinstance(e, dict) and set(e) == {'motivo', 'thanosvibs'} and isinstance(e['motivo'], str) and e['motivo']
+            and isinstance(e['thanosvibs'], dict) and e['thanosvibs']):
+        raise SystemExit(f'fuentes/propio: {donde}: «esperado» tiene que ser {{"motivo": texto, "thanosvibs": {{campo: '
+                         f'valor}}}}')
 
 
 # -- aplicar ----------------------------------------------------------------------------------------------------------
@@ -140,19 +160,30 @@ def main():
     T = cargar(os.path.join(PROPIO, 'ctps.json'))
     C = cargar(os.path.join(PROPIO, 'cromos.json'))
     S = {os.path.basename(f)[:-5]: cargar(f) for f in sorted(glob.glob(os.path.join(PROPIO, 'skills', '*.json')))}
-    informe = {'aplicado': [], 'confirmado': [], 'difiere': [], 'sin_confirmar': []}
+    informe = {'aplicado': [], 'confirmado': [], 'difiere': [], 'decidido': [], 'sin_confirmar': []}
     # Lo que difería en la corrida anterior (su work/propio.json), para decir qué es nuevo.
     previo = os.path.join(W, 'propio.json')
     antes = set(cargar(previo)['difiere']) if os.path.exists(previo) else None
     distintos = []   # (tipo, nombre) de cada diferencia, en el orden de informe['difiere']
 
-    def comparar(tipo, nombre, d, sep='; ', nota=''):
-        """Lo que coincide queda confirmado; lo que difiere va al informe con su tipo (el resumen del build)."""
-        if d:
-            informe['difiere'].append(f'{nombre}{nota}: {sep.join(d)}')
-            distintos.append((tipo, nombre))
+    def comparar(tipo, nombre, propio, tv, campos=None, esperado=None, nota=''):
+        """Lo que coincide queda confirmado. Lo que difiere es decidido si coincide con lo declarado en esperado (cada campo
+        que difiere, con lo que thanosvibs publica hoy); si no, va al informe con su tipo (el resumen del build)."""
+        ks = distintos_campos(propio, tv, campos)
+        d = '; '.join(diferencias(propio, tv, ks))
+        if esperado is not None:
+            validar_esperado(esperado, nombre)
+        if not ks:
+            informe['confirmado'].append(nombre + (' (lo declarado en «esperado» ya no difiere: se puede sacar)'
+                                                   if esperado else ''))
+        elif esperado and set(esperado['thanosvibs']) == set(ks) and all(
+                esperado['thanosvibs'][k] == como_json(tv.get(k)) for k in ks):
+            informe['decidido'].append(f'{nombre}{nota}: manda lo propio ({esperado["motivo"]}): {d}')
         else:
-            informe['confirmado'].append(nombre)
+            cambio = (' (tiene una diferencia declarada en «esperado», pero thanosvibs publica otra cosa que la que se '
+                      'aceptó)') if esperado else ''
+            informe['difiere'].append(f'{nombre}{nota}{cambio}: {d}')
+            distintos.append((tipo, nombre))
     adelantos = {r['portrait'] for r in cargar(os.path.join(W, 'adelantos.json'))}
     def sin_tv(p, que, lo='lo'):
         return (f'{que} {p} (thanosvibs {lo} publica en un adelanto sin nombre: se compara cuando lo tenga)' if p in adelantos
@@ -183,8 +214,7 @@ def main():
             # (y entonces ninguna lista de thanosvibs lo puede nombrar). Con el 9001 propio de Agatha contra el 294 de
             # thanosvibs, sus tier lists no la cruzaban (y lo mismo Vulcan, Lilandra y Deathbird).
             nueva['id'] = tv['id']
-            d = diferencias(nueva, tv)
-            comparar('personajes', f'personaje {p}', d)
+            comparar('personajes', f'personaje {p}', nueva, tv, esperado=r.get('esperado'))
             filas[por_p[p]] = {**nueva, MARCA: {'tv': tv}}
         else:
             filas.append({**nueva, MARCA: {'tv': None, 'adelanto': p in adelantos}})
@@ -221,14 +251,16 @@ def main():
         # un pote más y lo que trae con added_in de la versión del parche.
         mayor = v.get('dentro')
         e = next((x for x in ups if x['version'] == (mayor or v['version'])), None)
-        pote = next((x for x in e['potes'] if x['version'] == v['version']), None) if e else None
-        if pote:
-            d = diferencias({'name': v['subtitle'], 'date': v['fecha']}, {'name': pote['name'], 'date': pote['date']})
-            comparar('versiones', f'versión {v["version"]}', d, nota=' (la app usa la de thanosvibs, que ya la tiene)')
+        i = next((i for i, x in enumerate(e['potes']) if x['version'] == v['version']), None) if e else None
+        if i is not None:
+            pote = e['potes'][i]
+            comparar('versiones', f'versión {v["version"]}', {'name': v['subtitle'], 'date': v['fecha']},
+                     {'name': pote['name'], 'date': pote['date']}, esperado=v.get('esperado'),
+                     nota=' (la app usa la de thanosvibs, que ya la tiene)')
         if mayor:
             if e is None:
                 raise SystemExit(f'fuentes/propio/personajes.json: la versión {v["version"]} va dentro de {mayor}, que no está')
-            if pote is None:
+            if i is None:
                 e['potes'].append({'version': v['version'], 'name': v['subtitle'], 'date': v['fecha'], 'icon': '',
                                    'main': 'False', MARCA: {'tv': None}})
         elif e is None:
@@ -259,21 +291,20 @@ def main():
                 raise SystemExit(f'fuentes/propio/skills/{p}.json: el slot {sl} trae una skill de tipo {sk["type"]}')
             skills[sl] = {**sk, 'fuente': s['fuente']}
         tv = tv_skills(p)
-        if tv is not None and s['desde'] != p:
-            d = [f'{sl}: ' + '; '.join(diferencias(huella_skill(sk), huella_skill(tv['skills'][sl])))
-                 for sl, sk in s['slots'].items() if sl in tv['skills']
-                 and huella_skill(sk) != huella_skill(tv['skills'][sl])]
-            d += [f'{sl}: thanosvibs no lo publica' for sl in s['slots'] if sl not in tv['skills']]
-            comparar('skills', f'skills de {p}', d, sep=' | ')
-        elif tv is not None:
+        esperado = s.get('esperado', {})
+        sobran = [sl for sl in esperado if sl not in s['slots']]
+        if sobran:
+            raise SystemExit(f'fuentes/propio/skills/{p}.json: «esperado» de slots que no trae: {sobran}')
+        if tv is None:
+            informe['aplicado'].append(sin_tv(p, 'skills de', 'las'))
+        else:
+            # Slot por slot, también cuando las demás salen de otro retrato (desde).
             for sl, sk in s['slots'].items():
                 if sl in tv['skills']:
-                    d = diferencias(huella_skill(sk), huella_skill(tv['skills'][sl]))
-                    comparar('skills', f'{sl} de {p}', d)
+                    comparar('skills', f'{sl} de {p}', huella_skill(sk), huella_skill(tv['skills'][sl]),
+                             esperado=esperado.get(sl))
                 else:
                     informe['aplicado'].append(f'{sl} de {p} (thanosvibs no lo publica)')
-        else:
-            informe['aplicado'].append(sin_tv(p, 'skills de', 'las'))
         for n in s.get('notas', []):
             informe['sin_confirmar'].append(f'skills de {p}: {n}')
         salida[p] = {'portrait': p, 'skills': skills, MARCA: {'tv': tv}}
@@ -295,8 +326,8 @@ def main():
             nueva = sin_meta(r)
             if r[clave] in por:
                 tv = filas[por[r[clave]]]
-                d = diferencias(nueva, tv, [k for k in nueva if k not in sin_comparar])
-                comparar(tipo, f'{campo} {r[clave]}', d)
+                comparar(tipo, f'{campo} {r[clave]}', nueva, tv, [k for k in nueva if k not in sin_comparar],
+                         esperado=r.get('esperado'))
                 filas[por[r[clave]]] = {**nueva, MARCA: {'tv': tv}}
             else:
                 filas.append({**nueva, MARCA: {'tv': None}})
@@ -310,7 +341,8 @@ def main():
 
     escribir(os.path.join(W, 'propio.json'), informe)
     print(f"contenido propio: {len(informe['aplicado'])} sin thanosvibs, {len(informe['confirmado'])} confirmados, "
-          f"{len(informe['difiere'])} distintos de thanosvibs, {len(informe['sin_confirmar'])} sin confirmar")
+          f"{len(informe['difiere'])} distintos de thanosvibs sin decidir, {len(informe['decidido'])} distintos y "
+          f"decididos, {len(informe['sin_confirmar'])} sin confirmar")
     # Una línea con el total y por tipo: el detalle está en la auditoría y en work/propio.json. Lo nuevo (o cambiado) desde
     # la corrida anterior, con su nombre.
     if distintos:
@@ -320,7 +352,7 @@ def main():
         else:
             n = [nombre for (_, nombre), x in zip(distintos, informe['difiere']) if x not in antes]
             nuevas = f'nuevas o cambiadas desde la corrida anterior: {len(n)}' + (f" ({', '.join(n)})" if n else '')
-        print(f"AVISO: contenido propio distinto de thanosvibs: {len(distintos)} "
+        print(f"AVISO: contenido propio distinto de thanosvibs, sin decidir: {len(distintos)} "
               f"({', '.join(f'{t} {k}' for t, k in por_tipo.items())}); el detalle, en docs/AUDITORIA.md (sección 13) y "
               f"work/propio.json; {nuevas}")
 

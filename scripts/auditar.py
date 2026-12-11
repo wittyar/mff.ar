@@ -598,10 +598,14 @@ def propio_seccion(P):
     s = ['## 13. Contenido propio contra thanosvibs\n']
     s.append('Lo que fuentes/propio/ carga de las fuentes del juego (las notas de los foros oficiales) sobre lo de thanosvibs: '
              'la app usa lo propio (salvo la fecha y el nombre de una versión que thanosvibs ya tiene: queda la suya). '
-             'Cuando thanosvibs publica lo mismo, se compara: lo que coincide queda confirmado y lo '
-             'que difiere se lista acá para revisarlo en el juego.\n')
-    for clave, titulo in (('difiere', 'Distinto de thanosvibs'), ('aplicado', 'Sin thanosvibs todavía'),
-                          ('confirmado', 'Confirmado por thanosvibs'), ('sin_confirmar', 'Lo que las fuentes no dicen')):
+             'Cuando thanosvibs publica lo mismo, se compara: lo que coincide queda confirmado y lo que difiere se lista '
+             'acá. Lo que difiere y Ezequiel ya decidió va aparte: donde decidió que mande thanosvibs, el dato se sacó de '
+             'fuentes/propio/; donde decidió que mande lo propio, la diferencia está declarada en fuentes/propio/ '
+             '(«esperado»: el motivo y lo que publicaba thanosvibs al decidirlo) y va en «Distinto y decidido» mientras '
+             'thanosvibs publique eso mismo; si publica otra cosa, vuelve a «Distinto de thanosvibs, sin decidir».\n')
+    for clave, titulo in (('difiere', 'Distinto de thanosvibs, sin decidir'), ('decidido', 'Distinto y decidido'),
+                          ('aplicado', 'Sin thanosvibs todavía'), ('confirmado', 'Confirmado por thanosvibs'),
+                          ('sin_confirmar', 'Lo que las fuentes no dicen')):
         s.append(f'### {titulo} ({len(P[clave])})\n')
         s += [f'- {x}' for x in P[clave]] or ['Nada.']
         s.append('')
