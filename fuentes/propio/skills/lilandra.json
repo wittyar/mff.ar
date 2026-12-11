@@ -278,6 +278,18 @@
      ]
     ]
    }
+  },
+  "Striker Skill": {
+   "motivo": "El striker de Tier-4 va con los valores de Nv. 6 de la nota; thanosvibs publica los de Nv. 1 (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "fx": [
+     [
+      528,
+      "Increases Basic Damage by 50%, decreases by 5% every 1 Sec",
+      10
+     ]
+    ]
+   }
   }
  }
 }

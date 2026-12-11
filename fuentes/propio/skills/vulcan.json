@@ -312,6 +312,41 @@
      ]
     ]
    }
+  },
+  "Striker Skill": {
+   "motivo": "El striker de Tier-4 va con los valores de Nv. 6 de la nota; thanosvibs publica los de Nv. 1 (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "fx": [
+     [
+      462,
+      "Increases all Basic Attacks by 30%.",
+      7
+     ],
+     [
+      515,
+      "25% increase of MAX HP.",
+      7
+     ]
+    ]
+   }
+  },
+  "Leader Skill": {
+   "motivo": "thanosvibs publica el «Give Power» con $TIME, sin su duración ni su recarga; la ficha da lo que otorga, por cuánto y su recarga (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "cooldown": 0,
+    "fx": [
+     [
+      263,
+      "Increases all Basic Attacks by 30%, all Basic Defenses by 20%, and all Speeds by 1%.",
+      null
+     ],
+     [
+      3253,
+      "Acquires the following effect for $TIME sec.",
+      null
+     ]
+    ]
+   }
   }
  }
 }

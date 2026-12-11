@@ -529,6 +529,74 @@
      ]
     ]
    }
+  },
+  "Striker Skill": {
+   "motivo": "El striker de Tier-4 va con los valores de Nv. 6 de la nota; thanosvibs publica los de Nv. 1 (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "fx": [
+     [
+      109,
+      "Energy Fire Damage: 1000% of Energy Attack <br>Additional 36 Energy Fire Damage.",
+      null
+     ],
+     [
+      531,
+      "Panic, increases basic damage received by 25%",
+      3
+     ],
+     [
+      566,
+      "Increases basic damage dealt to enemies with 50% HP or lower by 25%.",
+      7
+     ],
+     [
+      601,
+      "Increases character size 20%, Basic Damage 25%, all Basic Defenses by 25%",
+      7
+     ]
+    ]
+   }
+  },
+  "Tier-2 Passive": {
+   "motivo": "thanosvibs publica el «Give Power» con $TIME, sin su duración ni su recarga; la ficha da lo que otorga, por cuánto y su recarga (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "cooldown": 0,
+    "fx": [
+     [
+      3251,
+      "Acquires the following effect for $TIME sec.",
+      null
+     ],
+     [
+      433,
+      "Excluding bosses, ignores enemy's basic damage decrease by 25%.",
+      null
+     ]
+    ]
+   }
+  },
+  "Passive": {
+   "motivo": "thanosvibs publica el «Give Power» con $TIME, sin su duración ni su recarga; la ficha da lo que otorga, por cuánto y su recarga (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "cooldown": 0,
+    "fx": [
+     [
+      208,
+      "Super Armor, increases all Basic Defenses by 40%.",
+      null
+     ],
+     [
+      253,
+      "Revive with 100% of Max HP",
+      null
+     ],
+     [
+      325,
+      "Acquires the following effect for $TIME sec.",
+      null
+     ]
+    ]
+   }
   }
  }
 }
