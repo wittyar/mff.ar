@@ -10,7 +10,7 @@
   "La Tier-2 (Dark Planet) reemplaza a Impending Demise y la pasiva (Dark Vitality) a Lingering Fear; las recargas son las de la ficha (7 s y 300 s).",
   "Active 2: las etapas de thanosvibs; la ficha dice además «Enables attacking enemies who have activated the Ignore Targeting effect»: va con la etiqueta de la API para eso (Guaranteed Targeting), en el primer golpe.",
   "Active 4: las etapas de thanosvibs; en la ficha la quemadura también baja 10% las defensas básicas («Burn: … and decreases all Basic Defenses by 10%»): va como dos efectos, la quemadura y la baja de defensas, por 3 s, en cada golpe que quema.",
-  "Striker: la ficha dice «Basic Damage +50%» en el agrandamiento; va con la etiqueta ENLARGE de la API, que en otros personajes dice «all Basic Attacks».",
+  "Striker (también en Dormammu y Damnation): la ficha dice «Basic Damage +50%» en el agrandamiento; va con el id 601 de la API (ENLARGE con «Basic Damage»), el que thanosvibs usa en el striker de Dormammu, con su texto; el 511 es el de «all Basic Attacks» (Groot, Ant-Man y otros).",
   "La ficha escribe «Flame Damage: …% of Energy Attack»; va como «Energy Fire Damage», como escribe la API las skills de fuego de energía de Dormammu (Damnation).",
   "La Tier-4 es del personaje: el striker va en todos sus retratos (la nota da los valores de Lv.6).",
   "Las activas son las de thanosvibs (Ezequiel, 11 de diciembre de 2026): lista más etapas de daño que la ficha (los golpes de cada skill) y trae las cargas, que la ficha no dice; lo demás coincidía con la ficha. El striker va con un golpe (la ficha no dice cuántos)."
@@ -413,9 +413,9 @@
        "duration": 7
       },
       {
-       "abilityId": 511,
+       "abilityId": 601,
        "ability": "ENLARGE",
-       "description": "Increases character size by <b>30%</b>, Basic Damage by <b>50%</b>^, all Basic Defenses by <b>50%</b>.",
+       "description": "Increases character size <b>30%</b>, Basic Damage <b>50%</b>^, all Basic Defenses by <b>50%</b>",
        "duration": 7
       }
      ],

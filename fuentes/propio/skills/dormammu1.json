@@ -25,9 +25,9 @@
        "duration": 7
       },
       {
-       "abilityId": 511,
+       "abilityId": 601,
        "ability": "ENLARGE",
-       "description": "Increases character size by <b>30%</b>, Basic Damage by <b>50%</b>^, all Basic Defenses by <b>50%</b>.",
+       "description": "Increases character size <b>30%</b>, Basic Damage <b>50%</b>^, all Basic Defenses by <b>50%</b>",
        "duration": 7
       }
      ],
