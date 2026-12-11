@@ -1,6 +1,6 @@
 # Catálogo de efectos
 
-Generado por `scripts/catalogo.py` el 2026-11-24, sobre los datos del juego 12.4, desde `scripts/contenido/catalogo.json` (contenido curado: se edita ahí, no acá).
+Generado por `scripts/catalogo.py` el 2026-12-11, sobre los datos del juego 12.4.5, desde `scripts/contenido/catalogo.json` (contenido curado: se edita ahí, no acá).
 
 thanosvibs publica el mismo efecto de dos lados que no se cruzan: las skills lo traen como una etiqueta (`ALL BASIC ATTACKS INCREASE`) y Leads & Supports como un stat (`All Basic Attacks`). Acá los dos apuntan al mismo efecto, y cada efecto dice qué es, a quién le sirve y cómo se lee en PvE y en PvP. Cuándo se activa y a quién le llega no es del efecto sino de cada skill o soporte (su activación, su objetivo, su restricción): eso lo muestra la ficha.
 
@@ -16,7 +16,7 @@ thanosvibs publica el mismo efecto de dos lados que no se cruzan: las skills lo 
 - **Skills:** las etiquetas que apuntan al efecto, de la más usada a la menos, con cuántos retratos la usan.
 - **Leads & Supports y bonos de equipo:** los stats que apuntan al efecto, con cuántos retratos y cuántos bonos los dan, si se acumulan y su tope (ver *Qué se acumula y los topes*, al final).
 
-16 grupos, 131 efectos, 228 etiquetas de skills y 90 stats de Leads & Supports y de bonos de equipo. Todo lo que traen los datos está clasificado.
+16 grupos, 132 efectos, 229 etiquetas de skills y 90 stats de Leads & Supports y de bonos de equipo. Todo lo que traen los datos está clasificado.
 
 ## Golpe
 
@@ -30,8 +30,8 @@ El daño de la skill: lo que todo lo demás potencia.
 `golpe` · Skill hit · Se aplica al rival · Le sirve: a él (es parte de su kit).
 
 - **Skills:**
-  - `PHYSICAL ATK DAMAGE` (503 retratos)
-  - `ENERGY ATK DAMAGE` (395 retratos)
+  - `PHYSICAL ATK DAMAGE` (504 retratos)
+  - `ENERGY ATK DAMAGE` (396 retratos)
   - `HP DAMAGE` (6 retratos)
 
 ## Ataque
@@ -49,7 +49,7 @@ Sube un ataque, el stat del que sale el daño.
   - `PHYSICAL ATTACK ↑` (115 retratos)
   - `Explosion`, con `Physical Attack increases by #% every # sec (up to #%)` (26 retratos) — varía: crece cada unos segundos
 - **Leads & Supports y bonos de equipo:**
-  - `Physical Attack` (57 retratos, 253 bonos de equipo) — se acumula
+  - `Physical Attack` (58 retratos, 253 bonos de equipo) — se acumula
 
 ### Ataque de energía
 
@@ -69,12 +69,12 @@ Sube un ataque, el stat del que sale el daño.
 - **PvE:** Le rinde a cualquiera igual que su propio ataque. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Le rinde a cualquiera igual que su propio ataque. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `FRENZY` (499 retratos)
-  - `ALL BASIC ATTACKS INCREASE` (419 retratos)
-  - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks each #% of pure damage accumulated` (328 retratos) — varía: crece con el daño puro acumulado
+  - `FRENZY` (501 retratos)
+  - `ALL BASIC ATTACKS INCREASE` (420 retratos)
+  - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks each #% of pure damage accumulated` (330 retratos) — varía: crece con el daño puro acumulado
   - `Increases all Basic Attacks` (269 retratos)
   - `Increases all basic stats` (223 retratos)
-  - `Increases all Basic Attacks and Defenses` (215 retratos)
+  - `Increases all Basic Attacks and Defenses` (216 retratos)
   - `INCREASES ALL BASIC ATTACKS PER HP LOST` (77 retratos) — varía: crece con el daño recibido
   - `ENLARGE`, con `Increases character size by #%, all Basic Attacks by #%^, all Basic Defenses by #%.` (35 retratos)
   - `ATK PER SUPER HIT SHIELD INCREASE` (12 retratos) — varía: según su escudo
@@ -93,7 +93,7 @@ Sube un ataque, el stat del que sale el daño.
   - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks, Critical Damage each #% of pure damage accumulated` (1 retrato) — varía: crece con el daño puro acumulado
   - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks, Critical Rate, Critical Damage each #% of pure damage accumulated` (1 retrato) — varía: crece con el daño puro acumulado
 - **Leads & Supports y bonos de equipo:**
-  - `All Basic Attacks` (184 retratos, 556 bonos de equipo) — se acumula
+  - `All Basic Attacks` (186 retratos, 556 bonos de equipo) — se acumula
   - `All Basic Attacks (Stackable)` (5 retratos) — se acumula; varía: se acumula
 
 ## Daño
@@ -110,7 +110,7 @@ Sube el daño que hace, aparte del ataque.
 - **PvE:** Sube el daño. Es el efecto del proc de los obeliscos («Increases basic damage by x% for 1 attack(s)»), que según la guía sube mucho el daño. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Sube el daño. Es el efecto del proc de los obeliscos («Increases basic damage by x% for 1 attack(s)»), que según la guía sube mucho el daño. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `SKILL DAMAGE ↑` (472 retratos) — dura unos ataques
+  - `SKILL DAMAGE ↑` (474 retratos) — dura unos ataques
   - `Basic Damage Increase (Influence)` (53 retratos) — varía: baja con el tiempo
   - `Evasion Reload` (26 retratos)
   - `Increases a stack of basic damage` (21 retratos) — varía: se acumula
@@ -125,7 +125,7 @@ Sube el daño que hace, aparte del ataque.
 
 - **Nota:** La guía llama «Skill Damage» a la parte del golpe que sale del ataque y «Additional Damage» al daño fijo extra. Según una guía de mecánicas de un jugador en el foro oficial (2018), «Bonus Damage» es ese daño fijo y las pasivas de Tier-2 suben las dos partes: es lo probable, pero ninguna fuente oficial lo dice.
 - **Skills:**
-  - `SKILL AND BONUS DAMAGE ↑` (635 retratos)
+  - `SKILL AND BONUS DAMAGE ↑` (636 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Skill Damage` (6 retratos) — se acumula
 
@@ -135,7 +135,7 @@ Sube el daño que hace, aparte del ataque.
 
 - **Nota:** La guía llama «Skill Damage» a la parte del golpe que sale del ataque y «Additional Damage» al daño fijo extra, el único que sube con el nivel de la skill (NamuWiki dice lo mismo del 추가 피해량, «daño adicional»). Una guía de mecánicas de un jugador en el foro oficial (2018) dice que «Bonus Damage» es ese daño fijo: en «Physical Damage: #% of Physical Attack. Additional # Physical Damage.», la primera parte es el daño de skill y la segunda, el «Bonus Damage», y las pasivas de Tier-2 suben las dos. Es lo probable, pero ninguna fuente oficial lo dice. El juego en coreano usa para las dos la misma palabra, 추가 (adicional): la pasiva de Tier-2 de Mephisto — Master of Hell dice «스킬 피해량 40% 상승, 추가 피해량 40% 상승» (los valores de su «Increases Skill damage by #%, increases Bonus Damage by #%.»), y sus skills escriben el daño fijo «추가 화염 피해 672» (capturas del 4 de octubre de 2026). En inglés, «Bonus damage» nombra también el daño continuo de la maldición y de la pérdida.
 - **Skills:**
-  - `SKILL AND BONUS DAMAGE ↑` (635 retratos)
+  - `SKILL AND BONUS DAMAGE ↑` (636 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Bonus Damage` (6 retratos) — se acumula
 
@@ -161,7 +161,7 @@ Sube el daño que hace, aparte del ataque.
 
 - **Skills:**
   - `Valor` (10 retratos) — según los PG máx. del rival frente a los suyos
-  - `Increases Final Damage` (5 retratos)
+  - `Increases Final Damage` (6 retratos)
 
 ### Daño contra ciertos rivales
 
@@ -170,12 +170,12 @@ Sube el daño que hace, aparte del ataque.
 - **PvE:** Sube el daño solo contra esos rivales. [Probable]
 - **PvP:** Sube el daño solo contra esos rivales. Contra una facción, es lo que suele aportar el tercero del equipo en Timeline, el «buffer»: según NamuWiki, un personaje con aumentos o bajas de daño entre facciones en su pasiva o su uniforme, como Colossus. [Comprobado] ([NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
 - **Skills:**
-  - `Increases basic damage based on character's faction` (141 retratos) — contra una facción (cada skill dice cuál)
+  - `Increases basic damage based on character's faction` (142 retratos) — contra una facción (cada skill dice cuál)
   - `Vigor` (33 retratos) — contra rivales con los PG bajos
   - `Increases basic damage when attacking boss types` (26 retratos) — contra jefes
   - `Bravery` (23 retratos) — según los PG máx. del rival frente a los suyos
+  - `Natural Enemy` (19 retratos) — contra rivales con un efecto dado; Nota: La fuente publica el efecto como un código; en Leads & Supports el mismo efecto aparece con nombre («Removes All Debuffs»).
   - `Strength` (18 retratos) — contra rivales con los PG altos
-  - `Natural Enemy` (16 retratos) — contra rivales con un efecto dado; Nota: La fuente publica el efecto como un código; en Leads & Supports el mismo efecto aparece con nombre («Removes All Debuffs»).
   - `Increases basic damage based on character's type` (10 retratos) — contra un tipo (cada skill dice cuál)
   - `Increases basic damage based on character's race` (9 retratos) — contra una raza (cada skill dice cuál)
   - `INCREASES BASIC DAMAGE WHEN ATTACKING CHARACTERS WITH ABILITIES` (7 retratos) — contra quien tiene una habilidad (cada skill dice cuál)
@@ -185,9 +185,9 @@ Sube el daño que hace, aparte del ataque.
   - `All Basic Damage Increased Except Specific Species` (1 retrato) — contra todos menos una raza (cada skill dice cuál)
   - `Luck` (1 retrato) — contra todos menos los jefes
 - **Leads & Supports y bonos de equipo:**
-  - `Basic Damage Dealt to Villains` (88 retratos) — se acumula; contra una facción: Supervillano
+  - `Basic Damage Dealt to Villains` (91 retratos) — se acumula; contra una facción: Supervillano
+  - `Basic Damage Dealt to Heroes` (46 retratos) — se acumula; contra una facción: Superhéroe
   - `Basic Damage Dealt to Boss Types` (45 retratos) — se acumula; contra jefes
-  - `Basic Damage Dealt to Heroes` (44 retratos) — se acumula; contra una facción: Superhéroe
   - `Basic Damage Dealt to Males` (6 retratos) — se acumula; contra un género: Masculino
   - `Basic Damage Dealt to Enemies with 25% HP or Higher` (4 retratos) — se acumula; contra rivales con los PG altos
   - `Basic Damage Dealt to Universals` (3 retratos) — se acumula; contra un tipo: Universal
@@ -203,8 +203,8 @@ Sube el daño que hace, aparte del ataque.
 - **PvE:** Más golpes críticos. En pelea se reduce según el nivel del rival: la guía dice contar la mitad. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Más golpes críticos, con la misma reducción por nivel. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `FRENZY` (499 retratos)
-  - `CRITICAL RATE ↑` (306 retratos)
+  - `FRENZY` (501 retratos)
+  - `CRITICAL RATE ↑` (307 retratos)
   - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks, Critical Rate each #% of pure damage accumulated` (7 retratos) — varía: crece con el daño puro acumulado
   - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks, Critical Rate, Critical Damage each #% of pure damage accumulated` (1 retrato) — varía: crece con el daño puro acumulado
 - **Leads & Supports y bonos de equipo:**
@@ -218,7 +218,7 @@ Sube el daño que hace, aparte del ataque.
 - **PvP:** Suma un valor fijo a la probabilidad de crítico, sin la reducción por nivel. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Nota:** El glosario en inglés dice que hace crítico «at a set rate»; según el coreano, le suma un valor fijo a la probabilidad de crítico.
 - **Skills:**
-  - `GUARANTEED CRITICAL RATE ↑` (212 retratos)
+  - `GUARANTEED CRITICAL RATE ↑` (214 retratos)
   - `Precision` (16 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Guaranteed Critical Rate` (10 retratos) — cuenta una vez (la de mayor valor); tope: Probab. crítico 75%; Nota: No se suma: con dos fuentes cuenta la de mayor valor; el tope es el de la probabilidad de crítico (Ezequiel, 5 de octubre de 2026). No sufre la reducción por el nivel del rival.
@@ -230,7 +230,7 @@ Sube el daño que hace, aparte del ataque.
 - **PvE:** Multiplica el golpe crítico. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Multiplica el golpe crítico. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `CRITICAL DAMAGE ↑` (341 retratos)
+  - `CRITICAL DAMAGE ↑` (342 retratos)
   - `DOUBLE CRITICAL` (47 retratos)
   - `Precision` (16 retratos)
   - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks, Critical Damage each #% of pure damage accumulated` (1 retrato) — varía: crece con el daño puro acumulado
@@ -245,7 +245,7 @@ Sube el daño que hace, aparte del ataque.
 - **PvE:** Sube el daño. La guía no sabe bien cómo funciona, pero recomienda llevarla al tope y la pone primera en las prioridades del equipo 4. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Sube el daño. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `IGNORE DEFENSE` (139 retratos)
+  - `IGNORE DEFENSE` (140 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Ignore Defense` (2 retratos, 217 bonos de equipo) — se acumula; tope: Ignorar defensa 50%
 
@@ -255,7 +255,7 @@ Sube el daño que hace, aparte del ataque.
 
 - **Nota:** Rinde con las skills de impacto en cadena; la fuente no marca cuáles lo son.
 - **Skills:**
-  - `CHAIN HIT DMG DEALT ↑` (243 retratos)
+  - `CHAIN HIT DMG DEALT ↑` (244 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Chain Hit Damage` (5 retratos) — se acumula
 
@@ -286,7 +286,7 @@ Sube el daño que hace, aparte del ataque.
 
 - **Nota:** Parte de su propio kit: carga una reserva de daño que otro efecto suyo convierte en ataque o en daño.
 - **Skills:**
-  - `ACCUMULATE PURE DMG DEALT` (339 retratos)
+  - `ACCUMULATE PURE DMG DEALT` (341 retratos)
   - `ACCUMULATE PURE DMG` (78 retratos)
   - `Charge Rate Increase` (35 retratos)
   - `Accumulate All True Element Damage Dealt` (9 retratos)
@@ -319,7 +319,7 @@ Sube el daño que hace, aparte del ataque.
 - **PvP:** Daño extra que ignora del todo la defensa; sale del daño de la skill. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Nota:** No es la Perforación (atravesar invencibilidad, escudos o barreras): el glosario del juego no lo ata a ella, y las colecciones de equipo se lo dan a todos sus integrantes. Por eso le sirve a cualquiera.
 - **Skills:**
-  - `ADDITIONAL PIERCE DAMAGE INCREASE` (37 retratos)
+  - `ADDITIONAL PIERCE DAMAGE INCREASE` (38 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Additional Pierce Damage` (1 retrato) — se acumula
 
@@ -409,9 +409,9 @@ Que el golpe entre o atraviese protecciones.
 - **PvE:** Si el rival iba a esquivar, el golpe entra igual con esa probabilidad. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Si el rival iba a esquivar, el golpe entra igual con esa probabilidad. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `IGNORE DODGE` (632 retratos)
+  - `IGNORE DODGE` (633 retratos)
 - **Leads & Supports y bonos de equipo:**
-  - `Ignore Dodge` (93 retratos) — se acumula
+  - `Ignore Dodge` (94 retratos) — se acumula
 
 ### Perforación
 
@@ -419,7 +419,7 @@ Que el golpe entre o atraviese protecciones.
 
 - **Nota:** Atraviesa, con una probabilidad, la invencibilidad, el efecto inmune a todo el daño, los escudos, las barreras o la superarmadura del rival (cada skill dice cuáles).
 - **Skills:**
-  - `PIERCE` (670 retratos)
+  - `PIERCE` (672 retratos)
 
 ### Apunta a quien no se deja apuntar
 
@@ -427,7 +427,7 @@ Que el golpe entre o atraviese protecciones.
 
 - **Nota:** Le pega a los rivales con el efecto «Ignore Targeting».
 - **Skills:**
-  - `Guaranteed Targeting` (15 retratos)
+  - `Guaranteed Targeting` (16 retratos)
 
 ### Atraviesa una resistencia elemental
 
@@ -458,7 +458,7 @@ Daño que sigue unos segundos después del golpe.
 
 - **PvE:** Poco daño, pero corta el ataque especial de los jefes de Alliance Battle Extreme. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **Skills:**
-  - `BURN` (418 retratos)
+  - `BURN` (419 retratos)
 
 ### Sangrado
 
@@ -466,7 +466,7 @@ Daño que sigue unos segundos después del golpe.
 
 - **Nota:** Además le saca la Elasticidad al rival.
 - **Skills:**
-  - `BLEED` (339 retratos)
+  - `BLEED` (340 retratos)
 
 ### Electrochoque
 
@@ -474,7 +474,7 @@ Daño que sigue unos segundos después del golpe.
 
 - **PvE:** Poco daño, pero corta el ataque especial de los jefes de Alliance Battle Legend. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **Skills:**
-  - `SHOCK` (164 retratos)
+  - `SHOCK` (165 retratos)
 
 ### Veneno
 
@@ -532,7 +532,7 @@ Inmoviliza o domina al rival.
 `aturdir` · Stun · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `STUN` (770 retratos)
+  - `STUN` (772 retratos)
 
 ### Parálisis
 
@@ -540,7 +540,7 @@ Inmoviliza o domina al rival.
 
 - **PvE:** Frena a los enemigos y corta el ataque especial de los jefes de Alliance Battle Extreme. [Comprobado] ([THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **Skills:**
-  - `Paralysis (Ignores immunity)` (482 retratos) — Nota: La etiqueta dice que ignora la inmunidad. Según NamuWiki (World Boss Legend), los jefes de World Boss Legend ignoran incluso los controles que ignoran la inmunidad.
+  - `Paralysis (Ignores immunity)` (483 retratos) — Nota: La etiqueta dice que ignora la inmunidad. Según NamuWiki (World Boss Legend), los jefes de World Boss Legend ignoran incluso los controles que ignoran la inmunidad.
   - `PARALYZE` (85 retratos)
 
 ### Silencio
@@ -549,7 +549,7 @@ Inmoviliza o domina al rival.
 
 - **PvE:** Frena a los enemigos y corta el ataque especial de los jefes de Alliance Battle Extreme. [Comprobado] ([THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **Skills:**
-  - `SILENCE` (353 retratos)
+  - `SILENCE` (354 retratos)
 
 ### Trampa
 
@@ -558,7 +558,7 @@ Inmoviliza o domina al rival.
 - **PvE:** No puede moverse, atacar ni usar skills por un rato. Corta el ataque especial de los jefes de Alliance Battle Legend. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **PvP:** No puede moverse, atacar ni usar skills por un rato. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Skills:**
-  - `SNARE` (316 retratos)
+  - `SNARE` (318 retratos)
 
 ### Congelar
 
@@ -680,14 +680,14 @@ Le baja algo al rival o le quita potenciadores.
 - **PvE:** Le baja todos los ataques básicos al rival (se acumula). Cada curación del rival le saca una carga y lo cura menos; «quitar todos los debuffs» no la saca. Además corta el ataque especial de los jefes de Alliance Battle Legend. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **PvP:** Le baja todos los ataques básicos al rival (se acumula). Cada curación del rival le saca una carga y lo cura menos; «quitar todos los debuffs» no la saca. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Skills:**
-  - `Fracture` (221 retratos)
+  - `Fracture` (222 retratos)
 
 ### Baja las defensas del rival
 
 `defensas_rival` · Lowers the foe's defenses · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `Decreases all Basic Defenses (Can stack, ignores immunity)` (550 retratos)
+  - `Decreases all Basic Defenses (Can stack, ignores immunity)` (551 retratos)
   - `Incapacitation` (309 retratos) — Nota: La skill dice que le quita los potenciadores; el glosario del juego agrega que después le baja todas las defensas (se acumula) y que no sirve contra quien elimina todas las mermas.
   - `ALL BASIC DEFENSES DECREASE` (59 retratos)
   - `DECREASES ALL BASIC DEFENSES (CAN STACK)` (58 retratos)
@@ -807,7 +807,7 @@ Le baja algo al rival o le quita potenciadores.
 `quitar_zonas` · Removes the foe's zones · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `AREA DISABLED` (15 retratos)
+  - `AREA DISABLED` (16 retratos)
 
 ### Alarga la recarga del rival
 
@@ -837,10 +837,10 @@ Sube las defensas.
 `defensas_todas` · All defenses · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `FRENZY` (499 retratos)
+  - `FRENZY` (501 retratos)
   - `SUPER ARMOR` (332 retratos)
   - `Increases all basic stats` (223 retratos)
-  - `Increases all Basic Attacks and Defenses` (215 retratos)
+  - `Increases all Basic Attacks and Defenses` (216 retratos)
   - `ALL BASIC DEFENSES INCREASE` (91 retratos)
   - `ENLARGE`, con `Increases character size by #%, all Basic Attacks by #%^, all Basic Defenses by #%.` (35 retratos)
   - `Increases all Attacks, Defense and Speed relative to HP` (6 retratos) — varía: según sus PG
@@ -848,7 +848,7 @@ Sube las defensas.
   - `ENLARGE`, con `Increases character size by #%, Basic Damage by #%^, all Basic Defenses by #%.` (3 retratos)
   - `Condensed Power` (1 retrato) — varía: se acumula
 - **Leads & Supports y bonos de equipo:**
-  - `All Basic Defenses` (49 retratos, 280 bonos de equipo) — se acumula
+  - `All Basic Defenses` (50 retratos, 280 bonos de equipo) — se acumula
   - `Super Armor, All Basic Defenses` (9 retratos) — se acumula; Nota: La superarmadura es una habilidad y no se acumula; las defensas se suman, sin límite (Ezequiel, 5 de octubre de 2026). El número es el de las defensas, así que el stat se suma.
 
 ### Defensa física
@@ -912,7 +912,7 @@ PG, curación, escudos y revivir.
 `curacion` · Healing · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `HP RECOVERY` (562 retratos)
+  - `HP RECOVERY` (563 retratos)
   - `Misdirection` (9 retratos) — varía: crece cada vez que recibe un golpe
   - `Accumulate Damage HP Recovery` (7 retratos)
   - `FORTITUDE` (6 retratos)
@@ -1006,7 +1006,7 @@ Recibe menos daño o lo evita.
 - **PvP:** Los golpes no lo interrumpen ni lo mueven, y no lo afectan la rotura de guardia, el daño ni las mermas. Valiosa en PvP: la guía la sugiere en vez del proc de daño en el equipo de PvP. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026), [THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Nota:** El glosario en inglés dice que es inmune a los «basic attacks»; según el coreano, a la reacción al recibir un golpe (피격 모션). No tiene que ver con el stat de ataque básico.
 - **Skills:**
-  - `INVINCIBLE` (825 retratos)
+  - `INVINCIBLE` (827 retratos)
   - `Body Enhancement` (1 retrato) — varía: el daño crece con cada golpe que ignora
 
 ### Inmune a todo daño (probabilidad)
@@ -1016,7 +1016,7 @@ Recibe menos daño o lo evita.
 - **PvE:** Mientras dura no recibe daño ni mermas, pero los golpes lo mueven igual y la rotura de guardia lo afecta. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **PvP:** Mientras dura no recibe daño ni mermas, pero los golpes lo mueven igual y la rotura de guardia lo afecta. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Skills:**
-  - `ALL DAMAGE IMMUNE` (561 retratos)
+  - `ALL DAMAGE IMMUNE` (563 retratos)
   - `Parry` (2 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `All Damage Immunity` (0 retratos) — cuenta una vez (la de mayor valor)
@@ -1026,7 +1026,7 @@ Recibe menos daño o lo evita.
 `dano_recibido` · Less damage taken · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `Decreases all basic damage` (385 retratos)
+  - `Decreases all basic damage` (386 retratos)
   - `Body Enhancement` (1 retrato) — varía: el daño crece con cada golpe que ignora
 - **Leads & Supports y bonos de equipo:**
   - `Basic Damage Received` (15 retratos) — se acumula
@@ -1038,7 +1038,7 @@ Recibe menos daño o lo evita.
 - **PvE:** Solo contra esos rivales. [Probable]
 - **PvP:** Solo contra esos rivales. Contra una facción, es lo que suele aportar el tercero del equipo en Timeline, el «buffer»: según NamuWiki, un personaje con aumentos o bajas de daño entre facciones en su pasiva o su uniforme, como Colossus. [Comprobado] ([NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
 - **Skills:**
-  - `Decreases basic damage based on character's faction` (57 retratos) — contra una facción (cada skill dice cuál)
+  - `Decreases basic damage based on character's faction` (58 retratos) — contra una facción (cada skill dice cuál)
   - `Bravery` (23 retratos) — según los PG máx. del rival frente a los suyos
   - `Valor` (10 retratos) — según los PG máx. del rival frente a los suyos
   - `Decreases basic damage based on character's type` (6 retratos) — contra un tipo (cada skill dice cuál)
@@ -1046,7 +1046,7 @@ Recibe menos daño o lo evita.
   - `DECREASES BASIC DAMAGE WHEN ATTACKED BY CHARACTERS WITH ABILITIES` (2 retratos) — contra quien tiene una habilidad (cada skill dice cuál)
   - `Luck` (1 retrato) — contra todos menos los jefes
 - **Leads & Supports y bonos de equipo:**
-  - `Basic Damage Received from Villains` (35 retratos) — se acumula; contra una facción: Supervillano; Nota: Leads & Supports publica esta reducción a veces con signo positivo; la skill dice siempre que reduce.
+  - `Basic Damage Received from Villains` (36 retratos) — se acumula; contra una facción: Supervillano; Nota: Leads & Supports publica esta reducción a veces con signo positivo; la skill dice siempre que reduce.
   - `Basic Damage Received from Heroes` (8 retratos) — se acumula; contra una facción: Superhéroe
   - `Basic Damage Received from Universals` (3 retratos) — se acumula; contra un tipo: Universal
 
@@ -1163,7 +1163,7 @@ Recibe menos daño o lo evita.
 - **PvE:** Esquiva golpes; se reduce según el nivel del rival. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Pesa en PvP; se reduce según el nivel del rival. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), [THANO$VIB$ Beginner's Guide, parte 4](https://thanosvibs.money/beginners/4))
 - **Skills:**
-  - `DODGE ↑` (154 retratos)
+  - `DODGE ↑` (155 retratos)
   - `INVISIBILITY` (36 retratos)
   - `Camouflage` (8 retratos)
 - **Leads & Supports y bonos de equipo:**
@@ -1240,10 +1240,10 @@ Le saca las mermas o lo hace inmune a ellas.
 - **PvP:** Muy útil en Timeline (la guía lo dice del soporte de Wasp). Cuando dura un tiempo, protege mientras dura: NamuWiki dice que el liderazgo de Malekith le da a todo el equipo 20 s de inmunidad a los estados alterados, y la guía de thanosvibs llama «Debuff Immunity» a la pasiva de Tier-2 de Wasp, que la API publica como «Removes all Debuffs» por 20 s. En los liderazgos y soportes casi siempre dura 12 s desde que recibe una merma: que esos protejan igual es lo probable, pero ninguna fuente lo dice. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 1](https://thanosvibs.money/beginners/1), [THANO$VIB$ Beginner's Guide, parte 4](https://thanosvibs.money/beginners/4), [NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
 - **Nota:** La API de skills a veces publica «Give Power» sin decir qué otorga; Leads & Supports trae que es esto (docs/AUDITORIA.md, sección 7).
 - **Skills:**
-  - `Removes all Debuffs. ` (409 retratos)
+  - `Removes all Debuffs. ` (411 retratos)
   - `Parry` (2 retratos)
 - **Leads & Supports y bonos de equipo:**
-  - `Remove All Debuffs` (84 retratos) — cuenta una vez (la de mayor valor)
+  - `Remove All Debuffs` (85 retratos) — cuenta una vez (la de mayor valor)
 
 ### Inmunidad a mermas
 
@@ -1309,14 +1309,14 @@ Velocidades, recarga de skills y cargas.
 - **PvP:** Incluye la velocidad de ataque, que importa; la de movimiento no. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Nota:** La regla de los liderazgos, soportes y bonos de equipo es de Ezequiel. En las skills sigue contando: el frenesí (FRENZY) lo trae, y la guía de thanosvibs lo usa en sus rotaciones.
 - **Skills:**
-  - `FRENZY` (499 retratos)
+  - `FRENZY` (501 retratos)
   - `Increases all basic stats` (223 retratos)
-  - `ALL SPEED ↑` (148 retratos)
+  - `ALL SPEED ↑` (149 retratos)
   - `Increases all Attacks, Defense and Speed relative to HP` (6 retratos) — varía: según sus PG
   - `ENLARGE`, con `Increases character size by #% and all Speeds, all Basic Attacks by #%.` (4 retratos)
   - `ALL SPEED ↑(Can Stack)` (1 retrato)
 - **Leads & Supports y bonos de equipo:**
-  - `All Speeds` (26 retratos, 2 bonos de equipo) — le sirve: a nadie; se acumula; tope: Velocidad atq. 130% (desde 100%), Velocidad de movimiento 130% (desde 100%)
+  - `All Speeds` (27 retratos, 2 bonos de equipo) — le sirve: a nadie; se acumula; tope: Velocidad atq. 130% (desde 100%), Velocidad de movimiento 130% (desde 100%)
 
 ### Velocidad de ataque
 
@@ -1441,7 +1441,15 @@ Mecánicas propias de un personaje.
 
 - **Nota:** Envoltorio: lo que da son los efectos que vienen después. A veces la API de skills no los trae y Leads & Supports sí.
 - **Skills:**
-  - `Give Power` (225 retratos)
+  - `Give Power` (228 retratos)
+
+### Marca al rival
+
+`marca` · Marks the foe · Se aplica al rival · Le sirve: a él (es parte de su kit).
+
+- **Nota:** La marca sola no hace nada: lo que vale es lo que la skill que la pone dice contra los rivales marcados (en el striker de Karnak y en el de Winter Soldier — Captain America: Brave New World, más daño contra ellos: «Natural Enemy» con el código 577, que es la marca).
+- **Skills:**
+  - `Mark` (3 retratos)
 
 ### Mecánica propia
 

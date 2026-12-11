@@ -1,15 +1,15 @@
 {
  "formato": 21,
- "juego": "12.4",
- "generado": "2026-11-24",
+ "juego": "12.4.5",
+ "generado": "2026-12-11",
  "archivos": {
   "data.js": {
-   "sha256": "312ae32571aa05dc0c2bcc3405d28ce600224a5bd8ef0fbae0272a88013a67d4",
-   "bytes": 6977961
+   "sha256": "34b7acff3780ccb982aaca7b324c0c09a55d26f5bae13a36d4581cc1c94ccc53",
+   "bytes": 6992354
   },
   "docs/AUDITORIA.md": {
-   "sha256": "06e239947deb3d518a4dd270b2515e266264ebc82bc253a83cb2fb14432a35a8",
-   "bytes": 217500
+   "sha256": "5445dcc3d80c3b0ebaee08adbfdd7d3d605ffd51ac50d534b10274bf540a090f",
+   "bytes": 225353
   }
  },
  "imagenes": [
@@ -300,6 +300,10 @@
   [
    "images/blackbolt4.png",
    "https://thanosvibs.money/images/portraits/blackbolt4.png"
+  ],
+  [
+   "images/blackbolt5.png",
+   "https://thanosvibs.money/images/portraits/blackbolt5.png"
   ],
   [
    "images/blackcat.png",
@@ -2714,6 +2718,10 @@
    "https://thanosvibs.money/images/items/artifact_deadpool.png"
   ],
   [
+   "images/items/artifact_deathbird.png",
+   "https://thanosvibs.money/images/items/artifact_deathbird.png"
+  ],
+  [
    "images/items/artifact_destroyer.png",
    "https://thanosvibs.money/images/items/artifact_destroyer.png"
   ],
@@ -3044,6 +3052,10 @@
   [
    "images/items/artifact_leader.png",
    "https://thanosvibs.money/images/items/artifact_leader.png"
+  ],
+  [
+   "images/items/artifact_lilandra.png",
+   "https://thanosvibs.money/images/items/artifact_lilandra.png"
   ],
   [
    "images/items/artifact_lincolncampbell.png",
@@ -3514,6 +3526,10 @@
    "https://thanosvibs.money/images/items/artifact_volstagg.png"
   ],
   [
+   "images/items/artifact_vulcan.png",
+   "https://thanosvibs.money/images/items/artifact_vulcan.png"
+  ],
+  [
    "images/items/artifact_vulture.png",
    "https://thanosvibs.money/images/items/artifact_vulture.png"
   ],
@@ -3840,6 +3856,10 @@
   [
    "images/karnak1.png",
    "https://thanosvibs.money/images/portraits/karnak1.png"
+  ],
+  [
+   "images/karnak2.png",
+   "https://thanosvibs.money/images/portraits/karnak2.png"
   ],
   [
    "images/katebishop.png",

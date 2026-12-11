@@ -22111,6 +22111,31 @@
       "scarletwitch5",
       "ironfist4"
      ]
+    },
+    {
+     "id": "black-bolt-10500038",
+     "name": "War of Kings",
+     "tier": "T4",
+     "p": "blackbolt5",
+     "cost": "1750 Crystals",
+     "striker": 5,
+     "wba": "Proyección de Energía",
+     "trans": false,
+     "new": true,
+     "pr": [
+      "foro-1898569",
+      "cafe-3192248"
+     ],
+     "r": [
+      "Control",
+      "Daño"
+     ],
+     "up": {
+      "update": "12.4.5",
+      "flags": [
+       "Crystal1750"
+      ]
+     }
     }
    ]
   },
@@ -39834,7 +39859,7 @@
    "striker": 0,
    "wba": "Sentidos Agudizados",
    "trans": true,
-   "new": false,
+   "new": true,
    "p": "karnak",
    "uniforms": [
     {
@@ -39846,7 +39871,7 @@
      "striker": 0,
      "wba": "Sentidos Agudizados",
      "trans": true,
-     "new": false,
+     "new": true,
      "up": {
       "uniform_xp": [
        10000,
@@ -39932,6 +39957,33 @@
       "daredevil2",
       "ironman2"
      ]
+    },
+    {
+     "id": "karnak-10200111",
+     "name": "Deadly Hands",
+     "tier": "T4",
+     "p": "karnak2",
+     "cost": "1750 Crystals",
+     "striker": 0,
+     "wba": "Sentidos Agudizados",
+     "trans": true,
+     "new": true,
+     "pr": [
+      "foro-1898569",
+      "cafe-3192248"
+     ],
+     "r": [
+      "Control",
+      "Soporte",
+      "Tanque",
+      "Daño"
+     ],
+     "up": {
+      "update": "12.4.5",
+      "flags": [
+       "Crystal1750"
+      ]
+     }
     }
    ]
   },
@@ -70481,7 +70533,7 @@
     "PvE"
    ],
    "rating": 4.8,
-   "ratings": 14,
+   "ratings": 15,
    "rows": [
     {
      "id": "tier-s",
@@ -70510,40 +70562,80 @@
    ]
   },
   {
-   "id": "tv-proj-1794952939476-d2u1e",
+   "id": "tv-proj-1787289919119-spoe2",
    "order": 100,
    "group": "comunidad",
-   "name": "Smash or Pass",
-   "nameEn": "Smash or Pass",
-   "source": "Smash or Pass",
-   "author": "rigor_erectus",
-   "gameVersion": "12.3.5",
-   "published": "2026-11-17",
-   "description": "",
-   "notes": "",
-   "tags": [],
-   "rating": 3.4,
-   "ratings": 5,
+   "name": "Ideal CTP List",
+   "nameEn": "Ideal CTP List",
+   "source": "Ideal CTP List",
+   "author": "CrisisCardio",
+   "gameVersion": "12.4.5",
+   "published": "2026-12-09",
+   "description": "A list of the most Ideal CTP for each character (at least to my own current knowledge).\n\nPVE characters can sometimes use weaker CTP's if need be, but PVP almost always require their most ideal CTP to be effective.\n\nFor Insight, Liberation and Ascent, try to equip them in a way where each pair of supports have one of each for maximum effectiveness (Example: Insight Dazzler and Lib Cyclops). Ascents are most useful when paired with characters with Competitions.",
+   "notes": "Deathbird added to Rage\nVulcan added to Conquest\nLilandra and Karnak added to Insight / Ascent\nBlack Bolt stays in Rage\nInsight and Ascent tiers merged into one (Any character that works with Insights can also use Ascents)",
+   "tags": [
+    "General",
+    "PvE",
+    "PvP"
+   ],
+   "rating": 3.8,
+   "ratings": 12,
    "rows": [
     {
-     "id": "tier-s",
-     "label": "Mega smash"
+     "id": "tier-1787538524197",
+     "label": "Competition and conquest (only toon were 2nd slot is worth it)"
     },
     {
      "id": "tier-a",
-     "label": "smash"
+     "label": "Competition"
     },
     {
-     "id": "tier-b",
-     "label": "maybe"
+     "id": "tier-s",
+     "label": "Rage"
     },
     {
-     "id": "tier-c",
-     "label": "pass"
+     "id": "tier-1787289935600",
+     "label": "Judgement"
     },
     {
      "id": "tier-d",
-     "label": "ew"
+     "label": "Energy"
+    },
+    {
+     "id": "tier-1787289934119",
+     "label": "Destruction"
+    },
+    {
+     "id": "tier-b",
+     "label": "Conquest"
+    },
+    {
+     "id": "tier-c",
+     "label": "Greed"
+    },
+    {
+     "id": "tier-1787289935015",
+     "label": "Authority"
+    },
+    {
+     "id": "tier-1787290051499",
+     "label": "Refinement"
+    },
+    {
+     "id": "tier-1787290072838",
+     "label": "Regeneration"
+    },
+    {
+     "id": "tier-1787290059970",
+     "label": "Insight / Ascent"
+    },
+    {
+     "id": "tier-1787290079605",
+     "label": "Liberation"
+    },
+    {
+     "id": "tier-1787290719441",
+     "label": "Not worth"
     }
    ]
   },
@@ -70555,10 +70647,10 @@
    "nameEn": "Personal Tier List (MVLSPY)",
    "source": "Personal Tier List",
    "author": "MVLSPY",
-   "gameVersion": "12.3.5",
-   "published": "2026-11-03",
+   "gameVersion": "12.4.5",
+   "published": "2026-11-29",
    "description": "How good I consider characters based on my experience using them and seeing people use them",
-   "notes": "Upgraded Ghost Rider",
+   "notes": "Added new characters",
    "tags": [
     "General",
     "PvE",
@@ -70598,6 +70690,92 @@
     {
      "id": "tier-1787635842846",
      "label": "BAD"
+    }
+   ]
+  },
+  {
+   "id": "tv-proj-1795530044373-8wx19",
+   "order": 100,
+   "group": "comunidad",
+   "name": "Seasonal Uniforms (by Release Power Level)",
+   "nameEn": "Seasonal Uniforms (by Release Power Level)",
+   "source": "Seasonal Uniforms (by Release Power Level)",
+   "author": "Ninetails",
+   "gameVersion": "12.4.5",
+   "published": "2026-11-24",
+   "description": "Tier list on all seasonal uniforms power rankings based on when they first introduced",
+   "notes": "",
+   "tags": [
+    "General"
+   ],
+   "rating": 3.1,
+   "ratings": 7,
+   "rows": [
+    {
+     "id": "tier-s",
+     "label": "Hybrid Meta"
+    },
+    {
+     "id": "tier-a",
+     "label": "Meta"
+    },
+    {
+     "id": "tier-b",
+     "label": "Game Mode Meta"
+    },
+    {
+     "id": "tier-c",
+     "label": "Support Meta"
+    },
+    {
+     "id": "tier-d",
+     "label": "Usable DPS"
+    },
+    {
+     "id": "tier-1795549787154",
+     "label": "Usable Support"
+    },
+    {
+     "id": "tier-1795549797632",
+     "label": "Trash"
+    }
+   ]
+  },
+  {
+   "id": "tv-proj-1794952939476-d2u1e",
+   "order": 100,
+   "group": "comunidad",
+   "name": "Smash or Pass",
+   "nameEn": "Smash or Pass",
+   "source": "Smash or Pass",
+   "author": "rigor_erectus",
+   "gameVersion": "12.3.5",
+   "published": "2026-11-17",
+   "description": "",
+   "notes": "",
+   "tags": [],
+   "rating": 3,
+   "ratings": 8,
+   "rows": [
+    {
+     "id": "tier-s",
+     "label": "Mega smash"
+    },
+    {
+     "id": "tier-a",
+     "label": "smash"
+    },
+    {
+     "id": "tier-b",
+     "label": "maybe"
+    },
+    {
+     "id": "tier-c",
+     "label": "pass"
+    },
+    {
+     "id": "tier-d",
+     "label": "ew"
     }
    ]
   },
@@ -70673,8 +70851,8 @@
     "PvP",
     "General"
    ],
-   "rating": 3.2,
-   "ratings": 5,
+   "rating": 3,
+   "ratings": 6,
    "rows": [
     {
      "id": "tier-1789860760769",
@@ -70719,88 +70897,6 @@
    ]
   },
   {
-   "id": "tv-proj-1787289919119-spoe2",
-   "order": 100,
-   "group": "comunidad",
-   "name": "Ideal CTP List",
-   "nameEn": "Ideal CTP List",
-   "source": "Ideal CTP List",
-   "author": "CrisisCardio",
-   "gameVersion": "12.3.5",
-   "published": "2026-10-31",
-   "description": "A list of the most Ideal CTP for each character (at least to my own current knowledge).\n\nPVE characters can sometimes use weaker CTP's if need be, but PVP almost always require their most ideal CTP to be effective.\n\nFor Insight, Liberation and Ascent, try to equip them in a way where each pair of supports have one of each for maximum effectiveness (Example: Insight Dazzler and Lib Cyclops). Ascents are most useful when paired with characters with Competitions.",
-   "notes": "Clea added to Rage\nDommamu added to Conquest",
-   "tags": [
-    "General",
-    "PvE",
-    "PvP"
-   ],
-   "rating": 3.7,
-   "ratings": 11,
-   "rows": [
-    {
-     "id": "tier-1787538524197",
-     "label": "Competition and conquest (only toon were 2nd slot is worth it)"
-    },
-    {
-     "id": "tier-a",
-     "label": "Competition"
-    },
-    {
-     "id": "tier-s",
-     "label": "Rage"
-    },
-    {
-     "id": "tier-1787289935600",
-     "label": "Judgement"
-    },
-    {
-     "id": "tier-d",
-     "label": "Energy"
-    },
-    {
-     "id": "tier-1787289934119",
-     "label": "Destruction"
-    },
-    {
-     "id": "tier-b",
-     "label": "Conquest"
-    },
-    {
-     "id": "tier-c",
-     "label": "Greed"
-    },
-    {
-     "id": "tier-1787289935015",
-     "label": "Authority"
-    },
-    {
-     "id": "tier-1787290051499",
-     "label": "Refinement"
-    },
-    {
-     "id": "tier-1787290072838",
-     "label": "Regeneration"
-    },
-    {
-     "id": "tier-1787290059970",
-     "label": "Insight"
-    },
-    {
-     "id": "tier-1787290079605",
-     "label": "Liberation"
-    },
-    {
-     "id": "tier-1792914254099",
-     "label": "Ascent"
-    },
-    {
-     "id": "tier-1787290719441",
-     "label": "Not worth"
-    }
-   ]
-  },
-  {
    "id": "tv-proj-1792942495553-qh98x",
    "order": 100,
    "group": "comunidad",
@@ -70816,8 +70912,8 @@
     "General",
     "Other"
    ],
-   "rating": 3.8,
-   "ratings": 4,
+   "rating": 3.4,
+   "ratings": 5,
    "rows": [
     {
      "id": "tier-s",
@@ -70860,7 +70956,7 @@
     "Other"
    ],
    "rating": 4.5,
-   "ratings": 21,
+   "ratings": 22,
    "rows": [
     {
      "id": "tier-s",
@@ -71429,8 +71525,8 @@
    "tags": [
     "General"
    ],
-   "rating": 4,
-   "ratings": 1,
+   "rating": 4.5,
+   "ratings": 2,
    "rows": [
     {
      "id": "tier-1787148998130",
@@ -74236,9 +74332,6 @@
    "hellcat::base": [
     "tier-1787290719441"
    ],
-   "karnak::karnak-10100111": [
-    "tier-1787290719441"
-   ],
    "kid-kaiju::kid-kaiju-10100119": [
     "tier-1787290719441"
    ],
@@ -74686,6 +74779,9 @@
    "sin::sin-10100081": [
     "tier-1787290059970"
    ],
+   "karnak::karnak-10200111": [
+    "tier-1787290059970"
+   ],
    "mystique::mystique-10100218": [
     "tier-1787290059970"
    ],
@@ -74740,13 +74836,13 @@
    "loki::loki-10800014": [
     "tier-s"
    ],
-   "clea::clea-10100097": [
+   "black-bolt::black-bolt-10500038": [
     "tier-s"
    ],
    "thor::thor-10900008": [
     "tier-s"
    ],
-   "black-bolt::black-bolt-10400038": [
+   "clea::clea-10100097": [
     "tier-s"
    ],
    "captain-marvel::captain-marvel-10700026": [
@@ -74830,10 +74926,10 @@
    "odin::odin-10300105": [
     "tier-a"
    ],
-   "scarlet-witch::scarlet-witch-10700140": [
+   "ghost-rider::ghost-rider-10500004": [
     "tier-a"
    ],
-   "ghost-rider::ghost-rider-10500004": [
+   "scarlet-witch::scarlet-witch-10700140": [
     "tier-a"
    ],
    "hades-pluto::base": [
@@ -83905,6 +84001,140 @@
     "tier-c"
    ]
   },
+  "tv-proj-1795530044373-8wx19": {
+   "yondu::yondu-10300046": [
+    "tier-c"
+   ],
+   "phil-coulson::phil-coulson-10200061": [
+    "tier-c"
+   ],
+   "scarlet-spider::scarlet-spider-10200231": [
+    "tier-c"
+   ],
+   "red-skull::red-skull-10300015": [
+    "tier-c"
+   ],
+   "mysterio::mysterio-10200134": [
+    "tier-c"
+   ],
+   "groot::groot-10600011": [
+    "tier-c"
+   ],
+   "ancient-one::ancient-one-10300094": [
+    "tier-c"
+   ],
+   "sandman::sandman-10100130": [
+    "tier-c"
+   ],
+   "deadpool::deadpool-10300164": [
+    "tier-a"
+   ],
+   "black-bolt::black-bolt-10400038": [
+    "tier-a"
+   ],
+   "ghost-rider::ghost-rider-10400004": [
+    "tier-a"
+   ],
+   "spider-man-miles-morales::spider-man-miles-morales-10500065": [
+    "tier-a"
+   ],
+   "magneto::magneto-10300129": [
+    "tier-a"
+   ],
+   "gambit::gambit-10200173": [
+    "tier-a"
+   ],
+   "thanos::thanos-10500075": [
+    "tier-a"
+   ],
+   "deadpool::deadpool-10600164": [
+    "tier-d"
+   ],
+   "sister-grimm::sister-grimm-10300053": [
+    "tier-a"
+   ],
+   "luna-snow::luna-snow-10400153": [
+    "tier-a"
+   ],
+   "storm::storm-10300126": [
+    "tier-a"
+   ],
+   "silk::silk-10200067": [
+    "tier-a"
+   ],
+   "psylocke::psylocke-10300167": [
+    "tier-a"
+   ],
+   "rogue::rogue-10400128": [
+    "tier-b"
+   ],
+   "crescent::crescent-10300176": [
+    "tier-b"
+   ],
+   "crystal::crystal-10300114": [
+    "tier-b"
+   ],
+   "emma-frost::emma-frost-10400160": [
+    "tier-d"
+   ],
+   "captain-america-sharon-rogers::captain-america-sharon-rogers-10600082": [
+    "tier-d"
+   ],
+   "magik::magik-10200157": [
+    "tier-d"
+   ],
+   "jean-grey::jean-grey-10400124": [
+    "tier-s"
+   ],
+   "madelyne-pryor::madelyne-pryor-10100267": [
+    "tier-s"
+   ],
+   "white-fox::white-fox-10200178": [
+    "tier-c"
+   ],
+   "morgan-le-fay::morgan-le-fay-10100177": [
+    "tier-c"
+   ],
+   "sin::sin-10100081": [
+    "tier-c"
+   ],
+   "satana::satana-10200095": [
+    "tier-c"
+   ],
+   "medusa::medusa-10300109": [
+    "tier-c"
+   ],
+   "black-cat::black-cat-10300009": [
+    "tier-c"
+   ],
+   "groot::groot-10400011": [
+    "tier-1795549797632"
+   ],
+   "iceman::iceman-10200192": [
+    "tier-1795549797632"
+   ],
+   "stryfe::stryfe-10200168": [
+    "tier-b"
+   ],
+   "weapon-hex::weapon-hex-10100172": [
+    "tier-1795549787154"
+   ],
+   "gwenpool::gwenpool-10300088": [
+    "tier-1795549797632"
+   ],
+   "gwenpool::gwenpool-10200088": [
+    "tier-1795549797632"
+   ],
+   "squirrel-girl::squirrel-girl-10200087": [
+    "tier-1795549797632"
+   ],
+   "angel::angel-10300159": [
+    "tier-1795549787154"
+   ],
+   "abomination::abomination-10100228": [
+    "tier-1795549787154"
+   ]
+  },
   "tv-soportes": {
    "valkyrie::valkyrie-10300144": [
     "tier-s"
@@ -85002,6 +85232,7 @@
   "portrait-black-bolt-10200038": "images/blackbolt2.png",
   "portrait-black-bolt-10300038": "images/blackbolt3.png",
   "portrait-black-bolt-10400038": "images/blackbolt4.png",
+  "portrait-black-bolt-10500038": "images/blackbolt5.png",
   "portrait-black-bolt": "images/blackbolt.png",
   "portrait-angela-10100039": "images/angela1.png",
   "portrait-angela-10200039": "images/angela2.png",
@@ -85227,6 +85458,7 @@
   "portrait-moon-girl-10100110": "images/moongirl1.png",
   "portrait-moon-girl": "images/moongirl.png",
   "portrait-karnak-10100111": "images/karnak1.png",
+  "portrait-karnak-10200111": "images/karnak2.png",
   "portrait-karnak": "images/karnak.png",
   "portrait-gorgon": "images/gorgon.png",
   "portrait-inferno-10100113": "images/inferno1.png",
@@ -85996,6 +86228,9 @@
   "art-redskull": "images/items/artifact_redskull.png",
   "art-agathaharkness": "images/items/artifact_agathaharkness.png",
   "art-dormammu": "images/items/artifact_dormammu.png",
+  "art-lilandra": "images/items/artifact_lilandra.png",
+  "art-deathbird": "images/items/artifact_deathbird.png",
+  "art-vulcan": "images/items/artifact_vulcan.png",
   "cromo-1": "images/cards/1872.png",
   "cromo-2": "images/cards/armorwars.png",
   "cromo-3": "images/cards/carolcorps.png",

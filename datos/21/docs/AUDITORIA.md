@@ -1,6 +1,6 @@
 # Auditoría de datos
 
-Generado por `scripts/auditar.py` el 2026-11-24, sobre los datos del juego 12.4 (thanosvibs) y la wiki de Future Fight bajada en la misma sincronización.
+Generado por `scripts/auditar.py` el 2026-12-11, sobre los datos del juego 12.4.5 (thanosvibs) y la wiki de Future Fight bajada en la misma sincronización.
 
 La app muestra thanosvibs, salvo lo que el build corrige con aviso (sección 5). Esto marca dónde otra fuente dice otra cosa, con los dos valores; no corrige nada. La wiki la edita la comunidad y muchas páginas quedaron viejas (uniformes sin sección, valores de antes de un rebalanceo), así que una diferencia es algo para revisar en el juego, no un error confirmado de ninguna de las dos.
 
@@ -10,7 +10,7 @@ En la app, cada ficha muestra lo que le toca en "Verificación entre fuentes".
 
 | Chequeo | Coinciden | Difieren | Sin dato para comparar |
 |---|---|---|---|
-| Daño de skills (thanosvibs vs wiki) | 1122 (+850 donde la wiki lista menos etapas) | 57 | 57 |
+| Daño de skills (thanosvibs vs wiki) | 1123 (+850 donde la wiki lista menos etapas) | 57 | 57 |
 | Recarga de skills | 1777 | 40 | 86 |
 | Clase (infobox de la wiki) | 542 | 6 | — |
 | Bando (infobox de la wiki) | 530 | 11 | — |
@@ -22,11 +22,11 @@ En la app, cada ficha muestra lo que le toca en "Verificación entre fuentes".
 | Strikers (pestaña Striker de la wiki) | 7020 filas en 171 páginas | 2 filas que no se pudieron leer; 2 con más de 100% | 123 páginas sin la pestaña |
 | Artefactos a 6★ (thanosvibs vs wiki) | 214 (+31 donde la wiki lista otro nivel de estrellas) | 17 | 10 sin fila en la wiki; 5 con niveles incompletos en thanosvibs |
 
-Cobertura de la wiki: de 5955 skills (activas, Definitiva y Striker) de thanosvibs, 2271 (38%) se pudieron comparar; 1225 están en la página pero solo en la sección de otro uniforme, y el resto no aparece (sobre todo uniformes que la wiki no documenta). Infobox: 554 retratos con pestaña en la wiki, 310 sin pestaña de su uniforme y 32 de personajes sin infobox legible.
+Cobertura de la wiki: de 5971 skills (activas, Definitiva y Striker) de thanosvibs, 2273 (38%) se pudieron comparar; 1225 están en la página pero solo en la sección de otro uniforme, y el resto no aparece (sobre todo uniformes que la wiki no documenta). Infobox: 554 retratos con pestaña en la wiki, 312 sin pestaña de su uniforme y 32 de personajes sin infobox legible.
 
-Catálogo de efectos (docs/CATALOGO.md): 228 etiquetas de skills y 72 stats de Leads & Supports y 26 de bonos de equipo en los datos; todos clasificados.
+Catálogo de efectos (docs/CATALOGO.md): 229 etiquetas de skills y 72 stats de Leads & Supports y 26 de bonos de equipo en los datos; todos clasificados.
 
-Liderazgos y soportes: el build deriva de las skills de la API el liderazgo de 470 variantes y 12 soportes que Leads & Supports no publica; 19 slots no se pudieron derivar (sección 12).
+Liderazgos y soportes: el build deriva de las skills de la API el liderazgo de 470 variantes y 12 soportes que Leads & Supports no publica; 18 slots no se pudieron derivar (sección 12).
 
 ## 1. Skills: daño y recarga
 
@@ -238,10 +238,10 @@ La app toma el instinto de thanosvibs, con lo visto en el juego encima (fuentes/
 
 ## 4. thanosvibs contra sí mismo
 
-- Retratos marcados Tier-4 sin Striker Skill en sus skills: 2: Karnak (All-New, All-Different); Karnak (War of Kings)
+- Retratos marcados Tier-4 sin Striker Skill en sus skills: 0.
 - Retratos con skill 6 (Tier-3 o Trascendido) sin Definitiva en sus skills: 1: Black Swan (Modern, Tier-3)
-- Textos de efecto con marcadores de plantilla sin resolver (`$HEROSUBTYPE`, `$HEROCLASS`, `$TIME`...): 18 patrones, usados por 228 retratos. La facción, el tipo o la raza se completan como dice la sección 8; lo que no, la app lo muestra "sin especificar" en vez de inventar el valor.
-- Adelantos (filas de un uniforme o un personaje sin nombre, «???»), fuera de los datos hasta que lo tengan (scripts/fetch_all.py): 2: Black Bolt — ??? (`blackbolt5`); Karnak — ??? (`karnak2`)
+- Textos de efecto con marcadores de plantilla sin resolver (`$HEROSUBTYPE`, `$HEROCLASS`, `$TIME`...): 18 patrones, usados por 231 retratos. La facción, el tipo o la raza se completan como dice la sección 8; lo que no, la app lo muestra "sin especificar" en vez de inventar el valor.
+- Adelantos (filas de un uniforme o un personaje sin nombre, «???»), fuera de los datos hasta que lo tengan (scripts/fetch_all.py), salvo que el contenido propio cargue esa fila (sección 13): 2: Black Bolt — ??? (`blackbolt5`, entra con el contenido propio); Karnak — ??? (`karnak2`, entra con el contenido propio)
 
 ## 5. Lo que el build corrige de thanosvibs
 
@@ -338,9 +338,9 @@ Lo que no se puede detectar con un chequeo automático (scripts/contenido/hallaz
 
 ## 8. Facción, tipo o raza que la fuente no publica
 
-thanosvibs publica 254 efectos con un marcador (`$HEROSUBTYPE1`, `$HEROCLASS1`) en vez de la facción, el tipo, la raza o la habilidad a la que se refieren (`Increases basic damage dealt to $HEROSUBTYPE1 faction by 30%`). El build los completa en este orden (Ezequiel, 3 de octubre de 2026): la tabla a mano (scripts/contenido/marcadores.csv); Leads & Supports, en los slots de la misma skill (Leader Skill: `leader` y `leader2`; Passive: `passive` y `passive2`; Tier-2 Passive: `t2` y `t22`; Uniform Passive: `uniform` y `uniform2`), con «Basic Damage Dealt to …» o «Basic Damage Received from …» en el mismo sentido, el mismo porcentaje (el recibido, sin el signo) y un grupo de la clase que pide el texto, y la wiki: la misma skill con el mismo porcentaje, en el mismo sentido (daño infligido o recibido). Si la skill trae el mismo efecto varias veces, la fuente tiene que dar tantos valores distintos como efectos, y se asignan en el orden en que aparecen (qué valor va a cuál de esos efectos no se sabe: dos fuentes que dan los mismos valores en otro orden no difieren). En la ficha, el valor completado va subrayado y dice de dónde salió.
+thanosvibs publica 256 efectos con un marcador (`$HEROSUBTYPE1`, `$HEROCLASS1`) en vez de la facción, el tipo, la raza o la habilidad a la que se refieren (`Increases basic damage dealt to $HEROSUBTYPE1 faction by 30%`). El build los completa en este orden (Ezequiel, 3 de octubre de 2026): la tabla a mano (scripts/contenido/marcadores.csv); Leads & Supports, en los slots de la misma skill (Leader Skill: `leader` y `leader2`; Passive: `passive` y `passive2`; Tier-2 Passive: `t2` y `t22`; Uniform Passive: `uniform` y `uniform2`), con «Basic Damage Dealt to …» o «Basic Damage Received from …» en el mismo sentido, el mismo porcentaje (el recibido, sin el signo) y un grupo de la clase que pide el texto, y la wiki: la misma skill con el mismo porcentaje, en el mismo sentido (daño infligido o recibido). Si la skill trae el mismo efecto varias veces, la fuente tiene que dar tantos valores distintos como efectos, y se asignan en el orden en que aparecen (qué valor va a cuál de esos efectos no se sabe: dos fuentes que dan los mismos valores en otro orden no difieren). En la ficha, el valor completado va subrayado y dice de dónde salió.
 
-De los 254: 50 a mano, 134 de Leads & Supports, 38 de la wiki y 32 sin resolver (la app los muestra "sin especificar").
+De los 256: 52 a mano, 134 de Leads & Supports, 38 de la wiki y 32 sin resolver (la app los muestra "sin especificar").
 
 Para completar uno: en scripts/contenido/marcadores.csv, la columna `valor` de su id, escrita como la muestra la app (Superhéroe, Supervillano, Neutral, Combate, Mutante...) o en inglés como la nombra el juego. `python3 scripts/marcadores.py` agrega las filas que falten.
 
@@ -606,7 +606,7 @@ Leads & Supports de thanosvibs no publica el liderazgo de todas las variantes. L
 
 Los soportes (pasiva, pasiva de Tier-2 y pasiva de uniforme: lo que le dan a un grupo de aliados) siguen la misma regla desde el 10 de octubre de 2026 (Ezequiel), con la correspondencia que se aprende de los liderazgos y la de a mano. De cada una de esas skills va lo de sus etapas con objetivo de aliados (no las de «Self»), y un «Give Power» otorga lo de la etapa que lo sigue, por su tiempo (si la API no lo publica, es constante), a los aliados de una de las dos. Un slot de soporte se deriva solo si Leads & Supports no publica ninguno de esa skill.
 
-415 variantes tienen liderazgo de Leads & Supports y 481 no. El build deriva el liderazgo de 470 (488 slots) y 12 slots de soporte; 19 slots, de 19 variantes, no se pudieron derivar.
+418 variantes tienen liderazgo de Leads & Supports y 480 no. El build deriva el liderazgo de 470 (488 slots) y 12 slots de soporte; 18 slots, de 18 variantes, no se pudieron derivar.
 
 ### Correspondencia aprendida
 
@@ -614,9 +614,9 @@ De las variantes con liderazgo de Leads & Supports, efecto por efecto: lo que da
 
 | Efecto de la API | Leads & Supports | Variantes |
 |---|---|---|
-| «Increases all Basic Attacks by #%» (ALL BASIC ATTACKS INCREASE) | All Basic Attacks +n1 | 128 |
+| «Increases all Basic Attacks by #%» (ALL BASIC ATTACKS INCREASE) | All Basic Attacks +n1 | 129 |
 | «#% increase of Energy Attack.» (ENERGY ATTACK ↑) | Energy Attack +n1 | 71 |
-| «#% increase of Physical Attack.» (PHYSICAL ATTACK ↑) | Physical Attack +n1 | 57 |
+| «#% increase of Physical Attack.» (PHYSICAL ATTACK ↑) | Physical Attack +n1 | 58 |
 | «Ignores target's Dodge Rate by #%.» (IGNORE DODGE) | Ignore Dodge +n1 | 40 |
 | «Removes all Debuffs.» (Removes all Debuffs. ) | Remove All Debuffs | 37 |
 | «#% increase of HP.» (MAX HP ↑) | HP +n1 | 36 |
@@ -691,7 +691,7 @@ Requisitos que dice el juego: la API publica la skill del Tier más alto, y esto
 
 ### Verificación contra Leads & Supports
 
-Cada slot de liderazgo o de soporte de Leads & Supports contra el que la misma regla deriva de su skill, en stats, valores, duración, condición, restricción, activación y recarga (no en el nombre ni en «Notable»): de 690 slots, 487 iguales, 29 distintos, 163 que no se pueden derivar, 8 que la skill de la API no da aparte, 3 que Leads & Supports no publica.
+Cada slot de liderazgo o de soporte de Leads & Supports contra el que la misma regla deriva de su skill, en stats, valores, duración, condición, restricción, activación y recarga (no en el nombre ni en «Notable»): de 695 slots, 489 iguales, 29 distintos, 166 que no se pueden derivar, 8 que la skill de la API no da aparte, 3 que Leads & Supports no publica.
 
 Distintos (lo derivado / Leads & Supports):
 
@@ -773,6 +773,7 @@ No se pueden derivar:
 - Kang the Conqueror (`kang`, `kang1`), `leader2`: otorga un efecto que la API no dice, por un tiempo que no publica («Give Power», $TIME).
 - Kraven The Hunter — Interdimensional Hunter (`kraventhehunter1`), `uniform`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 35%.» (Increases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases Skill damage by 30%, increases Bonus Damage by 30%.» (SKILL AND BONUS DAMAGE ↑).
 - Leader (`leader`), `passive`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 25%.» (Increases basic damage based on character's faction).
+- Lilandra (`lilandra`), `passive`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 55%.» (Increases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 40%.» (Decreases basic damage based on character's faction).
 - Loki — Young Avengers (`loki8`), `passive`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 40%.» (Increases basic damage based on character's faction).
 - M'Baku (`mbaku1`), `t2`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 45%.» (Increases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 35%.» (Decreases basic damage based on character's faction).
 - Mantis — Marvel Studios' Guardians of the Galaxy 3 (`mantis1`), `t2`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 30%.» (Decreases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 30%.» (Decreases basic damage based on character's faction).
@@ -839,6 +840,8 @@ No se pueden derivar:
 - Victorious (`victorious`), `leader`: la API no dice a quiénes llega («Target ID: 183»).
 - Victorious (`victorious`), `leader2`: la API no dice a quiénes llega («Target ID: 183»).
 - Volstagg (`volstagg`), `t2`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received by 20%.» (Decreases all basic damage).
+- Vulcan (`vulcan`), `leader`: la Leader Skill tiene 2 etapas.
+- Vulcan (`vulcan`), `leader2`: la Leader Skill tiene 2 etapas.
 - War Machine — Invincible Iron Man (`warmachine8`), `passive`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 20%.» (Decreases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 40%.» (Increases basic damage based on character's faction).
 - Warwolf (`warwolf`), `t2`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases Guaranteed Critical Rate by 20%» (GUARANTEED CRITICAL RATE ↑).
 - Wave (`wave`), `leader`: la API no dice a quiénes llega («Target ID: 198»).
@@ -873,13 +876,13 @@ Solo en la skill de la API:
 - Electro — Spider-Man: No Way Home (`electro1`), `passive2`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 30%.» (Decreases basic damage based on character's faction).
 - Weapon Hex (`weaponhex`), `passive2`.
 
-### Sin derivar (19 slots en 19 variantes)
+### Sin derivar (18 slots en 18 variantes)
 
 Variantes sin liderazgo (o sin el soporte de una skill) de Leads & Supports con un slot que no se pudo derivar, con todos sus motivos. En docs/COMPLETITUD.md son los faltantes «Liderazgo sin completar» y «Soporte que Leads & Supports no publica».
 
-Por motivo (un slot puede tener más de uno): efecto sin stat, 17; objetivo sin nombre, 3; activación sin correspondencia, 3; más de una etapa, 1. Van juntas las variantes de un personaje con los mismos motivos.
+Por motivo (un slot puede tener más de uno): efecto sin stat, 17; objetivo sin nombre, 3; activación sin correspondencia, 3. Van juntas las variantes de un personaje con los mismos motivos.
 
-Efectos sin stat (no están en el catálogo o falta cargarlos a mano), con los slots que dejan sin derivar: «Bleed: Deals additional 10% Damage every 0.7 sec. (Removes Elasticity)» (BLEED), 5; «Barrier 1 time(s)» (BARRIER), 3; «Recovers HP equal to 8% of damage dealt to a target<br>Cannot recover more than 0.5% HP each time damage is dealt.» (HP STEAL), 3; «Paralyze» (PARALYZE), 2; «Decreases basic damage received from $HEROSUBTYPE1 faction by 40%.» (Decreases basic damage based on character's faction), 1; «Increases basic damage dealt to $HEROSUBTYPE1 faction by 55%.» (Increases basic damage based on character's faction), 1; «Increases damage dealt to targets with 206 effect by 30%» (Natural Enemy), 1; «Increases damage dealt to targets with 401 effect by 30%» (Natural Enemy), 1.
+Efectos sin stat (no están en el catálogo o falta cargarlos a mano), con los slots que dejan sin derivar: «Bleed: Deals additional 10% Damage every 0.7 sec. (Removes Elasticity)» (BLEED), 5; «Barrier 1 time(s)» (BARRIER), 3; «Recovers HP equal to 8% of damage dealt to a target<br>Cannot recover more than 0.5% HP each time damage is dealt.» (HP STEAL), 3; «Paralyze» (PARALYZE), 2; «Decreases basic damage received from $HEROSUBTYPE1 faction by 35%.» (Decreases basic damage based on character's faction), 1; «Increases basic damage dealt to $HEROSUBTYPE1 faction by 45%.» (Increases basic damage based on character's faction), 1; «Increases damage dealt to targets with 206 effect by 30%» (Natural Enemy), 1; «Increases damage dealt to targets with 401 effect by 30%» (Natural Enemy), 1.
 
 Activaciones sin correspondencia, con los slots que dejan sin derivar: «when hit», 3.
 
@@ -887,10 +890,9 @@ Activaciones sin correspondencia, con los slots que dejan sin derivar: «when hi
 - Blue Marvel — Classic (`bluemarvel1`), `uniform`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases damage dealt to targets with 206 effect by 30%» (Natural Enemy); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases damage dealt to targets with 401 effect by 30%» (Natural Enemy).
 - Crescent (`crescent`, `crescent1`), `t2`: la API no dice a quiénes llega («Summoned Character»).
 - Invisible Woman (`invisiblewoman`, `invisiblewoman2`, `invisiblewoman1`), `passive`: una activación sin correspondencia (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «when hit»; un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Barrier 1 time(s)» (BARRIER).
-- Lilandra (`lilandra`), `passive`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 55%.» (Increases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 40%.» (Decreases basic damage based on character's faction).
+- Karnak — Deadly Hands (`karnak2`), `passive`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 45%.» (Increases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 35%.» (Decreases basic damage based on character's faction).
 - Silk (`silk`, `silk2`, `silk1`), `leader`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Bleed: Deals additional 10% Damage every 0.7 sec. (Removes Elasticity)» (BLEED).
 - Venom — King in Black (`venom4`), `uniform`: la API no dice a quiénes llega («All Allies y All Allies: a quiénes otorga el «Give Power»»).
-- Vulcan (`vulcan`), `leader`: la Leader Skill tiene 2 etapas.
 - White Tiger (`whitetiger`, `whitetiger1`), `leader`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Bleed: Deals additional 10% Damage every 0.7 sec. (Removes Elasticity)» (BLEED).
 - Yellowjacket (`yellowjacket`, `yellowjacket1`), `leader`: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Paralyze» (PARALYZE).
 
@@ -909,6 +911,7 @@ Van juntas las variantes de un personaje con lo mismo derivado.
 - Arachknight (`arachknight`): `leader` Dodge +6%, Debuff Duration −24%.
 - Athena (`athena`): `leader` All Basic Defenses +24%.
 - Baron Mordo (`baronmordo`): `leader` Dodge +6%.
+- Black Bolt — War of Kings (`blackbolt5`): `leader` All Basic Attacks +65% — para Allies: Inhumano.
 - Black Cat (`blackcat`, `blackcat2`, `blackcat1`): `leader` All Speeds +6%.
 - Black Dwarf (`blackdwarf`): `leader` Physical Immunity Chance +100% (8 s) — 30% rate when hit, recarga 15 s.
 - Black Dwarf — Dark Obsidian Armor (`blackdwarf2`): `leader` Physical Immunity Chance +100% (10 s) — 50% rate when hit, recarga 15 s.
@@ -938,7 +941,6 @@ Van juntas las variantes de un personaje con lo mismo derivado.
 - Dazzler (`dazzler`, `dazzler1`): `leader` Critical Rate +6%.
 - Deadpool (`deadpool`, `deadpool4`, `deadpool5`, `deadpool1`): `leader` Recovery Rate +6%; `leader2` All Basic Attacks +35%, All Basic Defenses +35%, All Speeds +10% — para Character: Deadpool.
 - Deadpool (`deadpool3`, `deadpool2`): `leader` Recovery Rate +6%; `leader2` All Basic Attacks +35%, All Basic Defenses +35%, All Speeds +10% — para Character: Deadpool; `t2` Recovery Rate +1% — by default and reactivates 1 sec. after removed, recarga 1 s.
-- Deathbird (`deathbird`): `leader` Physical Attack +50% — para Type: Combate.
 - Destroyer (`destroyer`, `destroyer1`, `destroyer2`): `leader` Energy Defense +30%.
 - Dormammu (`dormammu`): `leader` All Basic Defenses +24%.
 - Dormammu — The Living Dark Planet (`dormammu2`): `leader` Basic Damage Dealt to Heroes +60% — para Side: Supervillano.
@@ -986,13 +988,12 @@ Van juntas las variantes de un personaje con lo mismo derivado.
 - Juggernaut (`juggernaut`, `juggernaut1`, `juggernaut2`): `leader` All Basic Defenses +50%.
 - Kaecilius (`kaecilius`): `leader` Physical Defense +45%.
 - Kahhori (`kahhori`): `leader` Energy Defense +45%.
-- Karnak (`karnak`, `karnak1`): `leader` All Speeds +9%.
+- Karnak (`karnak`, `karnak1`, `karnak2`): `leader` All Speeds +9%.
 - Killmonger (`killmonger`): `leader` Physical Defense +50%.
 - Kingo (`kingo`, `kingo1`): `leader` Dodge +15%.
 - Knull — Ancient History (`knull1`): `leader` All Basic Attacks +60% — para Ability: Simbionte.
 - Korath (`korath`): `leader` All Speeds +10%.
 - Kraven The Hunter (`kraventhehunter`, `kraventhehunter1`): `leader` Critical Damage +12%.
-- Lilandra (`lilandra`): `leader` All Basic Attacks +60% — para Side: Superhéroe.
 - Loki (`loki`, `loki4`, `loki3`, `loki1`, `loki7`, `loki6`, `loki5`, `loki2`, `loki8`): `leader` Mind Resist +50%.
 - Luke Cage (`lukecage`): `leader` Physical Immunity Chance +100% (11 s) — 25% rate when hit, recarga 50 s.
 - Luke Cage (`lukecage1`, `lukecage2`): `leader` Physical Immunity Chance +100% (12 s) — 25% rate when hit, recarga 40 s.
@@ -1096,9 +1097,9 @@ Van juntas las variantes de un personaje con lo mismo derivado.
 
 ## 13. Contenido propio contra thanosvibs
 
-Lo que fuentes/propio/ carga de las fuentes del juego (las notas de los foros oficiales) sobre lo de thanosvibs: la app usa lo propio. Cuando thanosvibs publica lo mismo, se compara: lo que coincide queda confirmado y lo que difiere se lista acá para revisarlo en el juego.
+Lo que fuentes/propio/ carga de las fuentes del juego (las notas de los foros oficiales) sobre lo de thanosvibs: la app usa lo propio (salvo la fecha y el nombre de una versión que thanosvibs ya tiene: queda la suya). Cuando thanosvibs publica lo mismo, se compara: lo que coincide queda confirmado y lo que difiere se lista acá para revisarlo en el juego.
 
-### Distinto de thanosvibs (25)
+### Distinto de thanosvibs (31)
 
 - personaje agathaharkness: id: propio '9001', thanosvibs '294'; new: propio 'True', thanosvibs 'False'; stats: propio {}, thanosvibs {'recovery_rate': '1.00', 'fire_resist': '0.00', 'cold_resist': '0.00', 'lightning_resist': '0.00', 'poison_resist': '0.00', 'mind_resist': '0.00'}; striker_skill: propio None, thanosvibs 5
 - personaje wiccan1: new: propio 'True', thanosvibs 'False'; striker_skill: propio 5, thanosvibs 3
@@ -1108,6 +1109,9 @@ Lo que fuentes/propio/ carga de las fuentes del juego (las notas de los foros of
 - personaje vulcan: id: propio '9002', thanosvibs '297'; new: propio 'True', thanosvibs 'False'; stats: propio {}, thanosvibs {'recovery_rate': '1.00', 'fire_resist': '0.00', 'cold_resist': '0.00', 'lightning_resist': '0.00', 'poison_resist': '0.00', 'mind_resist': '0.00'}; striker_skill: propio None, thanosvibs 4; world_boss_ability: propio 'Energy Projection', thanosvibs 'Pure Evil'
 - personaje lilandra: id: propio '9003', thanosvibs '295'; new: propio 'True', thanosvibs 'False'; stats: propio {}, thanosvibs {'recovery_rate': '1.00', 'fire_resist': '0.05', 'cold_resist': '0.05', 'lightning_resist': '0.05', 'poison_resist': '0.05', 'mind_resist': '0.05'}; striker_skill: propio None, thanosvibs 4
 - personaje deathbird: id: propio '9004', thanosvibs '296'; new: propio 'True', thanosvibs 'False'; stats: propio {}, thanosvibs {'recovery_rate': '1.00', 'fire_resist': '0.00', 'cold_resist': '0.00', 'lightning_resist': '0.00', 'poison_resist': '0.00', 'mind_resist': '0.00'}; striker_skill: propio None, thanosvibs 5; world_boss_ability: propio 'Fast Movement', thanosvibs 'Pure Evil'
+- versión 12.3.5 (la app usa la de thanosvibs, que ya la tiene): date: propio 'October 27, 2026', thanosvibs 'October 28, 2026'
+- versión 12.4 (la app usa la de thanosvibs, que ya la tiene): date: propio 'November 17, 2026', thanosvibs 'November 19, 2026'
+- versión 12.4.5 (la app usa la de thanosvibs, que ya la tiene): date: propio 'December 8, 2026', thanosvibs 'December 3, 2026'
 - skills de agathaharkness: Active 3: fx: propio [(109, 'Energy Mind Damage: 80% of Energy Attack <br>Additional 162 Energy Mind Damage.', None), (18, 'Recovers 30% of HP.', 1), (209, 'Silence', 3), (231, 'Mind Control, increases basic damage received by 10%.', 3), (252, 'Increases all Basic Attacks and Defense by 50%, all speed by 1%, and Critical Rate by 25%, removes Incapacitation', 7), (331, 'Incapacitation (Removes Active Buffs from target)', 3)], thanosvibs [(109, 'Energy Mind Damage: 80% of Energy Attack <br>Additional 162 Energy Mind Damage.', None), (109, 'Energy Mind Damage: 85% of Energy Attack <br>Additional 81 Energy Mind Damage.', None), (18, 'Recovers 30% of HP.', 1), (209, 'Silence', 3), (231, 'Mind Control, increases basic damage received by 10%.', 3), (252, 'Increases all Basic Attacks and Defense by 50%, all speed by 1%, and Critical Rate by 25%, removes Incapacitation', 7), (331, 'Incapacitation (Removes Active Buffs from target)', 3)] | Active Ult: cooldown: propio None, thanosvibs 1; fx: propio [(109, 'Energy Mind Damage: 150% of Energy Attack <br>Additional 4 Energy Mind Damage.', None), (112, "Ignores target's Dodge Rate by 100%.", 8), (120, '80% chance to penetrate with Invincible, All Damage Immune, Shield, Barrier, Super Armor effect.', 8), (200, 'Stun', 3), (202, 'Invincible', 8), (204, 'Snare', 3), (231, 'Mind Control, increases basic damage received by 10%.', 3)], thanosvibs [(109, 'Energy Mind Damage: 150% of Energy Attack <br>Additional 43 Energy Mind Damage.', None), (109, 'Energy Mind Damage: 150% of Energy Attack <br>Additional 74 Energy Mind Damage.', None), (112, "Ignores target's Dodge Rate by 100%.", 8), (120, '80% chance to penetrate with Invincible, All Damage Immune, Shield, Barrier, Super Armor effect.', 8), (200, 'Stun', 3), (202, 'Invincible', 8), (204, 'Snare', 3), (231, 'Mind Control, increases basic damage received by 10%.', 3)] | Striker Skill: fx: propio [(462, 'Increases all Basic Attacks by 100%.', 7), (488, 'Recovers HP equal to 10% of Damage dealt.<br>Up to 10% of Max HP at once', 7)], thanosvibs [(462, 'Increases all Basic Attacks by 50%.', 7), (488, 'Recovers HP equal to 5% of Damage dealt.<br>Up to 5% of Max HP at once', 7)]
 - Striker Skill de clea: fx: propio [(462, 'Increases all Basic Attacks by 70%.', 10), (565, 'Increases basic damage dealt to enemies with 50% HP or higher by 50%.', 10)], thanosvibs [(462, 'Increases all Basic Attacks by 45%.', 10), (565, 'Increases basic damage dealt to enemies with 50% HP or higher by 30%.', 10)]
 - skills de clea1: Active 5: fx: propio [(104, 'Burn: Deals additional 25% Flame Damage every 1 sec.', 3), (109, 'Energy Damage: 65% of Energy Attack <br>Additional 108 Energy Damage.', None), (18, 'Recovers 20% of HP.', 1), (202, 'Invincible', 6), (309, 'Accumulates 10% of pure damage when attacking (Max 100%)', 8), (310, '1% Increase of All Basic Attacks each 1% of pure damage accumulated', 8), (331, 'Incapacitation (Removes Active Buffs from target)', 2), (531, 'Panic, increases basic damage received by 20%', 2)], thanosvibs [(104, 'Burn: Deals additional 25% Flame Damage every 1 sec.', 3), (109, 'Energy Damage: 60% of Energy Attack <br>Additional 108 Energy Damage.', None), (109, 'Energy Damage: 65% of Energy Attack <br>Additional 108 Energy Damage.', None), (18, 'Recovers 20% of HP.', 1), (202, 'Invincible', 6), (309, 'Accumulates 10% of pure damage when attacking (Max 100%)', 8), (310, '1% Increase of All Basic Attacks each 1% of pure damage accumulated', 8), (331, 'Incapacitation (Removes Active Buffs from target)', 2), (531, 'Panic, increases basic damage received by 20%', 2)] | Striker Skill: fx: propio [(462, 'Increases all Basic Attacks by 70%.', 10), (565, 'Increases basic damage dealt to enemies with 50% HP or higher by 50%.', 10)], thanosvibs [(462, 'Increases all Basic Attacks by 45%.', 10), (565, 'Increases basic damage dealt to enemies with 50% HP or higher by 30%.', 10)]
@@ -1125,9 +1129,14 @@ Lo que fuentes/propio/ carga de las fuentes del juego (las notas de los foros of
 - artefacto agathaharkness: text: propio ['Applies to: Magic Allies', "• Ignores target's Dodge Rate by [P1]%, and an additional [P2]% of total Instinct. (Up to 200%)", '• Increases All Basic Attacks by [P3]%, and an additional [P4]% of total Instinct. (Up to 200%)'], thanosvibs ['Applies to: Allies with Magic Ability', "• Ignores target's Dodge Rate by [P1]%, and an additional [P2]% of Total Instinct. (Up to 200%)", '• Increases All Basic Attacks by [P3]%, and an additional [P4]% of Total Instinct. (Up to 200%)']; values: propio {'6': ['15', '0.5', '20', '0.5']}, thanosvibs {'3': ['9', '0.2', '14', '0.2'], '4': ['11', '0.3', '16', '0.3'], '5': ['13', '0.4', '18', '0.4'], '6': ['15', '0.5', '20', '0.5']}
 - artefacto morganlefay: text: propio ['Applies to: Universal Type Allies', '• Increases Basic Damage Dealt to SUPER VILLAIN faction by [P1]%, and an additional [P2]% of total Instinct. (Up to 200%)', '• Increases Basic Damage Dealt to SUPER HERO faction by [P3]%, and an additional [P4]% of total Instinct. (Up to 200%)'], thanosvibs ['Applies to: Universal Allies', '• Increases Basic Damage Dealt to SUPER VILLAIN faction by [P1]%, and an additional [P2]% of total Instinct. (Up to 200%)', '• Increases Basic Damage Dealt to SUPER HERO faction by [P1]%, and an additional [P2]% of total Instinct. (Up to 200%)']; values: propio {'6': ['15', '0.5', '15', '0.5']}, thanosvibs {'3': ['8', '0.2'], '4': ['10', '0.3'], '5': ['12', '0.4'], '6': ['15', '0.5']}
 - artefacto dormammu: values: propio {'6': ['20', '0.5']}, thanosvibs {'3': ['10', '0.2'], '4': ['13', '0.3'], '5': ['16', '0.4'], '6': ['20', '0.5']}
+- artefacto lilandra: artifact_name: propio "Empress of the Shi'ar Empire", thanosvibs "Empress of the Shi'Ar Empire"; text: propio ['Applies to: Super Hero Allies', "• Ignores target's Dodge Rate by [P1]%, and an additional [P2]% of total Instinct. (Up to 200%)", '• Increases All Basic Attacks by [P3]%, and an additional [P4]% of total Instinct. (Up to 200%)'], thanosvibs ['Applies to: Super Hero Allies', "• Ignores target's Dodge Rate by [P1]%, and an additional [P2]% of Total Instinct. (Up to 200%)", '• Increases All Basic Attacks by [P3]%, and an additional [P4]% of Total Instinct. (Up to 200%)']; values: propio {'6': ['15', '0.5', '20', '0.5']}, thanosvibs {'3': ['9', '0.2', '14', '0.2'], '4': ['11', '0.3', '16', '0.3'], '5': ['13', '0.4', '18', '0.4'], '6': ['15', '0.5', '20', '0.5']}
+- artefacto deathbird: values: propio {'6': ['20', '0.5']}, thanosvibs {'3': ['10', '0.2'], '4': ['13', '0.3'], '5': ['16', '0.4'], '6': ['20', '0.5']}
+- artefacto vulcan: values: propio {'6': ['50', '0.5', '7']}, thanosvibs {'3': ['10', '0.5', '4'], '4': ['20', '0.5', '5'], '5': ['35', '0.5', '6'], '6': ['50', '0.5', '7']}
 
-### Sin thanosvibs todavía (18)
+### Sin thanosvibs todavía (23)
 
+- personaje blackbolt5 (thanosvibs lo publica en un adelanto sin nombre: se compara cuando lo tenga)
+- personaje karnak2 (thanosvibs lo publica en un adelanto sin nombre: se compara cuando lo tenga)
 - cambio en wiccan: new 'False' → 'True'
 - cambio en morganlefay: new 'False' → 'True'
 - cambio en morganlefay1: new 'False' → 'True'
@@ -1137,9 +1146,12 @@ Lo que fuentes/propio/ carga de las fuentes del juego (las notas de los foros of
 - cambio en dormammu: new 'False' → 'True'
 - cambio en dormammu1: new 'False' → 'True'
 - cambio en clea: new 'False' → 'True'
-- artefacto lilandra (thanosvibs no lo publica)
-- artefacto deathbird (thanosvibs no lo publica)
-- artefacto vulcan (thanosvibs no lo publica)
+- cambio en karnak: new 'False' → 'True'
+- cambio en karnak1: new 'False' → 'True'
+- skills de blackbolt5 (thanosvibs las publica en un adelanto sin nombre: se compara cuando lo tenga)
+- Striker Skill de karnak (thanosvibs no lo publica)
+- Striker Skill de karnak1 (thanosvibs no lo publica)
+- skills de karnak2 (thanosvibs las publica en un adelanto sin nombre: se compara cuando lo tenga)
 - C.T.P. Ascent (thanosvibs no lo publica)
 - cromo WAR OF KINGS (2009) #1 (thanosvibs no lo publica)
 - cromo WAR OF KINGS (2009) #3 (thanosvibs no lo publica)
@@ -1147,11 +1159,11 @@ Lo que fuentes/propio/ carga de las fuentes del juego (las notas de los foros of
 - cromo WAR OF KINGS (2009) #5 (thanosvibs no lo publica)
 - cromo WAR OF KINGS (2009) #6 (thanosvibs no lo publica)
 
-### Confirmado por thanosvibs (0)
+### Confirmado por thanosvibs (1)
 
-Nada.
+- versión 12.3
 
-### Lo que las fuentes no dicen (116)
+### Lo que las fuentes no dicen (147)
 
 - personaje agathaharkness: native
 - personaje agathaharkness: original
@@ -1197,13 +1209,33 @@ Nada.
 - personaje deathbird: striker_skill
 - personaje deathbird: stats
 - personaje deathbird: native
+- personaje blackbolt5: portrait
+- personaje blackbolt5: uniform_id
+- personaje blackbolt5: stats
+- personaje blackbolt5: original
+- personaje blackbolt5: striker_skill
+- personaje blackbolt5: world_boss_ability
+- personaje blackbolt5: native
+- personaje karnak2: portrait
+- personaje karnak2: uniform_id
+- personaje karnak2: stats
+- personaje karnak2: original
+- personaje karnak2: striker_skill
+- personaje karnak2: world_boss_ability
+- personaje karnak2: native
 - versión 12.3: version
 - versión 12.3.5: subtitle
 - versión 12.4: version
+- versión 12.4.5: version
+- versión 12.4.5: subtitle
 - skills de agathaharkness: La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada skill: cada skill va con un golpe y sin carga.
 - skills de agathaharkness: La Tier-3 (definitiva) no trae su recarga en la ficha: va sin recarga.
 - skills de agathaharkness: Striker de Tier-4: la ficha dice además «Can be activated again after 0.3 sec (7 Sec.)» (la recuperación por daño vuelve a activarse a los 0,3 s); el patrón de la API para el robo de PG no lo tiene y no va.
 - skills de agathaharkness: Rune Magic: el juego, desde esta actualización, dice «ignores enemy's basic damage decrease» (la nota cambia ese texto en todas las skills); la API lo dice igual desde el 27 de octubre de 2026.
+- skills de blackbolt5: Definitiva (Fallen King's Scream), pasiva (Cosmic Awareness), Tier-2 (Silent King), liderazgo (Kingly Might) y striker (Celestial Sound): los de Black Bolt — Fallen Soul (blackbolt4) en thanosvibs, que la ficha repite cifra por cifra (definitiva: parálisis que ignora inmunidad 5 s; 80% de perforar superarmadura, barrera, escudo, inmunidad a todo el daño e invencibilidad, invencible y +33% de daño básico en 1 ataque, todo por 7 s; 150% del ataque de energía y 75 adicionales. Pasiva: al estar mermado, le saca las mermas por 12 s y apunta a quien ignora el objetivo por 5 s, recarga 20 s. Tier-2: +30% de daño por golpes encadenados, +50% de daño de skill y +45% de daño adicional. Liderazgo: los aliados Inhumanos, +65% a todos los ataques básicos). La ficha nombra la definitiva «Fallen King's Scream» con la skill original «Fury of the Midnight King».
+- skills de blackbolt5: La ficha no dice si el ignorar objetivo que el parche le agrega a la definitiva de Tier-3 de Black Bolt (foro-1898569, «Other Improvements») vale también para esta: la app no tiene dónde mostrarlo (es un atributo de la skill que la API no publica; se marca a mano).
+- skills de blackbolt5: Active 2: la ficha dice «Move using the V-Pad while using a Skill.» (se mueve con el pad mientras la usa); la API no tiene una etiqueta para eso y no va.
+- skills de blackbolt5: La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada activa: cada activa va con un golpe y sin carga.
 - skills de clea: La Tier-4 es del personaje: el striker va en todos sus retratos (la nota da los valores de Lv.6).
 - skills de clea: La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada skill: cada skill va con un golpe y sin carga.
 - skills de clea1: Liderazgo y definitiva: los de Clea (la ficha muestra Mystic Aura igual que la base: los aliados, −24% de recarga).
@@ -1229,6 +1261,17 @@ Nada.
 - skills de dormammu2: La ficha escribe «Flame Damage: …% of Energy Attack»; va como «Energy Fire Damage», como escribe la API las skills de fuego de energía de Dormammu (Damnation).
 - skills de dormammu2: La Tier-4 es del personaje: el striker va en todos sus retratos (la nota da los valores de Lv.6).
 - skills de dormammu2: La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada skill: cada skill va con un golpe y sin carga.
+- skills de karnak: La Tier-4 es del personaje: el striker va en todos sus retratos (la nota da los valores de Lv.6).
+- skills de karnak: Striker: la ficha dice «Increases Skill damage dealt to targets with Mark effect by 120% (7 Sec.)»; va con la forma de la API para el mismo efecto del striker de Winter Soldier — Captain America: Brave New World («Natural Enemy», «targets with 577 effect»: 577 es la marca, contenido/codigos.json), que dice «damage» y no «Skill damage». Lo que sigue («Acquires the following effect for 7 sec.»: al asestar un crítico, marca al rival por 3 s) va como el «Give Power» de la API y una etapa con la marca (etiqueta «Mark», id 577, como el código).
+- skills de karnak1: La Tier-4 es del personaje: el striker va en todos sus retratos (la nota da los valores de Lv.6).
+- skills de karnak1: Striker: la ficha dice «Increases Skill damage dealt to targets with Mark effect by 120% (7 Sec.)»; va con la forma de la API para el mismo efecto del striker de Winter Soldier — Captain America: Brave New World («Natural Enemy», «targets with 577 effect»: 577 es la marca, contenido/codigos.json), que dice «damage» y no «Skill damage». Lo que sigue («Acquires the following effect for 7 sec.»: al asestar un crítico, marca al rival por 3 s) va como el «Give Power» de la API y una etapa con la marca (etiqueta «Mark», id 577, como el código).
+- skills de karnak2: Definitiva (One Blow) y liderazgo (Tower of Wisdom): los de la base; la ficha no los cambia.
+- skills de karnak2: La Tier-2 (Deadly Strike) reemplaza a Pressure Point Detection y la pasiva (Inhuman Strategist) a Deadly Blow. La ficha no dice duración ni recarga de las dos: van constantes, sin recarga.
+- skills de karnak2: Pasiva: la ficha dice «SUPER VILLAIN faction»; va con el marcador de facción de la API ($HEROSUBTYPE1, contenido/marcadores.csv, ids propios 991110201 y 991110202).
+- skills de karnak2: Tier-2: la ficha dice «70% chance to penetrate with SUPER ARMOR, BARRIER, SHIELD effect»; va en el orden de la API (Shield, Barrier, Super Armor).
+- skills de karnak2: Activas 3, 4 y 5: la ficha nombra los efectos que saca de la zona (HP RECOVERY, TIME FREEZING, SHIELD, BARRIER, ALL DAMAGE IMMUNE, REFLECT ALL ATTACKS); la API los escribe con un código («Removable Effects: 0», como en Captain Marvel y en el adelanto karnak2 de thanosvibs): va 0, sin confirmar que sea esa lista.
+- skills de karnak2: Striker: la ficha dice «Increases Skill damage dealt to targets with Mark effect by 120% (7 Sec.)»; va con la forma de la API para el mismo efecto del striker de Winter Soldier — Captain America: Brave New World («Natural Enemy», «targets with 577 effect»: 577 es la marca, contenido/codigos.json), que dice «damage» y no «Skill damage». Lo que sigue («Acquires the following effect for 7 sec.»: al asestar un crítico, marca al rival por 3 s) va como el «Give Power» de la API y una etapa con la marca (etiqueta «Mark», id 577, como el código).
+- skills de karnak2: La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada activa: cada activa va con un golpe y sin carga.
 - skills de lilandra: La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada skill: cada skill va con un golpe y sin carga.
 - skills de lilandra: La Tier-3 (definitiva) no trae su recarga en la ficha: va sin recarga.
 - skills de lilandra: La ficha escribe la perforación con los efectos en otro orden («SUPER ARMOR, BARRIER, SHIELD, ALL DAMAGE IMMUNE, INVINCIBLE»): va con el texto de la API, que nombra los mismos cinco.
