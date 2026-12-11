@@ -42,7 +42,7 @@ class Origen(http.server.BaseHTTPRequestHandler):
             archivo = os.path.join(RAIZ, 'images', MAPA.get(carpeta, '??/') + nombre)
         else:
             return self.send_error(404)
-        if not os.path.exists(archivo): return self.send_error(404)
+        if not os.path.exists(archivo) or archivo == os.path.join(RAIZ, NO_PUBLICADA): return self.send_error(404)
         cuerpo = open(archivo, 'rb').read()
         self.send_response(200); self.send_header('Content-Length', str(len(cuerpo))); self.end_headers()
         self.wfile.write(cuerpo)
@@ -90,8 +90,11 @@ def esperar_fin(pg, n=200):
         pg.wait_for_timeout(150)
     return visto
 
+# Una imagen de la lista que la fuente no publica (404). Desde la 1.0.61 datos.json ya no lista los íconos que thanosvibs no
+# publica (el build los deja sin ícono): el caso lo arma la prueba, con el primero de la lista que está en el repo.
+NO_PUBLICADA = next(r for r, _ in m['imagenes'] if os.path.exists(os.path.join(RAIZ, r)))
 esperados = len(m['imagenes'])
-en_repo = sum(1 for r, _ in m['imagenes'] if os.path.exists(os.path.join(RAIZ, r)))
+en_repo = sum(1 for r, _ in m['imagenes'] if os.path.exists(os.path.join(RAIZ, r)) and r != NO_PUBLICADA)
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     errores = []
@@ -115,7 +118,7 @@ with sync_playwright() as pw:
 
     # 4 y 5: una rota (500) y una que no es PNG
     D2 = carpeta()
-    publicadas = [(r, u) for r, u in m['imagenes'] if os.path.exists(os.path.join(RAIZ, r))]
+    publicadas = [(r, u) for r, u in m['imagenes'] if os.path.exists(os.path.join(RAIZ, r)) and r != NO_PUBLICADA]
     rota, no_png = publicadas[0], publicadas[1]
     ROTAS.add(rota[1].replace(BASE, '')); NO_PNG.add(no_png[1].replace(BASE, ''))
     p, url = lanzar(D2)

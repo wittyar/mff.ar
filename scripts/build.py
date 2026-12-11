@@ -108,20 +108,23 @@ _a_medias = {k: sorted(set(t) - _retratos) for k, t in (
 if any(_a_medias.values()):
     raise SystemExit('retratos que entran a medias (en esas tablas y no en el roster):\n- '
                      + '\n- '.join(f'{k}: {", ".join(v)}' for k, v in _a_medias.items() if v))
-# Íconos de C.T.P.s y artefactos: arte de terceros que baja fetch_all --imagenes, igual
-# que los retratos; si falta el archivo la app muestra el nombre sin ícono.
-# Un C.T.P. propio que thanosvibs todavía no publica (el de Ascenso) no tiene ícono allá: va sin ícono, como un artefacto.
-_ctp_sin_tv = {re.sub(r'[^a-z0-9]', '', r['name'].lower()) for r in json.load(open('work/ctps.json', encoding='utf-8'))
-               if r.get('_propio', {}).get('tv', True) is None}
-for c in FUENTES['ctps']:
-    if c['id'] not in _ctp_sin_tv:
-        images['ctp-' + c['id']] = f"images/items/ctp_{c['id']}.png"
-# Un artefacto propio que thanosvibs todavía no publica no tiene ícono allá: va sin ícono.
-_art_sin_tv = {r['portrait'] for r in json.load(open('work/artifacts.json', encoding='utf-8'))
-               if r.get('_propio', {}).get('tv', True) is None}
-for a in FUENTES['artefactos']:
-    if a['p'] not in _art_sin_tv:
-        images['art-' + a['p']] = f"images/items/artifact_{a['p']}.png"
+# Íconos de C.T.P.s y artefactos: insumo del build, como los de images/icons/ (los baja fetch_all.py --datos). El que
+# thanosvibs no publica (un artefacto recién llegado o lo propio que no tiene, como el C.T.P. de Ascenso) no está en
+# images/items/: va sin ícono, con un aviso que los nombra (antes la app lo pedía y daba 404). Cuando thanosvibs lo
+# publique, fetch_all.py lo baja y entra solo.
+if not os.path.isdir('images/items'):
+    raise SystemExit('falta images/items/ (los íconos de C.T.P.s y artefactos) — corre scripts/fetch_all.py --datos')
+_sin_icono = {'C.T.P.': [], 'artefactos de': []}
+for _que, _clave, _ruta, _nombre in ([('C.T.P.', 'ctp-' + c['id'], f"images/items/ctp_{c['id']}.png", c['name']) for c in FUENTES['ctps']]
+                                     + [('artefactos de', 'art-' + a['p'], f"images/items/artifact_{a['p']}.png", a['p'])
+                                        for a in FUENTES['artefactos']]):
+    if os.path.exists(_ruta):
+        images[_clave] = _ruta
+    else:
+        _sin_icono[_que].append(_nombre)
+if any(_sin_icono.values()):
+    print(f"AVISO: {sum(map(len, _sin_icono.values()))} íconos que thanosvibs no publica, van sin ícono: "
+          + '; '.join(f"{k} {', '.join(v)}" for k, v in _sin_icono.items() if v))
 # Los cromos de cómic (#35, scripts/cromos.py), con sus imágenes (las baja fetch_all --imagenes, como los íconos).
 import cromos
 CROMOS, _img_cromos = cromos.armar(json.load(open('work/cards.json', encoding='utf-8')),

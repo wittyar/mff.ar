@@ -12,12 +12,12 @@ Las partes se pueden pedir sueltas para que cada boton de Ajustes actualice solo
 Deja: work/characters.json (sin los adelantos, que van a work/adelantos.json), work/updates.json, work/tierlists/*.json,
       work/skills_api/*.json, work/uniforms.json, work/ctps.json, work/artifacts.json,
       work/abxl.json, work/supports.json, work/rotations.json, work/cards.json (los cromos de
-      cómic), work/guia/*, work/wikitext/*.json, images/icons/*.png (insumo del build),
-      images/*.png (los retratos), images/items/*.png (íconos de C.T.P.s y artefactos) e
-      images/cards/*.png (los cromos).
+      cómic), work/guia/*, work/wikitext/*.json, images/icons/*.png e images/items/ctp_*.png y artifact_*.png
+      (los íconos de atributos, C.T.P.s y artefactos: insumo del build, con --datos), images/*.png (los retratos),
+      images/items/uru_*.png (las bendiciones de Odín), images/cards/*.png (los cromos) e images/emblemas/*.png.
 Y actualiza fuentes/guia-armado/ (la guía de armado de Cynicalex, versionada en el repo)
 si la planilla bajada es compatible; si no, anota por qué en su estado.json."""
-import datetime, glob, json, re, os, sys, time, urllib.parse, urllib.request
+import datetime, glob, json, re, os, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from imagenes import origen      # de dónde sale cada imagen: la misma regla que publica build.py
@@ -40,6 +40,23 @@ def get(url, timeout=30):
 
 def get_json(url):
     return json.loads(get(url))
+
+def bajar_imagen(n):
+    """images/<n>.png, si no está, desde su origen (imagenes.py). False si thanosvibs no la publica (404); otra falla se
+    avisa acá."""
+    fn = f'images/{n}.png'
+    if os.path.exists(fn): return True
+    try:
+        data = get(origen(fn))
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return False
+        print('AVISO imagen falló:', n, e); return None
+    except Exception as e:
+        print('AVISO imagen falló:', n, e); return None
+    if data[:4] != b'\x89PNG':
+        print('AVISO imagen que no es PNG:', n); return None
+    open(fn, 'wb').write(data)
+    return True
 
 def wiki_api(params):
     return get_json(WIKI + '/api.php?' + urllib.parse.urlencode(params))
@@ -157,6 +174,14 @@ if HACER_DATOS:
           '| cromos:', len(json.load(open('work/cards.json'))),
           '| bendiciones de Odín:', len(json.load(open('work/odins.json'))['blessings']),
           '| emblemas:', len(json.load(open('work/emblems.json'))))
+    # 3d') Los íconos de los C.T.P.s y de los artefactos: insumo del build, como los de images/icons/. El que thanosvibs no
+    # publica (un artefacto recién llegado, o lo propio que no tiene) no está en images/items/ y el build lo deja sin ícono,
+    # con aviso (la app lo pedía y daba 404); cuando lo publique, se baja en la corrida siguiente.
+    os.makedirs('images/items', exist_ok=True)
+    items = (['items/ctp_' + re.sub(r'[^a-z0-9]', '', c['name'].lower()) for c in json.load(open('work/ctps.json'))]
+             + ['items/artifact_' + a['portrait'] for a in json.load(open('work/artifacts.json'))])
+    with ThreadPoolExecutor(6) as ex: bajadas = list(ex.map(bajar_imagen, items))
+    print('íconos de C.T.P.s y artefactos:', bajadas.count(True), 'de', len(items), '| sin publicar en thanosvibs:', bajadas.count(False))
     os.makedirs('work/guia', exist_ok=True)
     json.dump(get_json(TV + '/api/beginners/changelog'), open('work/guia/changelog.json', 'w'))
     for parte in range(1, 6):
@@ -238,31 +263,21 @@ if HACER_IMAGENES:
     with ThreadPoolExecutor(6) as ex: list(ex.map(getp, ports))
     print('retratos:', len([f for f in os.listdir('images') if f.endswith('.png')]))
 
-    # Íconos de C.T.P.s, artefactos y bendiciones de Odín, y las imágenes de los cromos y de los
-    # emblemas: arte de terceros como los retratos. Salen de los insumos que baja --datos, así que
-    # se omiten si todavía no se bajaron.
+    # Íconos de las bendiciones de Odín y las imágenes de los cromos y de los emblemas: arte de terceros como los
+    # retratos (los de C.T.P.s y artefactos son insumo del build: los baja --datos). Salen de los insumos que baja --datos,
+    # así que se omiten si todavía no se bajaron.
     for carpeta in ('items', 'cards', 'emblemas'):
         os.makedirs('images/' + carpeta, exist_ok=True)
     items = []
-    if os.path.exists('work/ctps.json'):
-        items += ['items/ctp_' + re.sub(r'[^a-z0-9]', '', c['name'].lower()) for c in json.load(open('work/ctps.json'))]
-    if os.path.exists('work/artifacts.json'):
-        items += ['items/artifact_' + a['portrait'] for a in json.load(open('work/artifacts.json'))]
     if os.path.exists('work/cards.json'):
         items += ['cards/' + c['img'] for c in json.load(open('work/cards.json'))]
     if os.path.exists('work/odins.json'):
         items += ['items/uru_' + b['name'].lower() for b in json.load(open('work/odins.json'))['blessings']]
     if os.path.exists('work/emblems.json'):
         items += ['emblemas/' + e['icon'] for e in json.load(open('work/emblems.json'))]
-    def geti_item(n):
-        fn = f'images/{n}.png'
-        if os.path.exists(fn): return
-        try:
-            data = get(origen(fn))
-            if data[:4] == b'\x89PNG': open(fn, 'wb').write(data)
-            else: print('AVISO ícono de ítem no es PNG:', n)
-        except Exception as e: print('AVISO ícono de ítem fallo:', n, e)
-    with ThreadPoolExecutor(6) as ex: list(ex.map(geti_item, items))
+    with ThreadPoolExecutor(6) as ex: bajadas = list(ex.map(bajar_imagen, items))
+    if False in bajadas:
+        print('AVISO imágenes que thanosvibs no publica (404):', [n for n, b in zip(items, bajadas) if b is False])
     print('íconos de ítems:', len(os.listdir('images/items')), '| cromos:', len(os.listdir('images/cards')),
           '| emblemas:', len(os.listdir('images/emblemas')))
 
