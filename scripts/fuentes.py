@@ -257,7 +257,7 @@ def artefactos(retratos_base):
     (3 a 6); la sangría es la jerarquía del texto del juego (efectos dentro de una
     condición) y viaja como nivel, no como HTML. fx: lo que da (efectos_artefacto), para el filtro del roster y la
     comparativa por potenciador; a: a quién se aplica (aplica_artefacto)."""
-    out, corregidas = [], set()
+    out, corregidas, incompletos = [], set(), []
     reglas = cargar(os.path.join(_DIR, 'contenido', 'artefactos_stats.json'))['reglas']
     soporte = cargar(os.path.join(_DIR, 'contenido', 'catalogo.json'))['soporte']
     for a in cargar('work/artifacts.json'):
@@ -280,7 +280,7 @@ def artefactos(retratos_base):
         cortos = [f"{est}★ ({len(vals)} de {max(usados)})" for est, vals in sorted(a['values'].items())
                   if usados and max(usados) > len(vals)]
         if cortos:
-            print(f"AVISO: artefacto {a['artifact_name']} ({a['character']}): la fuente no trae todos los valores en {', '.join(cortos)}")
+            incompletos.append(f"{a['character']} ({a['artifact_name']})")
         out.append({'p': a['portrait'], 'name': a['artifact_name'], 'pasiva': a['passive_name'],
                     'pve': a['pve_score'], 'pvp': a['pvp_score'], 'desde': a['update'],
                     'lineas': lineas, 'valores': a['values'], 'obtencion': [TXP(x) for x in a['acquisition']],
@@ -288,6 +288,10 @@ def artefactos(retratos_base):
                     'a': aplica_artefacto([ln['t'] for ln in lineas], a['artifact_name']),
                     # Uno del contenido propio (fuentes/propio/artefactos.json, propio.py) lleva sus fuentes.
                     **({'pr': a['fuente']} if a.get('fuente') else {})})
+    # Los niveles que faltan de cada uno están en docs/AUDITORIA.md (sección 6): acá, cuántos y cuáles.
+    if incompletos:
+        print(f"AVISO: {len(incompletos)} artefactos a los que la fuente no les trae todos los valores (la app marca «sin "
+              f"dato»; los niveles, en docs/AUDITORIA.md, sección 6): {', '.join(incompletos)}")
     sobran = sorted(set(_ARTEFACTO_LINEA_JUEGO) - corregidas)
     if sobran:
         print(f'AVISO: /api/artifacts ya no publica {sobran}: sobra su línea del juego en fuentes.py (_ARTEFACTO_LINEA_JUEGO)')
@@ -378,14 +382,13 @@ def soportes(retratos, nombres):
                 r = []
             if r:
                 cat, val = r
+                # Las restricciones corregidas (rc) las cuenta main() en una línea: el detalle, en docs/AUDITORIA.md (sección 5).
                 if (cat, val) in _RESTR_CORREGIDA:
                     nueva = _RESTR_CORREGIDA[(cat, val)]
-                    avisos.append(f'soporte {donde}: la fuente restringe por {cat} "{val}", que es {nueva}; se usa {nueva}')
                     x['rc'] = [cat, val]
                     cat = nueva
                 if cat == 'Character':
                     if val in _ALIAS_PJ:
-                        avisos.append(f'soporte {donde}: la fuente restringe al personaje "{val}"; en el roster es "{_ALIAS_PJ[val]}"')
                         x['rc'] = [cat, val]
                         val = _ALIAS_PJ[val]
                     if val not in nombres:
@@ -683,6 +686,10 @@ def main():
     sop, avisos_sop = soportes(retratos, {r['character'] for r in chars})
     for a in avisos_sop:
         print(f'AVISO: {a}')
+    corregidos = sorted(f'{p}/{tipo}' for p, e in sop.items() for tipo, x in e.items() if isinstance(x, dict) and 'rc' in x)
+    if corregidos:
+        print(f"AVISO: {len(corregidos)} soportes con la restricción de la fuente corregida (lo que dice la fuente y lo que "
+              f"se usa, en docs/AUDITORIA.md, sección 5): {', '.join(corregidos)}")
     # Los liderazgos que Leads & Supports no publica, desde la Leader Skill de la API (Ezequiel, 4 de octubre de
     # 2026), con "src": "api". Van en una entrada nueva: la de Leads & Supports puede ser de varios retratos.
     a_mano = cargar(os.path.join(_DIR, 'contenido', 'liderazgos_api.json'))

@@ -236,9 +236,12 @@ def armar(cards, guia_stats):
         if g is not None:
             de_guia(x, g, donde, fuentes)
             por_guia[g['id_juego']] = x['id']
-        if x['dif']:
-            print(f"AVISO: cromo {c['name']}: mffguide dice otra cosa (manda thanosvibs): {x['dif']}")
         cromos.append(x)
+    # Qué dice cada uno, en docs/AUDITORIA.md (sección 14) y con «≠» en la app: acá, cuántos y cuáles.
+    distintos = [x['n'] for x in cromos if x['dif']]
+    if distintos:
+        print(f"AVISO: {len(distintos)} cromos en los que mffguide dice otra cosa (manda thanosvibs; el detalle, en "
+              f"docs/AUDITORIA.md, sección 14): {', '.join(distintos)}")
     for n in X['sin_guia']:
         print(f'AVISO: cromo {n}: mffguide no lo tiene (sin valores, colección ni obtención)')
 
