@@ -17,6 +17,8 @@ todavía no publica o publica distinto, en sus mismas formas:
   colecciones_uniformes.json  las colecciones de uniformes de las notas, transcriptas: la app todavía no tiene dónde
                     mostrarlas y este script no las lee.
 
+El id numérico de un personaje es la clave de thanosvibs (sus tier lists lo nombran por él), no contenido: cuando
+thanosvibs publica la fila, va su id; el de fuentes/propio/ vale solo mientras no la publica.
 Lo propio manda: este script lo pone en work/ antes del build (build.py lo corre primero), guardando en cada dato que
 reemplaza el de thanosvibs (_propio.tv, o null si thanosvibs no lo tenía), y al empezar deshace lo de la vez anterior: se
 puede correr las veces que haga falta sobre la misma bajada. Cuando thanosvibs publica lo mismo, compara: lo que coincide
@@ -162,6 +164,11 @@ def main():
         nueva = sin_meta(r)
         if p in por_p:
             tv = filas[por_p[p]]
+            # El id numérico es la clave con la que thanosvibs nombra a cada personaje (sus tier lists lo cruzan por él),
+            # no un dato del juego: si thanosvibs publica la fila, va el suyo. El propio vale solo mientras no la publica
+            # (y entonces ninguna lista de thanosvibs lo puede nombrar). Con el 9001 propio de Agatha contra el 294 de
+            # thanosvibs, sus tier lists no la cruzaban (y lo mismo Vulcan, Lilandra y Deathbird).
+            nueva['id'] = tv['id']
             d = diferencias(nueva, tv)
             (informe['difiere'] if d else informe['confirmado']).append(f'personaje {p}' + (': ' + '; '.join(d) if d else ''))
             filas[por_p[p]] = {**nueva, MARCA: {'tv': tv}}

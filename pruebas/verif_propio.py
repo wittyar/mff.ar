@@ -3,10 +3,10 @@ juego antes de que thanosvibs lo publique. Agatha Harkness, Vulcan, Lilandra y D
 Morgan Le Fay — Classic, sus Tier-4 y el artefacto de Morgan cambiado; Dormammu y Clea (27 de octubre); Black Bolt — War of
 Kings, Karnak — Deadly Hands y la Tier-4 de Karnak (8 de diciembre de 2026, adelantos sin nombre en thanosvibs): en el roster,
 en la ficha (retrato de thanosvibs, marca «propio», skills con su marca, el artefacto sin puntaje), en el histórico y en la
-comparativa por potenciador. Lo que se espera sale de
-fuentes/propio/, no de app.js."""
-import json, os, re, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+comparativa por potenciador; y las tier lists de thanosvibs los cruzan por su id (1.0.61). Lo que se espera sale de
+fuentes/propio/ y de lo bajado de thanosvibs (work/ de la carpeta de los datos), no de app.js."""
+import glob, json, os, re, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, DATOS
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -21,8 +21,8 @@ try:
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1300, 'height': 900}); errores = []
         pg.on('pageerror', lambda e: errores.append(str(e)))
-        # Los retratos pedidos (images/<p>.png, images/propio/<p>.png) que dan error. Los íconos de artefacto que thanosvibs
-        # no publica (Agatha, Dormammu: su fila sí) dan 404 desde antes y no son de esto.
+        # Los retratos pedidos (images/<p>.png, images/propio/<p>.png) que dan error. (Los íconos de artefacto que thanosvibs
+        # no publica van sin ícono desde la 1.0.61: los mira verif_humo, por la consola.)
         fallidas = []
         pg.on('response', lambda r: fallidas.append(f'{r.status} {r.url}') if r.status >= 400
               and re.search(r'/images/(propio/)?[^/]+\.png$', r.url) else None)
@@ -181,6 +181,39 @@ try:
         fila = pg.locator('.cpb .cpefila[data-e="ignorar_evasion"] .cpecel').first
         ok('4 Agatha en la comparativa: ignorar esquiva de su artefacto y de su definitiva', fila.locator('.slotbadge.art').count() == 1
            and fila.locator('.cpbfu').count() >= 2, fila.inner_text()[:200])
+        # 5. las tier lists de thanosvibs cruzan a Agatha, Vulcan, Lilandra y Deathbird (1.0.61): el id numérico es la clave de
+        # thanosvibs y, si publica la fila, va el suyo (el propio, 9001 a 9004, los dejaba «sin personaje en el roster»).
+        # Lo que se espera sale de las listas bajadas (work/tierlists/ de la carpeta de los datos) y de work/characters.json:
+        # cada lista en la que thanosvibs pone a uno (por su id, sin uniforme) lo tiene en esas filas.
+        W = os.path.join(DATOS, 'work')
+        filas_w = {r['portrait']: r for r in json.load(open(os.path.join(W, 'characters.json'), encoding='utf-8'))}
+        A = datos_js('MFF_SEED_TIER_ASSIGNMENTS')['MFF_SEED_TIER_ASSIGNMENTS']
+        esperado = []   # (lista, personaje, clave, filas)
+        for nombre in ('Agatha Harkness', 'Vulcan', 'Lilandra', 'Deathbird'):
+            c = por_nombre[nombre]; fila = filas_w[c['p']]
+            tv_id = (fila.get('_propio', {}).get('tv') or fila)['id']
+            ok(f'5 {nombre}: el id de los datos es el de thanosvibs ({tv_id})', fila['id'] == tv_id, (fila['id'], tv_id))
+            for f in sorted(glob.glob(os.path.join(W, 'tierlists', '*.json'))):
+                tl = json.load(open(f, encoding='utf-8')); v = tl['version']
+                validas = {t['id'] for t in v.get('tiers', []) if not t['id'].startswith('tier-landing')}
+                donde = {k.split(':', 1)[1] for k, its in v['cellContents'].items() for it in its
+                         if str(it['id']) == str(tv_id) and it['uniformed'] == 'False'} & validas
+                if donde:
+                    esperado.append((tl['slug'], nombre, c['id'] + '::base', donde))
+        ok('5 thanosvibs los pone en alguna lista (si no, esta parte no prueba nada)', {e[1] for e in esperado} ==
+           {'Agatha Harkness', 'Vulcan', 'Lilandra', 'Deathbird'}, sorted({e[1] for e in esperado}))
+        for lid, nombre, clave, donde in esperado:
+            ok(f'5 {nombre} en {lid}, en las filas de thanosvibs', set(A.get(lid, {}).get(clave) or []) == donde,
+               (A.get(lid, {}).get(clave), sorted(donde)))
+        # y en la pantalla de Tier lists: la lista con los cuatro los muestra en su fila
+        lid = max({e[0] for e in esperado}, key=lambda l: sum(e[0] == l for e in esperado))
+        pg.click('nav.topnav [data-a="goTier"]'); pg.wait_for_selector('.tlchip')
+        pg.click(f'[data-a="pickList"][data-id="{lid}"]'); pg.wait_for_timeout(300)
+        for l, nombre, clave, donde in esperado:
+            if l == lid:
+                filas_ui = pg.evaluate("(k) => [...document.querySelectorAll(`.tierrow .tlchip[data-key='${k}']`)].map(x => x.closest('.tierrow').dataset.row)", clave)
+                ok(f'5 Tier lists, {lid}: {nombre} en su fila', set(filas_ui) == donde, (filas_ui, sorted(donde)))
+
         ok('sin errores de página', not errores, errores[:3])
         ok('ningún retrato pedido dio error (404)', not fallidas, fallidas[:5])
         b.close()

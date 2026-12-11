@@ -37,7 +37,8 @@ MFF_DATOS=/ruta/datos python3 pruebas/verif_que_hace.py
   la 1.0.1, la 1.0.18 a la 1.0.19…: verifican la versión de `version.json` o piden archivos que ya no están) y no
   corren con la de hoy; algunas piden argumentos.
 - Comparan contra versiones viejas del repo (worktrees que ya no están): verif_filas, verif_export_viejo.
-- Necesitan `work/`: verif_guia_ficha, verif_marcadores, verif_opciones; y verif_imagenes, las imágenes reales.
+- Necesitan `work/`: verif_guia_ficha, verif_marcadores, verif_opciones; verif_propio, el de la carpeta de los datos
+  (`MFF_DATOS`, o el repo: las tier lists y las filas bajadas de thanosvibs); y verif_imagenes, las imágenes reales.
 - `liderazgos_api/prueba.py` usa datos de formato 7 de una sesión vieja (`ORIGEN`): hay que pasarle una carpeta.
 
 - verif_formato, verif_lanzador, verif_paginador y verif_servidor_caido usan los datos del repo para sembrar la app: van
