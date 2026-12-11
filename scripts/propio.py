@@ -23,13 +23,15 @@ Lo propio manda: este script lo pone en work/ antes del build (build.py lo corre
 reemplaza el de thanosvibs (_propio.tv, o null si thanosvibs no lo tenía), y al empezar deshace lo de la vez anterior: se
 puede correr las veces que haga falta sobre la misma bajada. Cuando thanosvibs publica lo mismo, compara: lo que coincide
 queda confirmado y lo que difiere va a work/propio.json, que auditar.py pone en docs/AUDITORIA.md (sección 13), junto con
-los campos que las fuentes no dicen (sin_confirmar). Las fuentes de cada dato tienen que estar en contenido/guia.json.
+los campos que las fuentes no dicen (sin_confirmar); la salida del build lo resume en una línea (el total, por tipo y lo
+nuevo o cambiado desde la corrida anterior, que se lee del work/propio.json de esa corrida). Las fuentes de cada dato
+tienen que estar en contenido/guia.json.
 Dos casos aparte: una fila propia de un adelanto de thanosvibs (una fila sin nombre, «???», que fetch_all.py deja fuera de
 work/characters.json y anota en work/adelantos.json) va con _propio.adelanto: thanosvibs la publica, con su retrato, pero
 se compara recién cuando tenga nombre y entre a work/. Y una versión que thanosvibs ya tiene queda con su fecha y su nombre
 (lo propio la agrega solo si no está): se comparan y lo que difiere va al informe.
 Solo biblioteca estándar."""
-import copy, glob, json, os, re, shutil
+import collections, copy, glob, json, os, re, shutil
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PROPIO = os.path.join(RAIZ, 'fuentes', 'propio')
@@ -139,6 +141,18 @@ def main():
     C = cargar(os.path.join(PROPIO, 'cromos.json'))
     S = {os.path.basename(f)[:-5]: cargar(f) for f in sorted(glob.glob(os.path.join(PROPIO, 'skills', '*.json')))}
     informe = {'aplicado': [], 'confirmado': [], 'difiere': [], 'sin_confirmar': []}
+    # Lo que difería en la corrida anterior (su work/propio.json), para decir qué es nuevo.
+    previo = os.path.join(W, 'propio.json')
+    antes = set(cargar(previo)['difiere']) if os.path.exists(previo) else None
+    distintos = []   # (tipo, nombre) de cada diferencia, en el orden de informe['difiere']
+
+    def comparar(tipo, nombre, d, sep='; ', nota=''):
+        """Lo que coincide queda confirmado; lo que difiere va al informe con su tipo (el resumen del build)."""
+        if d:
+            informe['difiere'].append(f'{nombre}{nota}: {sep.join(d)}')
+            distintos.append((tipo, nombre))
+        else:
+            informe['confirmado'].append(nombre)
     adelantos = {r['portrait'] for r in cargar(os.path.join(W, 'adelantos.json'))}
     def sin_tv(p, que, lo='lo'):
         return (f'{que} {p} (thanosvibs {lo} publica en un adelanto sin nombre: se compara cuando lo tenga)' if p in adelantos
@@ -170,7 +184,7 @@ def main():
             # thanosvibs, sus tier lists no la cruzaban (y lo mismo Vulcan, Lilandra y Deathbird).
             nueva['id'] = tv['id']
             d = diferencias(nueva, tv)
-            (informe['difiere'] if d else informe['confirmado']).append(f'personaje {p}' + (': ' + '; '.join(d) if d else ''))
+            comparar('personajes', f'personaje {p}', d)
             filas[por_p[p]] = {**nueva, MARCA: {'tv': tv}}
         else:
             filas.append({**nueva, MARCA: {'tv': None, 'adelanto': p in adelantos}})
@@ -210,8 +224,7 @@ def main():
         pote = next((x for x in e['potes'] if x['version'] == v['version']), None) if e else None
         if pote:
             d = diferencias({'name': v['subtitle'], 'date': v['fecha']}, {'name': pote['name'], 'date': pote['date']})
-            (informe['difiere'] if d else informe['confirmado']).append(
-                f'versión {v["version"]}' + (' (la app usa la de thanosvibs, que ya la tiene): ' + '; '.join(d) if d else ''))
+            comparar('versiones', f'versión {v["version"]}', d, nota=' (la app usa la de thanosvibs, que ya la tiene)')
         if mayor:
             if e is None:
                 raise SystemExit(f'fuentes/propio/personajes.json: la versión {v["version"]} va dentro de {mayor}, que no está')
@@ -251,12 +264,12 @@ def main():
                  for sl, sk in s['slots'].items() if sl in tv['skills']
                  and huella_skill(sk) != huella_skill(tv['skills'][sl])]
             d += [f'{sl}: thanosvibs no lo publica' for sl in s['slots'] if sl not in tv['skills']]
-            (informe['difiere'] if d else informe['confirmado']).append(f'skills de {p}' + (': ' + ' | '.join(d) if d else ''))
+            comparar('skills', f'skills de {p}', d, sep=' | ')
         elif tv is not None:
             for sl, sk in s['slots'].items():
                 if sl in tv['skills']:
                     d = diferencias(huella_skill(sk), huella_skill(tv['skills'][sl]))
-                    (informe['difiere'] if d else informe['confirmado']).append(f'{sl} de {p}' + (': ' + '; '.join(d) if d else ''))
+                    comparar('skills', f'{sl} de {p}', d)
                 else:
                     informe['aplicado'].append(f'{sl} de {p} (thanosvibs no lo publica)')
         else:
@@ -270,10 +283,10 @@ def main():
     # Artefactos, C.T.P.s y cromos. No se compara lo que thanosvibs pone por su cuenta (id, puntajes, de dónde se
     # consigue) ni lo que la fuente propia da y thanosvibs no publica (los valores de los cromos y su nota). La imagen de un
     # cromo sí: cuando thanosvibs lo publique, la auditoría dice que el propio no la tiene.
-    for archivo, clave, lista, campo, sin_comparar in (
-            ('artifacts.json', 'portrait', A['artefactos'], 'artefacto', ('id', 'pve_score', 'pvp_score', 'acquisition')),
-            ('ctps.json', 'name', T['ctps'], 'C.T.P.', ('id', 'pve_score', 'pvp_score', 'acquisition')),
-            ('cards.json', 'name', C['cromos'], 'cromo', ('id', 'valores', 'nota'))):
+    for archivo, clave, lista, campo, tipo, sin_comparar in (
+            ('artifacts.json', 'portrait', A['artefactos'], 'artefacto', 'artefactos', ('id', 'pve_score', 'pvp_score', 'acquisition')),
+            ('ctps.json', 'name', T['ctps'], 'C.T.P.', 'C.T.P.', ('id', 'pve_score', 'pvp_score', 'acquisition')),
+            ('cards.json', 'name', C['cromos'], 'cromo', 'cromos', ('id', 'valores', 'nota'))):
         ruta = os.path.join(W, archivo)
         filas = cargar(ruta)
         por = {r[clave]: i for i, r in enumerate(filas)}
@@ -283,7 +296,7 @@ def main():
             if r[clave] in por:
                 tv = filas[por[r[clave]]]
                 d = diferencias(nueva, tv, [k for k in nueva if k not in sin_comparar])
-                (informe['difiere'] if d else informe['confirmado']).append(f'{campo} {r[clave]}' + (': ' + '; '.join(d) if d else ''))
+                comparar(tipo, f'{campo} {r[clave]}', d)
                 filas[por[r[clave]]] = {**nueva, MARCA: {'tv': tv}}
             else:
                 filas.append({**nueva, MARCA: {'tv': None}})
@@ -298,8 +311,18 @@ def main():
     escribir(os.path.join(W, 'propio.json'), informe)
     print(f"contenido propio: {len(informe['aplicado'])} sin thanosvibs, {len(informe['confirmado'])} confirmados, "
           f"{len(informe['difiere'])} distintos de thanosvibs, {len(informe['sin_confirmar'])} sin confirmar")
-    for x in informe['difiere']:
-        print('AVISO: contenido propio distinto de thanosvibs:', x)
+    # Una línea con el total y por tipo: el detalle está en la auditoría y en work/propio.json. Lo nuevo (o cambiado) desde
+    # la corrida anterior, con su nombre.
+    if distintos:
+        por_tipo = collections.Counter(t for t, _ in distintos)
+        if antes is None:
+            nuevas = 'sin corrida anterior con la que comparar'
+        else:
+            n = [nombre for (_, nombre), x in zip(distintos, informe['difiere']) if x not in antes]
+            nuevas = f'nuevas o cambiadas desde la corrida anterior: {len(n)}' + (f" ({', '.join(n)})" if n else '')
+        print(f"AVISO: contenido propio distinto de thanosvibs: {len(distintos)} "
+              f"({', '.join(f'{t} {k}' for t, k in por_tipo.items())}); el detalle, en docs/AUDITORIA.md (sección 13) y "
+              f"work/propio.json; {nuevas}")
 
 
 def retratos():
