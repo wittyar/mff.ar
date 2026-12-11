@@ -145,11 +145,12 @@ Para bajarlas: la página del álbum trae las primeras 300 (`["AF1Qip…",["http
 token `AH_uQ4…` de la página, por `photos.google.com/_/PhotosUi/data/batchexecute` (rpc `snAcKc`, `[álbum, token, null,
 key]`). Cada foto en tamaño original: `<url>=w<ancho>-h<alto>`.
 
-## Estado (9 de diciembre de 2026)
+## Estado (11 de diciembre de 2026)
 
 - Publicadas: de la 1.0.14 a la 1.0.40 (la 1.0.13 no se publicó; las notas de la 1.0.14 anuncian su Glosario; tampoco la
   1.0.56: las notas de la 1.0.57 anuncian sus Objetos). La 1.0.59 (formato 21), publicada (con los datos de
-  «Datos actualizados 2026-11-24», e1071d1). La 1.0.60, sin publicar (ver su entrada). La
+  «Datos actualizados 2026-11-24», e1071d1). La 1.0.60, publicada el 11 de diciembre (la release sobre 50e466c; sus
+  datos, «Datos actualizados 2026-12-11», 4234376). La 1.0.61, sin publicar (ver su entrada). La
   1.0.26 (a65f7c4): la lista de la izquierda con la búsqueda y los filtros del roster, también en Equipos. La 1.0.27
   (3aa6beb), primera parte de #24 (la ficha): el Resumen con dónde rinde, qué le da al equipo y qué necesita arriba;
   cinco pestañas (Análisis fuera hasta #33, Progreso dentro de Armado, Más → Fuentes); las explicaciones a un «?»
@@ -795,6 +796,66 @@ key]`). Cada foto en tamaño original: `<url>=w<ancho>-h<alto>`.
     objetivo; los nombres en español de las skills nuevas; el código de los efectos que quita de la zona Karnak (va 0, como
     Captain Marvel). Visto y sin tocar: un «Give Power» con `$TIME` se lee «durante 7 s s.» en la app (el de Winter Soldier
     también).
+
+- La 1.0.61 (sin cambio de formato, 21; la release va sobre el commit de versión), 11 de diciembre de 2026. Ezequiel corrió el
+  proceso de la 1.0.60 (todo terminó bien) y vio la salida del build llena de avisos («Hay algunos errores por lo que veo»);
+  aprobó («si») una versión corta con dos puntos, literal: «1. Tomar de thanosvibs el id de Agatha, Vulcan, Lilandra y
+  Deathbird, para que vuelvan a las tier lists. No toca sus skills. 2. Bajar el ruido: que el build agrupe las diferencias con
+  thanosvibs en una línea con el total (el detalle ya está en la auditoría), y que los finales de línea no generen avisos.»
+  Las diferencias de contenido (daño de las definitivas, strikers, fechas de versión) quedan afuera: las decide Ezequiel.
+  - **El id (la causa)**: las tier lists de thanosvibs nombran a cada personaje por su id numérico (`_core.py`: `uindex` por
+    `(id, uniform_id)`), y `propio.py` ponía la fila propia entera, con su id (9001 Agatha, 9002 Vulcan, 9003 Lilandra, 9004
+    Deathbird), sobre la de thanosvibs, que ya los publica (294, 297, 295, 296): «4 entradas sin personaje en el roster» en
+    dos listas y Agatha en otras cuatro. **La regla** (`propio.py`): el id numérico es la clave de thanosvibs, no contenido
+    del juego; si thanosvibs publica la fila, va su id; el propio vale solo mientras no la publica (y entonces ninguna de
+    sus listas lo puede nombrar). Ya no es una diferencia. Del id cuelgan solo el cruce de las tier lists y el orden del
+    roster en data.js; soportes, rotaciones, Alliance Battle, la guía de armado y el import van por retrato, y el id de la
+    app (`slug` del nombre: `agatha-harkness`) no depende de él (solo si dos personajes tienen el mismo nombre, y no hay).
+    **La capa del usuario no se toca**: guarda por ese id de la app o por retrato (`blankUser` en app.js: `ruta`,
+    `uniforme`, `topes` y `charEdits` por personaje; `teams`, `mesa`, `assign` con claves `personaje::uniforme`; `marcas`
+    por `retrato::tipo`; los mazos por id de cromo). El `uniform_id` sí entra en el id del uniforme de la app
+    (`{personaje}-{uniform_id}`): por eso la regla no lo toca (hoy ningún uniforme propio lo tiene distinto de thanosvibs).
+    Con los datos rearmados: los cuatro en las 6 listas de la comunidad donde thanosvibs los pone (la Ideal CTP List y
+    otra los tiene a los cuatro), y `docs/COMPLETITUD.md` ya no dice «Sin fila en la Ideal CTP List». No están en las de
+    Jefe mundial ni Alianza (tv-wbl, tv-alianza, de la 12.1.5): el planificador no tiene dónde verlos.
+  - **El ruido** (de 64 líneas de AVISO en el build a 18, con los mismos datos): las diferencias de lo propio con
+    thanosvibs, en una línea con el total, por tipo, dónde está el detalle (docs/AUDITORIA.md sección 13 y work/propio.json)
+    y cuáles son nuevas o cambiaron desde la corrida anterior (las compara con el work/propio.json que dejó esa corrida;
+    sin él, lo dice). Contados en una línea con sus nombres, porque ya están en la auditoría: los soportes con la
+    restricción corregida (sección 5), los artefactos sin todos los valores (sección 6) y los cromos en los que mffguide
+    dice otra cosa (sección 14). Las tier lists «sin personaje» ya no salen; si vuelve una, es algo nuevo y sale con su
+    lista. Quedan con nombre propio (no están en la auditoría o piden mirar algo): los soportes de artefacto sin el % del
+    instinto (4), el slot corregido de Joaquin Torres, las skills que van con lo del juego, los C.T.P. (Judgment, el de
+    Ascenso sin grupo), Planet Eater, la guía de armado y los adelantos. No cambia qué se valida ni qué corta el build.
+  - **Los finales de línea**: el git de Windows con `core.autocrlf=true` avisaba «LF will be replaced by CRLF» en cada
+    `git add` del proceso de datos para los archivos de texto que los scripts escriben con LF (1.0.58) y que
+    `.gitattributes` no declaraba. Ahora `.gitattributes` los declara `text eol=lf`: docs/CATALOGO.md, COMPLETITUD.md,
+    HISTORICO.md y NOTAS_COREANO.md, mff-thanosvibs-import.json y las notas e índices de `fuentes/foro/` y `fuentes/cafe/`
+    (los nuevos también). Probado en un clon con autocrlf (el árbol en CRLF): el aviso sale antes, igual que en la corrida de
+    Ezequiel; después de traer el commit, `git status` limpio (también con los archivos tocados y vueltos a agregar, con el
+    árbol en CRLF o en LF), sin avisos al agregar, y `actualizar_datos.py` de punta a punta sin cortar. En su carpeta: el
+    pull trae `.gitattributes` como un archivo más, sin archivos modificados ni renormalizados; los que tiene en CRLF siguen
+    así hasta que git o el build los reescriban (git los compara convertidos a LF).
+  - **Los íconos** (pendiente de la 1.0.60; `verif_humo` fallaba por el 404 de `artifact_lilandra.png`): thanosvibs no
+    publica el ícono de 23 artefactos (Lilandra, Vulcan, Deathbird, Agatha, Dormammu, Galactus y otros 17 de antes) y el
+    build los ponía igual en `MFF_SEED_IMAGES`. Los íconos de C.T.P.s y artefactos pasan a ser insumo del build, como los de
+    `images/icons/`: `fetch_all.py` los baja con `--datos` (`bajar_imagen`; un 404 es «no lo publica») y el build pone solo
+    los que están en `images/items/`; los demás van sin ícono, con un aviso que los nombra (24, con el C.T.P. de Ascenso, que
+    sale de la misma regla en lugar del caso aparte de lo propio). Cuando thanosvibs publique uno, se baja y entra solo. La
+    primera corrida en la carpeta de Ezequiel baja unos 266 íconos a `images/items/` (git no la sigue). Sin cambios en la
+    app. `docs/COMPLETITUD.md` los cuenta como «Retrato o ícono» que falta.
+  - Pruebas: `verif_propio` (5: el id de los cuatro es el de thanosvibs y están en cada lista de `work/tierlists/` donde
+    thanosvibs los pone, en sus filas, también en la pantalla de Tier lists; con los datos de antes, falla) y `verif_imagenes`
+    (el caso de una imagen que la fuente no publica lo arma la prueba: datos.json ya no lista ninguna). La secuencia de datos
+    (`fetch_all.py --no-portraits`, `parse_instinto.py`, `foro.py`, `cafe.py`, `build.py`) terminó con 0 (datos en
+    `/home/claude/mff-datos61`); `actualizar_datos.py` de punta a punta en dos clones con autocrlf y remoto local, con
+    Python 3.13 y 3.12. Con esos datos (`MFF_DATOS`), sin fallas: humo (con los datos de antes falla por el 404), propio,
+    ficha, planificador, roster, tl_editar, cmp_metodos, artefacto, objetos, analisis, historico, capa, cuenta y
+    recorrido; formato e imagenes, con los datos puestos en el repo (después, sacados).
+  - Pendiente / a decidir: las diferencias de contenido de lo propio con thanosvibs (31; sección 13); los soportes de
+    artefacto sin el % del instinto y el slot de Joaquin Torres, que siguen con un aviso cada uno (si se documentan en la
+    auditoría, se cuentan); un uniforme propio con un `uniform_id` distinto del de thanosvibs no cruzaría con sus listas, y
+    tomar el de thanosvibs cambiaría el id del uniforme en la capa (haría falta una migración).
 
 ## Pendiente
 
