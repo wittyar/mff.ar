@@ -178,7 +178,7 @@ def main():
                                                    if esperado else ''))
         elif esperado and set(esperado['thanosvibs']) == set(ks) and all(
                 esperado['thanosvibs'][k] == como_json(tv.get(k)) for k in ks):
-            informe['decidido'].append(f'{nombre}{nota}: manda lo propio ({esperado["motivo"]}): {d}')
+            informe['decidido'].append(f'{nombre}{nota}: {d}. Manda lo propio: {esperado["motivo"]}')
         else:
             cambio = (' (tiene una diferencia declarada en «esperado», pero thanosvibs publica otra cosa que la que se '
                       'aceptó)') if esperado else ''
