@@ -72,7 +72,7 @@ Sube un ataque, el stat del que sale el daño.
   - `FRENZY` (501 retratos)
   - `ALL BASIC ATTACKS INCREASE` (420 retratos)
   - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks each #% of pure damage accumulated` (330 retratos) — varía: crece con el daño puro acumulado
-  - `Increases all Basic Attacks` (269 retratos)
+  - `Increases all Basic Attacks` (270 retratos)
   - `Increases all basic stats` (223 retratos)
   - `Increases all Basic Attacks and Defenses` (216 retratos)
   - `INCREASES ALL BASIC ATTACKS PER HP LOST` (77 retratos) — varía: crece con el daño recibido
@@ -114,7 +114,7 @@ Sube el daño que hace, aparte del ataque.
   - `Basic Damage Increase (Influence)` (53 retratos) — varía: baja con el tiempo
   - `Evasion Reload` (26 retratos)
   - `Increases a stack of basic damage` (21 retratos) — varía: se acumula
-  - `ENLARGE`, con `Increases character size by #%, Basic Damage by #%^, all Basic Defenses by #%.` (3 retratos)
+  - `ENLARGE`, con `Increases character size #%, Basic Damage #%^, all Basic Defenses by #%` (3 retratos)
   - `Increases skill damage relative to HP` (3 retratos) — varía: crece con los PG que gana
   - `Damage Increase with Fewer Enemies` (2 retratos) — con pocos enemigos cerca
   - `Body Enhancement` (1 retrato) — varía: el daño crece con cada golpe que ignora
@@ -845,7 +845,7 @@ Sube las defensas.
   - `ENLARGE`, con `Increases character size by #%, all Basic Attacks by #%^, all Basic Defenses by #%.` (35 retratos)
   - `Increases all Attacks, Defense and Speed relative to HP` (6 retratos) — varía: según sus PG
   - `MINIATURIZE`, con `Decreases character size by #%, increases all Basic Attacks by #%^, all Basic Defenses by #%.` (6 retratos) — Nota: Achica al personaje (y le sube ataques y defensas) o al rival (y le baja los suyos): lo distingue el texto. Que el segundo vaya al rival lo dicen el texto y la activación «When attacking an enemy with MINIATURIZE effect applied».
-  - `ENLARGE`, con `Increases character size by #%, Basic Damage by #%^, all Basic Defenses by #%.` (3 retratos)
+  - `ENLARGE`, con `Increases character size #%, Basic Damage #%^, all Basic Defenses by #%` (3 retratos)
   - `Condensed Power` (1 retrato) — varía: se acumula
 - **Leads & Supports y bonos de equipo:**
   - `All Basic Defenses` (50 retratos, 280 bonos de equipo) — se acumula
@@ -1485,7 +1485,7 @@ Mecánicas propias de un personaje.
   - `ENLARGE`, con `Increases character size by #%, all Basic Attacks by #%^, all Basic Defenses by #%.` (35 retratos)
   - `MINIATURIZE`, con `Decreases character size by #%, increases all Basic Attacks by #%^, all Basic Defenses by #%.` (6 retratos) — Nota: Achica al personaje (y le sube ataques y defensas) o al rival (y le baja los suyos): lo distingue el texto. Que el segundo vaya al rival lo dicen el texto y la activación «When attacking an enemy with MINIATURIZE effect applied».
   - `ENLARGE`, con `Increases character size by #% and all Speeds, all Basic Attacks by #%.` (4 retratos)
-  - `ENLARGE`, con `Increases character size by #%, Basic Damage by #%^, all Basic Defenses by #%.` (3 retratos)
+  - `ENLARGE`, con `Increases character size #%, Basic Damage #%^, all Basic Defenses by #%` (3 retratos)
 
 ## Qué se acumula y los topes
 

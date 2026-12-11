@@ -27,7 +27,7 @@ Una variante está completa si no le falta nada de esto. Lo del personaje (insti
 
 ## Resumen
 
-261 de 898 variantes completas (29%); 57 de 294 personajes con todas sus variantes completas.
+262 de 898 variantes completas (29%); 57 de 294 personajes con todas sus variantes completas.
 
 Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo que falta en el personaje cuenta en todas sus variantes):
 
@@ -42,12 +42,11 @@ Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo 
 | [Facción, tipo, raza o habilidad sin resolver ($HEROSUBTYPE1)](#facción-tipo-raza-o-habilidad-sin-resolver-herosubtype1) | 31 | 18 | 42 | el juego o foros, y a mano en scripts/contenido/marcadores.csv |
 | [Sin el C.T.P. de su contexto en la guía de armado](#sin-el-ctp-de-su-contexto-en-la-guía-de-armado) | 29 | 27 | 31 | la guía de armado o foros |
 | [Retrato o ícono](#retrato-o-ícono) | 26 | 24 | 27 | thanosvibs (imágenes) |
-| [Valores del artefacto incompletos](#valores-del-artefacto-incompletos) | 23 | 11 | 11 | la wiki (página Artifact) o el juego |
 | [ISO-8 u obelisco sin dato en la guía de armado](#iso-8-u-obelisco-sin-dato-en-la-guía-de-armado) | 23 | 6 | 6 | la guía de armado o foros |
 | [Nombre en Leads & Supports distinto del de la skill](#nombre-en-leads--supports-distinto-del-de-la-skill) | 15 | 14 | 16 | el juego o foros |
+| [Valores del artefacto incompletos](#valores-del-artefacto-incompletos) | 13 | 5 | 5 | la wiki (página Artifact) o el juego |
 | [Liderazgo sin completar](#liderazgo-sin-completar) | 10 | 4 | 10 | thanosvibs (Leads & Supports), el juego o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | [Soporte que Leads & Supports no publica](#soporte-que-leads--supports-no-publica) | 6 | 4 | 6 | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
-| [Stats](#stats) | 4 | 4 | 4 | thanosvibs |
 | [Activa sin recarga](#activa-sin-recarga) | 4 | 2 | 4 | la wiki o el juego |
 | [Sin lugar en la tier list General](#sin-lugar-en-la-tier-list-general) | 4 | 4 | 4 | thanosvibs (tier list General) |
 | [Bono de equipo sin nombre](#bono-de-equipo-sin-nombre) | 4 | 2 | 2 | capturas del juego o foros |
@@ -56,7 +55,7 @@ Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo 
 | [Datos del uniforme](#datos-del-uniforme) | 2 | 2 | 4 | thanosvibs (uniformes) |
 | [Skill que falta](#skill-que-falta) | 1 | 1 | 5 | thanosvibs (API de skills), la wiki o foros |
 
-Sin casos: Dato de identidad vacío; Efecto que el catálogo no clasifica; Duración sin publicar ($TIME); Código en lugar de un nombre; Artefacto que falta; Sin fila en la Ideal CTP List; Perfil de combate o roles.
+Sin casos: Dato de identidad vacío; Stats; Efecto que el catálogo no clasifica; Duración sin publicar ($TIME); Código en lugar de un nombre; Artefacto que falta; Sin fila en la Ideal CTP List; Perfil de combate o roles.
 
 ### Lo que ya se sabía que no cierra
 
@@ -77,17 +76,6 @@ Sin casos: Dato de identidad vacío; Efecto que el catálogo no clasifica; Durac
 ## Por tipo de faltante
 
 Las variantes de un personaje con el mismo faltante van en una fila.
-
-### Stats
-
-4 casos en 4 personajes. thanosvibs publica recuperación y resistencias de todos los personajes.
-
-| Personaje | Qué falta | De dónde podría salir |
-|---|---|---|
-| Agatha Harkness | faltan recovery_rate, fire_resist, cold_resist, lightning_resist, poison_resist, mind_resist | thanosvibs |
-| Deathbird | faltan recovery_rate, fire_resist, cold_resist, lightning_resist, poison_resist, mind_resist | thanosvibs |
-| Lilandra | faltan recovery_rate, fire_resist, cold_resist, lightning_resist, poison_resist, mind_resist | thanosvibs |
-| Vulcan | faltan recovery_rate, fire_resist, cold_resist, lightning_resist, poison_resist, mind_resist | thanosvibs |
 
 ### Skill que falta
 
@@ -282,20 +270,14 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 ### Valores del artefacto incompletos
 
-11 casos en 11 personajes. El texto del artefacto usa valores que thanosvibs no publica en esos niveles de estrellas: la app los marca «sin dato» (docs/AUDITORIA.md, sección 6).
+5 casos en 5 personajes. El texto del artefacto usa valores que thanosvibs no publica en esos niveles de estrellas: la app los marca «sin dato» (docs/AUDITORIA.md, sección 6).
 
 | Personaje | Qué falta | De dónde podría salir |
 |---|---|---|
-| Agatha Harkness | The Vishanti's Sorcerer Supreme: thanosvibs no publica todos sus valores en 3★, 4★ y 5★ | la wiki (página Artifact) o el juego |
-| Deathbird | Exiled Princess: thanosvibs no publica todos sus valores en 3★, 4★ y 5★ | la wiki (página Artifact) o el juego |
 | Domino (sus 3 variantes) | Probability Power: thanosvibs no publica todos sus valores en 3★, 4★ y 5★ | la wiki (página Artifact) o el juego |
-| Dormammu (sus 3 variantes) | Lord of Chaos: thanosvibs no publica todos sus valores en 3★, 4★ y 5★ | la wiki (página Artifact) o el juego |
 | Hulkbuster (Iron Man Mark 44) (sus 5 variantes) | Big Armor: thanosvibs no publica todos sus valores en 3★, 4★, 5★ y 6★ | la wiki (página Artifact) o el juego |
 | Inferno (sus 2 variantes) | The Flames of Attilan: thanosvibs no publica todos sus valores en 3★, 4★ y 5★ | la wiki (página Artifact) o el juego |
-| Lilandra | Empress of the Shi'ar Empire: thanosvibs no publica todos sus valores en 3★, 4★ y 5★ | la wiki (página Artifact) o el juego |
-| Morgan le Fay (sus 3 variantes) | Dark Knowledge: thanosvibs no publica todos sus valores en 3★, 4★ y 5★ | la wiki (página Artifact) o el juego |
 | Sunspot | Solar: thanosvibs no publica todos sus valores en 3★, 4★ y 5★ | la wiki (página Artifact) o el juego |
-| Vulcan | Vulcan the Kingbreaker: thanosvibs no publica todos sus valores en 3★, 4★ y 5★ | la wiki (página Artifact) o el juego |
 | Wiccan (sus 2 variantes) | Future Demiurge: thanosvibs no publica todos sus valores en 3★, 4★, 5★ y 6★ | la wiki (página Artifact) o el juego |
 
 ### Strikers
@@ -770,9 +752,9 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Agatha Harkness: 9 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>Agatha Harkness: 7 faltantes, 1 de 1 variante incompleta</summary>
 
-- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
+- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
 - **Base:** retrato o ícono: Neutral; rotación
 
 </details>
@@ -1037,9 +1019,9 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Deathbird: 7 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>Deathbird: 5 faltantes, 1 de 1 variante incompleta</summary>
 
-- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
+- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
 - **Base:** retrato o ícono
 
 </details>
@@ -1085,9 +1067,8 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Dormammu: 3 faltantes, 3 de 3 variantes incompletas</summary>
+<details><summary>Dormammu: 2 faltantes, 2 de 3 variantes incompletas</summary>
 
-- **Personaje:** valores del artefacto
 - **Base:** retrato o ícono
 - **The Living Dark Planet:** rotación
 
@@ -1564,9 +1545,9 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Lilandra: 7 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>Lilandra: 5 faltantes, 1 de 1 variante incompleta</summary>
 
-- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
+- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
 - **Base:** retrato o ícono
 
 </details>
@@ -1730,9 +1711,9 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Morgan le Fay: 3 faltantes, 3 de 3 variantes incompletas</summary>
+<details><summary>Morgan le Fay: 2 faltantes, 3 de 3 variantes incompletas</summary>
 
-- **Personaje:** valores del artefacto; strikers
+- **Personaje:** strikers
 - **Classic:** rotación
 
 </details>
@@ -2310,9 +2291,9 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Vulcan: 8 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>Vulcan: 6 faltantes, 1 de 1 variante incompleta</summary>
 
-- **Personaje:** stats; valores del artefacto; strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
+- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
 - **Base:** retrato o ícono; rotación
 
 </details>

@@ -35515,7 +35515,7 @@
    "striker": 5,
    "wba": "Proyección de Energía",
    "trans": true,
-   "new": true,
+   "new": false,
    "p": "wiccan",
    "uniforms": [
     {
@@ -35524,14 +35524,10 @@
      "tier": "T4",
      "p": "wiccan1",
      "cost": "1750 Crystals",
-     "striker": 5,
+     "striker": 3,
      "wba": "Proyección de Energía",
      "trans": true,
-     "new": true,
-     "pr": [
-      "foro-1896956",
-      "cafe-3187937"
-     ],
+     "new": false,
      "ab": [
       "Movimiento Rápido",
       "Proyección de Energía",
@@ -37985,7 +37981,7 @@
    "striker": 4,
    "wba": "Movimiento Rápido",
    "trans": true,
-   "new": true,
+   "new": false,
    "p": "clea",
    "uniforms": [
     {
@@ -37994,14 +37990,10 @@
      "tier": "T4",
      "p": "clea1",
      "cost": "1750 Crystals",
-     "striker": 4,
+     "striker": 3,
      "wba": "Movimiento Rápido",
      "trans": true,
-     "new": true,
-     "pr": [
-      "foro-1897450",
-      "cafe-3188979"
-     ],
+     "new": false,
      "up": {
       "uniform_xp": [
        10000,
@@ -39859,7 +39851,7 @@
    "striker": 0,
    "wba": "Sentidos Agudizados",
    "trans": true,
-   "new": true,
+   "new": false,
    "p": "karnak",
    "uniforms": [
     {
@@ -39871,7 +39863,7 @@
      "striker": 0,
      "wba": "Sentidos Agudizados",
      "trans": true,
-     "new": true,
+     "new": false,
      "up": {
       "uniform_xp": [
        10000,
@@ -40549,7 +40541,7 @@
    "striker": 3,
    "wba": "Magia",
    "trans": false,
-   "new": true,
+   "new": false,
    "p": "dormammu",
    "uniforms": [
     {
@@ -40561,7 +40553,7 @@
      "striker": 3,
      "wba": "Magia",
      "trans": false,
-     "new": true,
+     "new": false,
      "r": [
       "Control",
       "Daño"
@@ -40659,14 +40651,10 @@
      "tier": "T4",
      "p": "dormammu2",
      "cost": "2500 Crystals",
-     "striker": 3,
+     "striker": 4,
      "wba": "Magia",
      "trans": false,
-     "new": true,
-     "pr": [
-      "foro-1897450",
-      "cafe-3188979"
-     ],
+     "new": false,
      "r": [
       "Control",
       "Daño"
@@ -56164,7 +56152,7 @@
    "striker": 2,
    "wba": "Magia",
    "trans": false,
-   "new": true,
+   "new": false,
    "p": "morganlefay",
    "uniforms": [
     {
@@ -56176,7 +56164,7 @@
      "striker": 2,
      "wba": "Magia",
      "trans": false,
-     "new": true,
+     "new": false,
      "r": [
       "Control",
       "Soporte",
@@ -56279,11 +56267,7 @@
      "striker": 2,
      "wba": "Magia",
      "trans": false,
-     "new": true,
-     "pr": [
-      "foro-1896956",
-      "cafe-3187937"
-     ],
+     "new": false,
      "r": [
       "Control",
       "Soporte",
@@ -70181,17 +70165,20 @@
    ],
    "origin": "Cómic",
    "tuc": [],
-   "stats": {},
-   "striker": null,
+   "stats": {
+    "recovery_rate": "1.00",
+    "fire_resist": "0.00",
+    "cold_resist": "0.00",
+    "lightning_resist": "0.00",
+    "poison_resist": "0.00",
+    "mind_resist": "0.00"
+   },
+   "striker": 5,
    "wba": "Magia",
    "trans": false,
-   "new": true,
+   "new": false,
    "p": "agathaharkness",
-   "uniforms": [],
-   "pr": [
-    "foro-1896956",
-    "cafe-3187937"
-   ]
+   "uniforms": []
   },
   {
    "id": "lilandra",
@@ -70214,17 +70201,20 @@
    ],
    "origin": "Cómic",
    "tuc": [],
-   "stats": {},
-   "striker": null,
+   "stats": {
+    "recovery_rate": "1.00",
+    "fire_resist": "0.05",
+    "cold_resist": "0.05",
+    "lightning_resist": "0.05",
+    "poison_resist": "0.05",
+    "mind_resist": "0.05"
+   },
+   "striker": 4,
    "wba": "Durabilidad",
    "trans": false,
-   "new": true,
+   "new": false,
    "p": "lilandra",
-   "uniforms": [],
-   "pr": [
-    "foro-1897819",
-    "cafe-3190031"
-   ]
+   "uniforms": []
   },
   {
    "id": "deathbird",
@@ -70246,17 +70236,20 @@
    ],
    "origin": "Cómic",
    "tuc": [],
-   "stats": {},
-   "striker": null,
-   "wba": "Movimiento Rápido",
+   "stats": {
+    "recovery_rate": "1.00",
+    "fire_resist": "0.00",
+    "cold_resist": "0.00",
+    "lightning_resist": "0.00",
+    "poison_resist": "0.00",
+    "mind_resist": "0.00"
+   },
+   "striker": 5,
+   "wba": "Maldad Pura",
    "trans": false,
-   "new": true,
+   "new": false,
    "p": "deathbird",
-   "uniforms": [],
-   "pr": [
-    "foro-1897819",
-    "cafe-3190031"
-   ]
+   "uniforms": []
   },
   {
    "id": "vulcan",
@@ -70277,17 +70270,20 @@
    ],
    "origin": "Cómic",
    "tuc": [],
-   "stats": {},
-   "striker": null,
-   "wba": "Proyección de Energía",
+   "stats": {
+    "recovery_rate": "1.00",
+    "fire_resist": "0.00",
+    "cold_resist": "0.00",
+    "lightning_resist": "0.00",
+    "poison_resist": "0.00",
+    "mind_resist": "0.00"
+   },
+   "striker": 4,
+   "wba": "Maldad Pura",
    "trans": false,
-   "new": true,
+   "new": false,
    "p": "vulcan",
-   "uniforms": [],
-   "pr": [
-    "foro-1897819",
-    "cafe-3190031"
-   ]
+   "uniforms": []
   }
  ],
  "teams": [],
