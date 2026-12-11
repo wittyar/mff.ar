@@ -1,15 +1,13 @@
 {
  "portrait": "lilandra",
- "desde": null,
+ "desde": "lilandra",
  "fuente": [
   "foro-1897819",
   "cafe-3190031"
  ],
  "notas": [
-  "La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada skill: cada skill va con un golpe y sin carga.",
-  "La Tier-3 (definitiva) no trae su recarga en la ficha: va sin recarga.",
-  "La ficha escribe la perforación con los efectos en otro orden («SUPER ARMOR, BARRIER, SHIELD, ALL DAMAGE IMMUNE, INVINCIBLE»): va con el texto de la API, que nombra los mismos cinco.",
-  "Activas 2 y 4: la ficha pone en el sangrado «Decreases Recovery Rate by -50%»; la API no tiene esa variante del sangrado ni una etiqueta para bajarle la recuperación al rival: va como un solo efecto, el sangrado, con el texto de la ficha.",
+  "Las activas y la definitiva (Tier-3) son las de thanosvibs (Ezequiel, 11 de diciembre de 2026): lista más etapas de daño que la ficha (los golpes de cada skill) y trae la recarga de la definitiva y las cargas de definitiva y de striker, que la ficha no dice; lo demás coincidía con la ficha. El striker va con un golpe (la ficha no dice cuántos).",
+  "Activas 2 y 4: las etapas de thanosvibs, con el sangrado de la ficha, que pone «Decreases Recovery Rate by -50%»; la API no tiene esa variante del sangrado ni una etiqueta para bajarle la recuperación al rival: va como un solo efecto, el sangrado, con el texto de la ficha, en cada golpe que sangra.",
   "Pasiva (Empress's Resolve): el bando de los dos efectos (Super Villain) va en scripts/contenido/marcadores.csv.",
   "Tier-4: la nota da los valores de Lv.6 del striker (Majestrix's Strategy)."
  ],
@@ -76,86 +74,42 @@
     }
    ]
   },
-  "Active 1": {
-   "type": "Active 1",
-   "name": "Psychic Empress",
-   "cooldown": 8,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 100,
-       "ability": "PHYSICAL ATK DAMAGE",
-       "description": "Physical Damage: <b>95%</b> of Physical Attack.<br>Additional <b>403</b> Physical Damage."
-      },
-      {
-       "abilityId": 231,
-       "ability": "Mind Control",
-       "description": "Mind Control^, increases basic damage received by <b>10%</b>.",
-       "duration": 3
-      }
-     ],
-     "element": "Physical"
-    }
-   ]
-  },
   "Active 2": {
+   "id": 102950201,
    "type": "Active 2",
    "name": "Gate of Chandilar",
    "cooldown": 9,
+   "ult_charge": 4.5,
+   "striker_charge": 6.3,
+   "icon": "icon_lilandra_skill02",
    "stages": [
     {
+     "id": 102950210,
      "abils": [
       {
+       "id": 1029502101,
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>100%</b> of Physical Attack.<br>Additional <b>202</b> Physical Damage."
+      }
+     ],
+     "element": "Physical"
+    },
+    {
+     "id": 102950910,
+     "abils": [
+      {
+       "id": 1029509101,
        "abilityId": 100,
        "ability": "PHYSICAL ATK DAMAGE",
        "description": "Physical Damage: <b>100%</b> of Physical Attack.<br>Additional <b>202</b> Physical Damage."
       },
       {
+       "id": 1029509102,
        "abilityId": 107,
        "ability": "BLEED",
-       "description": "Bleed: Deals additional <b>25%</b> Damage every <b>1</b> sec. Decreases Recovery Rate by <b>50%</b>. (Removes Elasticity)",
-       "duration": 3
-      }
-     ],
-     "element": "Physical"
-    }
-   ]
-  },
-  "Active 3": {
-   "type": "Active 3",
-   "name": "Shi'ar Moonlight",
-   "cooldown": 15,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 18,
-       "ability": "HP RECOVERY",
-       "description": "Recovers <b>30%</b> of HP.",
-       "duration": 1,
-       "tick": 1
-      },
-      {
-       "abilityId": 252,
-       "ability": "FRENZY",
-       "description": "Increases all Basic Attacks and Defense by <b>50%</b>, all speed by <b>1%</b>, and Critical Rate by <b>40%</b>, removes Incapacitation",
-       "duration": 8
-      }
-     ]
-    },
-    {
-     "abils": [
-      {
-       "abilityId": 100,
-       "ability": "PHYSICAL ATK DAMAGE",
-       "description": "Physical Damage: <b>130%</b> of Physical Attack.<br>Additional <b>1611</b> Physical Damage."
-      },
-      {
-       "abilityId": 204,
-       "ability": "SNARE",
-       "description": "Snare",
-       "duration": 3
+       "duration": 3,
+       "description": "Bleed: Deals additional <b>25%</b> Damage every <b>1</b> sec. Decreases Recovery Rate by <b>50%</b>. (Removes Elasticity)"
       }
      ],
      "element": "Physical"
@@ -163,158 +117,88 @@
    ]
   },
   "Active 4": {
+   "id": 102950501,
    "type": "Active 4",
    "name": "Shi'ar Sword",
    "cooldown": 15,
+   "ult_charge": 15.0,
+   "striker_charge": 21.0,
+   "icon": "icon_lilandra_skill05",
    "stages": [
     {
+     "id": 102950510,
      "abils": [
       {
-       "abilityId": 309,
-       "ability": "ACCUMULATE PURE DMG DEALT",
-       "description": "Accumulates <b>10%</b> of pure damage when attacking (Max 100%)",
-       "duration": 8
-      },
-      {
-       "abilityId": 310,
-       "ability": "STAT ↑ PROPORTIONAL TO TOTAL DMG",
-       "description": "<b>1%</b> Increase of <b>All Basic Attacks</b> each 1% of pure damage accumulated",
-       "duration": 8
-      }
-     ]
-    },
-    {
-     "abils": [
-      {
+       "id": 1029505101,
        "abilityId": 100,
        "ability": "PHYSICAL ATK DAMAGE",
        "description": "Physical Damage: <b>55%</b> of Physical Attack.<br>Additional <b>806</b> Physical Damage."
       },
       {
+       "id": 1029505102,
+       "abilityId": 310,
+       "ability": "STAT ↑ PROPORTIONAL TO TOTAL DMG",
+       "duration": 8,
+       "description": "<b>1%</b> Increase of <b>All Basic Attacks</b> each 1% of pure damage accumulated"
+      },
+      {
+       "id": 1029505103,
+       "abilityId": 309,
+       "ability": "ACCUMULATE PURE DMG DEALT",
+       "duration": 8,
+       "description": "Accumulates <b>10%</b> of pure damage when attacking (Max 100%)"
+      }
+     ],
+     "element": "Physical"
+    },
+    {
+     "id": 102951410,
+     "abils": [
+      {
+       "id": 1029514101,
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>70%</b> of Physical Attack.<br>Additional <b>231</b> Physical Damage."
+      },
+      {
+       "id": 1029514102,
+       "abilityId": 200,
+       "ability": "STUN",
+       "duration": 3,
+       "description": "Stun"
+      },
+      {
+       "id": 1029514103,
        "abilityId": 107,
        "ability": "BLEED",
-       "description": "Bleed: Deals additional <b>25%</b> Damage every <b>1</b> sec. Decreases Recovery Rate by <b>50%</b>. (Removes Elasticity)",
-       "duration": 3
-      },
-      {
-       "abilityId": 200,
-       "ability": "STUN",
-       "description": "Stun",
-       "duration": 3
+       "duration": 3,
+       "description": "Bleed: Deals additional <b>25%</b> Damage every <b>1</b> sec. Decreases Recovery Rate by <b>50%</b>. (Removes Elasticity)"
       }
      ],
      "element": "Physical"
-    }
-   ]
-  },
-  "Active 5": {
-   "type": "Active 5",
-   "name": "Dash Strike",
-   "cooldown": 15,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 202,
-       "ability": "INVINCIBLE",
-       "description": "Invincible",
-       "duration": 5
-      },
-      {
-       "abilityId": 263,
-       "ability": "Increases all basic stats",
-       "description": "Increases all Basic Attacks by <b>50%</b>, all Basic Defenses by <b>50%</b>, and all Speeds by <b>1%</b>.",
-       "duration": 8
-      }
-     ]
     },
     {
+     "id": 102951410,
      "abils": [
       {
+       "id": 1029514101,
        "abilityId": 100,
        "ability": "PHYSICAL ATK DAMAGE",
-       "description": "Physical Damage: <b>70%</b> of Physical Attack.<br>Additional <b>269</b> Physical Damage."
+       "description": "Physical Damage: <b>70%</b> of Physical Attack.<br>Additional <b>231</b> Physical Damage."
       },
       {
+       "id": 1029514102,
        "abilityId": 200,
        "ability": "STUN",
-       "description": "Stun",
-       "duration": 3
+       "duration": 3,
+       "description": "Stun"
       },
       {
-       "abilityId": 331,
-       "ability": "Incapacitation",
-       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
-       "duration": 3
-      },
-      {
-       "abilityId": 30264,
-       "ability": "Paralysis (Ignores immunity)",
-       "description": "Paralysis (Ignores immunity)",
-       "duration": 3
-      },
-      {
-       "abilityId": 31060,
-       "ability": "Decreases all Basic Defenses (Can stack, ignores immunity)",
-       "description": "Decreases all Basic Defenses by <b>5%</b>. (Stacks up to <b>50%</b>, ignores immunity)",
-       "duration": 5
-      }
-     ],
-     "element": "Physical"
-    }
-   ]
-  },
-  "Active Ult": {
-   "type": "Active Ult",
-   "name": "Lux Gloriana",
-   "cooldown": null,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 120,
-       "ability": "PIERCE",
-       "description": "<b>80%</b> chance to penetrate with <b>Invincible, All Damage Immune, Shield, Barrier, Super Armor</b> effect.",
-       "duration": 8
-      },
-      {
-       "abilityId": 202,
-       "ability": "INVINCIBLE",
-       "description": "Invincible",
-       "duration": 8
-      },
-      {
-       "abilityId": 462,
-       "ability": "ALL BASIC ATTACKS INCREASE",
-       "description": "Increases all Basic Attacks by <b>50%</b>.",
-       "duration": 8
-      }
-     ]
-    },
-    {
-     "abils": [
-      {
-       "abilityId": 100,
-       "ability": "PHYSICAL ATK DAMAGE",
-       "description": "Physical Damage: <b>150%</b> of Physical Attack.<br>Additional <b>48</b> Physical Damage."
-      },
-      {
-       "abilityId": 209,
-       "ability": "SILENCE",
-       "description": "Silence",
-       "duration": 3
-      },
-      {
-       "abilityId": 331,
-       "ability": "Incapacitation",
-       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
-       "duration": 3
-      },
-      {
-       "abilityId": 30264,
-       "ability": "Paralysis (Ignores immunity)",
-       "description": "Paralysis (Ignores immunity)",
-       "duration": 3
+       "id": 1029514103,
+       "abilityId": 107,
+       "ability": "BLEED",
+       "duration": 3,
+       "description": "Bleed: Deals additional <b>25%</b> Damage every <b>1</b> sec. Decreases Recovery Rate by <b>50%</b>. (Removes Elasticity)"
       }
      ],
      "element": "Physical"
@@ -338,6 +222,62 @@
      "activation": "When Striker Skill is used"
     }
    ]
+  }
+ },
+ "esperado": {
+  "Active 2": {
+   "motivo": "Las etapas de daño son las de thanosvibs; la ficha agrega al sangrado que baja 50% el índice de recuperación, que thanosvibs no trae (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "fx": [
+     [
+      100,
+      "Physical Damage: 100% of Physical Attack.<br>Additional 202 Physical Damage.",
+      null
+     ],
+     [
+      107,
+      "Bleed: Deals additional 25% Damage every 1 sec. (Removes Elasticity)",
+      3
+     ]
+    ]
+   }
+  },
+  "Active 4": {
+   "motivo": "Las etapas de daño son las de thanosvibs; la ficha agrega al sangrado que baja 50% el índice de recuperación, que thanosvibs no trae (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "fx": [
+     [
+      100,
+      "Physical Damage: 55% of Physical Attack.<br>Additional 806 Physical Damage.",
+      null
+     ],
+     [
+      100,
+      "Physical Damage: 70% of Physical Attack.<br>Additional 231 Physical Damage.",
+      null
+     ],
+     [
+      107,
+      "Bleed: Deals additional 25% Damage every 1 sec. (Removes Elasticity)",
+      3
+     ],
+     [
+      200,
+      "Stun",
+      3
+     ],
+     [
+      309,
+      "Accumulates 10% of pure damage when attacking (Max 100%)",
+      8
+     ],
+     [
+      310,
+      "1% Increase of All Basic Attacks each 1% of pure damage accumulated",
+      8
+     ]
+    ]
+   }
   }
  }
 }

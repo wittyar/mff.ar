@@ -1,14 +1,12 @@
 {
  "portrait": "vulcan",
- "desde": null,
+ "desde": "vulcan",
  "fuente": [
   "foro-1897819",
   "cafe-3190031"
  ],
  "notas": [
-  "La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada skill: cada skill va con un golpe y sin carga.",
-  "La Tier-3 (definitiva) no trae su recarga en la ficha: va sin recarga.",
-  "La ficha escribe la perforación con los efectos en otro orden («SUPER ARMOR, BARRIER, SHIELD, ALL DAMAGE IMMUNE, INVINCIBLE»): va con el texto de la API, que nombra los mismos cinco.",
+  "Las activas y la definitiva (Tier-3) son las de thanosvibs (Ezequiel, 11 de diciembre de 2026): lista más etapas de daño que la ficha (los golpes de cada skill) y trae la recarga de la definitiva y las cargas de definitiva y de striker, que la ficha no dice; lo demás coincidía con la ficha. El striker va con un golpe (la ficha no dice cuántos).",
   "Liderazgo: la ficha da dos partes, «Applies to: All Allies» con «Activation Rate: when debuffed», elimina todas las mermas (12 s, recarga 20 s), y «Applies to: Self», +30% a todos los ataques básicos, +20% a todas las defensas básicas y +1% a todas las velocidades: van como dos etapas, la segunda para él.",
   "Tier-4: la nota da los valores de Lv.6 del striker (Twisted Rage)."
  ],
@@ -94,72 +92,46 @@
     }
    ]
   },
-  "Active 1": {
-   "type": "Active 1",
-   "name": "Vulcan Blast",
-   "cooldown": 8,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 109,
-       "ability": "ENERGY ATK DAMAGE",
-       "description": "Energy Damage: <b>60%</b> of Energy Attack <br>Additional <b>336</b> Energy Damage."
-      },
-      {
-       "abilityId": 104,
-       "ability": "BURN",
-       "description": "Burn: Deals additional <b>50%</b> Flame Damage every <b>1</b> sec.",
-       "duration": 3
-      },
-      {
-       "abilityId": 200,
-       "ability": "STUN",
-       "description": "Stun",
-       "duration": 2
-      }
-     ],
-     "element": "Energy"
-    }
-   ]
-  },
   "Active 2": {
+   "id": 102970201,
    "type": "Active 2",
    "name": "Emperor's Footsteps",
    "cooldown": 8,
+   "ult_charge": 4.0,
+   "striker_charge": 9.0,
+   "icon": "icon_vulcan_skill02",
    "stages": [
     {
+     "id": 102970210,
      "abils": [
       {
-       "abilityId": 18,
-       "ability": "HP RECOVERY",
-       "description": "Recovers <b>20%</b> of HP.",
-       "duration": 1,
-       "tick": 1
-      },
-      {
-       "abilityId": 120,
-       "ability": "PIERCE",
-       "description": "<b>80%</b> chance to penetrate with <b>Invincible, All Damage Immune, Shield, Barrier, Super Armor</b> effect.",
-       "duration": 6
-      },
-      {
+       "id": 1029702101,
        "abilityId": 202,
        "ability": "INVINCIBLE",
-       "description": "Invincible",
-       "duration": 4
+       "duration": 4,
+       "description": "Invincible"
       },
       {
+       "id": 1029702102,
        "abilityId": 206,
        "ability": "Removes all Debuffs. ",
-       "description": "Removes all Debuffs.",
-       "duration": 3
+       "duration": 3,
+       "description": "Removes all Debuffs."
+      },
+      {
+       "id": 1029702103,
+       "abilityId": 120,
+       "ability": "PIERCE",
+       "duration": 6,
+       "description": "<b>80%</b> chance to penetrate with <b>Invincible, All Damage Immune, Shield, Barrier, Super Armor</b> effect."
       }
      ]
     },
     {
+     "id": 102971110,
      "abils": [
       {
+       "id": 1029711101,
        "abilityId": 109,
        "ability": "ENERGY ATK DAMAGE",
        "description": "Energy Damage: <b>55%</b> of Energy Attack <br>Additional <b>135</b> Energy Damage."
@@ -168,261 +140,90 @@
        "abilityId": 319,
        "ability": "Guaranteed Targeting",
        "description": "Targets enemies with the Ignore Targeting effect"
-      },
-      {
-       "abilityId": 331,
-       "ability": "Incapacitation",
-       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
-       "duration": 3
-      },
-      {
-       "abilityId": 531,
-       "ability": "Panic",
-       "description": "Panic, increases basic damage received by <b>30%</b>",
-       "duration": 3
-      },
-      {
-       "abilityId": 30264,
-       "ability": "Paralysis (Ignores immunity)",
-       "description": "Paralysis (Ignores immunity)",
-       "duration": 3
       }
      ],
      "element": "Energy"
-    }
-   ]
-  },
-  "Active 3": {
-   "type": "Active 3",
-   "name": "Vulcan Punch",
-   "cooldown": 14,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 215,
-       "ability": "BARRIER",
-       "description": "Barrier <b>15</b> time(s)",
-       "duration": 7
-      },
-      {
-       "abilityId": 309,
-       "ability": "ACCUMULATE PURE DMG DEALT",
-       "description": "Accumulates <b>10%</b> of pure damage when attacking (Max 100%)",
-       "duration": 7
-      },
-      {
-       "abilityId": 310,
-       "ability": "STAT ↑ PROPORTIONAL TO TOTAL DMG",
-       "description": "<b>1.1%</b> Increase of <b>All Basic Attacks</b> each 1% of pure damage accumulated",
-       "duration": 7
-      }
-     ]
     },
     {
+     "id": 102971010,
      "abils": [
       {
-       "abilityId": 109,
-       "ability": "ENERGY ATK DAMAGE",
-       "description": "Energy Damage: <b>57%</b> of Energy Attack <br>Additional <b>144</b> Energy Damage."
-      },
-      {
-       "abilityId": 104,
-       "ability": "BURN",
-       "description": "Burn: Deals additional <b>50%</b> Flame Damage every <b>1</b> sec.",
-       "duration": 3
-      },
-      {
-       "abilityId": 200,
-       "ability": "STUN",
-       "description": "Stun",
-       "duration": 3
-      },
-      {
-       "abilityId": 209,
-       "ability": "SILENCE",
-       "description": "Silence",
-       "duration": 3
-      },
-      {
-       "abilityId": 331,
-       "ability": "Incapacitation",
-       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
-       "duration": 3
-      }
-     ],
-     "element": "Energy"
-    }
-   ]
-  },
-  "Active 4": {
-   "type": "Active 4",
-   "name": "Vulcan Explosion",
-   "cooldown": 15,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 109,
-       "ability": "ENERGY ATK DAMAGE",
-       "description": "Energy Damage: <b>125%</b> of Energy Attack <br>Additional <b>2014</b> Energy Damage."
-      },
-      {
-       "abilityId": 104,
-       "ability": "BURN",
-       "description": "Burn: Deals additional <b>50%</b> Flame Damage every <b>1</b> sec.",
-       "duration": 3
-      },
-      {
-       "abilityId": 200,
-       "ability": "STUN",
-       "description": "Stun",
-       "duration": 4
-      },
-      {
-       "abilityId": 330,
-       "ability": "Fracture",
-       "description": "Fracture",
-       "duration": 5
-      },
-      {
-       "abilityId": 31060,
-       "ability": "Decreases all Basic Defenses (Can stack, ignores immunity)",
-       "description": "Decreases all Basic Defenses by <b>5%</b>. (Stacks up to <b>50%</b>, ignores immunity)",
-       "duration": 5
-      }
-     ],
-     "element": "Energy"
-    }
-   ]
-  },
-  "Active 5": {
-   "type": "Active 5",
-   "name": "Energy of Wrath",
-   "cooldown": 14,
-   "stages": [
-    {
-     "abils": [
-      {
+       "id": 1029710101,
        "abilityId": 18,
        "ability": "HP RECOVERY",
-       "description": "Recovers <b>20%</b> of HP.",
        "duration": 1,
-       "tick": 1
-      },
-      {
-       "abilityId": 252,
-       "ability": "FRENZY",
-       "description": "Increases all Basic Attacks and Defense by <b>50%</b>, all speed by <b>1%</b>, and Critical Rate by <b>30%</b>, removes Incapacitation",
-       "duration": 7
-      },
-      {
-       "abilityId": 258,
-       "ability": "ALL DAMAGE IMMUNE",
-       "description": "<b>100%</b> chance to grant All Damage Immunity",
-       "duration": 5
+       "tick": 1,
+       "description": "Recovers <b>20%</b> of HP."
       }
      ]
     },
     {
+     "id": 102971210,
      "abils": [
       {
+       "id": 1029712101,
        "abilityId": 109,
        "ability": "ENERGY ATK DAMAGE",
-       "description": "Energy Damage: <b>95%</b> of Energy Attack <br>Additional <b>144</b> Energy Damage."
+       "description": "Energy Damage: <b>60%</b> of Energy Attack <br>Additional <b>135</b> Energy Damage."
       },
       {
-       "abilityId": 104,
-       "ability": "BURN",
-       "description": "Burn: Deals additional <b>50%</b> Flame Damage every <b>1</b> sec.",
-       "duration": 3
-      },
-      {
-       "abilityId": 200,
-       "ability": "STUN",
-       "description": "Stun",
-       "duration": 3
-      },
-      {
-       "abilityId": 201,
-       "ability": "FEAR",
-       "description": "Fear",
-       "duration": 4
-      },
-      {
+       "id": 1029712102,
        "abilityId": 331,
        "ability": "Incapacitation",
-       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
-       "duration": 3
+       "duration": 3,
+       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)"
+      },
+      {
+       "id": 1029712103,
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "duration": 3,
+       "description": "Paralysis (Ignores immunity)"
       }
      ],
      "element": "Energy"
-    }
-   ]
-  },
-  "Active Ult": {
-   "type": "Active Ult",
-   "name": "Vulcan The Emperor",
-   "cooldown": null,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 112,
-       "ability": "IGNORE DODGE",
-       "description": "Ignores target's Dodge Rate by <b>100%</b>.",
-       "duration": 8
-      },
-      {
-       "abilityId": 120,
-       "ability": "PIERCE",
-       "description": "<b>80%</b> chance to penetrate with <b>Invincible, All Damage Immune, Shield, Barrier, Super Armor</b> effect.",
-       "duration": 8
-      },
-      {
-       "abilityId": 202,
-       "ability": "INVINCIBLE",
-       "description": "Invincible",
-       "duration": 8
-      }
-     ]
     },
     {
+     "id": 102971210,
      "abils": [
       {
+       "id": 1029712101,
        "abilityId": 109,
        "ability": "ENERGY ATK DAMAGE",
-       "description": "Energy Damage: <b>155%</b> of Energy Attack <br>Additional <b>14</b> Energy Damage."
+       "description": "Energy Damage: <b>60%</b> of Energy Attack <br>Additional <b>135</b> Energy Damage."
       },
       {
-       "abilityId": 104,
-       "ability": "BURN",
-       "description": "Burn: Deals additional <b>50%</b> Flame Damage every <b>1</b> sec.",
-       "duration": 2
-      },
-      {
-       "abilityId": 200,
-       "ability": "STUN",
-       "description": "Stun",
-       "duration": 3
-      },
-      {
-       "abilityId": 209,
-       "ability": "SILENCE",
-       "description": "Silence",
-       "duration": 2
-      },
-      {
+       "id": 1029712102,
        "abilityId": 331,
        "ability": "Incapacitation",
-       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
-       "duration": 2
+       "duration": 3,
+       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)"
       },
       {
+       "id": 1029712103,
        "abilityId": 30264,
        "ability": "Paralysis (Ignores immunity)",
-       "description": "Paralysis (Ignores immunity)",
-       "duration": 2
+       "duration": 3,
+       "description": "Paralysis (Ignores immunity)"
+      }
+     ],
+     "element": "Energy"
+    },
+    {
+     "id": 102971310,
+     "abils": [
+      {
+       "id": 1029713101,
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>70%</b> of Energy Attack <br>Additional <b>288</b> Energy Damage."
+      },
+      {
+       "id": 1029713102,
+       "abilityId": 531,
+       "ability": "Panic",
+       "duration": 3,
+       "description": "Panic, increases basic damage received by <b>30%</b>"
       }
      ],
      "element": "Energy"
@@ -452,6 +253,65 @@
      "activation": "When Striker Skill is used"
     }
    ]
+  }
+ },
+ "esperado": {
+  "Active 2": {
+   "motivo": "Las etapas de daño son las de thanosvibs; la ficha agrega que ataca a quien ignora el objetivo («Targets enemies with the Ignore Targeting effect», id 319), que thanosvibs no trae (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "fx": [
+     [
+      109,
+      "Energy Damage: 55% of Energy Attack <br>Additional 135 Energy Damage.",
+      null
+     ],
+     [
+      109,
+      "Energy Damage: 60% of Energy Attack <br>Additional 135 Energy Damage.",
+      null
+     ],
+     [
+      109,
+      "Energy Damage: 70% of Energy Attack <br>Additional 288 Energy Damage.",
+      null
+     ],
+     [
+      120,
+      "80% chance to penetrate with Invincible, All Damage Immune, Shield, Barrier, Super Armor effect.",
+      6
+     ],
+     [
+      18,
+      "Recovers 20% of HP.",
+      1
+     ],
+     [
+      202,
+      "Invincible",
+      4
+     ],
+     [
+      206,
+      "Removes all Debuffs.",
+      3
+     ],
+     [
+      30264,
+      "Paralysis (Ignores immunity)",
+      3
+     ],
+     [
+      331,
+      "Incapacitation (Removes Active Buffs from target)",
+      3
+     ],
+     [
+      531,
+      "Panic, increases basic damage received by 30%",
+      3
+     ]
+    ]
+   }
   }
  }
 }

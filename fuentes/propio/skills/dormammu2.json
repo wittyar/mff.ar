@@ -1,19 +1,19 @@
 {
  "portrait": "dormammu2",
- "desde": "dormammu",
+ "desde": "dormammu2",
  "fuente": [
   "foro-1897450",
   "cafe-3188979"
  ],
  "notas": [
-  "Definitiva: la de Dormammu. El liderazgo es el de la ficha (los aliados Supervillanos, +60% de daño básico a los Superhéroes), igual al de Damnation; el de la base da +24% de defensas a todos los aliados.",
+  "Definitiva: la de thanosvibs para el uniforme, igual a la de Dormammu. El liderazgo es el de la ficha (los aliados Supervillanos, +60% de daño básico a los Superhéroes), igual al de Damnation; el de la base da +24% de defensas a todos los aliados.",
   "La Tier-2 (Dark Planet) reemplaza a Impending Demise y la pasiva (Dark Vitality) a Lingering Fear; las recargas son las de la ficha (7 s y 300 s).",
-  "Active 2: la ficha dice «Enables attacking enemies who have activated the Ignore Targeting effect»; va con la etiqueta de la API para eso (Guaranteed Targeting).",
-  "Active 4: en la ficha la quemadura también baja 10% las defensas básicas («Burn: … and decreases all Basic Defenses by 10%»); va como dos efectos, la quemadura y la baja de defensas, por 3 s.",
+  "Active 2: las etapas de thanosvibs; la ficha dice además «Enables attacking enemies who have activated the Ignore Targeting effect»: va con la etiqueta de la API para eso (Guaranteed Targeting), en el primer golpe.",
+  "Active 4: las etapas de thanosvibs; en la ficha la quemadura también baja 10% las defensas básicas («Burn: … and decreases all Basic Defenses by 10%»): va como dos efectos, la quemadura y la baja de defensas, por 3 s, en cada golpe que quema.",
   "Striker: la ficha dice «Basic Damage +50%» en el agrandamiento; va con la etiqueta ENLARGE de la API, que en otros personajes dice «all Basic Attacks».",
   "La ficha escribe «Flame Damage: …% of Energy Attack»; va como «Energy Fire Damage», como escribe la API las skills de fuego de energía de Dormammu (Damnation).",
   "La Tier-4 es del personaje: el striker va en todos sus retratos (la nota da los valores de Lv.6).",
-  "La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada skill: cada skill va con un golpe y sin carga."
+  "Las activas son las de thanosvibs (Ezequiel, 11 de diciembre de 2026): lista más etapas de daño que la ficha (los golpes de cada skill) y trae las cargas, que la ficha no dice; lo demás coincidía con la ficha. El striker va con un golpe (la ficha no dice cuántos)."
  ],
  "slots": {
   "Leader Skill": {
@@ -120,126 +120,146 @@
     }
    ]
   },
-  "Active 1": {
-   "type": "Active 1",
-   "name": "Flames of the Faltine",
-   "cooldown": 9,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 109,
-       "ability": "ENERGY ATK DAMAGE",
-       "description": "Energy Fire Damage: <b>65%</b> of Energy Attack <br>Additional <b>336</b> Energy Fire Damage."
-      },
-      {
-       "abilityId": 204,
-       "ability": "SNARE",
-       "description": "Snare",
-       "duration": 3
-      },
-      {
-       "abilityId": 30082,
-       "ability": "Flame Resist Decrease (Can stack, ignores immunity)",
-       "description": "Decreases Flame Resist by <b>10%</b> (Stacks up to <b>60%</b>, ignores immunity)",
-       "duration": 3
-      }
-     ],
-     "element": "Energy Fire"
-    }
-   ]
-  },
   "Active 2": {
+   "id": 101163601,
    "type": "Active 2",
    "name": "Planetary Explosion",
    "cooldown": 8,
+   "ult_charge": 4.0,
+   "striker_charge": 10.5,
+   "icon": "icon_dormmamu_skill13",
    "stages": [
     {
+     "id": 101163610,
      "abils": [
       {
+       "id": 1011636101,
        "abilityId": 120,
        "ability": "PIERCE",
-       "description": "<b>70%</b> chance to penetrate with <b>Invincible, All Damage Immune, Shield, Barrier, Super Armor</b> effect.",
-       "duration": 5
+       "duration": 5,
+       "description": "<b>70%</b> chance to penetrate with <b>Invincible, All Damage Immune, Shield, Barrier, Super Armor</b> effect."
       },
       {
+       "id": 1011636102,
        "abilityId": 202,
        "ability": "INVINCIBLE",
-       "description": "Invincible",
-       "duration": 4
+       "duration": 4,
+       "description": "Invincible"
       },
       {
+       "id": 1011636103,
        "abilityId": 259,
        "ability": "REFLECT ALL ATTACKS ",
-       "description": "Reflect <b>70%</b> of all damage received (Up to <b>70%</b> of Max Attack).",
-       "duration": 5
+       "duration": 5,
+       "description": "Reflect <b>70%</b> of all damage received (Up to <b>70%</b> of Max Attack)."
       }
      ]
     },
     {
+     "id": 101163810,
      "abils": [
       {
+       "id": 1011638101,
        "abilityId": 109,
        "ability": "ENERGY ATK DAMAGE",
        "description": "Energy Fire Damage: <b>90%</b> of Energy Attack <br>Additional <b>2014</b> Energy Fire Damage."
       },
       {
+       "id": 1011638102,
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "duration": 3,
+       "description": "Paralysis (Ignores immunity)"
+      },
+      {
+       "id": 1011638103,
+       "abilityId": 531,
+       "ability": "Panic",
+       "duration": 3,
+       "description": "Panic, increases basic damage received by <b>30%</b>"
+      },
+      {
        "abilityId": 319,
        "ability": "Guaranteed Targeting",
        "description": "Targets enemies with the Ignore Targeting effect"
-      },
-      {
-       "abilityId": 331,
-       "ability": "Incapacitation",
-       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
-       "duration": 3
-      },
-      {
-       "abilityId": 531,
-       "ability": "Panic",
-       "description": "Panic, increases basic damage received by <b>30%</b>",
-       "duration": 3
-      },
-      {
-       "abilityId": 30264,
-       "ability": "Paralysis (Ignores immunity)",
-       "description": "Paralysis (Ignores immunity)",
-       "duration": 3
       }
      ],
      "element": "Energy Fire"
-    }
-   ]
-  },
-  "Active 3": {
-   "type": "Active 3",
-   "name": "Mindless Meteor",
-   "cooldown": 15,
-   "stages": [
+    },
     {
+     "id": 101163810,
      "abils": [
       {
+       "id": 1011638101,
        "abilityId": 109,
        "ability": "ENERGY ATK DAMAGE",
-       "description": "Energy Fire Damage: <b>90%</b> of Energy Attack <br>Additional <b>224</b> Energy Fire Damage."
+       "description": "Energy Fire Damage: <b>90%</b> of Energy Attack <br>Additional <b>2014</b> Energy Fire Damage."
       },
       {
-       "abilityId": 200,
-       "ability": "STUN",
-       "description": "Stun",
-       "duration": 3
+       "id": 1011638102,
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "duration": 3,
+       "description": "Paralysis (Ignores immunity)"
       },
       {
-       "abilityId": 330,
-       "ability": "Fracture",
-       "description": "Fracture",
-       "duration": 5
+       "id": 1011638103,
+       "abilityId": 531,
+       "ability": "Panic",
+       "duration": 3,
+       "description": "Panic, increases basic damage received by <b>30%</b>"
+      }
+     ],
+     "element": "Energy Fire"
+    },
+    {
+     "id": 101163810,
+     "abils": [
+      {
+       "id": 1011638101,
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Fire Damage: <b>90%</b> of Energy Attack <br>Additional <b>2014</b> Energy Fire Damage."
       },
       {
-       "abilityId": 30082,
-       "ability": "Flame Resist Decrease (Can stack, ignores immunity)",
-       "description": "Decreases Flame Resist by <b>5%</b> (Stacks up to <b>60%</b>, ignores immunity)",
-       "duration": 5
+       "id": 1011638102,
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "duration": 3,
+       "description": "Paralysis (Ignores immunity)"
+      },
+      {
+       "id": 1011638103,
+       "abilityId": 531,
+       "ability": "Panic",
+       "duration": 3,
+       "description": "Panic, increases basic damage received by <b>30%</b>"
+      }
+     ],
+     "element": "Energy Fire"
+    },
+    {
+     "id": 101163910,
+     "abils": [
+      {
+       "id": 1011639101,
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Fire Damage: <b>90%</b> of Energy Attack <br>Additional <b>672</b> Energy Fire Damage."
+      },
+      {
+       "id": 1011639102,
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "duration": 3,
+       "description": "Paralysis (Ignores immunity)"
+      },
+      {
+       "id": 1011639103,
+       "abilityId": 331,
+       "ability": "Incapacitation",
+       "duration": 3,
+       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)"
       }
      ],
      "element": "Energy Fire"
@@ -247,120 +267,132 @@
    ]
   },
   "Active 4": {
+   "id": 101164301,
    "type": "Active 4",
    "name": "Dark Breath",
    "cooldown": 15,
+   "ult_charge": 15.0,
+   "striker_charge": 28.0,
+   "icon": "icon_dormmamu_skill15",
    "stages": [
     {
+     "id": 101164310,
      "abils": [
       {
-       "abilityId": 309,
-       "ability": "ACCUMULATE PURE DMG DEALT",
-       "description": "Accumulates <b>10%</b> of pure damage when attacking (Max 100%)",
-       "duration": 7
-      },
-      {
-       "abilityId": 310,
-       "ability": "STAT ↑ PROPORTIONAL TO TOTAL DMG",
-       "description": "<b>0.8%</b> Increase of <b>All Basic Attacks</b> each 1% of pure damage accumulated",
-       "duration": 7
-      }
-     ]
-    },
-    {
-     "abils": [
-      {
+       "id": 1011643101,
        "abilityId": 109,
        "ability": "ENERGY ATK DAMAGE",
        "description": "Energy Fire Damage: <b>90%</b> of Energy Attack <br>Additional <b>403</b> Energy Fire Damage."
       },
       {
+       "id": 1011643102,
+       "abilityId": 310,
+       "ability": "STAT ↑ PROPORTIONAL TO TOTAL DMG",
+       "duration": 7,
+       "description": "<b>0.8%</b> Increase of <b>All Basic Attacks</b> each 1% of pure damage accumulated"
+      },
+      {
+       "id": 1011643103,
+       "abilityId": 309,
+       "ability": "ACCUMULATE PURE DMG DEALT",
+       "duration": 7,
+       "description": "Accumulates <b>10%</b> of pure damage when attacking (Max 100%)"
+      }
+     ],
+     "element": "Energy Fire"
+    },
+    {
+     "id": 101164410,
+     "abils": [
+      {
+       "id": 1011644101,
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Fire Damage: <b>90%</b> of Energy Attack <br>Additional <b>403</b> Energy Fire Damage."
+      },
+      {
+       "id": 1011644102,
+       "abilityId": 201,
+       "ability": "FEAR",
+       "duration": 3,
+       "description": "Fear"
+      },
+      {
+       "id": 1011644103,
        "abilityId": 104,
        "ability": "BURN",
-       "description": "Burn: Deals additional <b>30%</b> Flame Damage every <b>1</b> sec.",
-       "duration": 3
+       "duration": 3,
+       "description": "Burn: Deals additional <b>30%</b> Flame Damage every <b>1</b> sec."
       },
       {
        "abilityId": 60,
        "ability": "ALL BASIC DEFENSES DECREASE",
        "description": "Decreases all Basic Defenses by <b>10%</b>.",
        "duration": 3
+      }
+     ],
+     "element": "Energy Fire"
+    },
+    {
+     "id": 101164410,
+     "abils": [
+      {
+       "id": 1011644101,
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Fire Damage: <b>90%</b> of Energy Attack <br>Additional <b>403</b> Energy Fire Damage."
       },
       {
+       "id": 1011644102,
        "abilityId": 201,
        "ability": "FEAR",
-       "description": "Fear",
-       "duration": 3
+       "duration": 3,
+       "description": "Fear"
       },
       {
-       "abilityId": 209,
-       "ability": "SILENCE",
-       "description": "Silence",
+       "id": 1011644103,
+       "abilityId": 104,
+       "ability": "BURN",
+       "duration": 3,
+       "description": "Burn: Deals additional <b>30%</b> Flame Damage every <b>1</b> sec."
+      },
+      {
+       "abilityId": 60,
+       "ability": "ALL BASIC DEFENSES DECREASE",
+       "description": "Decreases all Basic Defenses by <b>10%</b>.",
        "duration": 3
       }
      ],
      "element": "Energy Fire"
-    }
-   ]
-  },
-  "Active 5": {
-   "type": "Active 5",
-   "name": "Dark Star Crush",
-   "cooldown": 15,
-   "stages": [
-    {
-     "abils": [
-      {
-       "abilityId": 18,
-       "ability": "HP RECOVERY",
-       "description": "Recovers <b>30%</b> of HP.",
-       "duration": 1,
-       "tick": 1
-      },
-      {
-       "abilityId": 252,
-       "ability": "FRENZY",
-       "description": "Increases all Basic Attacks and Defense by <b>45%</b>, all speed by <b>10%</b>, and Critical Rate by <b>45%</b>, removes Incapacitation",
-       "duration": 7
-      },
-      {
-       "abilityId": 258,
-       "ability": "ALL DAMAGE IMMUNE",
-       "description": "<b>100%</b> chance to grant All Damage Immunity",
-       "duration": 5
-      }
-     ]
     },
     {
+     "id": 101164510,
      "abils": [
       {
+       "id": 1011645101,
        "abilityId": 109,
        "ability": "ENERGY ATK DAMAGE",
-       "description": "Energy Fire Damage: <b>95%</b> of Energy Attack <br>Additional <b>1007</b> Energy Fire Damage."
+       "description": "Energy Fire Damage: <b>85%</b> of Energy Attack <br>Additional <b>135</b> Energy Fire Damage."
       },
       {
-       "abilityId": 201,
-       "ability": "FEAR",
-       "description": "Fear",
+       "id": 1011645102,
+       "abilityId": 209,
+       "ability": "SILENCE",
+       "duration": 3,
+       "description": "Silence"
+      },
+      {
+       "id": 1011645103,
+       "abilityId": 104,
+       "ability": "BURN",
+       "duration": 3,
+       "description": "Burn: Deals additional <b>30%</b> Flame Damage every <b>1</b> sec."
+      },
+      {
+       "abilityId": 60,
+       "ability": "ALL BASIC DEFENSES DECREASE",
+       "description": "Decreases all Basic Defenses by <b>10%</b>.",
        "duration": 3
-      },
-      {
-       "abilityId": 531,
-       "ability": "Panic",
-       "description": "Panic, increases basic damage received by <b>30%</b>",
-       "duration": 3
-      },
-      {
-       "abilityId": 30264,
-       "ability": "Paralysis (Ignores immunity)",
-       "description": "Paralysis (Ignores immunity)",
-       "duration": 3
-      },
-      {
-       "abilityId": 31060,
-       "ability": "Decreases all Basic Defenses (Can stack, ignores immunity)",
-       "description": "Decreases all Basic Defenses by <b>5%</b>. (Stacks up to <b>50%</b>, ignores immunity)",
-       "duration": 7
       }
      ],
      "element": "Energy Fire"
@@ -406,6 +438,97 @@
      "element": "Energy Fire"
     }
    ]
+  }
+ },
+ "esperado": {
+  "Active 2": {
+   "motivo": "Las etapas de daño son las de thanosvibs; la ficha agrega que ataca a quien ignora el objetivo («Enables attacking enemies who have activated the Ignore Targeting effect», id 319 de la API), que thanosvibs no trae (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "fx": [
+     [
+      109,
+      "Energy Fire Damage: 90% of Energy Attack <br>Additional 2014 Energy Fire Damage.",
+      null
+     ],
+     [
+      109,
+      "Energy Fire Damage: 90% of Energy Attack <br>Additional 672 Energy Fire Damage.",
+      null
+     ],
+     [
+      120,
+      "70% chance to penetrate with Invincible, All Damage Immune, Shield, Barrier, Super Armor effect.",
+      5
+     ],
+     [
+      202,
+      "Invincible",
+      4
+     ],
+     [
+      259,
+      "Reflect 70% of all damage received (Up to 70% of Max Attack).",
+      5
+     ],
+     [
+      30264,
+      "Paralysis (Ignores immunity)",
+      3
+     ],
+     [
+      331,
+      "Incapacitation (Removes Active Buffs from target)",
+      3
+     ],
+     [
+      531,
+      "Panic, increases basic damage received by 30%",
+      3
+     ]
+    ]
+   }
+  },
+  "Active 4": {
+   "motivo": "Las etapas de daño son las de thanosvibs; la ficha agrega que la quemadura también baja 10% todas las defensas básicas, que thanosvibs no trae (Ezequiel, 11 de diciembre de 2026).",
+   "thanosvibs": {
+    "fx": [
+     [
+      104,
+      "Burn: Deals additional 30% Flame Damage every 1 sec.",
+      3
+     ],
+     [
+      109,
+      "Energy Fire Damage: 85% of Energy Attack <br>Additional 135 Energy Fire Damage.",
+      null
+     ],
+     [
+      109,
+      "Energy Fire Damage: 90% of Energy Attack <br>Additional 403 Energy Fire Damage.",
+      null
+     ],
+     [
+      201,
+      "Fear",
+      3
+     ],
+     [
+      209,
+      "Silence",
+      3
+     ],
+     [
+      309,
+      "Accumulates 10% of pure damage when attacking (Max 100%)",
+      7
+     ],
+     [
+      310,
+      "0.8% Increase of All Basic Attacks each 1% of pure damage accumulated",
+      7
+     ]
+    ]
+   }
   }
  }
 }
