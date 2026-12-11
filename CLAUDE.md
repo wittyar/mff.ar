@@ -24,17 +24,16 @@ variante, en `docs/COMPLETITUD.md`.
   >   sin Actions, con trade-offs […]. La decisión es mía.
   > - Si encontrás workflows que se disparan solos, no los borres ni los edites: listalos (archivo, nombre, triggers) y avisame.
 
-  Claude no toca `.github/`. **Siguen activos** (20 de noviembre de 2026) los dos workflows de antes:
+  Claude no toca `.github/`. Los dos workflows de antes están **desactivados a mano en GitHub** (estado
+  `disabled_manually`, comprobado por la API el 11 de diciembre de 2026), y sus archivos siguen en el repo:
   `.github/workflows/actualizar.yml` («Actualizar datos MFF»: `schedule` lunes 06:00 UTC y `workflow_dispatch`; commitea
-  datos como mff-bot en main) y `.github/workflows/publicar.yml` («Publicar versión»: `push` de etiquetas `v*`). Mientras
-  sigan activos, `actualizar.yml` sigue corriendo solo cada lunes, y **crear la release crea la etiqueta `vX.Y.Z` y
-  dispara `publicar.yml`** [Probable: una etiqueta creada con la credencial de Ezequiel dispara `push`], que arma todo de
-  nuevo en Windows (gasta minutos) y corta al crear una release que ya existe [Probable]. Qué hacer con
-  ellos lo decide Ezequiel: desactivarlos (en GitHub, Actions → cada workflow → «Disable workflow», o Settings → Actions →
-  General → «Disable actions») o borrarlos él del repo.
-- Entregas: el push desde el contenedor de Claude está bloqueado (el proxy no le da credencial porque el repo no
-  está entre los autorizados de la sesión), y no se esquiva; tampoco hay credencial para crear releases. Se commitea en
-  un clon y se entrega un `git bundle` (`origin/main..main`, después de `git fetch`) en la carpeta del repo, con un nombre
+  datos como mff-bot en main) y `.github/workflows/publicar.yml` («Publicar versión»: `push` de etiquetas `v*`).
+  Desactivados, no corren solos ni con la etiqueta que crea la release. Si alguien los vuelve a activar, `actualizar.yml`
+  vuelve a correr cada lunes y crear la release dispara `publicar.yml` [Probable]. Borrar los archivos lo decide Ezequiel.
+- Entregas: en la sesión del 11 de diciembre de 2026 el repo está entre los autorizados y el push a la rama de trabajo
+  (`claude/...`) funciona; a main no se probó, y a main no se empuja sin permiso explícito de Ezequiel. En sesiones
+  anteriores el push estaba bloqueado (el proxy no daba credencial), y eso no se esquiva. No hay credencial para crear
+  releases. La forma por defecto sigue siendo el bundle: se commitea en un clon y se entrega un `git bundle` (`origin/main..main`, después de `git fetch`) en la carpeta del repo, con un nombre
   nuevo cada vez: `mff-AAAAMMDD-HHMM-<tema>-<versión>.bundle` (fecha y hora UTC). Cada entrega lleva versión, para no
   perder el rastro (Ezequiel, 16 de octubre de 2026): el último commit del bundle es el de la versión. Con el bundle van
   los cuatro archivos de la release que Claude arma en la sesión (`python3 desktop/construir.py release vX.Y.Z`, ver
@@ -150,7 +149,8 @@ key]`). Cada foto en tamaño original: `<url>=w<ancho>-h<alto>`.
 - Publicadas: de la 1.0.14 a la 1.0.40 (la 1.0.13 no se publicó; las notas de la 1.0.14 anuncian su Glosario; tampoco la
   1.0.56: las notas de la 1.0.57 anuncian sus Objetos). La 1.0.59 (formato 21), publicada (con los datos de
   «Datos actualizados 2026-11-24», e1071d1). La 1.0.60, publicada el 11 de diciembre (la release sobre 50e466c; sus
-  datos, «Datos actualizados 2026-12-11», 4234376). La 1.0.61, sin publicar (ver su entrada). La
+  datos, «Datos actualizados 2026-12-11», 4234376). La 1.0.61, publicada el 11 de diciembre (la release sobre
+  4699630; sus datos, «Datos actualizados 2026-12-11», 0876807). La 1.0.62, sin publicar (ver su entrada). La
   1.0.26 (a65f7c4): la lista de la izquierda con la búsqueda y los filtros del roster, también en Equipos. La 1.0.27
   (3aa6beb), primera parte de #24 (la ficha): el Resumen con dónde rinde, qué le da al equipo y qué necesita arriba;
   cinco pestañas (Análisis fuera hasta #33, Progreso dentro de Armado, Más → Fuentes); las explicaciones a un «?»
@@ -856,6 +856,62 @@ key]`). Cada foto en tamaño original: `<url>=w<ancho>-h<alto>`.
     artefacto sin el % del instinto y el slot de Joaquin Torres, que siguen con un aviso cada uno (si se documentan en la
     auditoría, se cuentan); un uniforme propio con un `uniform_id` distinto del de thanosvibs no cruzaría con sus listas, y
     tomar el de thanosvibs cambiaría el id del uniforme en la capa (haría falta una migración).
+
+- La 1.0.62 (sin cambio de formato, 21; la release va sobre el commit de versión), 11 de diciembre de 2026. Ezequiel decidió,
+  grupo por grupo, qué manda en las 31 diferencias de lo propio con thanosvibs (sección 13 de docs/AUDITORIA.md); y el
+  arreglo de «durante 7 s s.». Las diferencias que mandan a thanosvibs se resuelven sacando el dato de fuentes/propio/;
+  las que mandan a lo propio quedan declaradas en los datos.
+  - **Lo decidido, en los datos** (`propio.py`): «esperado» en la fila, la versión o, en `skills/<p>.json`, por slot:
+    {"motivo", "thanosvibs": lo que publicaba thanosvibs al decidirlo, campo por campo de la huella que se compara}. Si
+    thanosvibs publica eso mismo, la diferencia va a «decidido» (sección 13, «Distinto y decidido», con quién manda y por
+    qué) y no cuenta en la línea de aviso del build; si publica otra cosa, vuelve a «difiere» con la marca de que cambió y
+    sale como nueva (probado cambiando a mano el striker de Wiccan en `work/`). Un «esperado» mal formado, o de un slot que
+    el archivo no trae, corta el build; uno que ya no difiere lo dice en «confirmado». Las skills se comparan siempre slot
+    por slot.
+  - **Manda thanosvibs**: (1, 2) las activas y la definitiva de Tier-3 de Agatha, Vulcan, Lilandra y Deathbird (sus
+    archivos pasan a `desde` el propio retrato) y las activas de Wiccan <Young Avengers>, Dormammu <The Living Dark
+    Planet>, Morgan Le Fay <Classic> y Clea <Death of Doctor Strange> (`desde` pasa al retrato del uniforme; su liderazgo y
+    su definitiva en thanosvibs son iguales a los de la base). **Desvío** [Comprobado]: salen también las activas cuya
+    huella coincidía (la huella no mira golpes repetidos) pero que en lo propio iban con un golpe y sin cargas: 16 más
+    (Agatha 1, 2, 4, 5; Lilandra 1, 3; Deathbird 1, 2, 4; Dormammu 1; Morgan 1, 4; Clea 1 a 4); si no, el kit mezclaba
+    activas de un golpe con activas de varios. (5) Los artefactos de los seis: `fuentes/propio/artefactos.json` queda
+    vacío. (6) Las filas de personaje de los ocho y los cambios que les ponían la marca de nuevo a Wiccan, Morgan,
+    Dormammu, Clea y Karnak: `personajes.json` queda con las filas de los dos adelantos y el instinto de Destroyer; las
+    notas útiles de Vulcan y Lilandra pasan a la 12.4. El «Applies to» del artefacto de Agatha en thanosvibs («Allies with
+    Magic Ability») tiene su traducción.
+  - **Manda lo propio, declarado**: (3) los «Give Power» con `$TIME` (Dormammu LDP Tier-2 y pasiva, Morgan Classic efecto
+    de uniforme, liderazgo de Vulcan); (4) los strikers de Nv. 6 (14 slots: los 8 personajes, en cada retrato); (7) la
+    fecha de la 12.3.5, la 12.4 y la 12.4.5, la de la nota (`propio.py` la pone en el pote de thanosvibs, con `_propio.tv`;
+    el nombre queda el de thanosvibs); (8) las cinco activas con un efecto de la ficha, sobre las etapas de thanosvibs: el
+    319 en la Activa 2 de Vulcan y de Dormammu LDP (en el primer golpe), la baja de 10% de defensas en cada golpe que quema
+    de la Activa 4 de Dormammu LDP y el sangrado con la baja de recuperación en cada golpe que sangra de las Activas 2 y 4
+    de Lilandra; la definitiva de Lilandra es la de thanosvibs (id 356). El agrandamiento del striker de Dormammu va con el
+    id 601 y el texto de la API («Increases character size #%, Basic Damage #%^, ...», con valores de Nv. 6) [Comprobado:
+    en thanosvibs el 511 es siempre «all Basic Attacks» (23 strikers) y el 601 solo lo usa Dormammu, con «Basic Damage»];
+    el patrón del catálogo y su traducción pasan a ese texto.
+  - **$TIME y $TICK** (`marcadores` en app.js): se reemplazan por el número solo; los textos ya traen la unidad («for
+    $TIME sec.», «durante $TIME s.»). El modelo de `verif_tooltip_skill` tenía el mismo error.
+  - Sección 13, con los mismos datos: antes 31 distintas, 23 sin thanosvibs, 1 confirmada, 147 sin confirmar; ahora 0 sin
+    decidir, 26 decididas, 15 sin thanosvibs, 22 confirmadas, 83 sin confirmar. AVISO del build: de 18 líneas a 17 (con 0
+    sin decidir no sale la línea; la de «contenido propio:» da los dos números).
+  - A la vista [Comprobado, con node sobre data.js de antes y de ahora]: el daño de las activas de los ocho cuenta todos
+    los golpes (Vulcan, Activa 4: de 125% en un golpe a 505% en cinco; definitiva de Vulcan: de 155% a 950% en seis) y
+    trae la carga de definitiva y de striker; la marca «nuevo» pasa de 24 variantes a 8 (las que marca thanosvibs: Hulk,
+    Green Goblin, Rhino, Scorpion, Ulysses Klaue, Whiplash y los adelantos de Black Bolt y Karnak); en el histórico cambian
+    solo las tres fechas (el orden de las versiones, y con él el de «Lanzamiento», no cambia); los artefactos de los seis
+    traen los valores de 3★ a 6★, sin la marca «propio».
+  - Pruebas: `verif_propio` (sección 6 nueva: golpes y carga de thanosvibs en las activas, los cinco efectos de la ficha,
+    los strikers declarados, nada sin decidir en `work/propio.json` y lo declarado en «decidido», las fechas de versión;
+    Agatha y los tres de War of Kings sin «propio» en la cabecera ni en el artefacto). Con el `work/` bajado el 11 de
+    diciembre y los datos armados con este código (`MFF_DATOS`), sin fallas: humo, ficha, kit, analisis, artefacto,
+    historico, objetos, roster, planificador, recorrido, capa, tooltip_skill, anti_mermas_morgan, cmp_pot y propio; formato
+    e imagenes, con los datos puestos en el repo (después, sacados).
+  - Pendiente / a decidir: los strikers propios siguen con un golpe (el de Dormammu da dos en thanosvibs); `propio.py`
+    descarta los «cancels» del retrato base (`skills.pop('cancels')`, también cuando `desde` es el mismo retrato): Dormammu,
+    Karnak, Clea, Morgan, Wiccan y los ocho de esta versión van sin los controles que cortan los ataques del jefe en
+    Alliance Battle, sin aviso [Comprobado en el código; sin tocar]; las pasivas y liderazgos propios que thanosvibs
+    confirma siguen siendo los propios (sin ícono ni id de la API; la app no los usa); los cambios propios de uniformes
+    (`opciones_normal`, `flags` de Dormammu LDP) no se comparan.
 
 ## Pendiente
 

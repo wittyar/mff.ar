@@ -1,6 +1,6 @@
 {
- "version": "1.0.61",
+ "version": "1.0.62",
  "formato_datos": 21,
  "python": "3.14.7",
- "notas": "Agatha Harkness, Vulcan, Lilandra y Deathbird vuelven a las tier lists: aparecen en las listas de la comunidad de thanosvibs que los ubican (como la Ideal CTP List). Los artefactos cuyo ícono thanosvibs todavía no publica (Lilandra, Vulcan, Deathbird, Galactus, Dormammu, Agatha y otros) se muestran sin ícono, en vez de pedir una imagen que no existe."
+ "notas": "Las skills de Agatha Harkness, Vulcan, Lilandra y Deathbird y de los uniformes Wiccan <Young Avengers>, Dormammu <The Living Dark Planet>, Morgan Le Fay <Classic> y Clea <Death of Doctor Strange> ahora cuentan todos sus golpes: las activas (y, en los cuatro personajes nuevos, la definitiva de Tier-3) son las de thanosvibs, con la carga de definitiva y de striker, y el daño de cada skill ya no es el de un solo golpe. Se mantienen sus strikers de Tier-4 con los valores de Nv. 6 y lo que las fichas oficiales agregan (atacar a quien ignora el objetivo, la baja de defensas de la quemadura de Dormammu, la baja de recuperación del sangrado de Lilandra). Sus artefactos traen los valores de 3★ a 6★, y sus datos de personaje son los de thanosvibs (ya no llevan la marca de nuevo). Las versiones 12.3.5, 12.4 y 12.4.5 van con la fecha de su nota oficial. Arreglo: un efecto con duración ya no se lee «durante 7 s s.»."
 }
