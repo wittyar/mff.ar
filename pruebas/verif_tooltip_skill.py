@@ -68,7 +68,7 @@ def texto_efecto(f, lang):
     """El texto de un efecto en un idioma, en un renglón, con los marcadores como los resuelve la app."""
     s = rellenar(lado(TB['desc'][f['p']], lang), f.get('v'))
     s = ' '.join(x.strip() for x in re.split(r'<br\s*/?>', s, flags=re.I) if x.strip())
-    s = s.replace('$TIME', f"{f['d']} s" if 'd' in f else UI[lang]['unspec']).replace('$TICK', f"{f['t']} s" if 't' in f else UI[lang]['unspec'])
+    s = s.replace('$TIME', str(f['d']) if 'd' in f else UI[lang]['unspec']).replace('$TICK', str(f['t']) if 't' in f else UI[lang]['unspec'])
     grupo = (f['g'] if lang == 'es' else VOC[f['g']]) if 'g' in f else None
     return re.sub(r'\$HERO(?:SUBTYPE|CLASS)\d*', lambda m: grupo or UI[lang]['unspec'], s)
 

@@ -3055,7 +3055,8 @@ function llegaLiderazgo (a, b) {
 function fila (tabla, i) { return (i == null || !TB[tabla]) ? null : TB[tabla][i]; }
 // thanosvibs publica algunas descripciones con marcadores de plantilla sin resolver
 // ($HEROSUBTYPE1, $HEROCLASS1, $TIME). $TIME y $TICK tienen un campo real detrás y se
-// resuelven con él. La facción, el tipo o la raza no vienen en ningún campo de la skill: el
+// resuelven con él: el número solo, porque los textos ya traen la unidad después («for $TIME sec.»,
+// «durante $TIME s.»). La facción, el tipo o la raza no vienen en ningún campo de la skill: el
 // build los completa con la tabla a mano, con Leads & Supports o con la wiki (f.g, y de dónde
 // salió en f.gs: 'm', 'l' o 'w') y se muestran marcados con su origen. Lo que no se completó
 // se marca "sin especificar" en vez de inventarle un valor o dejar el marcador crudo a la vista.
@@ -3070,8 +3071,8 @@ function marcadores (texto, f, lang) {
     return `<span class="tpl-ok" title="${h(t(titulo))}">${h(domIdioma(f.g, lang || LANG))}</span>`;
   };
   return texto
-    .replace(/\$TIME/g, () => (f && f.d != null) ? f.d + ' s' : chip('tpl_unspec', 'tpl_title'))
-    .replace(/\$TICK/g, () => (f && f.t != null) ? f.t + ' s' : chip('tpl_unspec', 'tpl_title'))
+    .replace(/\$TIME/g, () => (f && f.d != null) ? String(f.d) : chip('tpl_unspec', 'tpl_title'))
+    .replace(/\$TICK/g, () => (f && f.t != null) ? String(f.t) : chip('tpl_unspec', 'tpl_title'))
     .replace(/\$HERO(?:SUBTYPE|CLASS)\d*/g, grupo);
 }
 /** Los números de un efecto para su texto, con el nombre en lugar de cada código que el build nombró (f.cn:
