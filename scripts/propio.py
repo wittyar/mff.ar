@@ -33,8 +33,8 @@ campo por campo de lo que se compara}. Si thanosvibs publica eso mismo, va a «d
 del aviso); si publica otra cosa, vuelve a «difiere», como diferencia nueva.
 Dos casos aparte: una fila propia de un adelanto de thanosvibs (una fila sin nombre, «???», que fetch_all.py deja fuera de
 work/characters.json y anota en work/adelantos.json) va con _propio.adelanto: thanosvibs la publica, con su retrato, pero
-se compara recién cuando tenga nombre y entre a work/. Y una versión que thanosvibs ya tiene queda con su fecha y su nombre
-(lo propio la agrega solo si no está): se comparan y lo que difiere va al informe.
+se compara recién cuando tenga nombre y entre a work/. Y una versión que thanosvibs ya tiene queda con su nombre y con la
+fecha propia, la de la nota (Ezequiel, 11 de diciembre de 2026); lo propio la agrega si no está.
 Solo biblioteca estándar."""
 import collections, copy, glob, json, os, re, shutil
 
@@ -93,7 +93,7 @@ def restaurar_updates(ruta):
             continue
         for k in ('characters', 'uniforms', 't3s', 't4s', 'potes'):
             if v.get(k):
-                v[k] = [x for x in v[k] if MARCA not in x]
+                v[k] = [x[MARCA]['tv'] if MARCA in x else x for x in v[k] if MARCA not in x or x[MARCA]['tv'] is not None]
         out.append(v)
     escribir(ruta, out)
 
@@ -253,10 +253,14 @@ def main():
         e = next((x for x in ups if x['version'] == (mayor or v['version'])), None)
         i = next((i for i, x in enumerate(e['potes']) if x['version'] == v['version']), None) if e else None
         if i is not None:
+            # thanosvibs ya la tiene: el nombre queda el suyo y la fecha es la propia, la de la nota (thanosvibs fecha
+            # cada versión unos días antes o después).
             pote = e['potes'][i]
             comparar('versiones', f'versión {v["version"]}', {'name': v['subtitle'], 'date': v['fecha']},
                      {'name': pote['name'], 'date': pote['date']}, esperado=v.get('esperado'),
-                     nota=' (la app usa la de thanosvibs, que ya la tiene)')
+                     nota=' (la app usa la fecha propia y el nombre de thanosvibs)')
+            if pote['date'] != v['fecha']:
+                e['potes'][i] = {**pote, 'date': v['fecha'], MARCA: {'tv': pote}}
         if mayor:
             if e is None:
                 raise SystemExit(f'fuentes/propio/personajes.json: la versión {v["version"]} va dentro de {mayor}, que no está')

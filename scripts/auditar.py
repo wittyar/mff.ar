@@ -597,7 +597,7 @@ def propio_seccion(P):
     """Sección 13: el contenido propio (fuentes/propio/, propio.py) contra thanosvibs. Lo propio manda."""
     s = ['## 13. Contenido propio contra thanosvibs\n']
     s.append('Lo que fuentes/propio/ carga de las fuentes del juego (las notas de los foros oficiales) sobre lo de thanosvibs: '
-             'la app usa lo propio (salvo la fecha y el nombre de una versión que thanosvibs ya tiene: queda la suya). '
+             'la app usa lo propio (de una versión que thanosvibs ya tiene, la fecha propia y el nombre de thanosvibs). '
              'Cuando thanosvibs publica lo mismo, se compara: lo que coincide queda confirmado y lo que difiere se lista '
              'acá. Lo que difiere y Ezequiel ya decidió va aparte: donde decidió que mande thanosvibs, el dato se sacó de '
              'fuentes/propio/; donde decidió que mande lo propio, la diferencia está declarada en fuentes/propio/ '

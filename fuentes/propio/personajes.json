@@ -58,7 +58,13 @@
     "dormammu2",
     "clea",
     "clea1"
-   ]
+   ],
+   "esperado": {
+    "motivo": "en la fecha de una versión manda la de la nota oficial del parche; thanosvibs la fecha unos días antes o después (Ezequiel, 11 de diciembre de 2026).",
+    "thanosvibs": {
+     "date": "October 28, 2026"
+    }
+   }
   },
   {
    "version": "12.4",
@@ -90,7 +96,13 @@
    "notas": [
     "El nivel máximo de Hulk y de Vulcan pasa de 80 a 90 (la nota); la app no tiene dónde mostrarlo.",
     "La nota no da el número de versión: 12.4 es la que sigue a la 12.3.5."
-   ]
+   ],
+   "esperado": {
+    "motivo": "en la fecha de una versión manda la de la nota oficial del parche; thanosvibs la fecha unos días antes o después (Ezequiel, 11 de diciembre de 2026).",
+    "thanosvibs": {
+     "date": "November 19, 2026"
+    }
+   }
   },
   {
    "version": "12.4.5",
@@ -118,11 +130,17 @@
    ],
    "notas": [
     "La nota no da número ni nombre: 12.4.5 y «War of Kings (Part 2)» son los de thanosvibs, que ya trae a blackbolt5 y karnak2 en esa versión.",
-    "Fecha: la del título de la nota (12/8, PST; el parche terminó el 9 de diciembre a las 02:56 UTC). thanosvibs la fecha el 3 de diciembre: como con la 12.4 (la nota del 17 de noviembre, thanosvibs el 19) y la 12.3.5 (27 y 28 de octubre), si thanosvibs ya tiene la versión queda su fecha; la diferencia va a docs/AUDITORIA.md (sección 13).",
+    "Fecha: la del título de la nota (12/8, PST; el parche terminó el 9 de diciembre a las 02:56 UTC). thanosvibs la fecha el 3 de diciembre; manda la de la nota (Ezequiel, 11 de diciembre de 2026), como en la 12.4 (la nota del 17 de noviembre, thanosvibs el 19) y la 12.3.5 (27 y 28 de octubre). La diferencia está declarada en «esperado» y va en docs/AUDITORIA.md (sección 13, «Distinto y decidido»).",
     "El nivel máximo de Black Bolt pasa de 80 a 90 (la nota); la app no tiene dónde mostrarlo (la Guía lo lista).",
     "La colección de uniformes War of Kings (Black Bolt <War of Kings> y Karnak <Deadly Hands> en Mítico; premio: 180 Soul of the Faltine) está transcripta en fuentes/propio/colecciones_uniformes.json; la app no tiene colecciones de uniformes.",
     "Los dos uniformes salen a 875 cristales (50% de 1750) durante el evento «2026 Black Friday»; después, a 1750 en Universo Marvel y en la sala de uniformes."
-   ]
+   ],
+   "esperado": {
+    "motivo": "en la fecha de una versión manda la de la nota oficial del parche; thanosvibs la fecha unos días antes o después (Ezequiel, 11 de diciembre de 2026).",
+    "thanosvibs": {
+     "date": "December 3, 2026"
+    }
+   }
   }
  ],
  "filas": [
