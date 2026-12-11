@@ -2,18 +2,27 @@
 juego antes de que thanosvibs lo publique. Agatha Harkness, Vulcan, Lilandra y Deathbird (personajes nuevos), los uniformes Wiccan — Young Avengers y
 Morgan Le Fay — Classic, sus Tier-4 y el artefacto de Morgan cambiado; Dormammu y Clea (27 de octubre); Black Bolt — War of
 Kings, Karnak — Deadly Hands y la Tier-4 de Karnak (8 de diciembre de 2026, adelantos sin nombre en thanosvibs): en el roster,
-en la ficha (retrato de thanosvibs, marca «propio», skills con su marca, el artefacto sin puntaje), en el histórico y en la
-comparativa por potenciador; y las tier lists de thanosvibs los cruzan por su id (1.0.61). Lo que se espera sale de
-fuentes/propio/ y de lo bajado de thanosvibs (work/ de la carpeta de los datos), no de app.js."""
-import glob, json, os, re, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
+en la ficha (retrato de thanosvibs, skills con su marca), en el histórico y en la comparativa por potenciador; y las tier
+lists de thanosvibs los cruzan por su id (1.0.61). Desde la 1.0.62 (Ezequiel, 11 de diciembre de 2026), lo que thanosvibs ya
+publica y se decidió que mande el suyo sale de thanosvibs: las filas de personaje, los artefactos, las activas y la
+definitiva de Tier-3 (con sus golpes y cargas); lo propio que manda (strikers de Nv. 6, «Give Power» de la ficha, los efectos
+de la ficha sobre las etapas de thanosvibs, la fecha de las versiones) está declarado en fuentes/propio/ y va como
+diferencia decidida. Lo que se espera sale de fuentes/propio/ y de lo bajado de thanosvibs (work/ de la carpeta de los
+datos), no de app.js."""
+import datetime, glob, json, os, re, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, DATOS
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
 PROP = os.path.join(RAIZ, 'fuentes', 'propio')
 FILAS = {r['portrait']: r for r in json.load(open(os.path.join(PROP, 'personajes.json'), encoding='utf-8'))['filas']}
-SK = {p: json.load(open(os.path.join(PROP, 'skills', p + '.json'), encoding='utf-8')) for p in ('agathaharkness', 'wiccan1')}
+SK = {os.path.basename(f)[:-5]: json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(PROP, 'skills', '*.json'))}
 D = datos_js('MFF_SEED_CHARACTERS')
+W = os.path.join(DATOS, 'work')
+def skills_tv(p):
+    """Las skills de thanosvibs de un retrato, de lo bajado (work/skills_api, sin lo propio)."""
+    d = json.load(open(os.path.join(W, 'skills_api', p + '.json'), encoding='utf-8'))
+    return (d['_propio']['tv'] if '_propio' in d else d)['skills']
 por_nombre = {c['name']: c for c in D['MFF_SEED_CHARACTERS']}
 
 srv, url = levantar(carpeta_datos(), origen_local())
@@ -38,17 +47,19 @@ try:
         nat = pg.evaluate("(s) => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(0); i.src = s; })", src)
         ok('1 el retrato carga', nat == 256, nat)
 
-        # 2. su ficha: marca propio, sus 10 skills con la marca, el artefacto sin puntaje
+        # 2. su ficha: la fila de thanosvibs (sin «propio» en la cabecera), 10 skills y marcadas solo las propias (liderazgo,
+        # pasivas y striker), el artefacto de thanosvibs
         carta.click(); pg.wait_for_selector('.fcab')
-        ok('2 la cabecera dice «propio»', pg.locator('.fcab .propio').count() == 1)
+        ok('2 la cabecera no dice «propio» (la fila es la de thanosvibs)', pg.locator('.fcab .propio').count() == 0)
         pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
         n_sk = pg.locator('.skill:not(#sk-artefacto)').count(); n_pr = pg.locator('.skill:not(#sk-artefacto) .propio').count()
-        ok(f'2 las {len(SK["agathaharkness"]["slots"])} skills de la nota, cada una marcada', n_sk == len(SK['agathaharkness']['slots']) == n_pr, (n_sk, n_pr))
+        ok(f'2 10 skills, marcadas las {len(SK["agathaharkness"]["slots"])} de la nota', n_sk == 10
+           and n_pr == len(SK['agathaharkness']['slots']), (n_sk, n_pr))
         txt = pg.locator('.skill', has_text='Witch Duel').first.inner_text() if pg.locator('.skill', has_text='Witch Duel').count() else ''
-        ok('2 la Activa 5 con el texto de la nota (resistencia mental −20%, hasta −80%)', '20' in txt and '80' in txt, txt[:200])
+        ok('2 la Activa 5 (de thanosvibs) con la resistencia mental −20%, hasta −80%', '20' in txt and '80' in txt, txt[:200])
         art = pg.locator('#sk-artefacto')
-        ok('2 el artefacto nuevo, marcado y sin puntaje de thanosvibs', art.count() == 1 and 'Vishanti' in art.inner_text()
-           and art.locator('.propio').count() == 1 and 'sin puntaje' in art.inner_text().lower(), art.inner_text()[:300] if art.count() else '')
+        ok('2 el artefacto, el de thanosvibs (sin marca «propio»)', art.count() == 1 and 'Vishanti' in art.inner_text()
+           and art.locator('.propio').count() == 0, art.inner_text()[:300] if art.count() else '')
         pg.screenshot(path=f'{SALIDA}/propio_agatha_1300.png')
 
         # 3. Wiccan: el uniforme nuevo y la Tier-4 en todos sus retratos
@@ -92,9 +103,9 @@ try:
                                                   ('Lilandra', 'Lux Gloriana', "Majestrix's Strategy", "Empress of the Shi'ar Empire"),
                                                   ('Deathbird', "Shi'ar Spear", 'Violent Rage', 'Exiled Princess')):
             c = por_nombre.get(nombre)
-            fila = FILAS[nombre.lower()]
-            ok(f'3c {nombre} está en los datos, T4, con lo de la ficha', c is not None and c['t'] == 'T4'
-               and c['p'] == fila['portrait'] and c['pr'] == fila['fuente'], c and (c['t'], c['p'], c['pr']))
+            fila = {'portrait': nombre.lower()}
+            ok(f'3c {nombre} está en los datos, T4, con la fila de thanosvibs (sin marca «propio»)', c is not None
+               and c['t'] == 'T4' and c['p'] == fila['portrait'] and not c.get('pr'), c and (c['t'], c['p'], c.get('pr')))
             tv_png = f'images/{fila["portrait"]}.png'
             ok(f'3c {nombre}: sin retrato propio en fuentes/propio/retratos/',
                not os.path.isfile(os.path.join(PROP, 'retratos', fila['portrait'] + '.png')))
@@ -107,17 +118,18 @@ try:
             carta.click(); pg.wait_for_selector('.fcab')
             src = pg.locator('.fcab-face img').first.get_attribute('src') if pg.locator('.fcab-face img').count() else ''
             ok(f'3c {nombre}: la cabecera de la ficha, con el retrato de thanosvibs', (src or '').endswith(tv_png), src)
-            ok(f'3c {nombre}: la cabecera dice «propio»', pg.locator('.fcab .propio').count() == 1)
+            ok(f'3c {nombre}: la cabecera no dice «propio»', pg.locator('.fcab .propio').count() == 0)
             pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
-            slots = json.load(open(os.path.join(PROP, 'skills', fila['portrait'] + '.json'), encoding='utf-8'))['slots']
+            slots = SK[fila['portrait']]['slots']
             n_sk = pg.locator('.skill:not(#sk-artefacto)').count(); n_pr = pg.locator('.skill:not(#sk-artefacto) .propio').count()
-            ok(f'3c {nombre}: las {len(slots)} skills de la ficha, cada una marcada', n_sk == len(slots) == n_pr, (n_sk, n_pr))
+            ok(f'3c {nombre}: 10 skills, marcadas las {len(slots)} propias', n_sk == 10 and n_pr == len(slots), (n_sk, n_pr))
             nombres = pg.evaluate("[...document.querySelectorAll('.skill .nm')].map(x => x.textContent)")
             ok(f'3c {nombre}: la definitiva de Tier-3 y el striker de Tier-4', any(defin in n for n in nombres)
                and any(striker in n for n in nombres), nombres)
             art = pg.locator('#sk-artefacto')
-            ok(f'3c {nombre}: el artefacto nuevo, marcado', art.count() == 1 and artefacto in art.inner_text()
-               and art.locator('.propio').count() == 1, art.inner_text()[:200] if art.count() else '')
+            ok(f'3c {nombre}: el artefacto, el de thanosvibs (sin marca «propio»)', art.count() == 1
+               and artefacto.lower() in art.inner_text().lower() and art.locator('.propio').count() == 0,
+               art.inner_text()[:200] if art.count() else '')
         pg.click('[data-a="back"]'); pg.fill('#q', 'Lilandra'); pg.wait_for_timeout(300)
         pg.click(f'.ccard[data-cid="{por_nombre["Lilandra"]["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
         pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
@@ -185,7 +197,6 @@ try:
         # thanosvibs y, si publica la fila, va el suyo (el propio, 9001 a 9004, los dejaba «sin personaje en el roster»).
         # Lo que se espera sale de las listas bajadas (work/tierlists/ de la carpeta de los datos) y de work/characters.json:
         # cada lista en la que thanosvibs pone a uno (por su id, sin uniforme) lo tiene en esas filas.
-        W = os.path.join(DATOS, 'work')
         filas_w = {r['portrait']: r for r in json.load(open(os.path.join(W, 'characters.json'), encoding='utf-8'))}
         A = datos_js('MFF_SEED_TIER_ASSIGNMENTS')['MFF_SEED_TIER_ASSIGNMENTS']
         esperado = []   # (lista, personaje, clave, filas)
@@ -213,6 +224,49 @@ try:
             if l == lid:
                 filas_ui = pg.evaluate("(k) => [...document.querySelectorAll(`.tierrow .tlchip[data-key='${k}']`)].map(x => x.closest('.tierrow').dataset.row)", clave)
                 ok(f'5 Tier lists, {lid}: {nombre} en su fila', set(filas_ui) == donde, (filas_ui, sorted(donde)))
+
+        # 6. lo decidido el 11 de diciembre de 2026 (1.0.62), en los datos. Las activas y la definitiva de Tier-3 de los
+        # nativos son las de thanosvibs, con sus golpes (una etapa de daño por golpe) y sus cargas; las que llevan un efecto de
+        # la ficha, las etapas de thanosvibs más ese efecto; los strikers, los de Nv. 6 de la nota.
+        S = datos_js('MFF_SKILLS')['MFF_SKILLS']
+        TB = datos_js('MFF_TABLAS')['MFF_TABLAS']
+        def etapas_dano(sk):
+            return sum(1 for st in sk['st'] for f in st['fx'] if 'Damage: #% of' in TB['desc'][f['p']]['en'])
+        def etapas_dano_tv(sk):
+            return sum(1 for st in sk['stages'] for a in st['abils'] if re.search(r'Damage: <b>\d+%</b> of', a['description']))
+        nativos = ('agathaharkness', 'vulcan', 'lilandra', 'deathbird')
+        for p in nativos + ('wiccan1', 'dormammu2', 'morganlefay2', 'clea1'):
+            tv = skills_tv(p); mias = {s['sl']: s for s in S[p]}
+            for sl in ['Active 1', 'Active 2', 'Active 3', 'Active 4', 'Active 5'] + (['Active Ult'] if p in nativos else []):
+                sk = mias[sl]
+                ok(f'6 {p} {sl}: los golpes y la carga de thanosvibs', etapas_dano(sk) == etapas_dano_tv(tv[sl]) > 0
+                   and sk.get('ult') == tv[sl].get('ult_charge') and (sl in SK[p]['slots']) == bool(sk.get('pr')),
+                   (etapas_dano(sk), etapas_dano_tv(tv[sl]), sk.get('ult'), tv[sl].get('ult_charge'), sk.get('pr')))
+        con_efecto = {('vulcan', 'Active 2'): 'Targets enemies with the Ignore Targeting effect',
+                      ('dormammu2', 'Active 2'): 'Targets enemies with the Ignore Targeting effect',
+                      ('dormammu2', 'Active 4'): 'Decreases all Basic Defenses by #%.',
+                      ('lilandra', 'Active 2'): 'Decreases Recovery Rate by #%.',
+                      ('lilandra', 'Active 4'): 'Decreases Recovery Rate by #%.'}
+        for (p, sl), texto in con_efecto.items():
+            sk = next(s for s in S[p] if s['sl'] == sl)
+            ok(f'6 {p} {sl}: las etapas de thanosvibs más el efecto de la ficha', any(texto in TB['desc'][f['p']]['en']
+               for st in sk['st'] for f in st['fx']) and sl in SK[p].get('esperado', {}))
+        for p, s in SK.items():
+            if 'Striker Skill' in s['slots'] and p not in ('karnak', 'karnak1', 'karnak2', 'blackbolt5'):
+                ok(f'6 {p}: el striker de la nota (Nv. 6), declarado como decidido', 'Striker Skill' in s.get('esperado', {}))
+        # La sección 13 de la auditoría: lo declarado va a «decidido» y nada queda sin decidir.
+        I = json.load(open(os.path.join(W, 'propio.json'), encoding='utf-8'))
+        declarados = [f'{sl} de {p}' for p, s in SK.items() for sl in s.get('esperado', {})]
+        declarados += [f'versión {v["version"]}' for v in json.load(open(os.path.join(PROP, 'personajes.json'),
+                       encoding='utf-8'))['versiones'] if 'esperado' in v]
+        ok('6 auditoría: nada distinto de thanosvibs sin decidir', I['difiere'] == [], I['difiere'][:2])
+        ok(f'6 auditoría: lo {len(declarados)} declarado, en «decidido»', sorted(x.split(' (')[0].split(':')[0]
+           for x in I['decidido']) == sorted(declarados), len(I['decidido']))
+        # La fecha de las versiones, la de la nota (fuentes/propio/personajes.json).
+        for v in json.load(open(os.path.join(PROP, 'personajes.json'), encoding='utf-8'))['versiones']:
+            h = next(x for x in H['versiones'] if x[0] == v['version'])
+            ok(f'6 versión {v["version"]}: la fecha de la nota', h[2] == datetime.datetime.strptime(v['fecha'], '%B %d, %Y')
+               .date().isoformat(), (h[2], v['fecha']))
 
         ok('sin errores de página', not errores, errores[:3])
         ok('ningún retrato pedido dio error (404)', not fallidas, fallidas[:5])
