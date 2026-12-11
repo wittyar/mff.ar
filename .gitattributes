@@ -9,3 +9,15 @@ datos/** -text
 
 # Copia en uso de la guía de armado: el sha256 de estado.json es el de lo que se bajó.
 fuentes/guia-armado/* -text
+
+# Los demás archivos de texto que escribe y commitea el proceso de datos (scripts/actualizar_datos.py): los scripts los
+# escriben con LF en cualquier sistema (1.0.58), y así quedan en el repo y en el árbol. Sin esto, el git de Windows con
+# core.autocrlf=true avisa en cada «git add» que «LF will be replaced by CRLF» (1.0.61). Un árbol que ya los tiene con
+# CRLF (sacados antes de esto) sigue limpio: git los compara convertidos a LF.
+docs/CATALOGO.md text eol=lf
+docs/COMPLETITUD.md text eol=lf
+docs/HISTORICO.md text eol=lf
+docs/NOTAS_COREANO.md text eol=lf
+mff-thanosvibs-import.json text eol=lf
+fuentes/foro/*.json text eol=lf
+fuentes/cafe/*.json text eol=lf
