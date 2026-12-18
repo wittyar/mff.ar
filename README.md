@@ -29,12 +29,12 @@ cómo armarlo, armar equipos y trabajar sobre tier lists. 290 personajes, 598 un
   repetidos, la resistencia de los jefes de World Boss a los strikers y el instinto.
 
 ## Qué hay en la app
-La barra separa lo del juego de lo tuyo (desde la 1.0.52; Ezequiel, 12 de noviembre de 2026: «Separa el armado de mi
-propia cuenta de lo demás del juego»): a la izquierda, **Roster · Tier lists · Modos · Glosario · Histórico**; a la
+La barra separa lo del juego de lo tuyo: a la izquierda, **Roster · Tier lists · Modos · Objetos · Glosario · Histórico ·
+Guía**; a la
 derecha, **Mi cuenta** (tus equipos, tu progreso, tus personajes propios, los atributos que marcaste y tu capa) con el
 botón **Mesa**; y al final, la ayuda, el idioma y Ajustes (que es solo de la app).
 
-La pantalla va en tres paneles (la *mesa de trabajo*, desde la 1.0.25): en la ficha y en Equipos, a la
+La pantalla va en tres paneles (la *mesa de trabajo*): en la ficha y en Equipos, a la
 izquierda, la lista del roster con su búsqueda, sus filtros (los mismos del roster: lo que se filtra en uno se ve en
 el otro) y su orden, que dice cuántos quedan (la misma lista de las flechas ‹ ›; tocar uno abre su ficha y, con la mesa
 abierta, su «+» lo pone en la mesa; el que ya está lleva ✓); en el centro, la sección; a la derecha, la **mesa**, que es de
@@ -64,7 +64,7 @@ ve un panel por vez, con pestañas abajo (Lista, Ver y, si está abierta, Mesa).
 - **Roster** con filtros (clase, rol, tier, bando, instinto, raza, habilidad, efecto, objetivo,
   atributos marcados, y lo que da su liderazgo o su soporte: ver *Índice para armar equipos*) y
   orden por la tier list que elijas.
-- **Ficha** de cada personaje y uniforme, en cinco pestañas del juego y, aparte, la de **Mi cuenta** (desde la 1.0.27, #24: cada una abre con lo que contesta y
+- **Ficha** de cada personaje y uniforme, en cinco pestañas del juego y, aparte, la de **Mi cuenta** (#24: cada una abre con lo que contesta y
   deja el detalle plegado; las reglas y explicaciones van a un «?» junto al título, no en párrafos arriba). Arriba, fijos, la foto, el nombre, las
   flechas ‹ › para pasar al anterior o al siguiente del listado del roster tal como está
   filtrado y ordenado (también con ← y →; la pestaña se conserva) y el selector de uniforme (el
@@ -89,7 +89,7 @@ ve un panel por vez, con pestañas abajo (Lista, Ver y, si está abierta, Mesa).
     controles aplica para cortar a los jefes y lo que dice la **guía de armado de Cynicalex**:
     su mejor uniforme, su lugar en la tier list de la guía con los emojis explicados, cómo se
     consigue y la nota.
-  - *Skills*: cargas de ult y striker, buffs clave, **el kit de un vistazo** (desde la 1.0.52: una fila por skill con
+  - *Skills*: cargas de ult y striker, buffs clave, **el kit de un vistazo** (una fila por skill con
     cuánto pega —la suma de sus golpes y su parte del total—, cada cuánto y lo que hace, separado por a quién le llega:
     él, el equipo o el rival, cada uno con su color; el nombre lleva a la skill y cada efecto abre su «Cómo funciona»;
     con **«Comparar con»** otra versión del personaje, marca lo que esta suma, lo que cambia —con lo de antes— y lo que
@@ -97,7 +97,7 @@ ve un panel por vez, con pestañas abajo (Lista, Ver y, si está abierta, Mesa).
     thanosvibs con la leyenda de la notación y las de la guía de armado (de proc, con su mejor C.T.P. y
     la skill de proc / frenesí, con su propia notación). Cada skill va por etapa, y en cada etapa todo
     junto: su activación y su objetivo si difieren de la skill, el daño (% del ataque, el fijo y el
-    elemento) y los demás efectos (desde la 1.0.28; antes el daño iba en una tabla aparte). Al tocar una
+    elemento) y los demás efectos. Al tocar una
     skill (la cabecera, con un «?», o uno de sus renglones) se abre **Cómo funciona**: cada efecto
     con su grupo, el término del glosario del juego, a quién le llega y le sirve y cómo se lee en
     PvE y en PvP; cuándo, cuánto y a quién (activación, recarga, carga y objetivo, y por etapa
@@ -118,7 +118,7 @@ ve un panel por vez, con pestañas abajo (Lista, Ver y, si está abierta, Mesa).
     conviene elegir); plegadas, las reglas generales de ISO y urus para su tipo de ataque
     (derivado de sus skills). Lo de la guía de armado es de su mejor uniforme: si está abierto
     otro, lo dice. Los bloques van en dos columnas que se reparten la altura.
-  - *Mi cuenta* (desde la 1.0.52, a la derecha de las otras y con su color): lo tuyo con ese personaje. **Tus equipos**
+  - *Mi cuenta* (a la derecha de las otras y con su color): lo tuyo con ese personaje. **Tus equipos**
     donde ya está; **cómo entraría** en los otros
     (el mejor cambio según la sinergia de la app: a quién reemplaza o si se suma, el puntaje
     antes y después, y qué se gana y qué se pierde; tiene que quedar con *vínculo* con alguien
@@ -126,7 +126,7 @@ ve un panel por vez, con pestañas abajo (Lista, Ver y, si está abierta, Mesa).
     un ataque o un daño elemental solo cuenta para quien pega con eso según sus skills, así que un
     liderazgo de daño de fuego no vincula a uno que pega físico), o forman juntos un bono de
     equipo); **tu progreso** (la hoja de ruta de progresión y la calculadora de topes de stats, que se guardan en tu
-    capa; hasta la 1.0.51, dentro de Armado); **los atributos que marcaste** en sus skills, con el botón para marcarlos; y
+    capa); **los atributos que marcaste** en sus skills, con el botón para marcarlos; y
     **tus cambios a sus datos**, con «Editar». «Poner en la mesa» también está acá.
   - *Equipos*: sus **bonos de equipo**, plegados: con quiénes, qué suben y de dónde sale cada uno
     (valen con cualquier uniforme); sus **strikers**, plegados, en una tabla con una fila por personaje y los
@@ -154,8 +154,7 @@ ve un panel por vez, con pestañas abajo (Lista, Ver y, si está abierta, Mesa).
     uniforme más nuevo (sin uniformes, la base; con uniformes, la base no entra), el que salió en la
     versión del juego más alta según thanosvibs (9.1.5a antes que 9.1.5b) y, a igual versión, el de
     número de uniforme más alto en el juego (Deadpool & Wolverine antes que Nicepool); él va con el
-    uniforme elegido. La cuenta dice cuántas quedan y cuántas había (con los datos del 5 de octubre, en
-    «Puntos para él» quedan un 27% menos; en PvP, un 6% menos, y en PvE, un 9%). La casilla, como
+    uniforme elegido. La cuenta dice cuántas quedan y cuántas había. La casilla, como
     «Sin» y las de cobertura, dura mientras la app está abierta, también al pasar a otro personaje.
     Cada una dice su **líder** (uno solo por trío, el mismo desde la lista de
     cualquiera de los tres: el que más suma con su liderazgo; a igual puntaje, el mejor ubicado en
@@ -180,13 +179,12 @@ ve un panel por vez, con pestañas abajo (Lista, Ver y, si está abierta, Mesa).
     personajes, con cualquier uniforme, y «Ver descartados» los muestra para restaurarlos.
   - *Fuentes*: la verificación entre fuentes, el historial del personaje y el retrato propio.
 
-  El análisis de las skills según el catálogo de efectos (lo que daba la pestaña *Análisis* hasta la 1.0.26) queda en
-  el «Cómo funciona» de cada skill y en el «Pega con» del Resumen, hasta que se rehaga (#33).
+  El análisis de las skills según el catálogo de efectos no tiene pestaña propia: está en el «Cómo funciona» de cada
+  skill, en «Qué hace con sus skills» del Resumen y en el «Pega con», hasta que se rehaga (#33).
 - **Comparar** hasta 4 variantes lado a lado; con 4 elegidas, la
   quinta no se suma y la bandeja lo dice. Se eligen con «+ Comparar esta versión» en la ficha o con
   «Comparar» en el roster, y **«Comparar sus versiones»**, en la ficha, compara de una hasta 4 versiones de ese
-  personaje. Arriba, **«Cómo compararlos»** (desde la 1.0.52; Ezequiel: «que me proponga metodologías de
-  comparación»): seis métodos, con uno *sugerido* según lo elegido y su porqué, en el que abre cada comparación.
+  personaje. Arriba, **«Cómo compararlos»**: seis métodos, con uno *sugerido* según lo elegido y su porqué, en el que abre cada comparación.
   *Qué cambia entre versiones* / *Skill por skill* (el daño de cada skill con barras de la misma escala, cada cuánto y sus
   efectos por destino; entre versiones de un mismo personaje, lo que cada una suma, cambia o pierde contra la de
   referencia, que se elige, y «Solo lo que cambia» junta al pie las skills iguales en todas); *Efecto por efecto*
@@ -201,24 +199,23 @@ ve un panel por vez, con pestañas abajo (Lista, Ver y, si está abierta, Mesa).
 - **Tier lists**: todas las listas públicas de thanosvibs, con sus filas originales; listas
   propias de personajes, de C.T.P., de artefactos o de tus equipos, con filas a medida. Una entrada
   puede estar en varias filas de la misma lista. Son de lectura (tocar una entrada abre su ficha) hasta que se elige
-  **«Editar listas»** (desde la 1.0.52): ahí se crean listas, se duplica una importada y se mueven o quitan entradas; una
+  **«Editar listas»**: ahí se crean listas, se duplica una importada y se mueven o quitan entradas; una
   importada con cambios tuyos lo dice.
 - **Modos**: los 14 modos que la guía marca como importantes, con qué dan, cómo armar el equipo,
   personajes y C.T.P. recomendados, y el armado general (ISO, urus, 4.º gear, opciones de
   uniforme, obelisco) para PvE y PvP.
-- **Mi cuenta** (desde la 1.0.52): un resumen con una tarjeta por apartado y, en su sub-barra, *Equipos*, *Progreso*
+- **Mi cuenta**: un resumen con una tarjeta por apartado y, en su sub-barra, *Equipos*, *Progreso*
   (hasta dónde llegó cada personaje en la hoja de ruta y qué topes cargaste; se edita en su ficha), *Personajes propios*
   (los que creaste y los del juego que editaste, y «+ Personaje»), *Atributos marcados* y *Mi capa* (lo que hay guardado,
-  exportar, importar y borrar; antes, en Ajustes). Las tier lists propias siguen en Tier lists.
+  exportar, importar y borrar). Las tier lists propias siguen en Tier lists.
 - **Equipos** (en Mi cuenta): los equipos de tu cuenta, con el modo y su tamaño según la fuente (Alliance
   Conquest: dos escuadras de 3); los favoritos (★), y los descartados, plegados, para
   restaurarlos. Se arman en la mesa. Cada equipo se guarda con sus integrantes en un orden fijo y su
-  **líder declarado** (Ezequiel, 6 de octubre de 2026: «necesita estar declarado como tal para el cálculo
-  de estadísticas»): la sinergia, lo que le llega a cada uno, los C.T.P. y «cómo entraría» otro (si sale
+  **líder declarado** (el cálculo de estadísticas lo necesita): la sinergia, lo que le llega a cada uno, los C.T.P. y «cómo entraría» otro (si sale
   el líder, el que entra en su lugar lidera) usan ese. En la tarjeta, el líder va primero, marcado, y se
-  cambia con su selector; «Llevar a la mesa» lo carga en la mesa con el líder primero. Los equipos
-  guardados antes de la 1.0.25 no traían líder: al abrir la app se les declara el que mostraba su
-  tarjeta (el de la sinergia) y Equipos dice cuáles fueron, para revisarlos.
+  cambia con su selector; «Llevar a la mesa» lo carga en la mesa con el líder primero. Un equipo de
+  una capa vieja, sin líder, recibe al abrir la app el que mostraba su tarjeta (el de la sinergia), y
+  Equipos dice cuáles fueron, para revisarlos.
 - **Glosario**: en dos pestañas, lo que es del juego separado de lo que es de la app. *Glosario del
   juego*: los 44 términos del glosario de skills del juego, en inglés, coreano y español, con lo que
   el inglés traduce distinto del coreano (los tres errores que se repiten y las otras diferencias van
@@ -240,7 +237,7 @@ ve un panel por vez, con pestañas abajo (Lista, Ver y, si está abierta, Mesa).
   personaje con lo suyo. Se filtra por personaje y por tipo. En la ficha, pestaña *Fuentes*, el
   bloque «Historial» muestra lo del personaje. Lo que no cierra entre las
   dos fuentes (una llegada que la nota no nombra, una versión sin nota, una nota sin versión) va a
-  `docs/HISTORICO.md`. Por ahora solo los personajes; los modos de juego vendrán después.
+  `docs/HISTORICO.md`. Los modos de juego tienen su historial en Modos y su filtro en el Histórico.
 
 Todo lo que viene de una fuente la cita; lo derivado se dice derivado; lo que falta en la fuente
 se marca como faltante en vez de inventarse.
@@ -270,8 +267,8 @@ Al abrir, la app consulta GitHub:
   carpeta, `datos/<formato>/`, y la app consulta la del suyo: su `datos.json` dice qué hay. Si hay
   datos nuevos, se bajan solos, se verifican contra su sha256 y un botón recarga la ventana para
   usarlos. Cuando sube el formato, la carpeta del anterior queda como estaba: una versión vieja de la
-  app sigue andando con sus datos y avisa que hay una versión nueva. (Hasta la 1.0.29 la app leía
-  los de la raíz, que se siguen publicando para esas versiones.) La guía de armado llega con los datos; Ajustes dice qué versión
+  app sigue andando con sus datos y avisa que hay una versión nueva. Los de la raíz del repo (`data.js`,
+  `datos.json`) se siguen publicando para las versiones que los leen de ahí (hasta la 1.0.29). La guía de armado llega con los datos; Ajustes dice qué versión
   de la planilla se usa, cuándo se revisó y, si la última no se pudo usar, por qué.
 - **Versión de la app**: cada release publica `latest.json`. Si hay una versión nueva con el mismo
   Python, un aviso muestra las novedades y, confirmado, baja el parche (solo los archivos del
@@ -290,11 +287,6 @@ Al abrir, la app consulta GitHub:
   Ajustes y la app muestra el nombre sin ícono.
 
 Sin conexión, la app anda igual con lo que tiene y lo dice en un aviso.
-
-### Pasar lo que tenías en el navegador
-Hasta la versión anterior, la capa (listas, equipos, rutas, topes, marcas) vivía en el navegador.
-Se pasa una vez: en la versión vieja, **Ajustes → Exportar mi capa**; en la nueva, **Mi cuenta → Mi capa →
-Importar** (hasta la 1.0.51, en Ajustes).
 
 ### Desde el repo
 `MFF.bat` (Windows, con Python instalado) o `MFF.sh` (Linux/macOS) corren el mismo lanzador sobre
@@ -318,8 +310,8 @@ abiertas a la vez la del repo y la instalada (la segunda lo dice y no arranca).
    python desktop/construir.py subir v1.0.1 <commit>
    ```
    Verifica el instalador y el parche contra `latest.json` y que el commit esté en origin/main, y
-   corre `gh release create`. Mientras el workflow `publicar.yml` siga activo, la etiqueta nueva lo
-   dispara (ver `CLAUDE.md`).
+   corre `gh release create`. El workflow `publicar.yml` está desactivado: la etiqueta nueva no lo
+   dispara (ver `docs/PUBLICAR.md`).
 
 `formato_datos` (en `version.json`) y `FORMATO` (en `scripts/build.py`) van juntos: se suben cuando
 una app y unos datos de versiones distintas ya no se entienden (a la app nueva le falta algo que los
@@ -383,17 +375,14 @@ en tres lugares:
 - **Combinaciones de 3**: lo que recibe el personaje en cada equipo: los soportes de sus
   compañeros y los suyos, sus anti-mermas propios y el liderazgo del líder elegido, también si el
   líder es él, en cinco grupos (ataque, ignorar evasión, defensas, vida, anti-mermas), con * si
-  solo llega con el artefacto del compañero. Lo propio cuenta para su dueño (Ezequiel, 4 de
-  octubre de 2026): su soporte, si le aplica, y lo que sus skills le dan a él mismo contra los
+  solo llega con el artefacto del compañero. Lo propio cuenta para su dueño: su soporte, si le aplica, y lo que sus skills le dan a él mismo contra los
   debuffs (la pasiva de Tier-2 de Knull); uno que se activa con una probabilidad (Hulkling, 25% al
   recibir un golpe) no cuenta, y el «Por qué» y el detalle de PvP lo dicen. En la sinergia, un
   soporte suma solo si a otro integrante le llega algo que se le aplica. Si a alguien le llega lo
   mismo de dos fuentes, las estadísticas se suman y una habilidad (anti-mermas, inmunidades, barrera,
   escudos, revivir...) se le aplica una vez: la de mayor valor y, a igual valor, la propia, si no la
-  del liderazgo del líder y si no la del primer soporte en el orden del equipo (Ezequiel, 5 de octubre
-  de 2026; qué es cada stat lo dice el catálogo y lo muestra el Glosario; ver *Equipos por contexto* en
-  `docs/MODELO.md`, con cuánto cambian las listas: con los datos del 5 de octubre, de las 485.558
-  combinaciones de PvP salen 17.549 y 15.259 bajan de puntaje). Un soporte que solo le da al otro lo
+  del liderazgo del líder y si no la del primer soporte en el orden del equipo (qué es cada stat lo dice el
+  catálogo y lo muestra el Glosario; ver *Equipos por contexto* en `docs/MODELO.md`). Un soporte que solo le da al otro lo
   que ya tiene no los vincula. El «Por qué», el detalle de PvP y PvE y la comparativa muestran
   atenuada la fuente que no se suma («Apocalypse: Pasiva 4★ → Wolverine (Deadpool ya lo tiene de su
   liderazgo)»).
@@ -403,7 +392,7 @@ daño a héroes o villanos...) sigue a la vista en la ficha, sin categoría.
 
 ## Datos del juego (pipeline)
 El pipeline corre en la PC de Ezequiel, sin GitHub Actions: `scripts/actualizar_datos.py` (o
-`ActualizarDatos.bat`; semanal si se lo programa, ver `CLAUDE.md`) baja todo de thanosvibs, la wiki y la guía de armado de Cynicalex,
+`ActualizarDatos.bat`; semanal si se lo programa, ver `docs/PUBLICAR.md`) baja todo de thanosvibs, la wiki y la guía de armado de Cynicalex,
 regenera `data.js`, `datos.json`, `docs/AUDITORIA.md`, `docs/CATALOGO.md`, `docs/COMPLETITUD.md`
 y el import, copia `datos.json` y los archivos que lista a `datos/<formato>/` (`scripts/carpeta_formato.py`) y los
 commitea junto con la copia en uso de la guía de armado (ver abajo) y los empuja. La app instalada baja los de la
@@ -504,7 +493,7 @@ retrato y tipo de skill (`thanos7::Active 1`), así que sobreviven a las sincron
 `$HEROSUBTYPE1` o `$TIME` sin reemplazar. Cuando hay un campo real detrás (`duration`, `tick`) la
 app lo usa. La facción, el tipo, la raza o la habilidad (`$HEROSUBTYPE1`, `$HEROCLASS1`: 249
 efectos) no vienen en ningún campo de la skill, y `scripts/marcadores.py` los completa en el
-build, en este orden (Ezequiel, 3 de octubre de 2026):
+build, en este orden:
 1. **A mano**, en `scripts/contenido/marcadores.csv`: el id del efecto y el valor, como lo muestra
    la app (Superhéroe, Supervillano, Neutral, Combate, Mutante...) o en inglés como lo nombra el
    juego. Gana sobre las otras dos. Un valor que no corresponde al efecto (una raza donde el texto
@@ -617,7 +606,7 @@ ser de personajes, de C.T.P., de artefactos o de tus equipos.
   regenera en cada build con `scripts/historico.py`).
 - `docs/NOTAS_COREANO.md` — las notas en inglés contra sus pares coreanas: los porcentajes y los segundos que están en
   una y no en la otra (se regenera en cada build con `scripts/cotejo_ko.py`, o solo: `python scripts/cotejo_ko.py`).
-- `docs/REVISION_COREANO.md` — la revisión a mano de esas diferencias (6 de octubre de 2026): lo que el inglés traduce mal
+- `docs/REVISION_COREANO.md` — la revisión a mano de esas diferencias: lo que el inglés traduce mal
   o deja afuera, lo que trae de más y lo que no es diferencia.
 - `fuentes/foro/` y `fuentes/cafe/` — las notas de actualización del foro en inglés y sus pares del foro coreano (el
   café oficial de Naver; el coreano es el original), con `scripts/foro.py` y `scripts/cafe.py`.
@@ -631,9 +620,11 @@ ser de personajes, de C.T.P., de artefactos o de tus equipos.
   verificado), `construir.py` + `instalador.iss` (lo que publica cada versión: `release` arma todo con Wine, `subir`
   crea la release con gh) y el ícono.
 - `.github/workflows/` — `actualizar.yml` y `publicar.yml`, de cuando los datos y la release salían de GitHub Actions.
-  El proceso ya no los usa, pero siguen activos hasta que Ezequiel decida qué hacer con ellos (ver `CLAUDE.md`).
+  El proceso ya no los usa y están desactivados en GitHub; qué hacer con los archivos lo decide Ezequiel (ver
+  `docs/PUBLICAR.md`).
 - `MFF.bat` / `MFF.sh` — lanzadores desde el repo. `ActualizarDatos.bat` — la actualización de datos desde Windows.
-- `mff-thanosvibs-import.json` — export del estado completo (backup / re-import manual).
+- `mff-thanosvibs-import.json` — export de los datos (personajes, tier lists, imágenes) en otro formato, que arma el
+  build; la app no lo importa (su capa tiene otro formato).
 
 ## Limitaciones conocidas
 - El pipeline de datos en Windows necesita el modo UTF-8 de Python (`PYTHONUTF8=1`): sin él, los scripts leen y
