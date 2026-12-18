@@ -423,8 +423,6 @@ const T = {
   ar_corregida:      { es:'Corregida con el juego: thanosvibs dice «{tv}».', en:'Corrected with the game: thanosvibs says "{tv}".' },
   ga_title:          { es:'Guía de armado de Cynicalex', en:"Cynicalex's Character Building Guide" },
   ga_none:           { es:'La guía de armado no lo incluye.', en:'The building guide does not include it.' },
-  ga_no_data:        { es:'Los datos cargados no traen la guía de armado: son de antes de que la app la sumara. Actualizá los datos desde Ajustes.',
-                       en:'The loaded data has no building guide: it predates the app adding it. Update the data from Settings.' },
   ga_best_uni:       { es:'Mejor uniforme:',     en:'Best uniform:' },
   ga_this_uni:       { es:'el que estás viendo', en:'the one you are viewing' },
   ga_tier:           { es:'Su tier list:',       en:'Its tier list:' },
@@ -3854,7 +3852,7 @@ function queDaHtml (v) {
 }
 /** Lo que necesita, corto: C.T.P. (las dos fuentes), artefacto, ISO-8 y obelisco. El detalle, en la pestaña Armado. */
 function queNecesitaHtml (ch, v) {
-  const r = ctpRecomendado(v, null), a = GUIA_ARMADO ? armadoDe(ch) : null, art = ARTES.find(x => x.p === ch.p);
+  const r = ctpRecomendado(v, null), a = armadoDe(ch), art = ARTES.find(x => x.p === ch.p);
   const fila = (k, val) => `<div class="rsfila"><span class="muted">${h(k)}</span><span>${val}</span></div>`;
   const ctps = [r.armado ? `${r.armado.cols.filter(([, c]) => c).map(([, c]) => ctpCorto(c)).join(' ')} <span class="muted">${h(t('rs_ctp_armado'))}</span>${otraVar(r.armado.vv, v)}` : '',
                 r.ideal ? `${r.ideal.filas.map(ctpFilaIdeal).join(' ')} <span class="muted">${h(t('rs_ctp_ideal'))}</span>${otraVar(r.ideal.vv, v)}` : '']
@@ -6106,7 +6104,6 @@ function verObjeto (tab, id) {
 // ---- C.T.P. ----
 /** Los personajes a los que la guía de armado les pone un C.T.P. (en alguna de sus columnas), con cuáles y si reforjado. */
 function armadoConCtp (id) {
-  if (!GUIA_ARMADO) return [];
   return Object.entries(GUIA_ARMADO.pj).map(([p, e]) => ({ v: varDeRetrato(p), xs: (e.ctp || []).filter(x => x.c === id) }))
     .filter(x => x.v && x.xs.length).sort((a, b) => a.v.name.localeCompare(b.v.name));
 }
@@ -6136,7 +6133,7 @@ function ctpObjCuerpo (c) {
     <details class="usgrupo"><summary>${h(t('ob_ctp_armado').replace('{n}', pjs.length))}</summary>
       ${pjs.length ? `<div class="objpjs">${pjs.map(x => miniPj(x.v, `${x.xs.some(y => y.r) ? reforjadoTag() : ''}${
         x.xs.map(y => `<span class="tag ghost">${h(t('ga_ctp_' + y.k))}</span>`).join('')}`)).join('')}</div>${fuenteArmado()}`
-      : `<p class="muted">${h(t(GUIA_ARMADO ? 'ob_ctp_armado_nadie' : 'ga_no_data'))}</p>`}</details>
+      : `<p class="muted">${h(t('ob_ctp_armado_nadie'))}</p>`}</details>
     <div class="fuentes">${fuentesHtml([...(c.pr || ['tv-ctps']), ...(c.es ? ['juego-ctp-es'] : [])])}</div>`;
 }
 function objCtps () {
@@ -6171,7 +6168,6 @@ function isoSetNombre (s) { return LANG === 'es' && s.es ? s.es : s.n; }
 function piedraNombre (k) { return LANG === 'es' && OBJ.iso.piedras_es[k] ? OBJ.iso.piedras_es[k] : GUIA.iso.piedras[k].nombre; }
 /** Las categorías de la guía de armado que nombran un set, y cuántos personajes llevan cada una. */
 function isoEnArmado (s) {
-  if (!GUIA_ARMADO) return [];
   return Object.entries(GUIA_ARMADO.leyenda.iso).filter(([, ns]) => ns.some(n => isoSetDe(n) === s))
     .map(([k]) => [k, Object.values(GUIA_ARMADO.pj).filter(e => (e.iso || []).includes(k)).length]);
 }
@@ -7371,8 +7367,7 @@ const SOPORTES = window.MFF_SOPORTES || {};
 const ROTACIONES = window.MFF_ROTACIONES || {};
 const VERIF = window.MFF_VERIFICACION || {};
 const TXT    = window.MFF_TXT || {};
-// Guía de armado de Cynicalex (scripts/guia_armado.py). null: los datos cargados son
-// anteriores a que la app la sumara.
+// Guía de armado de Cynicalex (scripts/guia_armado.py). iniciarDatos() confirma que está.
 const GUIA_ARMADO = window.MFF_GUIA_ARMADO || null;
 /** Texto de una fuente en inglés, en el idioma activo. Sin traducción cargada se muestra
  *  el inglés marcado, como las líneas de efecto: nunca se inventa una. Devuelve HTML.
@@ -7617,7 +7612,6 @@ function sinInterpretar (x) { return `<span class="sinint" title="${h(t('ga_unkn
 /** Lo que dice la guía de armado del personaje: su mejor uniforme, su lugar en la tier list
  *  de la guía con los emojis y su leyenda, cómo se consigue y la nota. */
 function usoArmado (ch, v) {
-  if (!GUIA_ARMADO) return `<p class="muted">${h(t('ga_no_data'))}</p>`;
   const a = armadoDe(ch);
   if (!a) return `<p class="muted">${h(t('ga_none'))}</p>`;
   const { e, vv } = a, L = GUIA_ARMADO.leyenda;
@@ -7635,7 +7629,6 @@ function usoArmado (ch, v) {
 /** Rotación y skill de proc según la guía de armado, con su notación. Son de su mejor
  *  uniforme: si es otro, se dice cuál. */
 function rotacionArmado (ch, v) {
-  if (!GUIA_ARMADO) return `<p class="muted">${h(t('ga_no_data'))}</p>`;
   const a = armadoDe(ch);
   if (!a) return `<p class="muted">${h(t('ga_none'))}</p>`;
   const filas = [['ga_rot', a.e.rot], ['ga_rotc', a.e.rotc], ['ga_proc', a.e.proc]].filter(x => x[1]);
@@ -7678,7 +7671,6 @@ function armadoCTP (ch, v) {
  *  que lo pone (mejor, segundo, meta y fuera del meta de PvE y de PvP). */
 function ctpsArmado (ch, v) {
   const titulo = (variante) => `<p class="muted" style="margin-top:12px">${h(t('ga_ctp_title'))} ${variante}</p>`;
-  if (!GUIA_ARMADO) return titulo('') + `<p class="muted">${h(t('ga_no_data'))}</p>`;
   const a = armadoDe(ch);
   if (!a) return titulo('') + `<p class="muted">${h(t('ga_none'))}</p>`;
   const grupos = [];
@@ -7730,7 +7722,7 @@ function ctpCorto (x) {
  *  vv: la variante de la que sale. */
 function ctpRecomendado (v, ctx) {
   const out = { armado: null, ideal: null };
-  const a = GUIA_ARMADO ? armadoDe(v.ch) : null;
+  const a = armadoDe(v.ch);
   if (a) {
     const cols = columnasCtp(ctx).map(k => [k, (a.e.ctp || []).find(y => y.k === k) || null]);
     if (cols.some(([, c]) => c)) out.armado = { vv: a.vv, cols };
@@ -7780,7 +7772,7 @@ function ctpLineaHtml (r, v) {
 }
 /** Las fuentes de las recomendaciones, con sus chips: la guía de armado (con su versión y sus notas) y la Ideal CTP List. */
 function ctpFuentesHtml () {
-  return `${GUIA_ARMADO ? notasCtpArmado() + fuenteArmado() : ''}
+  return `${notasCtpArmado()}${fuenteArmado()}
     <div class="fuentes">${fuentesHtml(GUIA.ctp_ranking.lista_ideal.fuente)}<span class="tag dim">${h(GUIA.ctp_ranking.lista_ideal.nombre)}</span></div>`;
 }
 /** El C.T.P. recomendado (ctpRecomendado) a cada integrante de un equipo en un contexto: una fila por integrante, con las
@@ -7801,7 +7793,6 @@ function ctpsTablaHtml (vs, ctx) {
 /** Los C.T.P. de Alliance Battle (el contexto 'abx', #25): la guía de armado no los da por personaje sino en su leyenda
  *  («ABX: Rage», «Judgement+ can replace Rage»): el mismo para todos, y el otro, reforjado, en su lugar. */
 function ctpsAbxHtml () {
-  if (!GUIA_ARMADO) return `<p class="muted">${h(t('ga_no_data'))}</p>`;
   const a = GUIA_ARMADO.leyenda.abx;
   return `<p class="row ctpabx" style="gap:6px">${ctpCorto({ c: a.c })}<span class="muted">${h(t('ctp_abx_alt'))}</span>${ctpCorto(a.alt)}</p>
     <ul class="sopfx">${a.ley.map(x => `<li>${trHtml(x)}</li>`).join('')}</ul>${fuenteArmado()}`;
@@ -7830,7 +7821,6 @@ function artArmado (ch) {
 /** ISO-8 y obelisco según la guía de armado: cada categoría con sus sets (y las piedras de los
  *  que tiene la guía de principiantes). */
 function isoArmado (ch, v) {
-  if (!GUIA_ARMADO) return `<p class="muted">${h(t('ga_no_data'))}</p>`;
   const a = armadoDe(ch);
   if (!a) return `<p class="muted">${h(t('ga_none'))}</p>`;
   const e = a.e, L = GUIA_ARMADO.leyenda, sets = GUIA.iso.sets_pve.concat(GUIA.iso.sets_pvp);
@@ -8143,8 +8133,7 @@ function panelABX (m) {
     ${m.cancels ? `<p class="muted" style="margin:8px 0">${h(bi(m.cancels_nota))} ${Object.entries(m.cancels).map(([modo, tipos]) =>
       `<b>${h(modo)}</b>: ${h(tipos.map(trTxt).join(', '))}`).join(' · ')}.
       ${h(t('md_cancel_read'))}</p>` : ''}
-    <p class="row ctpabx" style="gap:6px;margin:8px 0"><span class="muted">${h(t('md_abx_ctp'))}</span>${GUIA_ARMADO
-      ? `${ctpCorto({ c: GUIA_ARMADO.leyenda.abx.c })}<span class="muted">${h(t('ctp_abx_alt'))}</span>${ctpCorto(GUIA_ARMADO.leyenda.abx.alt)}` : `<span class="muted">${h(t('ga_no_data'))}</span>`}</p>
+    <p class="row ctpabx" style="gap:6px;margin:8px 0"><span class="muted">${h(t('md_abx_ctp'))}</span>${ctpCorto({ c: GUIA_ARMADO.leyenda.abx.c })}<span class="muted">${h(t('ctp_abx_alt'))}</span>${ctpCorto(GUIA_ARMADO.leyenda.abx.alt)}</p>
     ${eqs.length ? `<div class="abxeqs">${eqs.map(e => `<div class="abxeq">
         <div class="row" style="gap:6px;margin-bottom:6px"><span class="tag dim">${h(e.m)}</span>
           ${e.titulo ? `<span class="tag ghost" style="color:var(--gold)">${trHtml(e.titulo)}</span>` : ''}
@@ -9011,7 +9000,6 @@ function renderSettings () {
  *  app no cruza o no interpreta. */
 function seccionGuiaArmado () {
   const G = GUIA_ARMADO;
-  if (!G) return `<div class="section"><h3>${h(t('ga_title'))}</h3><p class="muted">${h(t('ga_no_data'))}</p></div>`;
   const E = G.estado, rx = E.rechazo, raros = Object.entries(G.raros);
   const nRaros = raros.reduce((n, [, xs]) => n + xs.length, 0);
   const COL = { ctp: 'C.T.P.', iso: 'Best ISO-8 Set', obelisco: 'Obelisk (SL/AC)', art: 'Needs Artifact?', bling: 'Tier List Bling' };
@@ -10053,6 +10041,7 @@ function iniciarDatos () {
   for (const p of GUIA.progresion.pasos) if (!(p.id in NIVEL_PASO)) throw new Error('paso de la hoja de ruta sin categoría (NIVEL_PASO): ' + p.id);
   for (const id of PASOS_TOQUE) indicePaso(id);
   if (!JEFE_MUNDIAL) throw new Error('los datos no traen Jefe mundial (MFF_JEFE_MUNDIAL)');
+  if (!GUIA_ARMADO) throw new Error('los datos no traen la guía de armado (MFF_GUIA_ARMADO)');
   for (const d of JEFE_MUNDIAL.dificultades) { indicePaso(d.principal.paso); indicePaso(d.aliados.paso); }
   LISTAS_PVP = Object.keys(ROLES_LISTAS.pvp);
   LISTAS_PVE = Object.keys(ROLES_LISTAS.pve);
