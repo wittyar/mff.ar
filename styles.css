@@ -3,7 +3,7 @@
 
 :root{
   /* superficies */
-  /* Mesa de trabajo (1.0.25): grafito con un solo acento ámbar; el rojo queda para errores. */
+  /* Mesa de trabajo grafito con un solo acento ámbar; el rojo queda para errores. */
   --bg:#14161b; --bg-2:#14161b; --surface:#1b1e25; --surface-2:#22262f; --surface-3:#2b303b;
   --text:#e7e9ee; --text-2:#aeb4c1; --text-3:#7d8494;
   --line:#262a33; --line-2:#323845;
@@ -19,7 +19,7 @@
   --tier-t2:#7d8494; --tier-t3:#4dd0e1; --tier-t4:#ff6a5c;
   --role-dano:#ff5c5c; --role-soporte:#4ade80; --role-control:#a78bfa; --role-tanque:#60a5fa;
   --self:#4ade80; --enemy:#ff7a7a; --allies:#7ab8ff;
-  /* Mi cuenta (1.0.52): lo tuyo lleva su propio color, para que no se confunda con lo del juego */
+  /* Mi cuenta: lo tuyo lleva su propio color, para que no se confunda con lo del juego */
   --cuenta:#5fd4c4; --cuenta-soft:rgba(95,212,196,.13);
 
   --font-display:'Chakra Petch',ui-sans-serif,system-ui,sans-serif;
@@ -114,7 +114,7 @@ nav.topnav{
 .navlink.on{color:var(--text);background:var(--surface-3)}
 .navspace{margin-left:auto}
 nav.topnav .navtools{display:flex;gap:4px;align-items:center}
-/* La barra en dos grupos (1.0.52): las secciones del juego y, aparte y con su color, Mi cuenta y la mesa de armado. */
+/* La barra en dos grupos: las secciones del juego y, aparte y con su color, Mi cuenta y la mesa de armado. */
 .navgrupo{display:flex;gap:4px;align-items:center}
 .navgrupo.cuenta{margin-right:10px;padding:0 10px;border-left:1px solid var(--line-2);border-right:1px solid var(--line-2)}
 .navgrupo.cuenta .navlink{color:var(--cuenta)}
@@ -228,8 +228,6 @@ table.dt{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min
 table.dt th{position:sticky;top:0;z-index:5;text-align:left;font-size:10px;text-transform:uppercase;
   letter-spacing:.09em;color:var(--text-3);padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--line-2);
   white-space:nowrap;font-weight:700}
-table.dt th.sortable{cursor:pointer;user-select:none}
-table.dt th.sortable:hover{color:var(--text)}
 table.dt td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 table.dt td .tag{margin-right:3px}
 table.dt tbody tr{cursor:pointer;transition:background .12s}
@@ -283,8 +281,7 @@ table.dt tbody tr:last-child td{border-bottom:none}
 .eqfoto > span:last-child{font-size:11px;line-height:1.2;text-align:center;color:var(--text-2);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cxnota{margin-bottom:10px}
-/* Strikers en la ficha: el retrato, el nombre y, debajo, la probabilidad de aparecer y cuándo. */
-.eqfoto .stknom{font-size:11px;line-height:1.2;text-align:center;color:var(--text-2)}
+/* Strikers en la ficha: el retrato y, debajo, la probabilidad de aparecer y cuándo. */
 .eqfoto.stk > span:last-child{color:var(--gold);font-weight:600}
 /* El «*» de lo que solo llega (o solo suma) si el compañero lleva su artefacto, y su leyenda. */
 .pqart{color:var(--gold);font-weight:700;cursor:help}
@@ -411,10 +408,8 @@ ul.pqm-lista b{color:var(--text);font-weight:600}
 .combo .eqpts{flex:none}
 /* Armador: personaje que ya está en otro equipo del mismo modo. */
 .avisoeq{color:var(--gold);font-size:13px;margin-bottom:6px}
-.avisoeq.avisopick{margin:0}
 /* Al comparar desde una ficha, las versiones de ese personaje van primero (pickPrimero): lo dice arriba de la lista. */
 .pickprimero{margin:0 0 10px;font-size:12.5px;color:var(--text-3)}
-.enuso{opacity:.45}
 /* Armado: las reglas generales de la guía, plegadas. */
 details.reglas{margin-top:12px}
 details.reglas > summary{cursor:pointer;color:var(--text-2);font-weight:600;padding:8px 0}
@@ -438,10 +433,6 @@ details.reglas[open] > summary{margin-bottom:8px}
 .fxline{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5}
 .fxlabel{flex:none;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
   border-radius:4px;padding:2px 6px;margin-top:2px;min-width:62px;text-align:center}
-.fx-self{background:rgba(74,222,128,.15);color:var(--self)}
-.fx-enemy{background:rgba(255,122,122,.15);color:var(--enemy)}
-.fx-allies{background:rgba(122,184,255,.15);color:var(--allies)}
-.fx-general{background:rgba(255,255,255,.06);color:var(--text-2)}
 .fxitems{display:flex;flex-wrap:wrap;gap:4px 10px}
 .fxitems span{position:relative}
 .fxitems span+span::before{content:'·';position:absolute;left:-6px;color:var(--text-3)}
@@ -692,7 +683,7 @@ body.sin-ayuda details.ayuda,body.sin-ayuda .sktit::after{display:none}
 .flotay .floef{display:inline-flex;align-items:center;gap:4px}
 .flotay .sklect{margin-top:6px}
 .flotay .flopie{margin-top:6px;font-size:11px;color:var(--text-3)}
-/* El recorrido (RECORRIDO, 1.0.54): un fondo que tapa la página, el resaltado del elemento del paso y la tarjeta junto a él
+/* El recorrido (RECORRIDO): un fondo que tapa la página, el resaltado del elemento del paso y la tarjeta junto a él
    (la ubica ubicarFlotante); sin elemento a la vista, la tarjeta va al centro. En el celular (el corte de AYUDA_CELULAR), la
    hoja de abajo. */
 .rcfondo{position:fixed;inset:0;z-index:96}
@@ -751,8 +742,8 @@ table.cmpt .nm .orig{margin-left:6px;font-weight:400;font-size:11px;color:var(--
 .fxitems.sintrad{color:var(--gold);border-bottom:1px dotted rgba(255,176,32,.5)}
 
 /* «Cómo funciona» de una skill. Lo abre la cabecera (el tipo y el nombre son su botón, con un «?») o un
-   renglón de la skill, en la ficha y en la comparativa. En la compu es una ventana modal centrada, con fondo
-   (Ezequiel, 27 de octubre de 2026); hasta 600 px, una hoja inferior. */
+   renglón de la skill, en la ficha y en la comparativa. En la compu es una ventana modal centrada, con fondo;
+   hasta 600 px, una hoja inferior. */
 .skill .top[data-a]{cursor:pointer}
 .skill .top[data-a]:hover{background:rgba(255,255,255,.045)}
 .sktit{display:flex;align-items:center;gap:9px;flex:1;min-width:min(220px,100%);padding:0;border:0;background:none;
@@ -1012,12 +1003,9 @@ table.topes input{width:70px;padding:5px 7px}
 .indlinea .muted{font-size:inherit}
 
 /* Análisis de la ficha (etapa 2 del modelo) */
-.anres > div{margin:4px 0}
 .angh{margin-bottom:4px}
 .anlect{font-size:12px;color:var(--text-2);margin:2px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .anlect b{color:var(--text);font-weight:600;margin-right:2px}
-.anfila{padding:7px 0;border-top:1px solid var(--line)}
-.anfila .row{gap:6px}
 .annom{font-weight:600}
 .annota{font-size:12px;margin-top:3px}
 .annota ul.sirvestat{margin:2px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
@@ -1073,7 +1061,7 @@ table.topes input{width:70px;padding:5px 7px}
 .hitexto{margin:4px 0 0 16px;font-size:12px;color:var(--text-2)}
 .hihecho details summary{cursor:pointer;font-size:12px;margin-top:2px}
 
-/* ---------- mesa de trabajo: tres paneles (1.0.25) ---------- */
+/* ---------- mesa de trabajo: tres paneles ---------- */
 .trabajo{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
 .trabajo.con-lista{grid-template-columns:250px minmax(0,1fr) 300px}
 /* Sin el panel de la derecha (la mesa cerrada y nada para comparar): el centro toma su lugar. */
@@ -1160,7 +1148,7 @@ table.topes input{width:70px;padding:5px 7px}
 .marcando{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:8px 12px;
   background:var(--cuenta-soft);border:1px solid var(--cuenta);border-radius:var(--r-sm);font-size:13px}
 
-/* ---------- ficha: respuesta primero (#24, 1.0.27) ---------- */
+/* ---------- ficha: respuesta primero (#24) ---------- */
 .resumen3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px;margin-bottom:22px;align-items:start}
 .resumen3 > .bloque{min-width:0}
 .resumen3 h4{font-size:12px;letter-spacing:.08em;color:var(--text-3);margin-bottom:10px}
@@ -1199,7 +1187,7 @@ table.topes input{width:70px;padding:5px 7px}
 .stcuerpo{min-width:0}
 .fxlabel.dano{text-align:left}
 
-/* ---------- glosario en dos pestañas, una línea por entrada (#24, 1.0.29) ---------- */
+/* ---------- glosario en dos pestañas, una línea por entrada (#24) ---------- */
 .gltabs button{white-space:nowrap}
 .gllista{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow:clip}
 .glitem{border-top:1px solid var(--line);scroll-margin-top:calc(var(--nav-h) + 12px)}
@@ -1226,7 +1214,7 @@ table.topes input{width:70px;padding:5px 7px}
 .cpb .cpecel:last-child .cpbtip{left:auto;right:0}
 .cpbpie .tag{white-space:normal;text-align:left}
 
-/* El kit de un vistazo (1.0.52): arriba de la pestaña Skills, una fila por skill con su daño, cada cuánto y lo que hace,
+/* El kit de un vistazo: arriba de la pestaña Skills, una fila por skill con su daño, cada cuánto y lo que hace,
    separado por a quién le llega. Los colores son los de los destinos: él, el equipo, el rival, sus invocaciones. */
 .kitcab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .kitcab h3{margin:0;display:flex;align-items:center;gap:8px}
@@ -1298,7 +1286,7 @@ button.kfx:hover{border-color:currentColor}
   .kitc.cuando::before{content:attr(data-rot) ': ';color:var(--text-3)}
 }
 
-/* Comparativa (1.0.52): «Cómo compararlos» (los métodos, con el sugerido), skill por skill y las listas. */
+/* Comparativa: «Cómo compararlos» (los métodos, con el sugerido), skill por skill y las listas. */
 .cmet{margin-bottom:16px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 .cmetcab{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:10px}
 .cmetcab h3{margin:0;display:flex;align-items:center;gap:8px;flex:none}
@@ -1337,7 +1325,7 @@ button.kfx:hover{border-color:currentColor}
 .cli .cpecel{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:4px}
 .cli .cpecel .tag{white-space:normal;text-align:left}
 
-/* Tier lists (1.0.52): de lectura (una entrada abre su ficha) hasta que se elige «Editar listas». */
+/* Tier lists: de lectura (una entrada abre su ficha) hasta que se elige «Editar listas». */
 button.tlchip{font:inherit;font-size:11.5px;color:inherit}
 button.tlchip,button.tlchip:active{cursor:pointer}
 .tlchip.fija{cursor:default}
@@ -1349,7 +1337,7 @@ button.tlchip,button.tlchip:active{cursor:pointer}
    de Mi cuenta). La regla se había ido con las tablas de etapas de las skills y los topes se salían en el celular. */
 .stagewrap{overflow-x:auto;max-width:100%}
 
-/* Cromos de cómic (1.0.53, #35): la sección, con los filtros del roster (chips) y cada cromo con su imagen, sus fijas y las
+/* Cromos de cómic (#35): la sección, con los filtros del roster (chips) y cada cromo con su imagen, sus fijas y las
    opciones de cada grado (la activación en dorado, lo que se busca resaltado con el acento); y Mi cuenta › Cromos, los
    dos mazos. Lo tuyo (en qué mazo está) lleva el color de Mi cuenta. */
 .crfiltros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;margin-bottom:12px}
@@ -1410,7 +1398,7 @@ button.tlchip,button.tlchip:active{cursor:pointer}
   .crmazotabla td.crtdops{grid-column:1/-1;grid-row:2}
 }
 
-/* Objetos (1.0.56): la sección del equipamiento del juego, con la sub-barra de Mi cuenta en el color del juego (.cucab.juego)
+/* Objetos: la sección del equipamiento del juego, con la sub-barra de Mi cuenta en el color del juego (.cucab.juego)
    y en cada pestaña una lista de entradas plegadas como las del Glosario (.glitem.objitem). */
 .cucab.juego .curot{color:var(--accent)}
 .cucab.juego .cutab.on{color:var(--accent);background:var(--accent-soft)}
@@ -1442,7 +1430,7 @@ button.tlchip,button.tlchip:active{cursor:pointer}
   .objpiedra > :nth-child(n+3){grid-column:2}
   .emniv{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
-/* Mi cuenta › Tu roster y Planificador (1.0.59) */
+/* Mi cuenta › Tu roster y Planificador */
 .rosbarra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
 .rosbarra .search{flex:1 1 220px;min-width:0}
 .roslista{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
@@ -1497,7 +1485,7 @@ button.tlchip,button.tlchip:active{cursor:pointer}
   .plpide dd{margin-bottom:6px}
 }
 
-/* Guía (1.0.59): un tema por pestaña (la sub-barra de Objetos) con sus bloques de puntos (.gllista, como el Glosario), a un
+/* Guía: un tema por pestaña (la sub-barra de Objetos) con sus bloques de puntos (.gllista, como el Glosario), a un
    ancho de lectura. Cada parte empieza con su marca (dato, criterio, mffguide, ≠, la app) y termina con sus fuentes; los
    enlaces, abajo. */
 .guia{max-width:780px}
