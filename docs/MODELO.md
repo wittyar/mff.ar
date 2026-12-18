@@ -15,7 +15,8 @@ a quién le sirve y cómo se lee en PvE y en PvP. La ficha, el roster, la sinerg
 leen del modelo.
 
 Este documento es el mapa de ese modelo y se completa por etapas. Lo que no está comprobado va
-marcado como probable o como duda.
+marcado como probable o como duda. Las reglas del contenido propio contra thanosvibs, los adelantos, los retratos y
+los textos de las skills están en `docs/PROPIO.md`.
 
 ## Decisiones (Ezequiel, 1 de octubre de 2026)
 
