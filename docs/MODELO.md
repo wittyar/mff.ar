@@ -64,7 +64,7 @@ ni a Sister Grimm — Princess Tsukimi; `/api/updates` los pone en la 12.2.5, co
 de septiembre de 2026, y en los otros 596 coincide con `/api/uniforms` (hallazgo `uniformes-version-12-2-5`).
 Con el filtro, las combinaciones de las 888 variantes bajan de 19.449.164 a 14.130.313 en «Puntos para él»
 (27%), de 468.009 a 439.103 en PvP (6%) y de 2.152.985 a 1.952.730 en PvE (9%), y ninguna lista queda
-vacía [Comprobado: `medir_solapado.py`, con *Efectos iguales*; medido cuando esos dos entraban junto con el
+vacía [Comprobado: `pruebas/medir_solapado.py` (ya no está en el repo; en git hasta la 1.0.62), con *Efectos iguales*; medido cuando esos dos entraban junto con el
 más nuevo con versión de su personaje, 292 variantes en vez de 290].
 
 ### Identidad
@@ -286,7 +286,7 @@ Cómo se derivan:
 
    Y 2 están solo en Leads & Supports.
 
-Lo que dio con los datos de formato 7 (`armar_datos_lideres.py`, en las pruebas; sin `work/` el build
+Lo que dio con los datos de formato 7 (`pruebas/armar_datos_lideres.py`, ya no está en el repo; sin `work/` el build
 no se pudo correr) [Comprobado]:
 
 - **Derivados:** 443 variantes (461 slots).
@@ -804,7 +804,7 @@ Reglas de Ezequiel para armar equipos (2 de octubre de 2026):
   Bird, Invisible Woman), o una sola variante. Así que con los datos del 5 de octubre «la de mayor
   valor» todavía no decide nada, y frente a la primera parte de la regla (lo sin valor, una vez) no
   cambia ninguna lista, ningún puntaje ni ningún líder, tampoco por las dos líneas sin valor que ahora
-  se suman (un segundo más de perforación y de enredo) [Comprobado: `medir_solapado.py`, en *Cómo lo
+  se suman (un segundo más de perforación y de enredo) [Comprobado: `pruebas/medir_solapado.py`, en git, en *Cómo lo
   aplica la app*]. La regla vive en `seAcumula`, que lee el catálogo, y en `fuenteQueSeAplica`.
 - **Topes** (Ezequiel, 5 de octubre de 2026: «Hay algunas estadsiticas que llegana tope, indice critico,
   daño critico, esquiva»): el tope de cada stat lo dice la guía (`scripts/contenido/guia.json`, *topes*:
@@ -922,7 +922,7 @@ Cómo lo aplica la app, en las combinaciones de 3 de la pestaña *Equipos* (órd
 - Con los liderazgos de la Leader Skill y el vínculo con el líder del contexto (medido sobre los datos
   de formato 7 con lo que va a escribir el próximo build, también el «Give Power» de Mephisto — Master of
   Hell), las variantes con función siguen siendo 60 en PvP y 119 en PvE, y todas tienen lista
-  [Comprobado: `medir_lideres.py` sobre los datos de prueba, y verif_contexto contra el modelo de las pruebas]:
+  [Comprobado: `pruebas/medir_lideres.py` (en git hasta la 1.0.62) sobre los datos de prueba, y verif_contexto contra el modelo de las pruebas]:
   - Las de PvP suman 485.558 combinaciones y las de PvE 2.159.946. Con el vínculo del líder sin
     contexto eran 480.286 y 2.549.177: PvE baja porque su tabla pesa los stats de daño, y el líder del
     contexto es más seguido otro que el de la sinergia.
@@ -937,7 +937,7 @@ Cómo lo aplica la app, en las combinaciones de 3 de la pestaña *Equipos* (órd
     Thanos — Annihilation de 8.937 a 8.691: sale el compañero que solo se vinculaba con su propio
     liderazgo, de líder sin contexto, cuando en el contexto lidera otro.
 - Con *Efectos iguales* (medido el 5 de octubre de 2026 con los datos publicados ese día, contra la app de
-  antes de la regla: `medir_solapado.py`), cambia lo que tiene un efecto sin valor repetido; lo demás no se
+  antes de la regla: `pruebas/medir_solapado.py`, en git), cambia lo que tiene un efecto sin valor repetido; lo demás no se
   mueve: las filas que no cambian quedan en el mismo orden entre ellas (comprobado en cuatro listas)
   [Comprobado]:
   - PvP: las 60 listas suman 468.009 combinaciones (eran 485.558). Salen 17.549 parejas, de 22 listas, y
@@ -970,7 +970,7 @@ Cómo lo aplica la app, en las combinaciones de 3 de la pestaña *Equipos* (órd
     (Chromium sin pantalla, en el contenedor de las pruebas). Con el arreglo de la segunda parte (abajo),
     2,4 y 3,2 s.
 - Con lo que se acumula según el catálogo y la habilidad de mayor valor (medido el 5 de octubre de 2026
-  sobre los datos de prueba de formato 8, contra la app de la primera parte: `medir_solapado.py`), no
+  sobre los datos de prueba de formato 8, contra la app de la primera parte: `pruebas/medir_solapado.py`, en git), no
   cambia nada [Comprobado]:
   - Las 60 listas de PvP (468.009 combinaciones), las 119 de PvE (2.152.985) y las 888 de puntos para él
     (19.449.164) tienen las mismas filas, en el mismo orden, con el mismo puntaje y el mismo líder.
