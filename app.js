@@ -169,9 +169,9 @@ function rebuild () {
   LISTS = TIERLISTS_SEED.concat(U.lists);
   declararLideres();
 }
-// LÍDER DECLARADO (Ezequiel, 6 de octubre de 2026: «una de las posiciones corresponde al líder y necesita estar declarado
-// como tal para el cálculo de estadísticas»). Cada equipo guardado lleva su líder (lider: la clave de un integrante),
-// y todo lo que se calcula del equipo (la sinergia, lo que le llega a cada uno, los C.T.P., cómo entraría otro) usa ese.
+// LÍDER DECLARADO: una de las posiciones es la del líder, declarado como tal para el cálculo de estadísticas. Cada
+// equipo guardado lleva su líder (lider: la clave de un integrante), y todo lo que se calcula del equipo (la sinergia,
+// lo que le llega a cada uno, los C.T.P., cómo entraría otro) usa ese.
 // Los equipos guardados antes de la 1.0.25 no lo traen: se les declara el que mostraba su tarjeta (el de la sinergia de
 // la app; sin ningún liderazgo que sume, el primero en orden canónico), se guarda y Equipos dice cuáles fueron.
 function declararLideres () {
@@ -715,7 +715,7 @@ const T = {
   cu_marcas_d:       { es:'Lo que los datos todavía no traen y marcaste a mano.', en:'What the data does not carry yet and you marked by hand.' },
   cu_capa_d:         { es:'Exportar, importar o borrar todo lo tuyo', en:'Export, import or delete everything of yours' },
   cu_tab_cromos:     { es:'Cromos',              en:'Cards' },
-  // Mi cuenta › Tu roster y Planificador (1.0.59)
+  // Mi cuenta › Tu roster y Planificador
   cu_tab_roster:     { es:'Tu roster',           en:'Your roster' },
   cu_tab_plan:       { es:'Planificador',        en:'Planner' },
   cu_ros_t:          { es:'Personajes que tenés', en:'Characters you own' },
@@ -2130,9 +2130,8 @@ function recargar () {
 }
 function mb (bytes) { return (bytes / 1048576).toFixed(1).replace('.', LANG === 'es' ? ',' : '.') + ' MB'; }
 /** Primer arranque de una versión que usa otro formato de datos (o sin data.js): baja los publicados de su formato
- *  (datos/<formato>/, #1) antes de mostrar nada, porque la app no puede leer los que hay. Hasta la 1.0.29 la app bajaba
- *  los de la raíz, que son siempre los del formato más nuevo: una versión de un formato anterior no tenía nada que bajar
- *  (la 1.0.22 quedó trabada el 5 de octubre de 2026; la 1.0.24 ofrecía en esta pantalla la versión que los leía). */
+ *  (datos/<formato>/, #1) antes de mostrar nada, porque la app no puede leer los que hay. Van por carpeta de formato
+ *  porque los de la raíz son siempre los del formato más nuevo: una versión de un formato anterior no tendría qué bajar. */
 async function pantallaDatos () {
   const pintar = (extra) => pantallaFatal(t('pd_title'), t('pd_note') + (extra ? ' ' + extra : ''));
   pintar();
@@ -2259,7 +2258,7 @@ let ui = {
   // stat que se busca y si fijo, posible o cualquiera, la activación ('', 'con' o cuándo), la calidad con que se ven las
   // fijas (1 a 7), la vista (los cromos o las colecciones) y el aviso de un mazo lleno
   crBusca: '', crTipo: '', crPrem: '', crCol: '', crStat: '', crModo: 'cualquiera', crAct: '', crCal: 7, crVista: 'cromos', crAviso: null,
-  // Objetos (1.0.56): la pestaña, el elemento que se pidió ver desde otro lado (el id de su ancla: queda abierto) y la
+  // Objetos: la pestaña, el elemento que se pidió ver desde otro lado (el id de su ancla: queda abierto) y la
   // búsqueda y los filtros de cada pestaña (OB_BUSCAS, OB_FILTROS); los C.T.P. se ven con los valores de un grado.
   objTab: 'ctp', objVer: null,
   ctpBusca: '', ctpGrupo: '', ctpGrado: 'brillante', isoBusca: '', isoStat: '', isoPiezas: '', odinBusca: '', odinStat: '', odinColor: '',
@@ -2366,8 +2365,8 @@ function allVariants () {
 function fullLabel (v) { return v.uid ? v.name + ' — ' + v.sub : v.name; }
 
 // FUENTE DE UN LIDERAZGO O SOPORTE. Los de MFF_SOPORTES son de Leads & Supports, salvo los que el build completa con
-// la skill de la API de skills cuando Leads & Supports no los publica (src: 'api'): la Leader Skill y, desde la 1.0.37, la
-// pasiva, la pasiva de Tier-2 y la de uniforme. Donde la app muestra un
+// la skill de la API de skills cuando Leads & Supports no los publica (src: 'api'): la Leader Skill, la pasiva, la
+// pasiva de Tier-2 y la de uniforme. Donde la app muestra un
 // liderazgo, dice cuáles no son de Leads & Supports: «según la skill del juego». Si la API no dice qué otorga el
 // «Give Power» de la Leader Skill y lo dice el juego, el slot trae esa fuente (otorga: scripts/liderazgos.py).
 /** ¿Sale de una skill de la API (src 'api') y no de Leads & Supports? */
@@ -2536,7 +2535,7 @@ function aporte (foco, a, esLider) {
   return out;
 }
 /** Lo que le llega a `destino` de un integrante `a` del equipo y le sirve: los soportes de `a` (también
- *  los suyos, si `a` es `destino`: el soporte propio cuenta para su dueño, Ezequiel, 4 de octubre de 2026),
+ *  los suyos, si `a` es `destino`: el soporte propio cuenta para su dueño),
  *  si `a` es el líder su liderazgo (también si `a` es `destino`: el liderazgo es para todo el equipo) y, si
  *  `a` es `destino`, sus anti-mermas propios que cuentan (los de sus skills, recibePropio()). [{ de: a, k, x,
  *  fx: [los efectos que le sirven] }], en el orden en que se aplican (ver «Efectos iguales que no se suman»): de él
@@ -2553,7 +2552,7 @@ function recibe (destino, a, esLider) {
   }
   return out;
 }
-// ANTI-MERMAS PROPIOS (Ezequiel, 4 de octubre de 2026). Lo que las skills de un personaje le dan a él mismo
+// ANTI-MERMAS PROPIOS. Lo que las skills de un personaje le dan a él mismo
 // cuenta como anti-mermas para su dueño (Knull: su pasiva de Tier-2, al recibir un debuff), aunque Leads &
 // Supports no lo publique, porque no es para el equipo. Uno que se activa con una probabilidad (Hulkling: 25% al
 // recibir un golpe) no cubre: se muestra con su probabilidad y se dice que no cuenta. Salen del análisis
@@ -2600,10 +2599,8 @@ function recibePropio (v) {
     return { de: v, k: 'propio', x, fx: x.fx };
   });
 }
-// EFECTOS IGUALES (Ezequiel, 5 de octubre de 2026: «El juego no permite el solapado de habilidades iguales... el antimermas
-// de apocalipsis y el de deadpool solo va a funcionar uno»; y después: «el daño contra facciones si se suma. EL ataque se
-// suma. La defensa se suma. la vida se suma... Las habilidades especificas, inmunidad a romper guardia, por ejemplo no se
-// solapan es decir cuenta una sola vez»). Si se suma lo dice el catálogo, en cada stat (MFF_CATALOGO.soporte, acumula): las
+// EFECTOS IGUALES. El juego no suma dos habilidades iguales (el anti-mermas de Apocalypse y el de Deadpool: funciona
+// uno), y sí las estadísticas (el daño contra facciones, el ataque, la defensa, la vida). Si se suma lo dice el catálogo, en cada stat (MFF_CATALOGO.soporte, acumula): las
 // estadísticas se suman; las habilidades (anti-mermas, inmunidades, barrera, escudos, revivir, invocar...) cuentan una vez.
 // Una habilidad que a un integrante le llega de dos o más fuentes se le aplica una sola vez: la de mayor valor y, a igual
 // valor, la primera en este orden: lo propio (sus anti-mermas de las skills y lo de sus soportes que le llega), el liderazgo
@@ -3025,8 +3022,7 @@ function vinculo (v, x, aplicados) {
 }
 /** ¿El liderazgo vincula a x con v? Si el líder del equipo es v y su liderazgo le llega a x, o es x y le
  *  llega a v. El líder es el del contexto: sin contexto, el de la sinergia (liderSinContexto); en PvP y
- *  PvE, el del modo (Ezequiel, 4 de octubre de 2026, regla 2: un solo líder, el del modo, para todo lo de
- *  ese modo). */
+ *  PvE, el del modo (un solo líder, el del modo, para todo lo de ese modo). */
 function vinculoLider (v, x, lider) { return (lider === v && llegaLiderazgo(v, x)) || (lider === x && llegaLiderazgo(x, v)); }
 /** ¿Le llega a b algo del liderazgo de a que se le aplica y le sirve? Se cuenta de a pares, con a de líder: lo que no se
  *  acumula se le aplica si gana entre lo propio de b, el liderazgo y los soportes de a (fuenteQueSeAplica). El tercero no
@@ -3240,9 +3236,8 @@ function skillCard (sk, v, si) {
     destinos.set(k, destinos.has(k) && destinos.get(k) !== x.d ? 'mix' : x.d);
   }
 
-  // Cada etapa, junta (Ezequiel, 6 de octubre de 2026: «lo que ocurre en cada skill en cada etapa tiene que estar
-  // unido»): su activación y su objetivo si difieren de la skill, el daño (% del ataque, el fijo y el elemento) y los
-  // demás efectos, en ese orden. Antes el daño de todas las etapas iba en una tabla y los efectos aparte.
+  // Cada etapa, junta (lo que ocurre en cada etapa se lee unido): su activación y su objetivo si difieren de la skill, el
+  // daño (% del ataque, el fijo y el elemento) y los demás efectos, en ese orden.
   const danoLinea = (r) => `<div class="stdano" data-a="skTip" data-k="${h(v.key)}" data-si="${si}" data-st="${r.i}" data-fx="${r.fi}">
       <span class="fxlabel dano" data-ay="fx">${h(t('st_dano'))}</span>
       <b class="num">${h(r.dn.pct)}%</b> <span class="muted">${h(srcEs(r.dn.src))}</span>
@@ -3290,7 +3285,7 @@ function skillCard (sk, v, si) {
 /** La recarga de una skill, la misma en su tarjeta, la comparativa y el «Cómo funciona», en dos niveles: la de
  *  la skill (o que se carga con su barra) y, si Leads & Supports le da a un efecto de esa skill una recarga
  *  distinta (soportesDeSkill), también esa. Sin recarga (la fuente pone 0 s), la skill es constante y no se dice
- *  nada (Ezequiel, 28 de octubre de 2026): null, o solo la de sus efectos. El liderazgo secundario de Thanos — Wise
+ *  nada: null, o solo la de sus efectos. El liderazgo secundario de Thanos — Wise
  *  Harvester: «según Leads & Supports, el efecto Quita todos los debuffs se recarga en 20 s». */
 function recargaTxt (v, sk) {
   const otras = soportesDeSkill(v, sk).map(([k]) => SOPORTES[v.p][k]).filter(x => x.cd && x.cd !== sk.cd).map(x =>
@@ -3346,7 +3341,7 @@ function lanzamientoDe (v) {
   return null;
 }
 const SORTS = {
-  // Lo más nuevo primero (Ezequiel, 27 de octubre de 2026): el orden por defecto del roster. Lo creado a mano va antes
+  // Lo más nuevo primero: el orden por defecto del roster. Lo creado a mano va antes
   // que todo: es lo último que entró a la app.
   lanz:   { k:'s_lanz',   get: v => { const f = lanzamientoDe(v); return f === null ? -Infinity : -Date.parse(f); } },
   name:   { k:'s_name',   get: v => fullLabel(v).toLowerCase() },
@@ -3381,7 +3376,7 @@ function rankTexto (rank) { return rank.label + (rank.todas.length > 1 ? ' +' + 
 
 /** Las categorías del índice que da la pasiva del artefacto exclusivo de v (los stats de su `fx`, que saca el build de
  *  contenido/artefactos_stats.json), entre `cats`, en el orden de CATEGORIAS; [] si no tiene artefacto o no da
- *  ninguna (Ezequiel, 10 de octubre de 2026: el filtro del roster tiene que poder incluir personajes por su artefacto). */
+ *  ninguna (el filtro del roster incluye personajes por su artefacto). */
 function artefactoDa (v, cats) {
   const a = ARTES.find(x => x.p === v.ch.p); if (!a) return [];
   const ks = new Set(a.fx.map(f => CAT_DE[f.s]).filter(k => k && cats.includes(k)));
@@ -3431,8 +3426,7 @@ function rosterData () {
   return primero ? primero.concat(list.filter(v => v.cid !== ui.pickDe)) : list;
 }
 /** Al comparar desde una ficha («+ Comparar esta versión»), las versiones de ese personaje van primero en la lista, en
- *  el orden elegido (Ezequiel, 28 de octubre de 2026: «cuando estoy en Dormammu, para comparar prefiero no tener que
- *  buscarlo»). Si no tiene otras versiones en la lista, la lista queda como está: null. */
+ *  el orden elegido (para no tener que buscarlo). Si no tiene otras versiones en la lista, la lista queda como está: null. */
 function pickPrimero (list) {
   if (!ui.pickMode || !ui.pickDe) return null;
   const suyas = list.filter(v => v.cid === ui.pickDe);
@@ -3662,7 +3656,7 @@ function statLabel (k) { return LANG === 'es' ? (STAT_ES[k] || k) : dom(k); }
 // vista. Cada pestaña responde una pregunta: qué es y para qué sirve, qué hace (las skills
 // tal como las publica la fuente, y su análisis según el modelo), cómo se arma, cuánto
 // avanzaste con él, y el resto.
-// Las pestañas de la ficha: las cinco del juego y, aparte, «Mi cuenta» (lo tuyo con el personaje; 1.0.52).
+// Las pestañas de la ficha: las cinco del juego y, aparte, «Mi cuenta» (lo tuyo con el personaje).
 const FICHA_TABS = ['resumen', 'skills', 'armado', 'equipos', 'fuentes', 'cuenta'];
 function renderDetail () {
   const ch = CHAR_BY_ID[ui.charId];
@@ -3689,7 +3683,7 @@ function ayudaHtml (texto) {
 }
 /** Ubica una caja flotante (position: fixed) junto a un rectángulo de la pantalla: debajo si entra; si no, del lado con
  *  más lugar, con el alto de ese lado como máximo; y adentro de la ventana a lo ancho. Lo usan el tooltip de la ayuda y
- *  el «?» (antes se abría siempre hacia abajo y, cerca del borde de abajo, quedaba fuera de la pantalla). */
+ *  el «?» (abierto siempre hacia abajo, cerca del borde de abajo quedaría fuera de la pantalla). */
 function ubicarFlotante (caja, r) {
   Object.assign(caja.style, { position: 'fixed', top: '', bottom: 'auto', left: '', right: 'auto', maxHeight: '' });
   const W = document.documentElement.clientWidth, H = innerHeight, m = 8;
@@ -3706,7 +3700,7 @@ function ubicarAyuda (d) {
   if (matchMedia(AYUDA_CELULAR).matches) { tx.removeAttribute('style'); return; }
   ubicarFlotante(tx, d.querySelector('summary').getBoundingClientRect());
 }
-/** El tooltip de la ayuda (Ezequiel, 27 de octubre de 2026): con la ayuda activada, al pasar el mouse por el nombre de
+/** El tooltip de la ayuda: con la ayuda activada, al pasar el mouse por el nombre de
  *  una skill dice qué hace (sus efectos, con a quién le llegan, y lo que la distingue) y por la etiqueta de un efecto, qué
  *  es ese efecto (el término del glosario del juego o, si no tiene, su grupo). El clic abre el «Cómo funciona». */
 function ayudaFlotanteHtml (el) {
@@ -3794,7 +3788,7 @@ function fichaCabecera (ch, v) {
 }
 /** Resumen: qué es (datos del uniforme puesto) y para qué se usa según las fuentes. */
 function fichaResumen (ch, v) {
-  // Primero la respuesta (#24, Ezequiel, 6 de octubre de 2026: priorizar la información): dónde rinde, qué le da al
+  // Primero la respuesta (#24: priorizar la información): dónde rinde, qué le da al
   // equipo y qué necesita. Después quién es, y plegado lo demás que dicen las fuentes.
   const vf = verifDe(ch, v);
   const stats = Object.entries(ch.stats || {}).filter(([, val]) => parseFloat(val) !== 0);
@@ -3865,8 +3859,7 @@ function queNecesitaHtml (ch, v) {
 }
 /** Skills del uniforme puesto: cargas, buffs clave, rotaciones y cada skill. */
 // ---------------------------------------------------------------------------
-// EL KIT DE UN VISTAZO (1.0.52, Ezequiel, 12 de noviembre de 2026: «una mejor visual de las habilidades... formas de
-// comparar en un mismo personaje entre uniformes»). Arriba de la pestaña Skills, una fila por skill: cuánto pega (y su
+// EL KIT DE UN VISTAZO: ver las skills de un golpe y comparar un personaje entre sus uniformes. Arriba de la pestaña Skills, una fila por skill: cuánto pega (y su
 // parte del total), cada cuánto, y lo que hace, separado por a quién le llega (él, el equipo, el rival) con el color de
 // cada destino. Es el índice del detalle de abajo: el nombre lleva a la skill; cada efecto abre su «Cómo funciona».
 // Con otra versión del personaje elegida («Comparar con»), marca lo que cambia: lo nuevo, lo que sube o baja y lo que
@@ -4026,8 +4019,8 @@ function nombresFuentes (ks) {
 function propioTag (fs) {
   return `<span class="tag dim propio" title="${h(t('pr_t').replace('{f}', nombresFuentes(fs)))}">${h(t('pr_tag'))}</span>`;
 }
-/** La pasiva del artefacto exclusivo del personaje, si tiene, como una skill más (Ezequiel, 10 de octubre de 2026: «Ponelo en
- *  Skills, y no lo quites de armado»): lo mismo que en Armado, con el selector de estrellas. */
+/** La pasiva del artefacto exclusivo del personaje, si tiene, como una skill más (está en
+ *  Skills y también en Armado): lo mismo que en Armado, con el selector de estrellas. */
 function skillArtefacto (ch) {
   if (!ARTES.some(x => x.p === ch.p)) return '';
   return `<div class="skill" id="sk-artefacto">
@@ -4036,8 +4029,8 @@ function skillArtefacto (ch) {
 }
 // ---------------------------------------------------------------------------
 // ANÁLISIS (docs/MODELO.md, etapa 2): lo que hace la variante con sus skills según el catálogo de efectos (MFF_ANALISIS).
-// Desde la 1.0.27 no tiene pestaña propia (#33: hay que rehacerla para que conteste preguntas); lo usan el «Cómo
-// funciona» de cada skill y el «Pega con» del Resumen.
+// No tiene pestaña propia (#33: hay que rehacerla para que conteste preguntas); lo usan el «Cómo funciona» de cada
+// skill y el «Pega con» del Resumen.
 // ---------------------------------------------------------------------------
 /** El efecto de una fuente [skill, etapa, efecto] y cómo lo clasifica el catálogo. */
 function fuenteAn (v, [si, ti, fi]) {
@@ -4350,7 +4343,7 @@ function disparadorTip ({ key, si }) {
 /** ¿Está abierto el «Cómo funciona» de la skill si de v? Para pintar su botón expandido. */
 function tipAbierto (v, si) { return !!ui.tip && ui.tip.key === v.key && ui.tip.si === si; }
 /** Abre el «Cómo funciona» de la skill si de la variante key (en el efecto fi de la etapa ti, si se tocó un renglón),
- *  como ventana modal (Ezequiel, 27 de octubre de 2026), le pasa el foco y, si se abrió en un efecto, lo lleva a la
+ *  como ventana modal, le pasa el foco y, si se abrió en un efecto, lo lleva a la
  *  vista. */
 function abrirTip (key, si, ti, fi) {
   ui.tip = { key, si, ti, fi };
@@ -4380,7 +4373,7 @@ function atraparFoco (e, pop) {
 }
 /** Cómo armarlo: lo que las fuentes le asignan al personaje; las reglas generales de su
  *  tipo de ataque (iguales para todos) van plegadas. Los bloques van en dos columnas que se reparten la altura
- *  (Ezequiel, 6 de octubre de 2026: sin el espacio en blanco que dejaba una grilla de filas parejas). */
+ *  (sin el espacio en blanco que deja una grilla de filas parejas). */
 function fichaArmado (ch, v) {
   const ta = tipoAtaque(v);
   return `<div class="section"><h3>${h(t('ar_title'))} ${ayudaHtml(t('ar_note'))}</h3>
@@ -4397,9 +4390,9 @@ function fichaArmado (ch, v) {
         <div class="bloque"><h4>${h(t('md_urus'))}</h4>${armadoUrus(ta)}</div>
       </div></details></div>`;
 }
-/** La pestaña «Mi cuenta» de la ficha (1.0.52): lo tuyo con este personaje, aparte de los datos del juego. Tus equipos
- *  con él y cómo entraría en los otros (antes en Equipos), tu progreso (hoja de ruta y topes; antes en Armado), los
- *  atributos que marcaste en sus skills y tus cambios a sus datos (antes, botones de la cabecera). */
+/** La pestaña «Mi cuenta» de la ficha: lo tuyo con este personaje, aparte de los datos del juego. Tus equipos con él y
+ *  cómo entraría en los otros, tu progreso (hoja de ruta y topes), los atributos que marcaste en sus skills y tus
+ *  cambios a sus datos. */
 function fichaCuenta (ch, v) {
   const marcadas = v.skills.map(sk => ({ sk, ks: Object.keys(marcasDe(v.p, sk.sl)) })).filter(x => x.ks.length);
   const creado = U.charNew.some(c => c.id === ch.id), editado = !!U.charEdits[ch.id];
@@ -4424,9 +4417,8 @@ function botonArmar (vs, modo, nombre, etiqueta) {
   return `<button class="btn sm" data-a="teamDesde" data-m="${vs.map(x => x.key).join(',')}"
     data-modo="${modo || ''}" data-nombre="${h(nombre || '')}">${h(etiqueta || t('eq_build'))}</button>`;
 }
-// «POR QUÉ» DE UNA TARJETA DE EQUIPO (combinaciones de 3 y «Cómo entraría en tus otros equipos»), EN UNA VENTANA
-// (Ezequiel, 4 de octubre de 2026: «Esto se tiene que poder ver más prolijo y legible... El desglose, podés ponerlo
-// en un modal, con los retratos para cada personaje»). La tarjeta tiene un botón donde antes se desplegaba; la
+// «POR QUÉ» DE UNA TARJETA DE EQUIPO (combinaciones de 3 y «Cómo entraría en tus otros equipos»), EN UNA VENTANA,
+// con los retratos de cada personaje, para que el desglose se lea prolijo. La tarjeta tiene un botón que la abre; la
 // ventana (un <dialog> fuera de #app: pintar la página no la toca) tiene arriba el equipo (los retratos, con el
 // líder primero y su marca, los puntos de la tarjeta y quién lidera y por qué) y de dónde salen los puntos, parte
 // por parte (en PvP y PvE, el detalle del contexto; si no, la sinergia); después, una pestaña por integrante con lo
@@ -4483,8 +4475,7 @@ function sumaDe (origenes) {
 function conArtefacto (l) { return !l.rep && (l.v[1] != null || l.i[1] != null || (!l.sin && l.v[0] == null && l.i[0] == null)); }
 /** El «*» de lo que solo llega si el compañero lleva su artefacto. */
 function marcaArt () { return `<span class="pqart" title="${h(t('cb_art'))}">*</span>`; }
-// TOPES (Ezequiel, 5 de octubre de 2026: «Hay algunas estadsiticas que llegana tope, indice critico, daño critico,
-// esquiva»). El tope de cada stat lo dice la guía (MFF_GUIA.topes, con su fuente), y qué stat de liderazgo, soporte o bono
+// TOPES: algunas estadísticas llegan a un tope (índice crítico, daño crítico, esquiva). El tope de cada stat lo dice la guía (MFF_GUIA.topes, con su fuente), y qué stat de liderazgo, soporte o bono
 // de equipo lo tiene, el catálogo (MFF_CATALOGO.soporte, tope: claves de la guía); acá no hay ningún número. Lo muestran
 // la tabla de lo que recibe cada integrante (con el aviso si lo que suman los buffs pasa lo que queda hasta el tope: el
 // tope menos la base, si el stat arranca en una), el Glosario y «Cómo funciona».
@@ -4640,8 +4631,7 @@ function gruposHtml (gs, vs, conEnlace) {
   const nombre = nombreEn(vs);
   return `<ul class="pqm-lista">${gs.map(g => `<li>${grupoHtml(g, vs, nombre, conEnlace)}</li>`).join('')}</ul>`;
 }
-// STRIKERS EN UN EQUIPO (Ezequiel, 4 de octubre de 2026: «suman, MUY poco... sería un sistema de desempate»). No
-// suman puntos en ningún lado: a igual puntaje, desempatan (el orden de las combinaciones y el mejor lugar en «cómo
+// STRIKERS EN UN EQUIPO: suman muy poco, así que son un desempate. No suman puntos en ningún lado: a igual puntaje, desempatan (el orden de las combinaciones y el mejor lugar en «cómo
 // entraría»), y cada tarjeta dice cuántos.
 /** Los strikers de un equipo: [a, b, %, cuándo] por cada integrante b que es striker de otro a (de la pestaña
  *  Striker de la wiki). Con foco, solo los pares en que está él. */
@@ -4957,8 +4947,8 @@ function strikerProbHtml (p, cuando) {
  *  quiénes es striker, plegados: cada uno con su retrato, su probabilidad de aparecer y cuándo, de
  *  mayor a menor probabilidad. */
 function strikersHtml (ch) {
-  // Una fila por personaje con los dos sentidos (#24, caso del 6 de octubre de 2026): la relación no es simétrica, y
-  // en dos grillas había que cruzarlas a ojo. «Sin dato»: la wiki no tiene la pestaña Striker de ese lado.
+  // Una fila por personaje con los dos sentidos (#24): la relación no es simétrica, y en dos grillas habría que
+  // cruzarlas a ojo. «Sin dato»: la wiki no tiene la pestaña Striker de ese lado.
   const suyos = STRIKERS[ch.id], de = STRIKERS_DE[ch.id] || [], filas = new Map();
   for (const [cid, p, c] of suyos || []) filas.set(cid, { cid, ayudan: [p, c] });
   for (const [cid, p, c] of de) filas.set(cid, Object.assign(filas.get(cid) || { cid }, { ayuda: [p, c] }));
@@ -5019,8 +5009,7 @@ function retratosEquipo (vs, resaltada, lider, fijo) {
 // vinculoLider() con el líder de cada orden: sin contexto, el de la sinergia; en PvP y PvE, el del
 // contexto), con el puntaje para
 // él (synergy con foco: lo que le dan, lo que da él, sus bonos de equipo, la ventaja de clase
-// con él, roles y clases). Antes eran tres equipos por tamaño de una búsqueda aproximada, y salían
-// siempre los mismos seis soportes sin forma de ver los demás.
+// con él, roles y clases).
 // Solo se recorren las parejas en que cada uno puede vincularse con él (puedeVincular): si
 // ningún soporte ni liderazgo de uno le llega al otro y le sirve, ni están juntos en un bono de
 // equipo, en ningún equipo se vinculan. La consulta queda en memoria (la última) hasta el
@@ -5035,7 +5024,7 @@ function puedeVincular (de, a) {
   const bonos = BONOS_DE[de.cid];
   return !!bonos && bonos.some(b => b.m.includes(a.cid));
 }
-// CONTEXTO PvP / PvE (reglas de Ezequiel, 2 y 4 de octubre de 2026). Un equipo vale según dónde se usa:
+// CONTEXTO PvP / PvE (reglas de Ezequiel). Un equipo vale según dónde se usa:
 // - Quién es DPS, soporte o líder sale de las filas de las tier lists del contexto (rolEn). Un trío
 //   sin ningún DPS de ese contexto no sirve.
 // - Lo demás está en la tabla de valor (MFF_VALOR, scripts/contenido/valor_equipos.json), una fila por
@@ -5046,8 +5035,8 @@ function puedeVincular (de, a) {
 //   cada soporte que le llega a otro y le sirve y cada bono de equipo activo que le sirve a alguien. Los
 //   strikers no suman: a igual puntaje, desempatan (strikersDe).
 // El líder es el que más suma de los que cumplen; a igual puntaje, el mejor ubicado en las tier lists
-// del contexto y después la clave. Es el mismo en las listas de los tres (Ezequiel, 2 de octubre de
-// 2026: «único + condicional a la mitad», sin mirar los porcentajes).
+// del contexto y después la clave. Es el mismo en las listas de los tres (un liderazgo
+// condicional vale la mitad que uno permanente, sin mirar los porcentajes).
 // Lo arma iniciarDatos(): ANTI_MERMAS, los stats que cuentan como anti-mermas, y CONTEXTO[ctx], la fila de
 // la tabla con vale (índice de cada stat que pesa), peso (el de cada uno, por índice) y llega (a quiénes
 // les llega cada uno, en bits de integrante: 0-2 por un liderazgo permanente, 3-5 por uno condicional;
@@ -5120,7 +5109,7 @@ function slotsDe (v) {
   if (v.p) _SLOTS.set(v.p, s);
   return s;
 }
-// LÍDER DE UN EQUIPO (Ezequiel, 4 de octubre de 2026: la regla de la 1.0.16 para todo). Un equipo tiene un
+// LÍDER DE UN EQUIPO. Un equipo tiene un
 // solo líder, el mismo sea cual sea el orden de sus integrantes y desde la lista de quien se lo mire: el que
 // más puntos de liderazgo suma en el contexto; a igual puntaje, el mejor ubicado en las tier lists del
 // contexto (sin contexto, la General de thanosvibs) y después la clave. En PvP solo puede liderar uno con el
@@ -5337,13 +5326,12 @@ function listasOrden () {
 function puesto (l, key) { const i = indicesFila(l, key); return i.length ? i[0] : rowsOf(l).length; }
 /** Su lugar en una lista, como en el roster: la mejor fila con «+N» si está en más (todas, en el title), o «—». */
 function puestoHtml (l, key) { const f = filaEn(l, key); return f ? `<span title="${h(f.todas.join(' · '))}">${h(rankTexto(f))}</span>` : '—'; }
-// SOLO EL ÚLTIMO UNIFORME (Ezequiel, 5 de octubre de 2026: «vamos a agregar un filtro mas en el armado de equipos... SOLO
-// ultimo uniforme»). En las combinaciones de 3, de cada compañero entra solo su uniforme más nuevo: sin uniformes, la
+// SOLO EL ÚLTIMO UNIFORME (un filtro de las combinaciones de 3). En las combinaciones de 3, de cada compañero entra solo su uniforme más nuevo: sin uniformes, la
 // base; con uniformes, la base no entra. El personaje de la ficha va con el uniforme elegido. El más nuevo es el que salió
 // en la versión del juego más alta (up.update de thanosvibs, comparada como versión: 10.2 < 12.0 < 12.0.5; la letra va
 // después del número, 9.1.5a antes que 9.1.5b) y, a igual versión, el de número de uniforme más alto en el juego (el del
-// id: deadpool-10800164, Deadpool & Wolverine, va antes que deadpool-10700164, Nicepool). Desde los datos de formato 9,
-// todos los uniformes traen su versión (el build la saca de /api/updates de thanosvibs).
+// id: deadpool-10800164, Deadpool & Wolverine, va antes que deadpool-10700164, Nicepool). Todos los uniformes traen su
+// versión (el build la saca de /api/updates de thanosvibs).
 /** La versión del juego en que salió un uniforme, para comparar: { n: [números], l: letra o '' }. */
 function versionUniforme (u) { return leerVersion(u.up.update, 'el uniforme ' + u.id); }
 /** Orden de dos versiones (versionUniforme): los números, de a uno (12.0 = 12.0.0), y después la letra. */
@@ -5682,9 +5670,8 @@ function irA (id) {
 }
 
 // ============================================================================
-// HISTÓRICO (Ezequiel, 5 de octubre de 2026: «una pestaña de histórico... cada cambio con el link a su nota»; los
-// personajes primero y los modos de juego desde la 1.0.34, #4). Lo arma scripts/historico.py (MFF_HISTORICO, datos de
-// formato 12): las versiones del juego con su nombre y fecha (thanosvibs), las notas del foro oficial que van a cada una y
+// HISTÓRICO: cada cambio de los personajes y de los modos de juego (#4) con el link a su nota. Lo arma
+// scripts/historico.py (MFF_HISTORICO): las versiones del juego con su nombre y fecha (thanosvibs), las notas del foro oficial que van a cada una y
 // los hechos: [clave, tipo, versión, nota, líneas de la nota en inglés, fecha]. La clave de una llegada es la de la
 // variante (cid::base o cid::uniforme); la de un hecho de balance, la del personaje (las notas no dicen el uniforme); la
 // de un hecho de modo, «modo:<id de MFF_MODOS>». Lo que no cierra entre las dos fuentes, en docs/HISTORICO.md.
@@ -5716,7 +5703,7 @@ function notaLink (id) {
   return `<a href="${h(n[2])}" target="_blank" rel="noopener">${h(n[0].trim())}</a> <span class="muted">(${h(n[1])}${n[3] ? ', ' + h(t('hi_nota_err')) : ''})</span>${dudaHtml('nota', id)}`;
 }
 /** Un hecho dentro de la fila de su personaje: su tipo y, si la nota trae texto sobre él, el texto plegado (la primera
- *  línea a la vista). La nota misma va una vez, en la cabecera de la versión (#24: antes se repetía en cada hecho); acá
+ *  línea a la vista). La nota misma va una vez, en la cabecera de la versión (#24: no se repite en cada hecho); acá
  *  solo si la versión tiene más de una, para decir de cuál sale, o si el hecho no tiene ninguna. */
 function hechoHtml (x, variasNotas) {
   return `<span class="hihecho"><span class="tag dim">${h(t('hi_t_' + x[1]))}</span>
@@ -5877,7 +5864,7 @@ function resumenAcumula (d) {
   return `${iguales ? `<span class="tag dim">${h(t(a ? 'gl_se_suma' : 'gl_una_vez_corto'))}</span>` : ''}${
     topes.length ? `<span class="tag dim">${h(t('gl_tope_corto'))} ${h(topeTxt(topes[0], false))}</span>` : ''}`;
 }
-// GLOSARIO EN DOS PESTAÑAS (#24, caso del 6 de octubre de 2026): lo que es del juego (sus 44 términos) separado de lo que es
+// GLOSARIO EN DOS PESTAÑAS (#24): lo que es del juego (sus 44 términos) separado de lo que es
 // de la app (su catálogo de efectos, por grupo). Cada entrada a la vista en una línea, con el detalle plegado. La
 // búsqueda vale para las dos y dice cuántas hay en la otra.
 function renderGlosario () {
@@ -5909,8 +5896,7 @@ function renderGlosario () {
 }
 
 // ============================================================================
-// GUÍA (1.0.59; Ezequiel, 23 de noviembre de 2026, aprobó «Guía corta de progreso y rutina dentro de la app, enlazada a
-// las secciones que ya existen, en vez de un texto de un millón de caracteres»)
+// GUÍA: una guía corta de progreso y rutina, enlazada a las secciones de la app en vez de un texto largo.
 // Para quien abre la app sin conocer el juego a fondo o vuelve después de un tiempo: un tema por pestaña (la sub-barra de
 // Objetos, que hace de índice), cada uno con sus bloques de puntos. Cada parte de un punto dice qué es (k): un dato (con
 // sus fuentes), el criterio de alguien (thanosvibs o la app), un hecho que solo da mffguide.fyi (sin confirmar), dos
@@ -6017,13 +6003,12 @@ function irDesdeGuia (d) {
 }
 
 // ============================================================================
-// OBJETOS (1.0.56; Ezequiel, 18 de noviembre de 2026: «Arma un modulo para CTPs, donde este el detalle. Bendiciones de
-// Odin, Javis, Emblemas, Sets de Iso e ISOs», como el de Cromos)
+// OBJETOS: C.T.P., ISO-8, Bendiciones de Odín, Emblemas, J.A.R.V.I.S. y Cromos, con todo su detalle.
 // Una sola sección del juego para el equipamiento («Objetos», como el glosario de objetos del juego, que los nombra a
 // todos), con una pestaña por sistema (OBJ_TABS) y la sub-barra de Mi cuenta (subBarraHtml). Cada pestaña es de consulta:
 // la lista entera, búsqueda y filtros, y cada elemento plegado en una línea (las entradas del Glosario) con su detalle,
 // sus valores donde la fuente los da y su fuente. Los datos: MFF_CTPS (el detalle de cada C.T.P.) y MFF_OBJETOS
-// (scripts/objetos.py); Cromos es la sección de la 1.0.53, adentro tal cual. Lo que nombra un C.T.P. o un set de ISO-8
+// (scripts/objetos.py); Cromos es su propia sección, adentro tal cual. Lo que nombra un C.T.P. o un set de ISO-8
 // en otro lado de la app (la ficha, Modos, Alliance Battle) lleva a su detalle acá (verObj).
 // ============================================================================
 const OBJ = window.MFF_OBJETOS;
@@ -6311,8 +6296,7 @@ function objJarvis () {
 }
 
 // ============================================================================
-// CROMOS DE CÓMIC (#35; Ezequiel, 17 de noviembre de 2026: «Arma un modulo sobre cromos donde pongas todos los cromos con
-// sus caractaristicas y en lo que respecta la cuenta personal poder anotar los cromos que tengo en sus dos sets»)
+// CROMOS DE CÓMIC (#35): todos los cromos con sus características y, en Mi cuenta, los tuyos en sus dos mazos.
 // Todos los cromos (MFF_CROMOS) con sus fijas, las opciones posibles de cada grado y sus activaciones, para contestar
 // «¿qué cromos me dan X?»; cada uno dice en cuál de tus mazos está y se pone o se saca de ahí (lo tuyo, con el color de
 // Mi cuenta). Tus mazos y lo que le salió a cada cromo, en Mi cuenta › Cromos.
@@ -6712,9 +6696,8 @@ function filaCmpHtml (r, vs) {
       || '<span class="muted">—</span>'}</div>`).join('')}</div>` : ''}</div>`;
 }
 // ---------------------------------------------------------------------------
-// COMPARATIVA: LAS COLUMNAS, LOS MÉTODOS, SKILL POR SKILL Y LAS LISTAS (1.0.52, Ezequiel, 12 de noviembre de 2026:
-// «formas de comparar en un mismo personaje entre uniformes... y si intento comparar entre otros personajes, que me
-// proponga metodologías de comparación»).
+// COMPARATIVA: LAS COLUMNAS, LOS MÉTODOS, SKILL POR SKILL Y LAS LISTAS. Compara un personaje entre sus uniformes y,
+// entre personajes distintos, propone un método de comparación.
 // ---------------------------------------------------------------------------
 /** La cabecera de la comparativa: una columna por variante elegida, con su retrato, su nombre, su versión (un
  *  desplegable si el personaje tiene más de una: cambia esa columna por otra versión suya) y el botón de sacarla. */
@@ -6893,7 +6876,7 @@ function cmpPorEfecto (vs, soloPvp) {
 }
 
 // ---------------------------------------------------------------------------
-// COMPARATIVA POR POTENCIADOR (Ezequiel, 11 de octubre de 2026)
+// COMPARATIVA POR POTENCIADOR
 // Cada potenciador (un efecto del catálogo que alguien puede tener a su favor) en una fila y, al lado, lo que tiene de él
 // cada personaje comparado: de sus skills (para él, el equipo o sus invocaciones; las que van al equipo desde el
 // liderazgo o una pasiva son su liderazgo y su soporte) y de su artefacto. Cada fuente dice de dónde sale en un
@@ -7042,7 +7025,7 @@ function cmpPorPotenciador (vs) {
 // El análisis de cada variante con números: de MFF_ANALISIS, cada efecto con su mayor número (MFF_CATALOGO.valor), de qué
 // skills sale, cuánto dura y cada cuánto (tiempo activo: duración ÷ recarga, una estimación); qué tan raro es en el roster
 // y qué tan alto es su número entre los que lo tienen; el daño de cada skill; lo que el catálogo lee distinto en PvE y en
-// PvP; y lo que más vale en PvP (MFF_CATALOGO.pvp, Ezequiel, 9 de octubre de 2026). Lo usan el Resumen (el bloque) y
+// PvP; y lo que más vale en PvP (MFF_CATALOGO.pvp, según Ezequiel). Lo usan el Resumen (el bloque) y
 // la pestaña Skills (la lectura de cada una).
 // ---------------------------------------------------------------------------
 const SLOTS_PASIVOS = new Set(['Leader Skill', 'Passive', 'Tier-2 Passive', 'Uniform Passive']);
@@ -7534,7 +7517,7 @@ function leSirveHtml (v) {
 /** ¿Su Leader Skill da un poder que ninguna fuente publica? Es la entrada «otorga» del análisis (un «Give Power»
  *  que no dice qué otorga, scripts/modelo.py) que sale de la Leader Skill, salvo que lo diga el juego: entonces el
  *  liderazgo lo trae, con su fuente (otorga). Lo que Leads & Supports publica en esas variantes no se toma como lo que
- *  otorga: solo se avisa (5 de octubre de 2026). */
+ *  otorga: solo se avisa. */
 function otorgaSinPublicar (v) {
   const so = SOPORTES[v.p] || {};
   if (LIDERAZGOS.some(k => so[k] && so[k].otorga)) return false;
@@ -7709,11 +7692,10 @@ function ctpCorto (x) {
   const c = CTPS.find(y => y.id === x.c);
   return `<span class="row" style="gap:4px">${ctpIcono(c.id)}<span>${ctpLink(c)}</span>${x.r ? reforjadoTag() : ''}</span>`;
 }
-// C.T.P. RECOMENDADO (Ezequiel, 4 de octubre de 2026): una sola respuesta, la misma en la ficha y en todas las
-// tarjetas de equipo (combinaciones, «cómo entraría», tus equipos y favoritos), siempre con su fuente. Desde el 5 de
-// octubre, con las dos fuentes que tiene la app, una al lado de la otra (Ezequiel: «sumar la única lista de recomendación
-// de C.T.P. que tenemos ya en la aplicación... sino estamos dando información a medias»): la guía de armado de Cynicalex y
-// la Ideal CTP List; si no coinciden, se ven las dos.
+// C.T.P. RECOMENDADO: una sola respuesta, la misma en la ficha y en todas las tarjetas de equipo (combinaciones, «cómo
+// entraría», tus equipos y favoritos), siempre con su fuente, y con las dos fuentes que tiene la app una al lado de la
+// otra (con una sola, la información quedaría a medias): la guía de armado de Cynicalex y la Ideal CTP List; si no
+// coinciden, se ven las dos.
 /** El C.T.P. recomendado para v en un contexto (null, 'pvp' o 'pve'), según cada fuente:
  *  - armado: las dos columnas del contexto en la guía de armado (columnasCtp; la fila es la de su mejor uniforme), si le
  *    da alguna: { vv, cols: [[columna, entrada de la guía o null], ...] }; si no, null.
@@ -8257,7 +8239,7 @@ function renderTeams () {
 }
 
 // ============================================================================
-// MESA DE TRABAJO (1.0.25, Ezequiel, 6 de octubre de 2026: «lo podemos probar a ver si realmente mejora»)
+// MESA DE TRABAJO
 // La pantalla va en tres paneles: en la ficha, la lista del roster a la izquierda (la misma de las flechas ‹ ›);
 // en el centro, la sección; a la derecha, en todas las secciones, la mesa. La mesa es el único lugar donde se arma
 // un equipo: sus integrantes en orden (el primero es el líder, como en el juego), el modo y, en Alliance Battle, el
@@ -8269,7 +8251,7 @@ function renderTeams () {
 function mesaVs () { return U.mesa.members.map(k => variant(...k.split('::'))).filter(Boolean); }
 /** La mesa es de tu cuenta (armar un equipo): se ve en Mi cuenta › Equipos y, en las demás pantallas, solo si está abierta
  *  (U.prefs.mesa: el botón «Mesa» de la barra; poner a alguien en la mesa la abre). Con la mesa cerrada, las pantallas del
- *  juego no muestran nada del armado (Ezequiel, 12 de noviembre de 2026). */
+ *  juego no muestran nada del armado. */
 function mesaVisible () { return U.prefs.mesa || ui.view === 'teams'; }
 /** La bandeja de lo que se va a comparar: en el roster y en la ficha, que es donde se elige, mientras se elige o hay
  *  elegidos; en la comparativa misma no (ya están arriba) y en las demás secciones tampoco (ahí no se elige: render). */
@@ -8409,8 +8391,8 @@ function movilTabsHtml (conLista, conMesa, derecha) {
 }
 
 // ============================================================================
-// MI CUENTA (1.0.52, Ezequiel, 12 de noviembre de 2026: «Separa el armado de mi propia cuenta de lo demás del juego»;
-// la sección «Mi cuenta» de la arquitectura aprobada en #24/#41). Todo lo tuyo en un lugar, aparte de las secciones del
+// MI CUENTA: el armado de tu cuenta, aparte de lo demás del juego (la sección «Mi cuenta» de la arquitectura de
+// #24/#41). Todo lo tuyo en un lugar, aparte de las secciones del
 // juego: tus equipos (con la mesa), tu progreso con cada personaje, los personajes que creaste o editaste, los atributos
 // que marcaste y tu capa. Lo que es de un personaje se sigue cargando en su ficha (pestaña «Mi cuenta»); acá se lista.
 // Tus tier lists quedan en Tier lists, junto a las públicas (decisión de la arquitectura: un solo lugar para cada cosa).
@@ -8481,8 +8463,8 @@ function cuentaProgreso () {
       <tbody>${cids.map(fila).join('')}</tbody></table></div>`
     : `<div class="empty"><div class="big">◇</div><div>${h(t('cu_prog_vacio'))}</div></div>`}`;
 }
-// TU ROSTER Y EL PLANIFICADOR (1.0.59; Ezequiel, 23 de noviembre de 2026, «Dale con todo» a «Planificador de Jefe mundial y
-// Batalla de alianza con tu roster: qué equipo armar con lo que tenés para la restricción del día»). Tu roster es la hoja de
+// TU ROSTER Y EL PLANIFICADOR: para Jefe mundial y Batalla de alianza, qué equipo armar con lo que tenés para la
+// restricción de la fase o del día. Tu roster es la hoja de
 // ruta de cada personaje (U.ruta, la misma de su ficha: una sola fuente): lo tenés si marcaste un paso, y el paso dice su
 // categoría (NIVEL_PASO); el uniforme con que lo usás va en U.uniforme. El planificador es una consulta en pasos a la vista y
 // sin puntajes que no se ven (#34): qué pide la fase o el día, quiénes de tu roster lo cumplen, en qué orden (uno que se ve y
@@ -9068,8 +9050,7 @@ function pintarActualizaciones () {
 // ============================================================================
 /** Vistas del juego que cuelgan del roster (la ficha y la comparativa) y vistas de Mi cuenta. */
 const VISTAS_ROSTER = ['roster', 'detail', 'compare'], VISTAS_CUENTA = ['cuenta', 'teams', 'editor'];
-/** La barra separa lo del juego de lo tuyo (Ezequiel, 12 de noviembre de 2026: «Separa el armado de mi propia cuenta de
- *  lo demás del juego»): a la izquierda las secciones del juego; a la derecha, Mi cuenta y la mesa de armado, que se
+/** La barra separa lo del juego de lo tuyo: a la izquierda las secciones del juego; a la derecha, Mi cuenta y la mesa de armado, que se
  *  muestra u oculta con su botón. La sección en la que se está queda marcada también dentro de una ficha o comparando. */
 function renderNav () {
   const link = (vistas, clave, act) => `<button class="navlink ${vistas.includes(ui.view) ? 'on' : ''}" data-a="${act}">${h(t(clave))}</button>`;
@@ -9243,9 +9224,8 @@ function resaltar (id) {
 }
 
 // ============================================================================
-// RECORRIDO (1.0.54, Ezequiel, 17 de noviembre de 2026: «necesito una opcion para poder enseñar a utilizar la
-// aplicacion... la primera vez que lo abris y, si presionas el boton, te aparece un tutorial de cada area de la
-// aplicacion explicando que cosas ver y como verlas»)
+// RECORRIDO: un tutorial de cada área de la app, qué mirar y cómo llegar, para enseñar a usarla (al abrirla por primera
+// vez o con el botón).
 // Un tramo por área y, en cada paso, lo que señala en la pantalla (an: un selector; vale el primero que coincide), su
 // texto (k: k_t, el título, y k_x, qué mirar y cómo llegar, en T) y lo que hace falta para que esté a la vista (ui). El
 // botón «Recorrido» arranca el tramo del área en la que se está (con lo que se tiene abierto: el personaje, los
@@ -9773,7 +9753,7 @@ document.addEventListener('click', (e) => {
     case 'reintentarGuardado': saveUser(); pintarAvisos(); break;
     case 'exportUser': download('mff-mi-capa.json', JSON.stringify(U, null, 2), 'application/json'); break;
     case 'exportCsv': exportCsv(); break;
-    // Una acción sin caso acá es un error (hasta la 1.0.58 el clic se ignoraba sin aviso). No lo son las de los campos
+    // Una acción sin caso acá es un error (ignorarla sería silencioso). No lo son las de los campos
     // (los atienden 'input' y 'change') ni CLIC_SIN_ACCION.
     default:
       if (el.matches('input, select, textarea') || CLIC_SIN_ACCION.has(a)) break;
