@@ -2,12 +2,11 @@
 internos (también a un destino que la búsqueda dejó afuera), búsqueda en los tres idiomas y sin
 resultados, el foco en la búsqueda mientras se escribe, la interfaz en inglés, el celular sin
 desborde horizontal, «Atrás» y adelante, y sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
 import json, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright
-RAIZ = RAIZ
 SP = PRUEBAS
 ok = Chequeo()
 G = json.load(open(f'{RAIZ}/scripts/contenido/glosario.json', encoding='utf-8'))

@@ -1,9 +1,8 @@
 """Paginador compartido: el armador llega a todas las páginas y el roster sigue igual."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import os, subprocess, sys, tempfile, time
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
+import os, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 
-RAIZ = RAIZ
 OUT = PRUEBAS
 DATOS = tempfile.mkdtemp(prefix='mff-pag-')
 os.symlink(os.path.join(RAIZ, 'images'), os.path.join(DATOS, 'images'))

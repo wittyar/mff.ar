@@ -12,7 +12,7 @@ Contra un modelo armado acá desde data.js (sin app.js).
   4. «Para PvP»: solo las filas de lo que más pesa en PvP (MFF_CATALOGO.pvp).
   5. «En las listas»: una fila por lista en la que está alguno, con la fila de cada uno, y el rol en PvE y en PvP.
   6. En inglés. Sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 

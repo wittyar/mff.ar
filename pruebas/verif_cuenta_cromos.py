@@ -13,7 +13,7 @@ espera sale de MFF_CROMOS (data.js) y de la capa guardada (/api/capa), no de app
      mazo o una calidad fuera de 1 a 7 no entra y lo dice; un cromo que ya no está en los datos queda con aviso.
   7. El botón «Cromos de cómic» lleva a Objetos › Cromos.
   6. En el celular, sin desbordar. Sin errores de página."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, tempfile
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright

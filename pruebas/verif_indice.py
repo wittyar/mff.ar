@@ -9,10 +9,10 @@ escritas acá con los datos de data.js):
 4 Equipos › combinaciones de 3: la cobertura de cada trío (lo que le dan los compañeros y, desde el 4 de octubre de
   2026, sus propios soportes y sus anti-mermas propios sin probabilidad; anti-mermas son los stats de la tabla de valor).
 5 Inglés, celular (nada se sale) y una capa vieja sin los filtros nuevos."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, os, re, sys
+import json, os, sys
+from rutas import SALIDA
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo
 from analisis_haz import VAR, TODAS, SOP, aplica, C
 from auditoria_equipos import PERFIL, sirve_fx, NOLIDER, LIDER, ANTI_STATS, anti_propio
 from playwright.sync_api import sync_playwright

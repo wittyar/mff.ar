@@ -13,7 +13,7 @@ creado a mano y una lista propia):
      juego en todos los métodos.
   7. Tier lists propias, desde Mi cuenta: abre las tier lists para editar, en la lista propia.
   8. En inglés. Sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: E401
 import json
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos
 from playwright.sync_api import sync_playwright

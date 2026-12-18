@@ -1,8 +1,7 @@
 """Baja al clon las imágenes que publica datos.json (las mismas que baja la app instalada)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import json, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-RAIZ = RAIZ
 lista = json.load(open(f'{RAIZ}/datos.json', encoding='utf-8'))['imagenes']
 def bajar(par):
     ruta, url = par

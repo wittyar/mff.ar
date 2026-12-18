@@ -17,8 +17,7 @@
 - Equipos ya no tiene el armador viejo.
 - Ventana angosta: pestañas Lista / Ver / Mesa, un panel a la vez.
 - Inglés: la mesa en inglés. Sin errores de página ni diálogos."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos, abrir_mesa
 from playwright.sync_api import sync_playwright

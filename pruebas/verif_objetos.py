@@ -15,7 +15,7 @@ de app.js:
      desde Modos, un set de ISO-8.
   8. El historial: la pestaña de Objetos se recuerda al volver con «Atrás».
   9. En inglés; en el celular, ninguna pestaña desborda el ancho (tampoco las colecciones de cromos). Sin errores de página ni 404."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import re
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright

@@ -1,6 +1,6 @@
 """dist/programa (lo que instala el instalador) arranca solo, sin scripts/ ni el repo."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import os, shutil, subprocess, sys, tempfile
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
+import os, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 PROG = f'{RAIZ}/dist/programa'
 fallas = []

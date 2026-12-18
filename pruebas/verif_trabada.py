@@ -8,7 +8,6 @@ Caso de la 1.0.22 (5 de octubre de 2026): la raíz ya publicaba datos de un form
    los datos locales no cambian;
 4. el 3 en inglés. Sin errores de página ni de consola.
 Los datos salen de harness.DATOS (MFF_DATOS); los locales son los mismos con otro formato en data.js."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
 import http.server, json, os, shutil, sys, tempfile, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import harness

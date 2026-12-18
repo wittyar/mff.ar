@@ -13,7 +13,7 @@
   En los pares no dice nada más (no se deduce de Leads & Supports): el texto es el mismo.
 
   MFF_DATOS=CARPETA python3 verif_otorga.py"""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js

@@ -2,12 +2,11 @@
 español (#43): el «≠» en el glosario (términos y efectos), en el «Cómo funciona» de las skills, en las skills, en las
 stats de Armado, en los C.T.P. y en las notas del histórico; en español y en inglés; el celular sin desborde; sin errores
 de página ni de consola. Datos de formato 11 (MFF_DATOS)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
 import json, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright
-RAIZ = RAIZ
 SP = PRUEBAS
 ok = Chequeo()
 D = json.load(open(f'{RAIZ}/scripts/contenido/dudas.json', encoding='utf-8'))['dudas']

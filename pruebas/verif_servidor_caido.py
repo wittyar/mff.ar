@@ -7,11 +7,10 @@ C  HTML servido por un estático cualquiera (sin /api): pantalla de error.
 D  file://: pantalla que explica cómo abrirla.
 M  ancho de celular con el aviso: sin scroll horizontal.
 """
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import os, shutil, subprocess, sys, tempfile, time
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
+import os, subprocess, sys, tempfile, time
 from playwright.sync_api import sync_playwright
 
-RAIZ = RAIZ
 OUT = PRUEBAS
 
 DATOS = tempfile.mkdtemp(prefix='mff-caido-')

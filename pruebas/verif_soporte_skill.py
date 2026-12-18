@@ -3,7 +3,7 @@ Leads & Supports solo si esa skill da lo que da el soporte. Jeff the Land Shark:
 Buddy) es su Activa 5, que la da. Polaris — Uncanny X-Men: Leads & Supports llama «Magnetic Pulse» (el nombre de su Activa
 1) a su Tier-2; la Activa 1 no la da, así que va en la Tier-2. Se mira en el «Cómo funciona» de cada skill (sus liderazgos
 y soportes, .tipls)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 

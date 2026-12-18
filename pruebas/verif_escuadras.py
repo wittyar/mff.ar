@@ -4,8 +4,7 @@ Carril de consistencia: los topes avisan en vez de descartar en silencio.
   más chico que el equipo no le saca a nadie: dice cuántos sobran y no guarda hasta que se quiten.
 - Comparar: con 4 elegidas, la quinta no se suma (antes salía la más vieja) y la barra de abajo lo dice; quitando
   una, se suma y el aviso se va. Sin diálogos del navegador."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright

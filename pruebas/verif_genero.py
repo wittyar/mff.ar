@@ -1,7 +1,6 @@
 """Género por uniforme: los 11 uniformes que cambian el género muestran el suyo en la ficha;
 la base y un uniforme que no lo cambia, el de la base. También en inglés."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright

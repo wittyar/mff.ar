@@ -5,11 +5,9 @@
 - La pestaña: una fila por entrada, sin errores, en una muestra de variantes y en casos puntuales
   (Ebony Maw con su uniforme contra Universales, Phil Coulson con algo que no le sirve, el «Give
   Power» vacío del liderazgo de Deadpool, los roles por uniforme), en inglés y en el celular."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, random, re, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS
-from playwright.sync_api import sync_playwright
+from harness import Chequeo, DATOS
 ok = Chequeo()
 js = open(f'{DATOS}/data.js', encoding='utf-8').read()
 def var(n):

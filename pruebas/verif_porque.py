@@ -26,7 +26,7 @@ Carril de consistencia: cada efecto con la recarga de su activación y «dura N 
 comparativa, los bonos y el detalle de PvP y PvE); en el detalle, «Soportes y bonos de equipo +N» dice de quién es cada
 soporte (con «*» si es un artefacto) y cada bono.
 Capturas en carril-modal/shots: porque_1300.png, porque_390.png, detalle_pvp_1300.png."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js

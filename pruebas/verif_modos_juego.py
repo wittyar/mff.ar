@@ -1,7 +1,6 @@
 """Modos: lo que suma la guía del juego (World Boss con sus 6 dificultades, Team Battle Arena con 5
 equipos, Story Ultimate en Nv. 70...) se ve en su modo, con la guía del juego como fuente sin enlace."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright

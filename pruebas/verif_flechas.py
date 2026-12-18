@@ -1,7 +1,7 @@
 """Flechas de la ficha: anterior y siguiente del listado del roster con sus filtros y su orden,
 la posición, los extremos, las teclas ← y →, la pestaña que se conserva, "fuera del listado"
 y el celular."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo

@@ -32,7 +32,7 @@ suma cada línea del liderazgo, y la suma da el total de su renglón.
 8. Sintético (no pasa en los datos): el mismo stat por un slot permanente y por uno condicional cuenta
    una vez, con el peso mayor. En una página aparte, al final, la app y el modelo con el mismo
    liderazgo agregado; las 6 permutaciones de cada trío, igual que el modelo."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import PRUEBAS  # noqa: E401
 import random, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo

@@ -20,8 +20,8 @@ primero, los demás por clave); la otra fuente no suma y se ve atenuada, con de 
 7. Modelo aparte (auditoria_equipos, modelo_foco, modelo_ctx, con la regla escrita allá): 3.000 tríos con dos o tres que
    traen algo sin valor (sinergia del equipo, puntos para cada uno, líder, PvP y PvE).
 8. Inglés y celular (390 px, la ventana sin desborde). Sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, os, random, re, sys
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
+import os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright

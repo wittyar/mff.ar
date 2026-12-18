@@ -9,8 +9,7 @@ formato de la app), la app se queda en pantallaDatos con el motivo a la vista y 
 La app baja los de la carpeta de su formato, datos/<formato>/ (#1).
 
 Los publicados salen de harness.DATOS (el repo, o MFF_DATOS: ver LEEME.md)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import http.server, json, os, shutil, subprocess, sys, tempfile, threading
+import http.server, json, os, subprocess, sys, tempfile, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import levantar, Chequeo, RAIZ, DATOS
 from playwright.sync_api import sync_playwright

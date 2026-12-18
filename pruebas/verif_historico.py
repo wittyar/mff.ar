@@ -16,8 +16,8 @@ acá con MFF_HISTORICO y MFF_SEED_CHARACTERS:
    Histórico filtrado por él. Gorr: su llegada (personaje) con su nota.
 5. Los links van al foro oficial (forum.netmarble.com/futurefight_en/view/<tablero>/<id>, el 2196 de notas o el 2213 de avisos), en otra pestaña.
 6. Inglés, celular sin desbordes, capturas y sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, os, re, sys
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright

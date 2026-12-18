@@ -1,8 +1,7 @@
 """«Atrás»: de la ficha de un personaje se pasa a otro desde sus combinaciones, y se vuelve al
 primero tal como estaba (pestaña Equipos, la misma página, la misma posición). También con el
 volver del navegador (Alt+← o el botón del mouse), y «← Roster» vuelve al roster donde estaba."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright
@@ -43,7 +42,7 @@ try:
         # el líder va primero (4 de octubre de 2026): el primer retrato que no es él
         otro = combo.locator('[data-a="open"]:not([data-cid="abomination"])').first
         otro_cid = otro.get_attribute('data-cid')
-        otro.click(); pg.wait_for_selector(f'.fcab'); pg.wait_for_timeout(300)
+        otro.click(); pg.wait_for_selector('.fcab'); pg.wait_for_timeout(300)
         e1 = estado()
         ok('se pasó a otro personaje desde una combinación', e1['view'] == 'detail' and e1['charId'] == otro_cid and e1['charId'] != 'abomination', e1)
         boton = pg.locator('[data-a="atras"]')

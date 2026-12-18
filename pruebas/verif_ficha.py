@@ -1,7 +1,7 @@
 """Ficha en pestañas: cabecera fija (foto, nombre, uniforme), Resumen · Skills · Armado · Equipos · Fuentes y, aparte,
 «Mi cuenta» (1.0.52: tu progreso, tus equipos, los atributos que marcaste y tus cambios a sus datos), reglas generales
 plegadas, enlaces internos, y alturas por pestaña."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js

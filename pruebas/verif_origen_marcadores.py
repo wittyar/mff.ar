@@ -10,7 +10,6 @@ error, no un dato de la wiki. Sin work/: con los datos del repo o los de MFF_DAT
 3 sin errores de página ni de consola (ni valores sin inglés) en esas fichas
 4 un gs inventado ('x') en el efecto de Leads & Supports: la ficha tira «origen de marcador
   desconocido: x» y no lo muestra como dato de otro origen"""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ, DATOS

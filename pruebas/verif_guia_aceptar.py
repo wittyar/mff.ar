@@ -1,7 +1,7 @@
 """Aceptación semanal de la guía de armado (scripts/guia_armado.py): con la planilla real y
 con copias alteradas a mano. Lo compatible pasa a ser la copia en uso; lo incompatible se
 rechaza con motivos y la copia en uso queda intacta, byte por byte."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import csv, hashlib, io, json, os, shutil, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, f'{RAIZ}/scripts')
@@ -9,7 +9,6 @@ from harness import Chequeo
 import guia_armado as G
 
 ok = Chequeo()
-RAIZ = RAIZ
 TV = json.load(open(f'{RAIZ}/work/characters.json'))
 CTPS = json.load(open(f'{RAIZ}/work/ctps.json'))
 REAL = {k: open(os.path.join(G.CARPETA, G.ARCHIVOS[k]), 'rb').read() for k in G.ARCHIVOS}

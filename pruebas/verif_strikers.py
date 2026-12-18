@@ -3,7 +3,7 @@ validados contra el juego) y de quiénes es striker; Galactus: la wiki no tiene 
 MFF_STRIKERS leído aparte (node). Celular sin desborde y sin errores de página.
 Carril de consistencia: una probabilidad de más de 100% (Daken: Doctor Octopus, 219%) va tal cual, sin topear,
 marcada como dato imposible de la fuente; las demás, sin marca."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import PRUEBAS  # noqa: E401
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js

@@ -19,8 +19,8 @@ agregar un filtro mas en el armado de equipos... El filtro seria. SOLO ultimo un
    cambiar de orden, de uniforme y de personaje (Red Skull — The Crimson Fall en la ficha).
 6. Inglés; celular (390 px: nada se sale). Capturas: carril-filtro2/shots/ultimo_1300.png y ultimo_390.png. Sin errores de
    página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, os, re, sys
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright

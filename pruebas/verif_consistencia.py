@@ -19,8 +19,7 @@ Preguntas que ya tienen respuesta única (la auditoría de inventario-app.md, se
 Preguntas que dependen de una regla que está decidiendo Ezequiel (PENDIENTES, abajo): no se prueban todavía. Para
 sumar una, se le pone `js` (una función que se evalúa en la página con el gancho de verif_velres.py y devuelve
 {casos, mal, ejemplos}) y queda en la lista de las que corren."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, sys, time
+import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright

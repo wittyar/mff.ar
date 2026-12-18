@@ -1,8 +1,7 @@
 """Descartar combinaciones: se ocultan en las listas de los tres personajes, con cualquier
 uniforme; «Ver descartados» las muestra para restaurarlas; en Equipos, la lista de todos.
 Cantidades y páginas contra la consulta escrita aparte (la de verif_combos.py)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, os, re, sys
+import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos
 from playwright.sync_api import sync_playwright

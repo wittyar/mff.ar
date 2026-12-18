@@ -16,7 +16,7 @@ abre la suya, ← y → no cambian de personaje, abrir y cerrar no abre otra ent
 estaba abierto ni mueve la página, cerca del borde de abajo sigue centrada, desplegar algo no la saca de la
 ventana, y «Atrás» con la ventana abierta. En el celular (390 px): hoja inferior sin desbordes, el fondo la cierra.
 Capturas: capturas/tooltip_1300.png y capturas/tooltip_390.png (Tier-2 de Doctor Voodoo)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js

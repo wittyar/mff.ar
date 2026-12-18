@@ -20,7 +20,7 @@ con MFF_GUIA_ARMADO, la Ideal CTP List, MFF_CTPS y MFF_MODOS:
   en una tarjeta; Gorr — The God Butcher: Authority de la guía y Conquest de la Ideal CTP List, las dos a la vista;
 - solo las tarjetas visibles (una por combinación de la página), en castellano y en inglés, sin errores de
   página ni de consola, y en el celular sin desbordes con el bloque abierto (en la tarjeta o en la ventana)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos, abrir_mesa

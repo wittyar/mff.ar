@@ -8,11 +8,10 @@
 6  servidor caído al guardar: aviso + reintento que guarda al volver el servidor
 7  importar una capa vieja (asignación como texto) la normaliza y la guarda
 """
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import datetime, json, os, shutil, subprocess, sys, tempfile, time
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
+import datetime, json, os, shutil, sys
 from playwright.sync_api import sync_playwright
 
-RAIZ = RAIZ
 fallas = []
 def chequear(nombre, cond, detalle=''):
     print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)

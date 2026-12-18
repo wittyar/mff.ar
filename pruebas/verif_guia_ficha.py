@@ -2,8 +2,7 @@
 este modelo lee el CSV de la copia en uso con su propio código (no usa guia_armado.py) y
 calcula lo que tiene que mostrarse. Se eligen filas hasta cubrir todos los valores
 distintos de cada columna que se muestra. También: inglés, celular y datos sin la guía."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import csv, json, os, re, shutil, sys, unicodedata
+import csv, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ
 from playwright.sync_api import sync_playwright

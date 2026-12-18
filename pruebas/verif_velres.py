@@ -7,8 +7,7 @@ razonesTxt() arma las líneas de texto.
 Formato 7 (segunda parte del carril de consistencia): las reglas están en el catálogo (MFF_CATALOGO.soporte) y el
 modelo las lee de ahí; acá se comprueba además que el catálogo diga las reglas de Ezequiel (y All Debuffs Effect, a
 todos: 4 de octubre de 2026)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright

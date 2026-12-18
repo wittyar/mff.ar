@@ -4,8 +4,7 @@ Abomination — Infected Bioweapon (daño físico) con Satana — Ascended One d
 fuego +70%). Contra el modelo escrito aparte (auditoria_equipos.py / modelo_foco.py).
 Carril J: lo que le da Satana se lee del desglose del «Por qué» (antes, de sus renglones de texto).
 Carril modal (5 de octubre de 2026): de la tabla de lo que recibe él, en su pestaña de la ventana del «Por qué»."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, re, sys, time
+import os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright

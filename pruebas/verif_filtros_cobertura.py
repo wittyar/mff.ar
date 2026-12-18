@@ -30,10 +30,10 @@ combinación de uniformes que las cumple.
 7. Inglés: rótulos de la tarjeta, casillas marcadas, cuenta, sin restos en castellano. Sin errores de página ni
    de consola, en los dos idiomas. Celular: nada se sale.
 Necesita las imágenes (sin ellas la consola da 404): en esta sesión, MFF_DATOS=carril-filtros/datos6."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, os, re, subprocess, sys
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, RAIZ
+from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -149,7 +149,7 @@ LISTA = r"""([focos, ordenes]) => {
 TARJETAS = """() => [...document.querySelectorAll('#combos .combo')].map(c => ({
   claves: [...c.querySelectorAll('.eqfoto')].map(x => x.dataset.cid + '::' + (x.dataset.uid || 'base')),
   cob: [...c.querySelectorAll('.cobertura .tag.cob')].map(t => [t.classList[t.classList.length - 1], t.textContent.trim()]),
-  lider: c.querySelector('.combolider').innerText, pts: c.querySelector('.eqpts').innerText.replace(/\*/g, ''),   // los mismos números (el «*» de un artefacto es nuevo)
+  lider: c.querySelector('.combolider').innerText, pts: c.querySelector('.eqpts').innerText.replace(/\\*/g, ''),   // los mismos números (el «*» de un artefacto es nuevo)
   texto: c.innerText }))"""
 FUERA = """() => { const lim = document.getElementById('fcuerpo').getBoundingClientRect().right;
   return [...document.querySelectorAll('#fcuerpo *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > lim + 0.5; })

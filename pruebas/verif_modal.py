@@ -27,7 +27,7 @@ ponerlo en un modal, con los retratos para cada personaje». Chequea, sin work/:
 11. Sin errores de página ni de consola.
 Capturas en carril-modal/shots: modal_{1300,390}_{oscuro,claro}.png (y _completo, el cuerpo entero), modal_pvp_1300_oscuro.png
 y modal_entra_1300_oscuro.png."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, ir_a_equipos

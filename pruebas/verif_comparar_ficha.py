@@ -6,7 +6,7 @@ lista queda como está. Contra un modelo armado acá desde data.js (sin app.js):
   2. Un personaje sin uniformes: ni aviso ni otro orden.
   3. Salir de «Comparar»: el orden de siempre, sin aviso.
 Sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 

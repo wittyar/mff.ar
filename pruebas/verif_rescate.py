@@ -15,8 +15,8 @@ un GitHub local (latest.json y datos/<formato>/):
 6. inglés (capa en inglés), celular sin desborde y sin errores de página ni de consola;
 7. datos locales de otro formato sin los de su formato publicados: la pantalla de datos avisa el error y el rescate
    abre enseguida."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import functools, hashlib, http.server, json, os, shutil, subprocess, sys, tempfile, threading, time
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
+import functools, http.server, json, os, shutil, subprocess, sys, tempfile, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import RAIZ, DATOS, Chequeo
 from playwright.sync_api import sync_playwright

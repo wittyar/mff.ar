@@ -12,8 +12,8 @@
 
 Los datos salen de harness.DATOS (el repo, o MFF_DATOS: ver LEEME.md); el formato, de version.json.
 """
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
+import functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import RAIZ, DATOS
 from playwright.sync_api import sync_playwright

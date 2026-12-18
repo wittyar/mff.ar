@@ -17,7 +17,7 @@ qué orden y quiénes le dan algo al que pega:
   8. Desde Modos (Jefe mundial): «Planificar con tu roster» abre el planificador y «Atrás» vuelve a Modos.
   9. En el celular, sin desbordar; en inglés, con su texto. Sin errores de página ni de consola."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
-import json, re
+import json
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 

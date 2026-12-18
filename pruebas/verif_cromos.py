@@ -15,7 +15,7 @@ cromos con sus caractaristicas»). Lo que se espera sale de MFF_CROMOS (data.js)
   4. Lo dudoso de la fuente («Rare?»): Raro, con la marca; entra en el filtro de Raro.
   5. En qué mazo tuyo está: ponerlo y sacarlo, con el color de Mi cuenta; un mazo lleno no toma un sexto y lo dice.
   6. «Atrás» vuelve a Objetos › Cromos; en inglés; en el celular, sin desbordar. Sin errores de página."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 

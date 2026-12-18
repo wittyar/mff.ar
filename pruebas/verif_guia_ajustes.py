@@ -1,7 +1,7 @@
 """Ajustes: estado de la guía de armado en sus tres casos (compatible, la planilla de la última
 revisión no se pudo usar, datos sin la guía) y que la ficha siga mostrando la copia en uso
 cuando hubo rechazo."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo

@@ -12,8 +12,7 @@ C. La ficha (Playwright): valor subrayado con su origen, "sin especificar" con e
 1.0.17: la ficha ya conoce el origen 'l' (Leads & Supports, TITULO). Las cuentas de A y C (78 de la
 wiki, la tabla del repo, AUDITORIA) y los avisos de resolver() son de la 1.0.16: con Leads & Supports
 en marcadores.py cambian, y hay que volver a fijarlas con work/ bajado."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import csv, io, json, os, re, shutil, subprocess, sys, tempfile
+import csv, json, os, re, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ
 os.chdir(RAIZ)
@@ -132,8 +131,8 @@ for c in DJ['MFF_SEED_CHARACTERS']:
 
 
 def esperados(p, lang):
-    """(valores con g en orden de aparición, cuántos sin g) en las skills del retrato."""
-    con, sin = [], 0
+    """Los valores con g, en orden de aparición, en las skills del retrato."""
+    con = []
     for sk in DJ['MFF_SKILLS'][p]:
         for st in sk.get('st') or []:
             for f in st['fx']:

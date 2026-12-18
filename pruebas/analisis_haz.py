@@ -2,8 +2,7 @@
 equipos de 3? Misma búsqueda que ampliarHaz de app.js (orden del roster, desempate por puesto
 en la lista de referencia por defecto, un equipo por conjunto de personajes), escrita aparte,
 con la sinergia recalculada acá. Muestra: Wong (Doctor Strange 2) y variantes al azar."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import itertools, multiprocessing as mp, random, sys
+import itertools, multiprocessing as mp, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import datos_js
 

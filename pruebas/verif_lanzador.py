@@ -9,11 +9,10 @@
 7  un proceso muerto de golpe (kill -9) no bloquea el próximo arranque
 8  registro.txt anota arranque y apagado
 """
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json, os, shutil, signal, subprocess, sys, tempfile, time
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
+import os, shutil, signal, subprocess, sys, tempfile, time
 from playwright.sync_api import sync_playwright
 
-RAIZ = RAIZ
 ESPERA = 6
 fallas = []
 def chequear(nombre, cond, detalle=''):

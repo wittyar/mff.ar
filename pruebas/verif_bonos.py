@@ -11,7 +11,7 @@ aparte (work/wikitext) y el modelo escrito aparte (auditoria_equipos.py / modelo
 Carril J: el bono del trío se lee de «Además», en el «Por qué» de la tarjeta (antes, de sus renglones de texto).
 Carril modal (5 de octubre de 2026): de los puntos de la ventana del «Por qué» de la tarjeta («Bonos de equipo»).
 Carril de consistencia: los bonos y la comparativa escriben los números como el «Por qué» (coma decimal y «−»)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos

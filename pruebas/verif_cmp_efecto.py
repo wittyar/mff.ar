@@ -3,7 +3,7 @@
 destino y efecto del análisis de los comparados; el número de cada efecto (MFF_CATALOGO.valor) contra un modelo escrito
 acá; quién da más («MAYOR») y el empate; lo igual en todos en una línea; lo que tiene uno solo, aparte; el filtro por
 destino; «Ver textos»; en inglés; el celular sin desborde; sin errores de página ni de consola. Datos: MFF_DATOS."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import PRUEBAS  # noqa: E401
 import json, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS

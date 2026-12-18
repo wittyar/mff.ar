@@ -3,7 +3,7 @@ bajo Wine, manejada desde Chromium. Prueba lo que en Linux no se ve: rutas con e
 LOCALAPPDATA como carpeta de datos por defecto, candado con msvcrt, codificación de Windows,
 el Python embebido sin la carpeta del script en el path, y el apagado por falta de latidos.
 """
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import datetime, http.server, json, os, shutil, subprocess, threading, time
 from harness import abrir_mesa
 from playwright.sync_api import sync_playwright
@@ -11,7 +11,6 @@ from playwright.sync_api import sync_playwright
 PFX = '/tmp/wine64pfx'
 PROG_WIN = r'C:\users\root\AppData\Local\Programs\TA GUIANAEL MFF'
 DATOS = os.path.join(PFX, 'drive_c/users/root/AppData/Local/TA GUIANAEL MFF')
-RAIZ = RAIZ
 fallas = []
 def chequear(n, c, d=''):
     print(('OK   ' if c else 'FALLA'), n, '|', d)

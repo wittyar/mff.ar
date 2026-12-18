@@ -10,8 +10,7 @@
 
 El programa sale de RAIZ; los datos (data.js, datos.json, docs/, images/), de harness.DATOS.
 """
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import hashlib, http.server, io, json, os, shutil, signal, subprocess, sys, tempfile, threading, time, zipfile
+import hashlib, http.server, io, json, os, shutil, signal, subprocess, sys, tempfile, threading, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import RAIZ, DATOS
 from playwright.sync_api import sync_playwright

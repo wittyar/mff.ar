@@ -7,8 +7,8 @@ regla que synergy() de app.js, escrita aparte, con los efectos aplicados: audito
   aparte, y el óptimo exhaustivo de 3 (con vínculo)
 - Annihilus (villano sin soportes): nada de Nick Fury; Apocalypse: nada de Phil Coulson
 - el botón abre el armador con el equipo cargado; sin equipos; celular con 7 pestañas."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import itertools, json, os, re, sys, time
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
+import json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright

@@ -1,6 +1,5 @@
 """Cabeceras de caché del servidor local: no-cache en todo lo servido (con 304 si no
 cambió), no-store en la API, e index.html con la versión en las direcciones del programa."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
 import json, os, sys, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, RAIZ, DATOS

@@ -1,7 +1,6 @@
 """Sinergia con foco en un integrante (lo que le dan, lo que da él, el liderazgo del líder del equipo si lo
 involucra, ventaja de clase solo en pares con él) y búsqueda con vínculo. Modelo aparte para decidir."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import auditoria_equipos as A
 from analisis_haz import ADV, LE_GANA, RANGO, TODAS, VAR
@@ -70,7 +69,6 @@ def desperdicio(vs, f=0):
     return out
 
 if __name__ == '__main__':
-    import random
     from harness import datos_js
     C = datos_js('MFF_SEED_CHARACTERS')['MFF_SEED_CHARACTERS']
     for nombre in sys.argv[1:] or ['Apocalypse', 'Annihilus']:

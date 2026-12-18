@@ -9,7 +9,7 @@ en un mismo personaje entre uniformes»): la tabla de arriba de la pestaña Skil
   3. El nombre de una fila lleva a la skill del detalle (resaltada); un efecto abre su «Cómo funciona» en ese efecto.
   4. El detalle: la etiqueta de cada efecto lleva el color de su destino.
   5. En inglés y en el celular (sin desborde). Sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 

@@ -7,11 +7,10 @@
 5  lo que llega y no es PNG no se guarda
 6  datos.json con una ruta de imagen inválida: aviso, la app arranca igual
 """
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import http.server, json, os, shutil, subprocess, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 
-RAIZ = RAIZ
 fallas = []
 def chequear(nombre, cond, detalle=''):
     print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)

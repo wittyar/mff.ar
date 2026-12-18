@@ -1,7 +1,6 @@
 """La raza por uniforme: Ms. Marvel es inhumana en la base y humana con los uniformes del
 MCU. La ficha y el filtro de raza usan la del uniforme."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright

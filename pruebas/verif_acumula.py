@@ -18,7 +18,7 @@ topes de la guía).
    pueden comparar y un soporte con más valor que un liderazgo cortan el arranque con su mensaje.
 6. Inglés, celular (la ventana con el tope y el aviso, sin desborde) y capturas (shots/topes_*.png, acumula_glosario_*.png).
    Sin errores de página ni de consola (salvo los del punto 5, que se esperan)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS

@@ -4,10 +4,10 @@ soporte, o el liderazgo si es el líder que cuenta la sinergia) o recibe algo de
 
 Modelo aparte de app.js (misma regla de sinergia, escrita acá con los efectos aplicados).
 Uso: auditoria_equipos.py [actual|vinculado] [n_variantes|todas]"""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import multiprocessing as mp, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from analisis_haz import VAR, TODAS, RANGO, SOP, ADV, LE_GANA, aplica, score as score_viejo
+from analisis_haz import VAR, TODAS, RANGO, SOP, ADV, LE_GANA, aplica
 
 NOLIDER = ['passive', 'passive2', 't2', 't22', 'uniform', 'uniform2', 'artifact']
 LIDER = ['leader', 'leader2']
@@ -244,8 +244,6 @@ def auditar(args):
     return k, out
 
 if __name__ == '__main__':
-    # (hasta la 1.0.8 se comparaba con el puntaje de analisis_haz.py; desde la 1.0.9 los
-    # efectos cuentan solo si le sirven a quien los recibe, y ese modelo viejo no lo sabe)
     modo = sys.argv[1] if len(sys.argv) > 1 else 'actual'
     cuantas = sys.argv[2] if len(sys.argv) > 2 else 'todas'
     claves = sorted(VAR) if cuantas == 'todas' else random.Random(7).sample(sorted(VAR), int(cuantas))

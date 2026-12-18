@@ -8,7 +8,7 @@ misma consulta escrita aparte en Python (modelo_foco.py / auditoria_equipos.py):
 - armador: aviso de personaje repetido en otro equipo del mismo modo (no en otro modo)
 - cómo entraría en tus otros equipos: igual que antes (sinergia del equipo y vínculo)
 - celular sin desbordes."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos

@@ -1,7 +1,6 @@
 """Hoja de ruta (en la pestaña «Mi cuenta» de la ficha desde la 1.0.52; antes en Armado y, hasta la 1.0.26, en Progreso):
 el paso previo al Tier-4 pide skills en Nv. 10 y el aviso dice por qué."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright

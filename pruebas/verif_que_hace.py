@@ -3,7 +3,7 @@ contra un modelo escrito acá con MFF_ANALISIS, MFF_SKILLS y MFF_CATALOGO (valor
 tiene el 15% o menos; alto: su número es tanto o más que el del 90% de los que lo tienen, con 20 o más para comparar), las
 filas de cada destino, el tiempo activo (duración ÷ recarga), lo que vale en PvP, el daño de cada skill, lo que el
 catálogo lee solo en PvE, la lectura de la A2, en inglés, el celular sin desborde y sin errores. Datos: MFF_DATOS."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import PRUEBAS  # noqa: E401
 import json, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS

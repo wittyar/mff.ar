@@ -16,7 +16,7 @@ Casos (contra un modelo armado acá desde data.js, sin app.js):
      (el error que vio Ezequiel: se abría hacia abajo, fuera de la pantalla); desactivada, ningún «?» a la vista.
   5. Celular: tocar una skill abre la hoja, sin tooltip.
 Sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 

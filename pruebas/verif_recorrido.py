@@ -16,8 +16,7 @@ te aparece un tutorial de cada area de la aplicacion explicando que cosas ver y 
   9. Convivencia: el tooltip de la ayuda no se abre debajo del recorrido; con el «Cómo funciona» abierto, tocar afuera lo
      cierra sin arrancar nada.
  10. En inglés, todos los pasos con su texto, distinto del español. Sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
-import json
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, abrir_mesa
 from playwright.sync_api import sync_playwright
 

@@ -1,7 +1,7 @@
 """Objetivo de grupo tocable: en la ficha (cabecera de la skill y objetivo por etapa) y en
 comparar, "→ Aliados de magia" abre una ventana con los personajes que lo cumplen, por
 uniforme puesto. Se contrasta contra una cuenta hecha acá, aparte de la app."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js

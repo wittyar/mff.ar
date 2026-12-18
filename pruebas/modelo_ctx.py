@@ -23,12 +23,12 @@ La tabla (pesos, requisito, anti-mermas) se lee de los datos; la cuenta se hace 
 evaluar(vs, ctx, antes=True) es la regla de la 1.0.15 (2 por stat e integrante, con los stats de entonces,
 sin mirar la activación; 2 por nivel de DPS y 1 por soporte, bono y striker; a igual puntaje, el primero
 del trío): solo para los «antes» de los casos de referencia."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import json, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import datos_js
 import auditoria_equipos as A
-from analisis_haz import VAR, TODAS, aplica, SOP
+from analisis_haz import aplica, SOP
 
 _D = datos_js('MFF_SEED_TIER_ASSIGNMENTS', 'MFF_STRIKERS', 'MFF_SEED_TIERLISTS', 'MFF_VALOR')
 ASIG, STK, VALOR = _D['MFF_SEED_TIER_ASSIGNMENTS'], _D['MFF_STRIKERS'], _D['MFF_VALOR']

@@ -9,7 +9,7 @@ formulario de crear lista estaban siempre a la vista, sobre listas que casi siem
      controles no están.
   5. Elegir para comparar es del roster: al pasar a Tier lists se deja de elegir y tocar una entrada abre su ficha.
   6. En inglés. Sin errores de página ni de consola."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: E401
 import json
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
