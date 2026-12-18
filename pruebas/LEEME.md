@@ -40,3 +40,8 @@ MFF_DATOS=/ruta/datos python3 pruebas/verif_que_hace.py
   sin `MFF_DATOS` (con datos de otra carpeta del mismo formato, verif_formato falla porque la app no vuelve a bajarlos).
 - verif_consistencia compara, para todas las variantes, lo que contesta cada pantalla a la misma pregunta: tarda más de
   25 min y su página llega a unos 5,5 GB; en un contenedor de 8 GB va sola.
+
+## Sin la app
+
+`python3 pruebas/liderazgos_api/prueba.py` valida `scripts/contenido/liderazgos_api.json` con `liderazgos.validar`
+contra el `MFF_TABLAS` del data.js del repo y el catálogo, sin `work/`: el contenido del repo y una copia rota a propósito.
