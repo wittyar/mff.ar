@@ -18,10 +18,7 @@ Preguntas que ya tienen respuesta única (la auditoría de inventario-app.md, se
 
 Preguntas que dependen de una regla que está decidiendo Ezequiel (PENDIENTES, abajo): no se prueban todavía. Para
 sumar una, se le pone `js` (una función que se evalúa en la página con el gancho de verif_velres.py y devuelve
-{casos, mal, ejemplos}) y queda en la lista de las que corren.
-
-Con el data.js de hoy, «habilidades» falla (Zombi y Guardianes de la Galaxia): lo arregla el próximo build. Para
-probar con lo que va a dar ese build: armar_datos_build.py ORIGEN DESTINO y MFF_DATOS=DESTINO."""
+{casos, mal, ejemplos}) y queda en la lista de las que corren."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
 import json, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -521,8 +518,7 @@ PREGUNTAS = [
   dict(id='liderazgos_sin_leads_supports', desc='la fuente de cada liderazgo: los que el build completa con la Leader Skill de '
        'la API (src «api») dicen «según la skill del juego» en todas las pantallas que muestran un liderazgo (Resumen y su cita, '
        '«Cómo funciona», detalle de PvP, el «Por qué» (lo que recibe uno y lo que aporta el líder), comparativa e índice del roster), y los de Leads & Supports no: '
-       'marcando uno de Leads & Supports en memoria, en las nueve pantallas; y con los datos (los del build, o los de '
-       'armar_datos_lideres.py), en el Resumen y el «Cómo funciona» de la Leader Skill de cada variante con liderazgo', js=r"""() => {
+       'marcando uno de Leads & Supports en memoria, en las nueve pantallas; y con los datos del build, en el Resumen y el «Cómo funciona» de la Leader Skill de cada variante con liderazgo', js=r"""() => {
   const { pl, doc, vs } = window.__c, out = { casos: 0, mal: 0, ejemplos: [], hoy_api: 0 };
   const falla = (x) => { out.mal++; if (out.ejemplos.length < 4) out.ejemplos.push(x); };
   for (const so of Object.values(SOPORTES)) for (const [k] of TIPOS_SOPORTE) if (so[k] && esDeApi(so[k])) out.hoy_api++;

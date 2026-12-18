@@ -2,8 +2,7 @@
 
 El build lo completa con la tabla a mano (gs 'm'), con Leads & Supports ('l', desde el formato 6) o
 con la wiki ('w'), y la ficha lo dice en el título del valor. Un origen que la app no conoce es un
-error, no un dato de la wiki. Sin work/: con los datos del repo o los de MFF_DATOS
-(armar_datos_prueba.py, mientras el data.js del repo sea de formato 5).
+error, no un dato de la wiki. Sin work/: con los datos del repo o los de MFF_DATOS (ver LEEME.md).
 
 1 un retrato por origen, en español y en inglés: los valores completados en el idioma, cada uno con
   el título de su origen (Angela — Asgard's Assassin para 'l' si lo trae), y nada crudo ($HERO)
@@ -22,7 +21,7 @@ DJ = datos_js('MFF_VERSION', 'MFF_SEED_CHARACTERS', 'MFF_SKILLS', 'MFF_TABLAS', 
 FORMATO = json.load(open(os.path.join(RAIZ, 'version.json'), encoding='utf-8'))['formato_datos']
 if DJ['MFF_VERSION']['formato'] != FORMATO:
     raise SystemExit(f'{DATOS}/data.js es de formato {DJ["MFF_VERSION"]["formato"]} y la app pide el {FORMATO}: '
-                     'armá datos de prueba con armar_datos_prueba.py y pasalos con MFF_DATOS')
+                     'armá una carpeta de datos con el build y pasala con MFF_DATOS (pruebas/LEEME.md)')
 
 TITULO = {'m': {'es': 'Dato cargado a mano (scripts/contenido/marcadores.csv): ', 'en': 'Entered by hand (scripts/contenido/marcadores.csv): '},
           'l': {'es': 'Dato de Leads & Supports de thanosvibs: ', 'en': 'From thanosvibs Leads & Supports: '},

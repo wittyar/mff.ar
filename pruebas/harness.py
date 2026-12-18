@@ -3,8 +3,8 @@ recién construido, y un origen local que publica ese mismo datos.json y un late
 de la misma versión (así la app no baja nada de GitHub en medio de la prueba).
 
 Los datos (data.js, datos.json, docs/ e images/) salen de DATOS: el repo, o la carpeta que diga
-la variable de entorno MFF_DATOS (la que arma armar_datos_prueba.py mientras el data.js del repo
-sea de un formato anterior al de version.json). El programa sale siempre de RAIZ."""
+la variable de entorno MFF_DATOS (una carpeta armada con el build sobre work/, cuando el data.js del
+repo es de un formato anterior al de version.json: ver LEEME.md). El programa sale siempre de RAIZ."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
 import http.server, json, os, shutil, subprocess, sys, tempfile, threading
 

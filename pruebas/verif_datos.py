@@ -10,8 +10,7 @@
 6  datos locales de otro formato: pantalla que baja los publicados y arranca
 7  manifiesto que apunta fuera de lo que la app usa: error, no escribe nada
 
-Los datos salen de harness.DATOS (el repo, o MFF_DATOS mientras el data.js del repo sea de un
-formato anterior al de version.json: armar_datos_prueba.py); el formato, de version.json.
+Los datos salen de harness.DATOS (el repo, o MFF_DATOS: ver LEEME.md); el formato, de version.json.
 """
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
 import functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time

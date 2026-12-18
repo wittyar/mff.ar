@@ -6,10 +6,9 @@ version.json), recarga y muestra el roster, sin errores de página.
 Además, el hueco entre el push de una versión con formato nuevo y el workflow de datos: con datos
 locales de formato 5 y publicados solo los de formato 5 (en la raíz y en datos/5/, sin la carpeta del
 formato de la app), la app se queda en pantallaDatos con el motivo a la vista y no toca los datos locales.
-Desde la 1.0.30 la app baja los de la carpeta de su formato, datos/<formato>/ (#1).
+La app baja los de la carpeta de su formato, datos/<formato>/ (#1).
 
-Los publicados salen de harness.DATOS (el repo, o MFF_DATOS mientras el data.js del repo sea de un
-formato anterior: armar_datos_prueba.py)."""
+Los publicados salen de harness.DATOS (el repo, o MFF_DATOS: ver LEEME.md)."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS, SALIDA  # noqa: E401
 import http.server, json, os, shutil, subprocess, sys, tempfile, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

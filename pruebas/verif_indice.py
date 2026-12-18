@@ -280,7 +280,7 @@ def principal(url):
         limpiar_filtros(pg)
         abrir(pg, abom, 'equipos'); pg.wait_for_selector('.combo', timeout=60000)
         ok('celular: combinaciones con la cobertura, nada se sale', not pg.evaluate(FUERA), pg.evaluate(FUERA))
-        pg.screenshot(path='shots/indice_cel_combos.png', full_page=False)
+        pg.screenshot(path=f'{SALIDA}/indice_cel_combos.png', full_page=False)
         ok('sin errores de página (celular)', not errores, errores[:3])
         b.close()
 

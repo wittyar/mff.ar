@@ -1,6 +1,6 @@
 """Carril de cierre (5 de octubre de 2026): lo que el próximo build corrige de thanosvibs con el juego, en la app.
 
-- Datos (los de armar_datos_cierre.py): el C.T.P. judgement se llama «Judgment» y trae el nombre de thanosvibs (tv) y
+- Datos (los del build): el C.T.P. judgement se llama «Judgment» y trae el nombre de thanosvibs (tv) y
   su fuente (f); la línea «Applies to: Self» de Planet Eater pasa a «Applies to: Allies with Power Cosmic Ability», con
   tv, f y su traducción en MFF_TXT; ningún otro dato lleva tv.
 - La app: en Armado de Galactus, la línea del artefacto en español y en inglés, marcada con ⚠ y lo que dice thanosvibs

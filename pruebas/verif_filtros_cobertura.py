@@ -37,7 +37,6 @@ from harness import origen_local, carpeta_datos, levantar, Chequeo, RAIZ
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
-SP = PRUEBAS
 GRUPOS = ['ataque', 'evasion', 'defensas', 'vida', 'mermas']     # COBERTURA: el orden de las casillas y de la tarjeta
 ES = {'ataque': 'Ataque', 'evasion': 'Ignorar esquiva', 'defensas': 'Todas las defensas', 'vida': 'PG', 'mermas': 'Anti-mermas'}
 EN = {'ataque': 'Attack', 'evasion': 'Ignore Dodge', 'defensas': 'All Defenses', 'vida': 'HP', 'mermas': 'Debuff removal'}
@@ -387,7 +386,7 @@ try:
         ok('7 celular: con las casillas marcadas, nada se sale de la columna', not pg.evaluate(FUERA) and pg.evaluate('document.documentElement.scrollWidth') <= 390,
            pg.evaluate(FUERA))
         pg.locator('#combos input[data-a="eqCobertura"]').first.scroll_into_view_if_needed()
-        os.makedirs(f'{SP}/shots', exist_ok=True); pg.screenshot(path=f'{SP}/shots/filtros_cobertura_390.png')
+        pg.screenshot(path=f'{SALIDA}/filtros_cobertura_390.png')
         b.close()
         ok('sin errores de página ni de consola (castellano, inglés y celular)', not errores, errores[:4])
 finally:
