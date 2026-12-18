@@ -26,7 +26,7 @@ inglés, como los de personaje: son el identificador del juego.
 """
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dominio import TYPE, ALLIES, GENDER, SIDE, ABIL, RESTRICCION
+from dominio import TYPE, ALLIES, SIDE, ABIL, RESTRICCION
 import guia_armado as GA
 from bonos import bonos as bonos_de_equipo
 from strikers import strikers as strikers_de

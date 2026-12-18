@@ -252,11 +252,9 @@ def valores(analisis, skills, tablas, cat):
     return out, sorted(mal), avisos
 
 
-# Roles: no existen en el juego. Dicen qué le aporta la variante al equipo (Ezequiel, 2 de
-# octubre de 2026): Soporte, le da algo a sus aliados fuera del liderazgo; Tanque, provoca o le
-# baja al equipo el daño que recibe; Control, le aplica al rival tres o más controles
-# distintos; Daño, todos.
-ROLES = ('Control', 'Soporte', 'Tanque', 'Daño')
+# Roles: no existen en el juego. Dicen qué le aporta la variante al equipo (regla de Ezequiel):
+# Soporte, le da algo a sus aliados fuera del liderazgo; Tanque, provoca o le baja al equipo el
+# daño que recibe; Control, le aplica al rival tres o más controles distintos; Daño, todos.
 CONTROLES_PARA_ROL = 3
 
 

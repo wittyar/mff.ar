@@ -1058,7 +1058,7 @@ def main():
               ensure_ascii=False)
     propios = adelantos_propios()
     for r in cargar('work/adelantos.json'):
-        print(f"AVISO: adelanto de thanosvibs sin nombre, " + ('entra con el contenido propio' if r['portrait'] in propios
+        print("AVISO: adelanto de thanosvibs sin nombre, " + ('entra con el contenido propio' if r['portrait'] in propios
               else 'fuera de los datos') + f": {r['character']} — {r['uniform']} ({r['portrait']})")
     R = A.res
     print(f"auditoría: skills en la wiki {R['skills_en_wiki']}/{R['skills']} | daño distinto {R['dano_dif']} | "

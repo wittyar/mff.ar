@@ -537,7 +537,7 @@ def chequear_skills(X, v, sks, out):
     for si, ti, fi in an.get('sc', []):
         sk = sks[si]
         falta(out, 'sin_clasificar', f"{SLOT_ES[sk['sl']]}: «{TB['ab'][sk['st'][ti]['fx'][fi]['a']]['en']}»", slot=sk['sl'])
-    for ie, d, obj, fuentes in an['fx']:
+    for ie, _, _, fuentes in an['fx']:
         if ie != X.otorga:
             continue
         for si, ti, fi in fuentes:
@@ -602,7 +602,7 @@ def chequear_lideres(X, v, sks, out):
     # slot de la skill o con su nombre en otro slot (eso último lo marca el chequeo de nombres), o derivado de la skill
     # de la API (scripts/liderazgos.py); si no se pudo derivar, se dice por qué.
     dan = collections.defaultdict(set)
-    for ie, d, obj, fuentes in X.AN.get(p, {'fx': []})['fx']:
+    for ie, d, _, fuentes in X.AN.get(p, {'fx': []})['fx']:
         if d == 'q':
             for si, _, _ in fuentes:
                 if sks[si]['sl'] in PASIVAS:
