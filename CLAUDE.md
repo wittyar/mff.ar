@@ -13,6 +13,12 @@ variante, en `docs/COMPLETITUD.md`.
 - Código: una sola ruta (sin caminos alternativos ni capas de compatibilidad), nada silencioso
   (nada se degrada ni cambia sin error o aviso), simple antes que defensivo, commits atómicos (una
   intención por commit; el que cambia una firma lleva sus llamadas), la causa y no el síntoma.
+- Auditor: Cuando una tarea crea algo que podría servir en otro proyecto (un skill, un agente, un script o herramienta,
+  una función o componente genérico, una guarda o chequeo, una regla de proceso), antes de cerrarla se abre un issue en
+  este repo con la etiqueta `auditor`: qué es, dónde vive (ruta y commit) y qué problema resuelve. A qué repo le sirve
+  no lo decide esta sesión: lo evalúa el auditor (proyecto «Auditor de todo»), que abre el pedido en el repo que lo
+  necesite con la etiqueta `del-auditor`. No se avisa lo propio del dominio de este repo ni lo hecho a partir de un
+  `del-auditor`.
 - **GitHub Actions: no usar** (Ezequiel, 20 de noviembre de 2026), literal:
   > ## GitHub Actions: no usar
   > - No crees, edites ni actives workflows de GitHub Actions (`.github/workflows/*`): ni jobs nuevos, ni triggers
