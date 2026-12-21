@@ -1,7 +1,9 @@
 """Contenido propio (fuentes/propio/, scripts/propio.py; Ezequiel, 13 de octubre de 2026): lo que se carga de las notas del
 juego antes de que thanosvibs lo publique. Agatha Harkness, Vulcan, Lilandra y Deathbird (personajes nuevos), los uniformes Wiccan — Young Avengers y
 Morgan Le Fay — Classic, sus Tier-4 y el artefacto de Morgan cambiado; Dormammu y Clea (27 de octubre); Black Bolt — War of
-Kings, Karnak — Deadly Hands y la Tier-4 de Karnak (8 de diciembre de 2026, adelantos sin nombre en thanosvibs): en el roster,
+Kings, Karnak — Deadly Hands y la Tier-4 de Karnak (8 de diciembre de 2026, adelantos sin nombre en thanosvibs); Doctor Doom,
+Thor, M'Baku y Shang-Chi — Marvel Studios' Avengers: Doomsday y la Tier-4 de M'Baku (21 de diciembre de 2026, que thanosvibs no
+publica: van sin retrato): en el roster,
 en la ficha (retrato de thanosvibs, skills con su marca), en el histórico y en la comparativa por potenciador; y las tier
 lists de thanosvibs los cruzan por su id (1.0.61). Desde la 1.0.62 (Ezequiel, 11 de diciembre de 2026), lo que thanosvibs ya
 publica y se decidió que mande el suyo sale de thanosvibs: las filas de personaje, los artefactos, las activas y la
@@ -141,8 +143,8 @@ try:
         # (el striker en todos sus retratos) y el ignorar objetivo de la definitiva de Black Bolt (en la nota; la app no tiene
         # dónde mostrarlo: es un atributo que se marca a mano). Lo que se espera sale de fuentes/propio/.
         H = datos_js('MFF_HISTORICO')['MFF_HISTORICO']
-        ok('3d la 12.4.5 es la versión más nueva del histórico, con la nota del 8 de diciembre',
-           H['versiones'][0][0] == '12.4.5' and 1898569 in H['versiones'][0][3], H['versiones'][0])
+        v1245 = next((v for v in H['versiones'] if v[0] == '12.4.5'), None)
+        ok('3d la 12.4.5 está en el histórico, con la nota del 8 de diciembre', v1245 is not None and 1898569 in v1245[3], v1245)
         for nombre, p, uni, defin, striker in (('Black Bolt', 'blackbolt5', 'War of Kings', "Fallen King's Scream", 'Celestial Sound'),
                                                ('Karnak', 'karnak2', 'Deadly Hands', 'One Blow', 'Flaw Detection')):
             c = por_nombre[nombre]; fila = FILAS[p]
@@ -182,6 +184,62 @@ try:
         ok('3d Black Bolt: el ignorar objetivo de la definitiva de Tier-3, en el histórico',
            any(h[0] == bb['id'] and h[1] == 'balance' and h[3] == 1898569 and any('Ignore Targeting' in x for x in h[4])
                for h in H['hechos']))
+
+        # 3e. la actualización del 21 de diciembre de 2026 (foro-1898987): los cuatro uniformes Marvel Studios' Avengers: Doomsday
+        # (thanosvibs no los publica: van sin retrato, «SIN RETRATO») y la Tier-4 de M'Baku (el striker en todos sus retratos). Lo
+        # que se espera sale de fuentes/propio/.
+        PJ = json.load(open(os.path.join(PROP, 'personajes.json'), encoding='utf-8'))
+        v125 = next(v for v in PJ['versiones'] if v['version'] == '12.5')
+        ok('3e la 12.5 es la versión más nueva del histórico, con su nombre y la fecha de la nota',
+           H['versiones'][0][:3] == ['12.5', v125['subtitle'], '2026-12-21'], H['versiones'][0])
+        for nombre, p, defin, striker in (('Doctor Doom', 'doctordoom3', 'Inevitable Doom', 'High-Tech Science'),
+                                          ('Thor', 'thor11', 'Thunder Blow', 'King of the Realms'),
+                                          ("M'Baku", 'mbaku2', 'Gorilla Chop', 'The bravery of Jabari'),
+                                          ('Shang-Chi', 'shangchi3', 'Tranquil Focus', 'The Chi-Master')):
+            c = por_nombre[nombre]; fila = FILAS[p]
+            u = next((u for u in c['uniforms'] if u['p'] == p), None)
+            ok(f'3e {nombre} trae {fila["uniform"]}, T4 y marcado propio', c['t'] == 'T4' and u is not None
+               and u['name'] == fila['uniform'] and u['tier'] == 'T4' and u.get('pr') == fila['fuente']
+               and u['cost'] == fila['uniform_cost'], u and (u['name'], u['tier'], u.get('pr'), u['cost']))
+            ok(f'3e {nombre}: el uniforme una sola vez, en la 12.5', sum(1 for x in c['uniforms'] if x['p'] == p) == 1
+               and u['up'].get('update') == '12.5', u['up'])
+            ok(f'3e {nombre}: en el histórico, el uniforme en la 12.5', any(h[0] == f'{c["id"]}::{u["id"]}' and h[1] == 'uniforme'
+               and h[2] == '12.5' for h in H['hechos']))
+            pg.click('[data-a="back"]'); pg.fill('#q', nombre); pg.wait_for_timeout(300)
+            carta = pg.locator(f'.ccard[data-cid="{c["id"]}"][data-uid="{u["id"]}"]')
+            ok(f'3e {nombre} — {fila["uniform"]}: en el roster, sin retrato (thanosvibs no lo publica)', carta.count() == 1
+               and carta.locator('.shot > img').count() == 0 and carta.locator('.shot > .ph').count() == 1)
+            carta.click(); pg.wait_for_selector('.fcab')
+            ok(f'3e {nombre} — {fila["uniform"]}: la cabecera dice «propio»', pg.locator('.fcab .propio').count() == 1)
+            pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
+            nombres = pg.evaluate("[...document.querySelectorAll('.skill .nm')].map(x => x.textContent)")
+            slots = SK[p]['slots']
+            ok(f'3e {nombre}: las skills de la ficha, la definitiva y el striker', all(any(s['name'].strip() in n for n in nombres)
+               for s in slots.values()) and any(defin in n for n in nombres) and any(striker in n for n in nombres), nombres)
+            n_sk = pg.locator('.skill:not(#sk-artefacto)').count(); n_pr = pg.locator('.skill:not(#sk-artefacto) .propio').count()
+            ok(f'3e {nombre}: 11 skills, marcadas las {len(slots)} de la nota', n_sk == 11 and n_pr == len(slots), (n_sk, n_pr))
+            pg.screenshot(path=f'{SALIDA}/propio_{p}_1300.png')
+        # Lo que la ficha da y la API dice a su modo: el ataque a quien ignora el objetivo (Doctor Doom, Activa 2), el reflejo que
+        # la definitiva de Shang-Chi agrega y la skill que reinicia su pasiva, por su nombre.
+        S5 = datos_js('MFF_SKILLS')['MFF_SKILLS']; TB5 = datos_js('MFF_TABLAS')['MFF_TABLAS']
+        def textos(p, sl):
+            return [TB5['desc'][f['p']]['en'] for s in S5[p] if s['sl'] == sl for st in s['st'] for f in st['fx']]
+        ok('3e Doctor Doom, Activa 2: ataca a quien ignora el objetivo', 'Targets enemies with the Ignore Targeting effect'
+           in textos('doctordoom3', 'Active 2'), textos('doctordoom3', 'Active 2'))
+        ok('3e Shang-Chi, definitiva: el reflejo de la ficha', any(x.startswith('Reflects #% of damage received') for x in
+           textos('shangchi3', 'Active Ult')), textos('shangchi3', 'Active Ult'))
+        ok('3e Shang-Chi, pasiva: reinicia Ten Rings Dance', 'Resets Cooldown for skill, Ten Rings Dance.'
+           in textos('shangchi3', 'Passive'), textos('shangchi3', 'Passive'))
+        # La Tier-4 de M'Baku: T4 y el striker de Nv. 6 en la base, con +40% de ataque físico por segundo hasta +120%.
+        mb = por_nombre["M'Baku"]
+        ok("3e M'Baku es T4", mb['t'] == 'T4', mb['t'])
+        pg.click('[data-a="back"]'); pg.fill('#q', "M'Baku"); pg.wait_for_timeout(300)
+        pg.click(f'.ccard[data-cid="{mb["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
+        pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
+        sk = pg.locator('.skill', has_text='The bravery of Jabari')
+        txt = sk.first.inner_text() if sk.count() else ''
+        ok("3e M'Baku (base): el striker de Tier-4, +40% hasta +120%, marcado propio", '40' in txt and '120' in txt
+           and sk.first.locator('.propio').count() == 1, txt[:300])
 
         # 4. la comparativa por potenciador con Agatha
         pg.click('[data-a="back"]'); pg.click('[data-a="pickMode"]'); pg.wait_for_timeout(200)
@@ -252,7 +310,7 @@ try:
             ok(f'6 {p} {sl}: las etapas de thanosvibs más el efecto de la ficha', any(texto in TB['desc'][f['p']]['en']
                for st in sk['st'] for f in st['fx']) and sl in SK[p].get('esperado', {}))
         for p, s in SK.items():
-            if 'Striker Skill' in s['slots'] and p not in ('karnak', 'karnak1', 'karnak2', 'blackbolt5'):
+            if 'Striker Skill' in s['slots'] and p not in ('karnak', 'karnak1', 'karnak2', 'blackbolt5', 'mbaku1', 'mbaku2'):
                 ok(f'6 {p}: el striker de la nota (Nv. 6), declarado como decidido', 'Striker Skill' in s.get('esperado', {}))
         # La sección 13 de la auditoría: lo declarado va a «decidido» y nada queda sin decidir.
         I = json.load(open(os.path.join(W, 'propio.json'), encoding='utf-8'))
