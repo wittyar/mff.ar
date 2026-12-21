@@ -71,9 +71,8 @@ tamaño original, `<url>=w<ancho>-h<alto>`. Claude también captura el juego en 
 
 ## Estado (21 de diciembre de 2026)
 
-- Publicadas hasta la 1.0.61. La 1.0.62 está en main (con «Datos actualizados 2026-12-11», 421de63) sin release. La
-  1.0.63 (la limpieza, #49) y la 1.0.64 (la actualización del 21 de diciembre de 2026, Avengers: Doomsday, como contenido
-  propio) están sin publicar. Formato de datos 21; juego 12.4.5 según thanosvibs (12.5 con lo propio).
+- Publicadas hasta la 1.0.64 (con «Datos actualizados 2026-12-21», 5c67c3f). La 1.0.65 (retratos temporales de los cuatro
+  uniformes Doomsday) está sin publicar. Formato de datos 21; juego 12.4.5 según thanosvibs (12.5 con lo propio).
 - Los workflows de GitHub Actions, desactivados a mano. La historia de cada versión está en git y en las notas de
   `version.json`.
 
