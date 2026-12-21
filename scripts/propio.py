@@ -289,12 +289,19 @@ def main():
         if s['desde'] and base is None:
             raise SystemExit(f'fuentes/propio/skills/{p}.json: thanosvibs no publica las skills de {s["desde"]}')
         skills = copy.deepcopy(base['skills']) if base else {}
+        tv = tv_skills(p)
+        # Los «cancels» (qué skills cortan a los jefes de Alliance Battle) son del retrato, no de las skills de las que
+        # sale (desde): van los que thanosvibs publica para este retrato; si no lo publica, no hay y se dice.
         skills.pop('cancels', None)
+        if tv and tv['skills'].get('cancels'):
+            skills['cancels'] = copy.deepcopy(tv['skills']['cancels'])
+        elif tv is None:
+            informe['sin_confirmar'].append(f'cancels de {p}: thanosvibs no publica el retrato; Alliance Battle no '
+                                            f'sabe qué skills suyas cortan al jefe')
         for sl, sk in s['slots'].items():
             if sk['type'] != sl:
                 raise SystemExit(f'fuentes/propio/skills/{p}.json: el slot {sl} trae una skill de tipo {sk["type"]}')
             skills[sl] = {**sk, 'fuente': s['fuente']}
-        tv = tv_skills(p)
         esperado = s.get('esperado', {})
         sobran = [sl for sl in esperado if sl not in s['slots']]
         if sobran:
