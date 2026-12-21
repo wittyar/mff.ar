@@ -1,6 +1,6 @@
 # Completitud de los datos
 
-Generado por `scripts/completitud.py` sobre `data.js` (juego 12.4.5, datos del 2026-12-11, formato 21) y `datos.json`.
+Generado por `scripts/completitud.py` sobre `data.js` (juego 12.5, datos del 2026-12-21, formato 21) y `datos.json`.
 
 Qué le falta a cada variante (un personaje con un uniforme) para tener la información que la app muestra y usa, y de dónde podría salir. Lo que dos fuentes dicen distinto está en `docs/AUDITORIA.md`; esto es lo que no está. Lo que no existe en el juego no es un faltante (un personaje sin artefacto, si ninguna fuente dice que tenga uno), y lo que una fuente dice a propósito va aparte.
 
@@ -27,32 +27,32 @@ Una variante está completa si no le falta nada de esto. Lo del personaje (insti
 
 ## Resumen
 
-262 de 898 variantes completas (29%); 57 de 294 personajes con todas sus variantes completas.
+262 de 902 variantes completas (29%); 57 de 294 personajes con todas sus variantes completas.
 
 Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo que falta en el personaje cuenta en todas sus variantes):
 
 | Faltante | Variantes | Personajes | Casos | De dónde podría salir |
 |---|---|---|---|---|
-| [Strikers](#strikers) | 362 | 126 | 126 | la wiki (pestaña Striker), el juego o foros |
-| [Rotación](#rotación) | 194 | 113 | 194 | thanosvibs (rotaciones), la guía de armado o foros |
+| [Strikers](#strikers) | 364 | 126 | 126 | la wiki (pestaña Striker), el juego o foros |
+| [Rotación](#rotación) | 198 | 115 | 198 | thanosvibs (rotaciones), la guía de armado o foros |
 | [Fila vacía en la guía de armado](#fila-vacía-en-la-guía-de-armado) | 77 | 36 | 36 | la guía de armado o foros |
 | [«Give Power» sin lo que otorga](#give-power-sin-lo-que-otorga) | 68 | 27 | 78 | thanosvibs (Leads & Supports), la wiki o foros |
 | [Skill sin efectos](#skill-sin-efectos) | 48 | 31 | 48 | la wiki (en la pasiva de uniforme, el «Bonus» del uniforme) o foros |
 | [Bonos de equipo que faltan](#bonos-de-equipo-que-faltan) | 37 | 36 | 36 | la wiki (sección Team Bonus), capturas del juego o foros |
 | [Facción, tipo, raza o habilidad sin resolver ($HEROSUBTYPE1)](#facción-tipo-raza-o-habilidad-sin-resolver-herosubtype1) | 31 | 18 | 42 | el juego o foros, y a mano en scripts/contenido/marcadores.csv |
+| [Retrato o ícono](#retrato-o-ícono) | 30 | 27 | 31 | thanosvibs (imágenes) |
 | [Sin el C.T.P. de su contexto en la guía de armado](#sin-el-ctp-de-su-contexto-en-la-guía-de-armado) | 29 | 27 | 31 | la guía de armado o foros |
-| [Retrato o ícono](#retrato-o-ícono) | 26 | 24 | 27 | thanosvibs (imágenes) |
 | [ISO-8 u obelisco sin dato en la guía de armado](#iso-8-u-obelisco-sin-dato-en-la-guía-de-armado) | 23 | 6 | 6 | la guía de armado o foros |
 | [Nombre en Leads & Supports distinto del de la skill](#nombre-en-leads--supports-distinto-del-de-la-skill) | 15 | 14 | 16 | el juego o foros |
 | [Valores del artefacto incompletos](#valores-del-artefacto-incompletos) | 13 | 5 | 5 | la wiki (página Artifact) o el juego |
 | [Liderazgo sin completar](#liderazgo-sin-completar) | 10 | 4 | 10 | thanosvibs (Leads & Supports), el juego o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
-| [Soporte que Leads & Supports no publica](#soporte-que-leads--supports-no-publica) | 6 | 4 | 6 | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
+| [Soporte que Leads & Supports no publica](#soporte-que-leads--supports-no-publica) | 7 | 5 | 7 | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
+| [Datos del uniforme](#datos-del-uniforme) | 6 | 6 | 12 | thanosvibs (uniformes) |
 | [Activa sin recarga](#activa-sin-recarga) | 4 | 2 | 4 | la wiki o el juego |
 | [Sin lugar en la tier list General](#sin-lugar-en-la-tier-list-general) | 4 | 4 | 4 | thanosvibs (tier list General) |
 | [Bono de equipo sin nombre](#bono-de-equipo-sin-nombre) | 4 | 2 | 2 | capturas del juego o foros |
 | [Objetivo sin nombre (Target ID)](#objetivo-sin-nombre-target-id) | 3 | 3 | 3 | thanosvibs (Leads & Supports) o foros |
 | [Sin C.T.P. en la guía de armado](#sin-ctp-en-la-guía-de-armado) | 3 | 2 | 2 | la guía de armado o foros |
-| [Datos del uniforme](#datos-del-uniforme) | 2 | 2 | 4 | thanosvibs (uniformes) |
 | [Skill que falta](#skill-que-falta) | 1 | 1 | 5 | thanosvibs (API de skills), la wiki o foros |
 
 Sin casos: Dato de identidad vacío; Stats; Efecto que el catálogo no clasifica; Duración sin publicar ($TIME); Código en lugar de un nombre; Artefacto que falta; Sin fila en la Ideal CTP List; Perfil de combate o roles.
@@ -60,7 +60,7 @@ Sin casos: Dato de identidad vacío; Stats; Efecto que el catálogo no clasifica
 ### Lo que ya se sabía que no cierra
 
 - **Marcadores sin resolver:** 42 efectos en 31 variantes. docs/AUDITORIA.md (sección 8) los cuenta por id de la API, que se repite en los uniformes que comparten la skill.
-- **Liderazgos:** Leads & Supports publica el de 418 variantes, y el build deriva el de 470 más de su Leader Skill (488 slots, con "src": "api"; docs/AUDITORIA.md, sección 12) y 12 soportes de las pasivas. 10 slots de 10 variantes no se pudieron derivar (efecto sin stat, 10; un slot puede tener más de un motivo).
+- **Liderazgos:** Leads & Supports publica el de 418 variantes, y el build deriva el de 474 más de su Leader Skill (492 slots, con "src": "api"; docs/AUDITORIA.md, sección 12) y 12 soportes de las pasivas. 10 slots de 10 variantes no se pudieron derivar (efecto sin stat, 10; un slot puede tener más de un motivo).
 - **Strikers:** 123 personajes sin la pestaña Striker en la wiki y 3 con la pestaña sin filas que se puedan leer.
 - **Bonos de equipo por confirmar:** los que se vieron en capturas del juego y esperan confirmación no están en data.js, así que este informe no los ve. Sí ve 34 personajes sin ningún bono y 2 solo con los del juego (Annihilus y Galactus). Los 49 bonos con versiones empatadas entre páginas de la wiki son diferencias entre fuentes (docs/AUDITORIA.md, sección 10): van en «Lo que no cuenta».
 - **Nombres de Leads & Supports que no son los de la API de skills:** 16 en 15 variantes; 5 con el nombre de otra skill de la variante, entre ellos Jeff the Land Shark y Polaris — Uncanny X-Men.
@@ -238,13 +238,14 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 ### Soporte que Leads & Supports no publica
 
-6 casos en 4 personajes y 6 variantes. Según el análisis, la pasiva le da algo al equipo, Leads & Supports no publica ese soporte (ni en su slot ni con el nombre de la skill) y el build no lo pudo derivar de la skill de la API (docs/AUDITORIA.md, sección 12, con el mismo motivo): la sinergia no lo cuenta.
+7 casos en 5 personajes y 7 variantes. Según el análisis, la pasiva le da algo al equipo, Leads & Supports no publica ese soporte (ni en su slot ni con el nombre de la skill) y el build no lo pudo derivar de la skill de la API (docs/AUDITORIA.md, sección 12, con el mismo motivo): la sinergia no lo cuenta.
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
 | Blue Marvel — Classic | Pasiva de uniforme «Classic» le da al equipo «Daño contra ciertos rivales», «Resistencias elementales», Leads & Supports no lo publica y no se pudo derivar de la skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases damage dealt to targets with 206 effect by 30%» (Natural Enemy); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases damage dealt to targets with 401 effect by 30%» (Natural Enemy) | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | Invisible Woman (base, Future Foundation, Classic) | Pasiva «Invisibility Shift» le da al equipo «Barrera», Leads & Supports no lo publica y no se pudo derivar de la skill: una activación sin correspondencia (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «when hit»; un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Barrier 1 time(s)» (BARRIER) | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | Karnak — Deadly Hands | Pasiva «Inhuman Strategist» le da al equipo «Daño contra ciertos rivales», «Menos daño recibido de ciertos rivales», Leads & Supports no lo publica y no se pudo derivar de la skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 45%.» (Increases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 35%.» (Decreases basic damage based on character's faction) | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
+| M'Baku — Marvel Studios' Avengers: Doomsday | Pasiva T2 «Hanuman's blessing» le da al equipo «Daño contra ciertos rivales», «Menos daño recibido de ciertos rivales», «PG», Leads & Supports no lo publica y no se pudo derivar de la skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 50%.» (Increases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 40%.» (Decreases basic damage based on character's faction) | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | Venom — King in Black | Pasiva de uniforme «King in Black» le da al equipo «Curación», «Daño crítico», Leads & Supports no lo publica y no se pudo derivar de la skill: la API no dice a quiénes llega («All Allies y All Allies: a quiénes otorga el «Give Power»») | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 
 ### Nombre en Leads & Supports distinto del de la skill
@@ -309,7 +310,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Cyclops (sus 6 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Deathbird | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Destroyer (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Doctor Doom (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
+| Doctor Doom (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Doctor Octopus (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Doctor Voodoo (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Elektra (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
@@ -347,7 +348,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Leader | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Lilandra | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Lizard | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| M'Baku | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
+| M'Baku (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Madelyne Pryor (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Magik (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
 | Magneto (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
@@ -578,7 +579,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 ### Retrato o ícono
 
-27 casos en 24 personajes y 26 variantes. La app baja lo que publica datos.json; sin el archivo, no muestra el retrato o el ícono. El ícono del bando Neutral no lo baja el build: que thanosvibs tenga uno es [Conjetura].
+31 casos en 27 personajes y 30 variantes. La app baja lo que publica datos.json; sin el archivo, no muestra el retrato o el ícono. El ícono del bando Neutral no lo baja el build: que thanosvibs tenga uno es [Conjetura].
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
@@ -587,6 +588,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Annihilus | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Deathbird | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Destroyer (sus 3 variantes) | el ícono de «Neutral» no está en datos.json | thanosvibs (imágenes) |
+| Doctor Doom — Marvel Studios' Avengers: Doomsday | su retrato no está en datos.json | thanosvibs (imágenes) |
 | Dormammu | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Falcon (Joaquin Torres) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Galactus | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
@@ -596,11 +598,14 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Hulk (Amadeus Cho) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Lilandra | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | M'Baku | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| M'Baku — Marvel Studios' Avengers: Doomsday | su retrato no está en datos.json | thanosvibs (imágenes) |
 | Minn-Erva | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Nick Fury | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Nova (Sam Alexander) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Quasar (Wendell Vaughn) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Red Skull | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Shang-Chi — Marvel Studios' Avengers: Doomsday | su retrato no está en datos.json | thanosvibs (imágenes) |
+| Thor — Marvel Studios' Avengers: Doomsday | su retrato no está en datos.json | thanosvibs (imágenes) |
 | Thor (Jane Foster) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Venus (Aphrodite) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Vulcan | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
@@ -609,7 +614,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 ### Rotación
 
-194 casos en 113 personajes y 194 variantes. thanosvibs publica rotaciones por uniforme, y la guía de armado, la del mejor uniforme de cada personaje. Se dice si otro uniforme del personaje tiene la suya.
+198 casos en 115 personajes y 198 variantes. thanosvibs publica rotaciones por uniforme, y la guía de armado, la del mejor uniforme de cada personaje. Se dice si otro uniforme del personaje tiene la suya.
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
@@ -618,6 +623,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Annihilus | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Captain America (Sharon Rogers) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Star Light Armor, Dark Star Armor, Star Night Armor, Light Sirius Armor, Poseidon Armor y Arctic Warrior; la guía de armado tiene la de Arctic Warrior |
 | Dazzler — X-Song | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
+| Doctor Doom — Marvel Studios' Avengers: Doomsday | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, 3099 y God Emperor; la guía de armado tiene la de God Emperor |
 | Dormammu — The Living Dark Planet | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Damnation; la guía de armado tiene la de Damnation |
 | Drax (sus 4 variantes) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Ebony Maw | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Infinity War, Dark Obsidian Armor y General's Hand |
@@ -663,6 +669,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Lash (sus 2 variantes) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Lizard | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Luke Cage (base, All-New, All-Different) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Luke Cage y Uptown Suit; la guía de armado tiene la de Uptown Suit |
+| M'Baku — Marvel Studios' Avengers: Doomsday | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base; la guía de armado tiene la de la base |
 | M.O.D.O.K. (base, CAPDOC) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de SPIDOC y Ant-Man and the Wasp: Quantumania; la guía de armado tiene la de Ant-Man and the Wasp: Quantumania |
 | Madelyne Pryor — Winter Queen | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
 | Magik — Marvel Rivals | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Phoenix Five y Krakoan Winter |
@@ -694,7 +701,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Scarlet Witch (base, Marvel Studios' Avengers: Infinity War) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Uncanny Avengers, All-New, All-Different, Marvel Studios' WandaVision, Marvel Studios' Doctor Strange 2, Scarlet Witch y Marvel Animation's Marvel Zombies; la guía de armado tiene la de Marvel Animation's Marvel Zombies |
 | Sentinel (base, Stark Sentinels Mk II) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Nimrod The Lesser |
 | Sentry — Marvel Studios' Thunderbolts* | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Merged |
-| Shang-Chi (base, Marvel Animation's Marvel Zombies) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Shang-Chi |
+| Shang-Chi (base, Marvel Animation's Marvel Zombies, Marvel Studios' Avengers: Doomsday) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Shang-Chi |
 | She-Hulk (base, All-New) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Fantastic Four, Avengers y Marvel Studios' She-Hulk: Attorney at Law; la guía de armado tiene la de Marvel Studios' She-Hulk: Attorney at Law |
 | Shuri | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Black Panther, Black Panther: Wakanda Forever y Marvel Studios' Black Panther: Wakanda Forever (Black Panther); la guía de armado tiene la de Marvel Studios' Black Panther: Wakanda Forever (Black Panther) |
 | Sif | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Modern y Asgard Invasion; la guía de armado tiene la de Asgard Invasion |
@@ -711,7 +718,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Taskmaster — Marvel Studios' Thunderbolts* | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Marvel Studios' Black Widow |
 | Thanos (Secret Wars: Infinity, Annihilation) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Marvel Studios' Avengers: Infinity War, Marvel Studios' Avengers: Endgame, Obsidian King, Wise Harvester y Thanos Wins |
 | The Thing (base, Future Foundation, Marvel Studios' The Fantastic Four: First Steps) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Classic y The Fall of the Fantastic Four |
-| Thor (base, Avengers: Age of Ultron, Unworthy) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Thor: Ragnarok, Marvel Studios' Avengers: Infinity War, Marvel Studios' Avengers: Endgame, Team Suit, Herald of Thunder, Marvel Studios' Thor: Love and Thunder y All-Father Reborn; la guía de armado tiene la de All-Father Reborn |
+| Thor (base, Avengers: Age of Ultron, Unworthy, Marvel Studios' Avengers: Doomsday) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Thor: Ragnarok, Marvel Studios' Avengers: Infinity War, Marvel Studios' Avengers: Endgame, Team Suit, Herald of Thunder, Marvel Studios' Thor: Love and Thunder y All-Father Reborn; la guía de armado tiene la de All-Father Reborn |
 | Ultron (base, Avengers: Age of Ultron (Ultron Prime), Avengers: Age of Ultron (Ultron Mark 1), Avengers: Age of Ultron (Ultron Mark 3)) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' What If...? (Infinity Ultron) y All-Father Ultron; la guía de armado tiene la de All-Father Ultron |
 | Venom (base, Secret Wars: Marvel Zombies, Anti-Venom) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de War of the Realms, King in Black, Warstar y Snow Symbiote; la guía de armado tiene la de Snow Symbiote |
 | Vision — Ultimate Vision | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Avengers: Age of Ultron, Uncanny Avengers y Marvel Studios' WandaVision |
@@ -729,12 +736,16 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 ### Datos del uniforme
 
-4 casos en 2 personajes y 2 variantes. thanosvibs publica costo, materiales y opciones de cada uniforme.
+12 casos en 6 personajes y 6 variantes. thanosvibs publica costo, materiales y opciones de cada uniforme.
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
 | Black Bolt — War of Kings | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
+| Doctor Doom — Marvel Studios' Avengers: Doomsday | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
 | Karnak — Deadly Hands | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
+| M'Baku — Marvel Studios' Avengers: Doomsday | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
+| Shang-Chi — Marvel Studios' Avengers: Doomsday | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
+| Thor — Marvel Studios' Avengers: Doomsday | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
 
 ## Por personaje
 
@@ -1042,10 +1053,11 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Doctor Doom: 2 faltantes, 3 de 3 variantes incompletas</summary>
+<details><summary>Doctor Doom: 6 faltantes, 4 de 4 variantes incompletas</summary>
 
 - **Personaje:** strikers
 - **3099:** «Give Power» vacío: Pasiva de uniforme
+- **Marvel Studios' Avengers: Doomsday:** retrato o ícono; rotación; datos del uniforme
 
 </details>
 
@@ -1575,10 +1587,11 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>M'Baku: 3 faltantes, 1 de 1 variante incompleta</summary>
+<details><summary>M'Baku: 8 faltantes, 2 de 2 variantes incompletas</summary>
 
 - **Personaje:** strikers
 - **Base:** retrato o ícono; C.T.P. de su contexto: PvP
+- **Marvel Studios' Avengers: Doomsday:** soporte sin Leads & Supports: Pasiva T2; retrato o ícono; rotación; datos del uniforme
 
 </details>
 
@@ -1978,10 +1991,11 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Shang-Chi: 2 faltantes, 2 de 3 variantes incompletas</summary>
+<details><summary>Shang-Chi: 6 faltantes, 3 de 4 variantes incompletas</summary>
 
 - **Base:** rotación
 - **Marvel Animation's Marvel Zombies:** rotación
+- **Marvel Studios' Avengers: Doomsday:** retrato o ícono; rotación; datos del uniforme
 
 </details>
 
@@ -2190,11 +2204,12 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Thor: 3 faltantes, 3 de 10 variantes incompletas</summary>
+<details><summary>Thor: 7 faltantes, 4 de 11 variantes incompletas</summary>
 
 - **Base:** rotación
 - **Avengers: Age of Ultron:** rotación
 - **Unworthy:** rotación
+- **Marvel Studios' Avengers: Doomsday:** retrato o ícono; rotación; datos del uniforme
 
 </details>
 

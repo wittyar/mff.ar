@@ -1,15 +1,15 @@
 {
  "formato": 21,
- "juego": "12.4.5",
- "generado": "2026-12-11",
+ "juego": "12.5",
+ "generado": "2026-12-21",
  "archivos": {
   "data.js": {
-   "sha256": "e5fa4816cc8c8c15205099de21f1d7e1a1a769c9a4dd39237cd89bb1a7daa087",
-   "bytes": 7001314
+   "sha256": "60097d3147e30af7f11aff3c33d4e5fad6831b5a7dc673b54ca26fcd3dbc6047",
+   "bytes": 7036159
   },
   "docs/AUDITORIA.md": {
-   "sha256": "e3f0b7233564886a772643ab1077d252a81c18e6c61be37ffbf00aac7b8f70d2",
-   "bytes": 205459
+   "sha256": "cca1cc5e6c6da39c7b0d921341df52bfba92fad4ea6ca9146c8ac151bb5e9821",
+   "bytes": 215587
   }
  },
  "imagenes": [

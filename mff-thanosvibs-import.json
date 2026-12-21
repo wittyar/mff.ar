@@ -6867,6 +6867,31 @@
       "ikaris1",
       "cable5"
      ]
+    },
+    {
+     "id": "thor-11000008",
+     "name": "Marvel Studios' Avengers: Doomsday",
+     "tier": "T4",
+     "p": "thor11",
+     "cost": "1750 Crystals",
+     "striker": 4,
+     "wba": "Electrochoque",
+     "trans": false,
+     "new": true,
+     "pr": [
+      "foro-1898987"
+     ],
+     "r": [
+      "Control",
+      "Tanque",
+      "Daño"
+     ],
+     "up": {
+      "update": "12.5",
+      "flags": [
+       "Crystal1750"
+      ]
+     }
     }
    ]
   },
@@ -36580,6 +36605,26 @@
       "absorbingman1",
       "whitetiger1"
      ]
+    },
+    {
+     "id": "shang-chi-10300089",
+     "name": "Marvel Studios' Avengers: Doomsday",
+     "tier": "T4",
+     "p": "shangchi3",
+     "cost": "1750 Crystals",
+     "striker": 4,
+     "wba": "Liderazgo",
+     "trans": false,
+     "new": true,
+     "pr": [
+      "foro-1898987"
+     ],
+     "up": {
+      "update": "12.5",
+      "flags": [
+       "Crystal1750"
+      ]
+     }
     }
    ]
   },
@@ -58662,6 +58707,26 @@
       "heimdall1",
       "doctorstrange5"
      ]
+    },
+    {
+     "id": "doctor-doom-10300183",
+     "name": "Marvel Studios' Avengers: Doomsday",
+     "tier": "T4",
+     "p": "doctordoom3",
+     "cost": "2500 Crystals",
+     "striker": 4,
+     "wba": "Magia",
+     "trans": false,
+     "new": true,
+     "pr": [
+      "foro-1898987"
+     ],
+     "up": {
+      "update": "12.5",
+      "flags": [
+       "Crystal2500"
+      ]
+     }
     }
    ]
   },
@@ -68486,7 +68551,7 @@
    "ins": "Justicia",
    "race": "Humano",
    "gender": "Masculino",
-   "t": "T3",
+   "t": "T4",
    "abilities": [
     "Liderazgo",
     "Fuerza"
@@ -68506,7 +68571,28 @@
    "trans": true,
    "new": false,
    "p": "mbaku1",
-   "uniforms": []
+   "uniforms": [
+    {
+     "id": "m-baku-10100255",
+     "name": "Marvel Studios' Avengers: Doomsday",
+     "tier": "T4",
+     "p": "mbaku2",
+     "cost": "1750 Crystals",
+     "striker": 4,
+     "wba": "Liderazgo",
+     "trans": true,
+     "new": true,
+     "pr": [
+      "foro-1898987"
+     ],
+     "up": {
+      "update": "12.5",
+      "flags": [
+       "Crystal1750"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "polaris",
@@ -70558,6 +70644,101 @@
    ]
   },
   {
+   "id": "tv-proj-1792942495553-qh98x",
+   "order": 100,
+   "group": "comunidad",
+   "name": "Avengers: Doomsday Update Uniform Prediction",
+   "nameEn": "Avengers: Doomsday Update Uniform Prediction",
+   "source": "Avengers: Doomsday Update Uniform Prediction",
+   "author": "yenablusher",
+   "gameVersion": "12.4.5",
+   "published": "2026-12-18",
+   "description": "DOOMSDAY SPOILER ALERT!\n\nranking some characters that confirmed will appear in avengers doomsday (not counting the uncofirmed)",
+   "notes": "DOOMSDAY SPOILER ALERT! \n\ni alr watch the movie and i added some characters that i can confirmed shows up in the movie. here's the character that maybe got uniform if there's a update for part 2 (i hope).",
+   "tags": [
+    "General",
+    "Other"
+   ],
+   "rating": 3,
+   "ratings": 6,
+   "rows": [
+    {
+     "id": "tier-s",
+     "label": "confirmed for part 1"
+    },
+    {
+     "id": "tier-a",
+     "label": "definietly got in part 2"
+    },
+    {
+     "id": "tier-b",
+     "label": "probably(?)"
+    },
+    {
+     "id": "tier-c",
+     "label": "i guess bro"
+    },
+    {
+     "id": "tier-d",
+     "label": "no"
+    }
+   ]
+  },
+  {
+   "id": "tv-proj-1797577942874-ohvc6",
+   "order": 100,
+   "group": "comunidad",
+   "name": "Tier List",
+   "nameEn": "Tier List",
+   "source": "Tier List",
+   "author": "Dark_Shadow",
+   "gameVersion": "12.4.5",
+   "published": "2026-12-18",
+   "description": "",
+   "notes": "",
+   "tags": [
+    "General",
+    "PvE",
+    "PvP"
+   ],
+   "rating": 1,
+   "ratings": 1,
+   "rows": [
+    {
+     "id": "tier-s",
+     "label": "PVE META"
+    },
+    {
+     "id": "tier-b",
+     "label": "PVE VALUABLE"
+    },
+    {
+     "id": "tier-1797578134680",
+     "label": "PVE CONSIDERABLE"
+    },
+    {
+     "id": "tier-a",
+     "label": "PVP META"
+    },
+    {
+     "id": "tier-1797579316533",
+     "label": "PVP HALF META"
+    },
+    {
+     "id": "tier-c",
+     "label": "PVP VALUABLE"
+    },
+    {
+     "id": "tier-1797578152738",
+     "label": "PVP CONSIDERABLE"
+    },
+    {
+     "id": "tier-1797577980104",
+     "label": "Support"
+    }
+   ]
+  },
+  {
    "id": "tv-proj-1787289919119-spoe2",
    "order": 100,
    "group": "comunidad",
@@ -70889,47 +71070,6 @@
     {
      "id": "tier-d",
      "label": "D"
-    }
-   ]
-  },
-  {
-   "id": "tv-proj-1792942495553-qh98x",
-   "order": 100,
-   "group": "comunidad",
-   "name": "Avengers: Doomsday Update Uniform Prediction",
-   "nameEn": "Avengers: Doomsday Update Uniform Prediction",
-   "source": "Avengers: Doomsday Update Uniform Prediction",
-   "author": "yenablusher",
-   "gameVersion": "12.3",
-   "published": "2026-10-25",
-   "description": "ranking some characters that confirmed will appear in avengers doomsday (not counting the uncofirmed)",
-   "notes": "exclude characters that rumored or unconfirmed and confirmed but not in the game (peggy carter and love)",
-   "tags": [
-    "General",
-    "Other"
-   ],
-   "rating": 3.4,
-   "ratings": 5,
-   "rows": [
-    {
-     "id": "tier-s",
-     "label": "Definietly 100%"
-    },
-    {
-     "id": "tier-a",
-     "label": "most likely"
-    },
-    {
-     "id": "tier-b",
-     "label": "maybe if we actually lucky"
-    },
-    {
-     "id": "tier-c",
-     "label": "yeah i guess"
-    },
-    {
-     "id": "tier-d",
-     "label": "maybe there's 20% chance (lmao)"
     }
    ]
   },
@@ -83352,10 +83492,16 @@
    ]
   },
   "tv-proj-1792942495553-qh98x": {
+   "shang-chi::shang-chi-10200089": [
+    "tier-s"
+   ],
+   "m-baku::base": [
+    "tier-s"
+   ],
    "captain-america::captain-america-10700001": [
     "tier-s"
    ],
-   "mister-fantastic::mister-fantastic-10400179": [
+   "u-s-agent::base": [
     "tier-s"
    ],
    "doctor-doom::base": [
@@ -83364,80 +83510,113 @@
    "thor::thor-10800008": [
     "tier-s"
    ],
+   "cassie-lang::base": [
+    "tier-d"
+   ],
+   "hawkeye-kate-bishop::hawkeye-kate-bishop-10100107": [
+    "tier-d"
+   ],
+   "ms-marvel-kamala-khan::ms-marvel-kamala-khan-10400070": [
+    "tier-d"
+   ],
+   "deadpool::deadpool-10800164": [
+    "tier-d"
+   ],
+   "wong::wong-10200092": [
+    "tier-d"
+   ],
+   "spider-man::spider-man-11200010": [
+    "tier-d"
+   ],
+   "spider-man::base": [
+    "tier-d"
+   ],
+   "franklin-richards::base": [
+    "tier-d"
+   ],
+   "scarlet-witch::scarlet-witch-10500140": [
+    "tier-d"
+   ],
+   "captain-marvel::captain-marvel-10600026": [
+    "tier-d"
+   ],
+   "doctor-strange::doctor-strange-10200028": [
+    "tier-d"
+   ],
+   "spectrum::spectrum-10100247": [
+    "tier-d"
+   ],
+   "iron-man::base": [
+    "tier-d"
+   ],
+   "wolverine::wolverine-10700125": [
+    "tier-d"
+   ],
+   "hulk::hulk-10900002": [
+    "tier-d"
+   ],
    "falcon::falcon-10600030": [
+    "tier-a"
+   ],
+   "yelena-belova::yelena-belova-10300221": [
     "tier-a"
    ],
    "shuri::shuri-10300154": [
     "tier-a"
    ],
-   "yelena-belova::yelena-belova-10300221": [
-    "tier-s"
+   "ant-man::ant-man-10600049": [
+    "tier-a"
    ],
-   "invisible-woman::invisible-woman-10400180": [
-    "tier-s"
-   ],
-   "cassie-lang::base": [
-    "tier-d"
+   "falcon-joaquin-torres::base": [
+    "tier-c"
    ],
    "ghost::ghost-10200162": [
-    "tier-d"
+    "tier-c"
    ],
-   "nightcrawler::base": [
-    "tier-d"
+   "mystique::base": [
+    "tier-c"
    ],
-   "ant-man::ant-man-10600049": [
+   "nightcrawler::nightcrawler-10200174": [
+    "tier-c"
+   ],
+   "invisible-woman::invisible-woman-10400180": [
+    "tier-a"
+   ],
+   "gambit::gambit-10200173": [
+    "tier-a"
+   ],
+   "mister-fantastic::mister-fantastic-10400179": [
+    "tier-a"
+   ],
+   "namor::namor-10200198": [
+    "tier-a"
+   ],
+   "the-thing::the-thing-10400182": [
+    "tier-b"
+   ],
+   "human-torch::human-torch-10400181": [
+    "tier-b"
+   ],
+   "cyclops::cyclops-10500123": [
+    "tier-b"
+   ],
+   "professor-x::professor-x-10100217": [
+    "tier-b"
+   ],
+   "magneto::base": [
     "tier-b"
    ],
    "winter-soldier::winter-soldier-10600031": [
     "tier-b"
    ],
-   "gambit::gambit-10200173": [
-    "tier-b"
-   ],
-   "mystique::base": [
-    "tier-c"
-   ],
-   "falcon-joaquin-torres::base": [
-    "tier-c"
-   ],
-   "the-thing::the-thing-10400182": [
-    "tier-c"
-   ],
-   "u-s-agent::base": [
-    "tier-c"
-   ],
    "red-guardian::red-guardian-10200220": [
     "tier-c"
    ],
-   "hulk::hulk-10900002": [
+   "beast::beast-10400127": [
     "tier-c"
-   ],
-   "human-torch::human-torch-10400181": [
-    "tier-c"
-   ],
-   "magneto::base": [
-    "tier-c"
-   ],
-   "shang-chi::shang-chi-10100089": [
-    "tier-a"
    ],
    "sentry::sentry-10200235": [
-    "tier-d"
-   ],
-   "professor-x::professor-x-10100217": [
-    "tier-a"
-   ],
-   "cyclops::cyclops-10500123": [
-    "tier-a"
-   ],
-   "m-baku::base": [
-    "tier-d"
-   ],
-   "beast::beast-10400127": [
-    "tier-d"
-   ],
-   "namor::namor-10200198": [
-    "tier-b"
+    "tier-c"
    ],
    "loki::loki-10700014": [
     "tier-b"
@@ -84165,6 +84344,613 @@
    ],
    "abomination::abomination-10100228": [
     "tier-1795549787154"
+   ]
+  },
+  "tv-proj-1797577942874-ohvc6": {
+   "carnage::carnage-10300072": [
+    "tier-1797578134680",
+    "tier-c"
+   ],
+   "apocalypse::apocalypse-10300141": [
+    "tier-c"
+   ],
+   "mister-fantastic::mister-fantastic-10400179": [
+    "tier-c"
+   ],
+   "shang-chi::shang-chi-10200089": [
+    "tier-c"
+   ],
+   "agent-venom::agent-venom-10300121": [
+    "tier-1797577980104"
+   ],
+   "valkyrie::valkyrie-10300144": [
+    "tier-1797577980104"
+   ],
+   "rhino::rhino-10100133": [
+    "tier-1797577980104"
+   ],
+   "taskmaster::taskmaster-10200216": [
+    "tier-1797577980104"
+   ],
+   "america-chavez::america-chavez-10300147": [
+    "tier-1797577980104"
+   ],
+   "beast::beast-10400127": [
+    "tier-1797577980104"
+   ],
+   "black-knight::base": [
+    "tier-1797577980104"
+   ],
+   "m-baku::base": [
+    "tier-1797577980104"
+   ],
+   "athena::base": [
+    "tier-1797577980104"
+   ],
+   "colossus::colossus-10300158": [
+    "tier-1797577980104"
+   ],
+   "red-she-hulk::base": [
+    "tier-1797577980104"
+   ],
+   "silver-samurai::base": [
+    "tier-1797577980104"
+   ],
+   "sif::sif-10200057": [
+    "tier-1797577980104"
+   ],
+   "abomination::abomination-10100228": [
+    "tier-1797577980104"
+   ],
+   "red-hulk::red-hulk-10300025": [
+    "tier-1797577980104"
+   ],
+   "sandman::sandman-10100130": [
+    "tier-1797577980104"
+   ],
+   "sleeper::base": [
+    "tier-1797577980104"
+   ],
+   "morph::base": [
+    "tier-1797577980104"
+   ],
+   "groot::groot-10600011": [
+    "tier-1797577980104"
+   ],
+   "she-hulk::she-hulk-10400055": [
+    "tier-1797577980104"
+   ],
+   "the-thing::the-thing-10400182": [
+    "tier-1797577980104"
+   ],
+   "ares::ares-10100237": [
+    "tier-b"
+   ],
+   "gladiator::gladiator-10100226": [
+    "tier-b"
+   ],
+   "crescent::crescent-10300176": [
+    "tier-b"
+   ],
+   "punisher::punisher-10700032": [
+    "tier-b"
+   ],
+   "deathbird::base": [
+    "tier-s"
+   ],
+   "venom::venom-10600042": [
+    "tier-s"
+   ],
+   "hulk::hulk-10900002": [
+    "tier-s"
+   ],
+   "hulk::hulk-10800002": [
+    "tier-s"
+   ],
+   "hulkbuster-iron-man-mark-44::hulkbuster-iron-man-mark-44-10400045": [
+    "tier-1797578152738"
+   ],
+   "red-guardian::red-guardian-10200220": [
+    "tier-1797578152738"
+   ],
+   "juggernaut::juggernaut-10200189": [
+    "tier-1797578152738"
+   ],
+   "daken::daken-10200238": [
+    "tier-1797578152738"
+   ],
+   "sabretooth::sabretooth-10200190": [
+    "tier-1797578152738"
+   ],
+   "jessica-jones::jessica-jones-10100064": [
+    "tier-1797578152738"
+   ],
+   "luke-cage::luke-cage-10300034": [
+    "tier-1797578152738"
+   ],
+   "hercules::base": [
+    "tier-1797578152738"
+   ],
+   "drax::drax-10300022": [
+    "tier-1797578152738"
+   ],
+   "war-tiger::war-tiger-10100211": [
+    "tier-1797578152738"
+   ],
+   "absorbing-man::absorbing-man-10100137": [
+    "tier-1797578152738"
+   ],
+   "gilgamesh::gilgamesh-10100246": [
+    "tier-1797578152738"
+   ],
+   "wolverine::wolverine-10700125": [
+    "tier-1797578134680",
+    "tier-a"
+   ],
+   "doctor-octopus::doctor-octopus-10400017": [
+    "tier-1797578134680"
+   ],
+   "kingpin::kingpin-10300043": [
+    "tier-1797578134680"
+   ],
+   "namor::namor-10200198": [
+    "tier-1797578134680"
+   ],
+   "black-panther::black-panther-10400037": [
+    "tier-1797578134680"
+   ],
+   "cyclops::cyclops-10500123": [
+    "tier-1797577980104"
+   ],
+   "jeff-the-land-shark::base": [
+    "tier-1797577980104"
+   ],
+   "red-skull::red-skull-10300015": [
+    "tier-1797577980104"
+   ],
+   "phil-coulson::phil-coulson-10200061": [
+    "tier-1797577980104"
+   ],
+   "jubilee::jubilee-10100194": [
+    "tier-1797577980104"
+   ],
+   "ancient-one::ancient-one-10300094": [
+    "tier-1797577980104"
+   ],
+   "wasp::wasp-10300051": [
+    "tier-1797577980104"
+   ],
+   "rescue::rescue-10200191": [
+    "tier-1797577980104"
+   ],
+   "dazzler::dazzler-10100229": [
+    "tier-1797577980104"
+   ],
+   "mysterio::mysterio-10200134": [
+    "tier-1797577980104"
+   ],
+   "enchantress::enchantress-10200041": [
+    "tier-1797577980104"
+   ],
+   "ebony-maw::ebony-maw-10300077": [
+    "tier-1797577980104"
+   ],
+   "agatha-harkness::base": [
+    "tier-1797577980104"
+   ],
+   "polaris::polaris-10100256": [
+    "tier-1797577980104"
+   ],
+   "wiccan::wiccan-10100084": [
+    "tier-1797577980104"
+   ],
+   "ironheart::ironheart-10200108": [
+    "tier-1797577980104"
+   ],
+   "weapon-hex::weapon-hex-10100172": [
+    "tier-1797577980104"
+   ],
+   "leader::base": [
+    "tier-1797577980104"
+   ],
+   "the-hood::base": [
+    "tier-1797577980104"
+   ],
+   "sunspot::base": [
+    "tier-1797577980104"
+   ],
+   "war-machine::war-machine-10800027": [
+    "tier-1797577980104"
+   ],
+   "gambit::gambit-10200173": [
+    "tier-1797578134680"
+   ],
+   "kid-omega::kid-omega-10100203": [
+    "tier-1797578134680"
+   ],
+   "human-torch::human-torch-10400181": [
+    "tier-1797578134680"
+   ],
+   "iron-man::iron-man-11000003": [
+    "tier-1797578134680"
+   ],
+   "star-lord::star-lord-10600036": [
+    "tier-1797578134680"
+   ],
+   "psylocke::psylocke-10300167": [
+    "tier-1797578134680"
+   ],
+   "cable::cable-10500142": [
+    "tier-1797578134680"
+   ],
+   "professor-x::professor-x-10200217": [
+    "tier-1797578134680"
+   ],
+   "captain-america-sharon-rogers::captain-america-sharon-rogers-10600082": [
+    "tier-1797578134680"
+   ],
+   "bishop::bishop-10100193": [
+    "tier-1797578134680"
+   ],
+   "sister-grimm::sister-grimm-10300053": [
+    "tier-s"
+   ],
+   "storm::storm-10400126": [
+    "tier-s"
+   ],
+   "magneto::magneto-10400129": [
+    "tier-s"
+   ],
+   "doctor-strange::doctor-strange-10600028": [
+    "tier-b"
+   ],
+   "annihilus::base": [
+    "tier-b"
+   ],
+   "crystal::crystal-10300114": [
+    "tier-b"
+   ],
+   "vulcan::base": [
+    "tier-a"
+   ],
+   "emma-frost::emma-frost-10400160": [
+    "tier-c"
+   ],
+   "invisible-woman::invisible-woman-10400180": [
+    "tier-c"
+   ],
+   "magik::magik-10300157": [
+    "tier-c"
+   ],
+   "stryfe::stryfe-10200168": [
+    "tier-c"
+   ],
+   "jean-grey::jean-grey-10400124": [
+    "tier-s",
+    "tier-a"
+   ],
+   "gorr::gorr-10100253": [
+    "tier-a"
+   ],
+   "kang-the-conqueror::kang-the-conqueror-10100259": [
+    "tier-a"
+   ],
+   "sentry::sentry-10200235": [
+    "tier-a"
+   ],
+   "knull::knull-10100241": [
+    "tier-a"
+   ],
+   "galactus::base": [
+    "tier-a"
+   ],
+   "thanos::thanos-10700075": [
+    "tier-a"
+   ],
+   "dormammu::dormammu-10200116": [
+    "tier-c"
+   ],
+   "ghost-rider::ghost-rider-10500004": [
+    "tier-s",
+    "tier-c"
+   ],
+   "silver-surfer::silver-surfer-10200199": [
+    "tier-c"
+   ],
+   "mephisto::mephisto-10100244": [
+    "tier-s",
+    "tier-c"
+   ],
+   "doctor-doom::doctor-doom-10200183": [
+    "tier-c"
+   ],
+   "silver-surfer-shalla-bal::base": [
+    "tier-c"
+   ],
+   "odin::odin-10300105": [
+    "tier-s"
+   ],
+   "scarlet-witch::scarlet-witch-10700140": [
+    "tier-s"
+   ],
+   "thor::thor-10900008": [
+    "tier-b"
+   ],
+   "loki::loki-10800014": [
+    "tier-b"
+   ],
+   "black-bolt::black-bolt-10500038": [
+    "tier-b"
+   ],
+   "hades-pluto::base": [
+    "tier-b"
+   ],
+   "zeus::base": [
+    "tier-b"
+   ],
+   "morgan-le-fay::morgan-le-fay-10200177": [
+    "tier-1797577980104"
+   ],
+   "satana::satana-10200095": [
+    "tier-1797577980104"
+   ],
+   "black-cat::black-cat-10400009": [
+    "tier-1797577980104"
+   ],
+   "nova-richard-rider::nova-richard-rider-10100225": [
+    "tier-1797577980104"
+   ],
+   "ghost-panther::base": [
+    "tier-1797577980104"
+   ],
+   "hela::hela-10300106": [
+    "tier-1797577980104"
+   ],
+   "phyla-vell::phyla-vell-10100223": [
+    "tier-1797577980104"
+   ],
+   "doctor-voodoo::doctor-voodoo-10200204": [
+    "tier-1797577980104"
+   ],
+   "ronan::ronan-10300048": [
+    "tier-1797577980104"
+   ],
+   "proxima-midnight::proxima-midnight-10200069": [
+    "tier-1797577980104"
+   ],
+   "victorious::victorious-10100184": [
+    "tier-1797577980104"
+   ],
+   "beta-ray-bill::beta-ray-bill-10100222": [
+    "tier-1797577980104"
+   ],
+   "franklin-richards::base": [
+    "tier-1797577980104"
+   ],
+   "quasar-wendell-vaughn::base": [
+    "tier-1797577980104"
+   ],
+   "medusa::medusa-10300109": [
+    "tier-1797577980104"
+   ],
+   "molecule-man::base": [
+    "tier-1797577980104"
+   ],
+   "angela::angela-10300039": [
+    "tier-1797577980104"
+   ],
+   "ghost-rider-robbie-reyes::ghost-rider-robbie-reyes-10100117": [
+    "tier-1797577980104"
+   ],
+   "exodus::base": [
+    "tier-1797577980104"
+   ],
+   "thor-jane-foster::thor-jane-foster-10100071": [
+    "tier-1797577980104"
+   ],
+   "venus-aphrodite::base": [
+    "tier-1797577980104"
+   ],
+   "supergiant::supergiant-10100076": [
+    "tier-1797577980104"
+   ],
+   "marvel-boy::base": [
+    "tier-1797577980104"
+   ],
+   "thane::thane-10100230": [
+    "tier-1797577980104"
+   ],
+   "clea::clea-10100097": [
+    "tier-1797578134680"
+   ],
+   "hellstorm::hellstorm-10100096": [
+    "tier-1797578134680"
+   ],
+   "spider-man::spider-man-11200010": [
+    "tier-c"
+   ],
+   "deadpool::deadpool-10700164": [
+    "tier-c"
+   ],
+   "black-widow::black-widow-11100007": [
+    "tier-c"
+   ],
+   "quicksilver::quicksilver-10400139": [
+    "tier-c"
+   ],
+   "luna-snow::luna-snow-10500153": [
+    "tier-s"
+   ],
+   "spider-man-miles-morales::spider-man-miles-morales-10500065": [
+    "tier-s"
+   ],
+   "green-goblin::green-goblin-10500018": [
+    "tier-s"
+   ],
+   "bullseye::bullseye-10300044": [
+    "tier-b"
+   ],
+   "scorpion::scorpion-10100236": [
+    "tier-b"
+   ],
+   "gamora::gamora-10500012": [
+    "tier-b"
+   ],
+   "moon-knight::moon-knight-10400079": [
+    "tier-b"
+   ],
+   "rogue::rogue-10400128": [
+    "tier-b"
+   ],
+   "ms-marvel-kamala-khan::ms-marvel-kamala-khan-10500070": [
+    "tier-b"
+   ],
+   "daredevil::daredevil-10400016": [
+    "tier-1797578152738"
+   ],
+   "black-swan::base": [
+    "tier-1797578152738"
+   ],
+   "yelena-belova::yelena-belova-10300221": [
+    "tier-1797578152738"
+   ],
+   "sun-bird::sun-bird-10100213": [
+    "tier-1797578152738"
+   ],
+   "ikon::base": [
+    "tier-1797578152738"
+   ],
+   "spot::base": [
+    "tier-1797578152738"
+   ],
+   "baron-mordo::baron-mordo-10200091": [
+    "tier-1797578152738"
+   ],
+   "domino::domino-10200165": [
+    "tier-1797578152738"
+   ],
+   "nick-fury::nick-fury-10300185": [
+    "tier-1797577980104"
+   ],
+   "white-fox::white-fox-10300178": [
+    "tier-1797577980104"
+   ],
+   "scarlet-spider::scarlet-spider-10200231": [
+    "tier-1797577980104"
+   ],
+   "yondu::yondu-10300046": [
+    "tier-1797577980104"
+   ],
+   "misty-knight::base": [
+    "tier-1797577980104"
+   ],
+   "sin::sin-10100081": [
+    "tier-1797577980104"
+   ],
+   "shuri::shuri-10300154": [
+    "tier-1797577980104"
+   ],
+   "mystique::mystique-10100218": [
+    "tier-1797577980104"
+   ],
+   "lilandra::base": [
+    "tier-1797577980104"
+   ],
+   "wave::wave-10100200": [
+    "tier-1797577980104"
+   ],
+   "wong::wong-10300092": [
+    "tier-1797577980104"
+   ],
+   "angel::angel-10300159": [
+    "tier-1797577980104"
+   ],
+   "katy::base": [
+    "tier-1797577980104"
+   ],
+   "squirrel-girl::squirrel-girl-10200087": [
+    "tier-1797577980104"
+   ],
+   "falcon-joaquin-torres::base": [
+    "tier-1797577980104"
+   ],
+   "kraven-the-hunter::kraven-the-hunter-10100132": [
+    "tier-1797577980104"
+   ],
+   "sersi::sersi-10100243": [
+    "tier-1797578152738"
+   ],
+   "blue-dragon::blue-dragon-10100210": [
+    "tier-1797578152738"
+   ],
+   "spider-woman::spider-woman-10100233": [
+    "tier-1797578152738"
+   ],
+   "mantis::mantis-10100120": [
+    "tier-1797578152738"
+   ],
+   "kahhori::base": [
+    "tier-1797578152738"
+   ],
+   "cassandra-nova::base": [
+    "tier-1797578152738"
+   ],
+   "malekith::malekith-10200020": [
+    "tier-1797578152738"
+   ],
+   "wenwu::wenwu-10100248": [
+    "tier-1797578152738"
+   ],
+   "havok::base": [
+    "tier-1797578152738"
+   ],
+   "mister-sinister::mister-sinister-10100219": [
+    "tier-1797578152738"
+   ],
+   "spider-gwen::spider-gwen-10300066": [
+    "tier-1797578134680"
+   ],
+   "ant-man::ant-man-10600049": [
+    "tier-1797578134680"
+   ],
+   "falcon::falcon-10600030": [
+    "tier-1797578134680"
+   ],
+   "winter-soldier::winter-soldier-10600031": [
+    "tier-1797578134680"
+   ],
+   "gwenpool::gwenpool-10400088": [
+    "tier-1797578134680"
+   ],
+   "vision::vision-10400029": [
+    "tier-1797578152738"
+   ],
+   "ultron::ultron-10500013": [
+    "tier-1797578152738"
+   ],
+   "destroyer::destroyer-10200021": [
+    "tier-1797578152738"
+   ],
+   "captain-marvel::captain-marvel-10700026": [
+    "tier-1797578152738"
+   ],
+   "rachel-summers::rachel-summers-10100202": [
+    "tier-1797578152738"
+   ],
+   "sentinel::sentinel-10200175": [
+    "tier-1797578152738"
+   ],
+   "anti-man::anti-man-10100150": [
+    "tier-1797578152738"
+   ],
+   "madelyne-pryor::madelyne-pryor-10100267": [
+    "tier-1797579316533"
+   ],
+   "adam-warlock::adam-warlock-10200152": [
+    "tier-1797579316533"
+   ],
+   "captain-america::captain-america-11400001": [
+    "tier-1797579316533"
    ]
   },
   "tv-soportes": {

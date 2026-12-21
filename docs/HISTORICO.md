@@ -2,8 +2,8 @@
 
 Generado por `scripts/historico.py` (lo llama `scripts/build.py`). Las llegadas (personaje, uniforme, Tier-3, Potencial Trascendido, Tier-4) y las versiones con su fecha salen de `/api/updates` de thanosvibs; el texto, de las notas de actualización del foro oficial (`fuentes/foro/`, `scripts/foro.py`). Cada nota va a la versión que nombra su título; si no, a la de 4 días o menos con más llegadas que la nota nombra; si no hay, a la de 45 días o menos con más llegadas nombradas (al menos 2): thanosvibs tiene algunas fechas mal.
 
-- Versiones: 217; con nota: 202. Notas: 211; sin versión: 3.
-- Hechos: personaje 294, uniforme 604, t3 132, tp 156, t4 146, balance 525, modo 132.
+- Versiones: 218; con nota: 203. Notas: 212; sin versión: 3.
+- Hechos: personaje 294, uniforme 608, t3 132, tp 156, t4 148, balance 528, modo 132.
 
 ## Llegadas cuya nota no nombra al personaje (121)
 
