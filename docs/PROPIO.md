@@ -32,7 +32,11 @@ las capturas) y usa thanosvibs como confirmación.
   `uniform_id` que el de thanosvibs no cruzaría con sus listas, y tomar el de thanosvibs cambiaría ese id en la capa.
 - **Versiones.** Un parche de mitad de mes va como pote de su versión mayor (`dentro`), como en thanosvibs. Si
   thanosvibs ya tiene la versión, queda su nombre y la fecha de la nota oficial (decisión de Ezequiel); lo propio la
-  agrega si no está.
+  agrega si no está. Las notas no dan número: una «Update Details» abre la versión que sigue (12.4, 12.5) y una «Patch
+  Details» de mitad de mes va dentro de la última (12.4.5); número y nombre van en `sin_confirmar` hasta que thanosvibs
+  los publique.
+- **Retratos-clave** de lo que thanosvibs no publica: el número que sigue en el personaje (`thor11`), como los pone
+  thanosvibs, y el `uniform_id` que sigue (en `sin_confirmar`).
 - **Habilidades de mayor nivel.** thanosvibs publica el pegador (striker) de Nv. 1 y las fichas de las notas el de
   Nv. 6: van las de mayor nivel.
 - **Lo que la app no tiene dónde mostrar** queda en las notas de lo propio o sin leer: el nivel 90 por personaje, las
@@ -66,6 +70,10 @@ las capturas) y usa thanosvibs como confirmación.
 - **Daño elemental.** Se lee como en el juego: el elemento y de qué ataque sale («Daño de fuego: 65% del ataque de
   energía»); el tipo entre paréntesis solo si no es el del ataque.
 - **Sin recarga** (la fuente pone 0 s), la skill es constante y no se dice nada de su recarga.
+- **Lo que la ficha dice y la API no escribe igual.** «Enables attacking enemies who have activated the Ignore Targeting
+  effect» va con la etiqueta de la API para eso (Guaranteed Targeting, id 319), en la etapa de daño. «Move using the V-Pad
+  while using a Skill» no tiene etiqueta y queda en las notas del archivo. Donde la API pone un código y la ficha un nombre
+  (la skill que reinicia «Resets Cooldown for skill, …»), va el nombre, con su traducción en `traducciones/`.
 - **Soportes que Leads & Supports no publica** se derivan de la pasiva, la Tier-2 y la de uniforme con la regla de los
   liderazgos (`liderazgos.partes_soporte`); lo de a mano acepta `signo` -1 y `requisitos` (el Tier que pide un soporte).
   El soporte va en la skill con el nombre que le da Leads & Supports solo si esa skill lo da.
