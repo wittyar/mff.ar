@@ -40,8 +40,8 @@ Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo 
 | [Skill sin efectos](#skill-sin-efectos) | 48 | 31 | 48 | la wiki (en la pasiva de uniforme, el «Bonus» del uniforme) o foros |
 | [Bonos de equipo que faltan](#bonos-de-equipo-que-faltan) | 37 | 36 | 36 | la wiki (sección Team Bonus), capturas del juego o foros |
 | [Facción, tipo, raza o habilidad sin resolver ($HEROSUBTYPE1)](#facción-tipo-raza-o-habilidad-sin-resolver-herosubtype1) | 31 | 18 | 42 | el juego o foros, y a mano en scripts/contenido/marcadores.csv |
-| [Retrato o ícono](#retrato-o-ícono) | 30 | 27 | 31 | thanosvibs (imágenes) |
 | [Sin el C.T.P. de su contexto en la guía de armado](#sin-el-ctp-de-su-contexto-en-la-guía-de-armado) | 29 | 27 | 31 | la guía de armado o foros |
+| [Retrato o ícono](#retrato-o-ícono) | 26 | 24 | 27 | thanosvibs (imágenes) |
 | [ISO-8 u obelisco sin dato en la guía de armado](#iso-8-u-obelisco-sin-dato-en-la-guía-de-armado) | 23 | 6 | 6 | la guía de armado o foros |
 | [Nombre en Leads & Supports distinto del de la skill](#nombre-en-leads--supports-distinto-del-de-la-skill) | 15 | 14 | 16 | el juego o foros |
 | [Valores del artefacto incompletos](#valores-del-artefacto-incompletos) | 13 | 5 | 5 | la wiki (página Artifact) o el juego |
@@ -579,7 +579,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 ### Retrato o ícono
 
-31 casos en 27 personajes y 30 variantes. La app baja lo que publica datos.json; sin el archivo, no muestra el retrato o el ícono. El ícono del bando Neutral no lo baja el build: que thanosvibs tenga uno es [Conjetura].
+27 casos en 24 personajes y 26 variantes. La app baja lo que publica datos.json; sin el archivo, no muestra el retrato o el ícono. El ícono del bando Neutral no lo baja el build: que thanosvibs tenga uno es [Conjetura].
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
@@ -588,7 +588,6 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Annihilus | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Deathbird | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Destroyer (sus 3 variantes) | el ícono de «Neutral» no está en datos.json | thanosvibs (imágenes) |
-| Doctor Doom — Marvel Studios' Avengers: Doomsday | su retrato no está en datos.json | thanosvibs (imágenes) |
 | Dormammu | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Falcon (Joaquin Torres) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Galactus | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
@@ -598,14 +597,11 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Hulk (Amadeus Cho) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Lilandra | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | M'Baku | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| M'Baku — Marvel Studios' Avengers: Doomsday | su retrato no está en datos.json | thanosvibs (imágenes) |
 | Minn-Erva | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Nick Fury | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Nova (Sam Alexander) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Quasar (Wendell Vaughn) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Red Skull | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Shang-Chi — Marvel Studios' Avengers: Doomsday | su retrato no está en datos.json | thanosvibs (imágenes) |
-| Thor — Marvel Studios' Avengers: Doomsday | su retrato no está en datos.json | thanosvibs (imágenes) |
 | Thor (Jane Foster) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Venus (Aphrodite) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Vulcan | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
@@ -1053,11 +1049,11 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Doctor Doom: 6 faltantes, 4 de 4 variantes incompletas</summary>
+<details><summary>Doctor Doom: 5 faltantes, 4 de 4 variantes incompletas</summary>
 
 - **Personaje:** strikers
 - **3099:** «Give Power» vacío: Pasiva de uniforme
-- **Marvel Studios' Avengers: Doomsday:** retrato o ícono; rotación; datos del uniforme
+- **Marvel Studios' Avengers: Doomsday:** rotación; datos del uniforme
 
 </details>
 
@@ -1587,11 +1583,11 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>M'Baku: 8 faltantes, 2 de 2 variantes incompletas</summary>
+<details><summary>M'Baku: 7 faltantes, 2 de 2 variantes incompletas</summary>
 
 - **Personaje:** strikers
 - **Base:** retrato o ícono; C.T.P. de su contexto: PvP
-- **Marvel Studios' Avengers: Doomsday:** soporte sin Leads & Supports: Pasiva T2; retrato o ícono; rotación; datos del uniforme
+- **Marvel Studios' Avengers: Doomsday:** soporte sin Leads & Supports: Pasiva T2; rotación; datos del uniforme
 
 </details>
 
@@ -1991,11 +1987,11 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Shang-Chi: 6 faltantes, 3 de 4 variantes incompletas</summary>
+<details><summary>Shang-Chi: 5 faltantes, 3 de 4 variantes incompletas</summary>
 
 - **Base:** rotación
 - **Marvel Animation's Marvel Zombies:** rotación
-- **Marvel Studios' Avengers: Doomsday:** retrato o ícono; rotación; datos del uniforme
+- **Marvel Studios' Avengers: Doomsday:** rotación; datos del uniforme
 
 </details>
 
@@ -2204,12 +2200,12 @@ Los personajes con algún faltante, en orden alfabético: primero lo del persona
 
 </details>
 
-<details><summary>Thor: 7 faltantes, 4 de 11 variantes incompletas</summary>
+<details><summary>Thor: 6 faltantes, 4 de 11 variantes incompletas</summary>
 
 - **Base:** rotación
 - **Avengers: Age of Ultron:** rotación
 - **Unworthy:** rotación
-- **Marvel Studios' Avengers: Doomsday:** retrato o ícono; rotación; datos del uniforme
+- **Marvel Studios' Avengers: Doomsday:** rotación; datos del uniforme
 
 </details>
 

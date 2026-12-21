@@ -4,8 +4,8 @@
  "generado": "2026-12-21",
  "archivos": {
   "data.js": {
-   "sha256": "1627e2947161e0cc7e15ebf5fc34af97de045923ce1d04fbc1486134f74a19de",
-   "bytes": 7036159
+   "sha256": "5f105d4db559be7eaff4146165cbdb0c4971d235cab79cb5886280836b16e49f",
+   "bytes": 7036397
   },
   "docs/AUDITORIA.md": {
    "sha256": "cca1cc5e6c6da39c7b0d921341df52bfba92fad4ea6ca9146c8ac151bb5e9821",
@@ -4384,6 +4384,22 @@
   [
    "images/professorx2.png",
    "https://thanosvibs.money/images/portraits/professorx2.png"
+  ],
+  [
+   "images/propio/doctordoom3.png",
+   "https://raw.githubusercontent.com/wittyar/mff.ar/main/fuentes/propio/retratos/doctordoom3.png"
+  ],
+  [
+   "images/propio/mbaku2.png",
+   "https://raw.githubusercontent.com/wittyar/mff.ar/main/fuentes/propio/retratos/mbaku2.png"
+  ],
+  [
+   "images/propio/shangchi3.png",
+   "https://raw.githubusercontent.com/wittyar/mff.ar/main/fuentes/propio/retratos/shangchi3.png"
+  ],
+  [
+   "images/propio/thor11.png",
+   "https://raw.githubusercontent.com/wittyar/mff.ar/main/fuentes/propio/retratos/thor11.png"
   ],
   [
    "images/proximamidnight.png",
