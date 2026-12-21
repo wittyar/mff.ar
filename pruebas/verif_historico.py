@@ -152,7 +152,9 @@ try:
         ok('2 la cabecera: versión, nombre y fecha de thanosvibs', app[0]['cab'].startswith(f'{v0[0]} · {v0[1]} · {v0[2]}'), (app[0]['cab'][:120], v0))
         cuenta = pg.locator('.page-head + .row + p.muted').inner_text()
         ok('2 la cuenta de grupos', cuenta == f'{len(todos)} versiones con algo', cuenta)
-        ok('2 sin la fecha de nuevo en cada hecho: la nota va una vez por versión', pg.locator('.hiversion').first.locator('.hinotas').count() == 1)
+        # La primera versión con nota (la más nueva puede no tenerla todavía: una de lo propio antes de que foro.py baje la suya).
+        con_nota = pg.locator('.hiversion').filter(has=pg.locator('.hinotas')).first
+        ok('2 sin la fecha de nuevo en cada hecho: la nota va una vez por versión', con_nota.locator('.hinotas').count() == 1)
         pg.click('[data-a="hiMas"]'); pg.wait_for_timeout(200)
         app = pg.evaluate(LEER)
         ok('2 «Más versiones»: 40', len(app) == 40 and not comparar(app, esperado(todos[:40], 'es')), len(app))
