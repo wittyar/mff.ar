@@ -186,7 +186,7 @@ try:
                for h in H['hechos']))
 
         # 3e. la actualización del 21 de diciembre de 2026 (foro-1898987): los cuatro uniformes Marvel Studios' Avengers: Doomsday
-        # (thanosvibs no los publica: van sin retrato, «SIN RETRATO») y la Tier-4 de M'Baku (el striker en todos sus retratos). Lo
+        # (thanosvibs no los publica: van con el retrato temporal de fuentes/propio/retratos/, recortado de su ficha) y la Tier-4 de M'Baku (el striker en todos sus retratos). Lo
         # que se espera sale de fuentes/propio/.
         PJ = json.load(open(os.path.join(PROP, 'personajes.json'), encoding='utf-8'))
         v125 = next(v for v in PJ['versiones'] if v['version'] == '12.5')
@@ -207,8 +207,12 @@ try:
                and h[2] == '12.5' for h in H['hechos']))
             pg.click('[data-a="back"]'); pg.fill('#q', nombre); pg.wait_for_timeout(300)
             carta = pg.locator(f'.ccard[data-cid="{c["id"]}"][data-uid="{u["id"]}"]')
-            ok(f'3e {nombre} — {fila["uniform"]}: en el roster, sin retrato (thanosvibs no lo publica)', carta.count() == 1
-               and carta.locator('.shot > img').count() == 0 and carta.locator('.shot > .ph').count() == 1)
+            ok(f'3e {nombre}: con retrato propio en fuentes/propio/retratos/', os.path.isfile(os.path.join(PROP, 'retratos', p + '.png')))
+            img = carta.locator('.shot > img')
+            src = img.get_attribute('src') if img.count() == 1 else None
+            nat = img.evaluate('i => i.complete ? i.naturalWidth : new Promise(r => i.onload = () => r(i.naturalWidth))') if src else 0
+            ok(f'3e {nombre} — {fila["uniform"]}: en el roster, con el retrato propio, que carga', carta.count() == 1
+               and (src or '').split('?')[0].endswith(f'images/propio/{p}.png') and nat == 256, (src, nat))
             carta.click(); pg.wait_for_selector('.fcab')
             ok(f'3e {nombre} — {fila["uniform"]}: la cabecera dice «propio»', pg.locator('.fcab .propio').count() == 1)
             pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
