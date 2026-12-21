@@ -1,0 +1,365 @@
+{
+ "portrait": "doctordoom3",
+ "desde": "doctordoom2",
+ "fuente": [
+  "foro-1898987"
+ ],
+ "notas": [
+  "Definitiva (Inevitable Doom), striker (High-Tech Science) y liderazgo (Waste of Time): los de Doctor Doom — God Emperor (doctordoom2) en thanosvibs; la definitiva, la ficha la repite cifra por cifra (quemadura 50% por 3 s, enredo y silencio 5 s, −5% a las defensas básicas hasta −70% por 8 s; ignora 70% de la esquiva, invencible, +70% de daño básico en 1 ataque y +100% de carga de ACCUMULATE PURE DMG DEALT, todo por 10 s; 130% del ataque de energía y 32 adicionales).",
+  "Pasiva: «Death cannot Threaten Doom» reemplaza a Doombot Decoy (la ficha: «Original Skill: Doombot Decoy»). Lo constante (−50% de daño por golpes encadenados recibido; sin contar jefes, ignora 30% de la reducción de daño básico del rival) va en una etapa sin activación; el avatar al morir, en otra «when dead», y la recarga de 300 s es la de la skill, como en Doombot Decoy.",
+  "Tier-2 (Born Ruler): la ficha dice «70% chance to penetrate with SUPER ARMOR, BARRIER, SHIELD, ALL DAMAGE IMMUNE, INVINCIBLE effect»; va en el orden de la API (Invincible, All Damage Immune, Shield, Barrier, Super Armor).",
+  "Efecto de uniforme: la ficha dice también «Enhances basic stats» (mejora los stats básicos) sin decir cuánto: no va.",
+  "Active 2: la ficha dice «Enables attacking enemies who have activated the \"Ignore Targeting\" effect.»: va con la etiqueta de la API para eso (Guaranteed Targeting, id 319), en la etapa de daño, como en Dormammu <The Living Dark Planet>.",
+  "Ability: la ficha dice «Evil, Magic»; la fila va con las habilidades de thanosvibs para Doctor Doom («Pure Evil», «Magic»).",
+  "La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada activa: cada activa va con un golpe y sin carga."
+ ],
+ "slots": {
+  "Uniform Passive": {
+   "type": "Uniform Passive",
+   "name": "Marvel Studios' Avengers: Doomsday",
+   "cooldown": 0,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 41,
+       "ability": "CHAIN HIT DMG DEALT ↑",
+       "description": "Increases Chain Hit damage by <b>20%</b> when attacking."
+      },
+      {
+       "abilityId": 47,
+       "ability": "Counter Reflect",
+       "description": "Decreases damage received from reflected effects by <b>70%</b>.Effect: <b>Reflect All Attacks</b>"
+      },
+      {
+       "abilityId": 314,
+       "ability": "Decreases all basic damage",
+       "description": "Decreases basic damage received by <b>45%</b>."
+      }
+     ]
+    }
+   ]
+  },
+  "Tier-2 Passive": {
+   "type": "Tier-2 Passive",
+   "name": "Born Ruler",
+   "cooldown": 0,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 208,
+       "ability": "SUPER ARMOR",
+       "description": "Super Armor, increases all Basic Defenses by <b>50%</b>."
+      },
+      {
+       "abilityId": 120,
+       "ability": "PIERCE",
+       "description": "<b>70%</b> chance to penetrate with <b>Invincible, All Damage Immune, Shield, Barrier, Super Armor</b> effect."
+      },
+      {
+       "abilityId": 304,
+       "ability": "SKILL AND BONUS DAMAGE ↑",
+       "description": "Increases Skill damage by <b>45%</b>, increases Bonus Damage by <b>45%</b>."
+      }
+     ]
+    }
+   ]
+  },
+  "Passive": {
+   "type": "Passive",
+   "name": "Death cannot Threaten Doom",
+   "cooldown": 300,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 40,
+       "ability": "CHAIN HIT DMG RECEIVED ↓",
+       "description": "Decreases Chain Hit damage by <b>50%</b> when attacked."
+      },
+      {
+       "abilityId": 433,
+       "ability": "Excluding bosses, ignores enemy's basic damage decrease",
+       "description": "Excluding bosses, ignores enemy's basic damage decrease by <b>30%</b>."
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 339,
+       "ability": "Appearance",
+       "description": "After Doombot is destroyed, an avatar appears with <b>100%</b> of Max HP."
+      }
+     ],
+     "activation": "when dead"
+    }
+   ]
+  },
+  "Active 1": {
+   "type": "Active 1",
+   "name": "Teleport Ambush",
+   "cooldown": 8,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>70%</b> of Energy Attack <br>Additional <b>907</b> Energy Damage."
+      },
+      {
+       "abilityId": 104,
+       "ability": "BURN",
+       "description": "Burn: Deals additional <b>50%</b> Flame Damage every <b>1</b> sec.",
+       "duration": 3
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      },
+      {
+       "abilityId": 209,
+       "ability": "SILENCE",
+       "description": "Silence",
+       "duration": 3
+      },
+      {
+       "abilityId": 330,
+       "ability": "Fracture",
+       "description": "Fracture",
+       "duration": 7
+      },
+      {
+       "abilityId": 331,
+       "ability": "Incapacitation",
+       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
+       "duration": 3
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  },
+  "Active 2": {
+   "type": "Active 2",
+   "name": "Throne of Doom",
+   "cooldown": 8,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 18,
+       "ability": "HP RECOVERY",
+       "description": "Recovers <b>35%</b> of HP.",
+       "duration": 1,
+       "tick": 1
+      },
+      {
+       "abilityId": 202,
+       "ability": "INVINCIBLE",
+       "description": "Invincible",
+       "duration": 5
+      },
+      {
+       "abilityId": 206,
+       "ability": "Removes all Debuffs. ",
+       "description": "Removes all Debuffs.",
+       "duration": 4
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>110%</b> of Energy Attack <br>Additional <b>363</b> Energy Damage."
+      },
+      {
+       "abilityId": 207,
+       "ability": "CANCEL",
+       "description": "Removes <b>Active Buffs</b> from Target.",
+       "duration": 2
+      },
+      {
+       "abilityId": 330,
+       "ability": "Fracture",
+       "description": "Fracture",
+       "duration": 7
+      },
+      {
+       "abilityId": 531,
+       "ability": "Panic",
+       "description": "Panic, increases basic damage received by <b>30%</b>",
+       "duration": 3
+      },
+      {
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "description": "Paralysis (Ignores immunity)",
+       "duration": 4
+      },
+      {
+       "abilityId": 319,
+       "ability": "Guaranteed Targeting",
+       "description": "Targets enemies with the Ignore Targeting effect"
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  },
+  "Active 3": {
+   "type": "Active 3",
+   "name": "Dark Magic Orbs",
+   "cooldown": 15,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 215,
+       "ability": "BARRIER",
+       "description": "Barrier <b>15</b> time(s)",
+       "duration": 5
+      },
+      {
+       "abilityId": 309,
+       "ability": "ACCUMULATE PURE DMG DEALT",
+       "description": "Accumulates <b>10%</b> of pure damage when attacking (Max 100%)",
+       "duration": 10
+      },
+      {
+       "abilityId": 310,
+       "ability": "STAT ↑ PROPORTIONAL TO TOTAL DMG",
+       "description": "<b>1.2%</b> Increase of <b>All Basic Attacks</b> each 1% of pure damage accumulated",
+       "duration": 10
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>100%</b> of Energy Attack <br>Additional <b>303</b> Energy Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      },
+      {
+       "abilityId": 31060,
+       "ability": "Decreases all Basic Defenses (Can stack, ignores immunity)",
+       "description": "Decreases all Basic Defenses by <b>5%</b>. (Stacks up to <b>65%</b>, ignores immunity)",
+       "duration": 5
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  },
+  "Active 4": {
+   "type": "Active 4",
+   "name": "I Am Doom",
+   "cooldown": 15,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 356,
+       "ability": "Increases all Basic Attacks",
+       "description": "Increases all Basic Attacks by <b>50%</b>.",
+       "duration": 8
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>95%</b> of Energy Attack <br>Additional <b>303</b> Energy Damage."
+      },
+      {
+       "abilityId": 209,
+       "ability": "SILENCE",
+       "description": "Silence",
+       "duration": 3
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  },
+  "Active 5": {
+   "type": "Active 5",
+   "name": "Doom's Incursion",
+   "cooldown": 15,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 18,
+       "ability": "HP RECOVERY",
+       "description": "Recovers <b>35%</b> of HP.",
+       "duration": 1,
+       "tick": 1
+      },
+      {
+       "abilityId": 252,
+       "ability": "FRENZY",
+       "description": "Increases all Basic Attacks and Defense by <b>60%</b>, all speed by <b>1%</b>, and Critical Rate by <b>30%</b>, removes Incapacitation",
+       "duration": 7
+      },
+      {
+       "abilityId": 258,
+       "ability": "ALL DAMAGE IMMUNE",
+       "description": "<b>100%</b> chance to grant All Damage Immunity",
+       "duration": 5
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Damage: <b>110%</b> of Energy Attack <br>Additional <b>605</b> Energy Damage."
+      },
+      {
+       "abilityId": 201,
+       "ability": "FEAR",
+       "description": "Fear",
+       "duration": 5
+      },
+      {
+       "abilityId": 331,
+       "ability": "Incapacitation",
+       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
+       "duration": 3
+      },
+      {
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "description": "Paralysis (Ignores immunity)",
+       "duration": 3
+      },
+      {
+       "abilityId": 31060,
+       "ability": "Decreases all Basic Defenses (Can stack, ignores immunity)",
+       "description": "Decreases all Basic Defenses by <b>5%</b>. (Stacks up to <b>65%</b>, ignores immunity)",
+       "duration": 5
+      }
+     ],
+     "element": "Energy"
+    }
+   ]
+  }
+ }
+}

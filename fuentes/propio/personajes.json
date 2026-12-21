@@ -143,6 +143,39 @@
      "date": "December 3, 2026"
     }
    }
+  },
+  {
+   "version": "12.5",
+   "subtitle": "Avengers: Doomsday",
+   "fecha": "December 21, 2026",
+   "fuente": [
+    "foro-1898987"
+   ],
+   "sin_confirmar": [
+    "version",
+    "subtitle"
+   ],
+   "characters": [],
+   "uniforms": [
+    "doctordoom3",
+    "thor11",
+    "mbaku2",
+    "shangchi3"
+   ],
+   "t3s": [],
+   "t4s": [
+    "mbaku1",
+    "mbaku2"
+   ],
+   "notas": [
+    "La nota («12/21 Update Details») no da número ni nombre: 12.5 es la que sigue a la 12.4.5 (las notas «Update Details» abren versión, 12.3 y 12.4; las «Patch Details» de mitad de mes van dentro, 12.3.5 y 12.4.5), y «Avengers: Doomsday», el nombre de los cuatro uniformes. thanosvibs todavía no la publica.",
+    "Fecha: la de la nota (21 de diciembre de 2026).",
+    "Retratos-clave de los uniformes (doctordoom3, thor11, mbaku2, shangchi3): el número que sigue en cada personaje, como los pone thanosvibs; uniform_id, el que sigue en cada uno. Sin retrato propio: van sin imagen hasta que thanosvibs los publique.",
+    "El nivel máximo de Doctor Doom y de Thor pasa de 80 a 90 (la nota); la app no tiene dónde mostrarlo (la Guía lo lista).",
+    "Doctor Doom <Marvel Studios' Avengers: Doomsday> sale a 1500 cristales (40% de 2500) durante el evento; Thor, M'Baku y Shang-Chi, a 1050 (40% de 1750).",
+    "J.A.R.V.I.S. se puede usar también en Dispatch Missions, Story, Dimension Missions, Dimension Rift, Epic Quest, Timeline Battle y los eventos de Ranked Tournament (la nota); la app no tiene J.A.R.V.I.S.",
+    "La nota anuncia para el próximo parche los uniformes John Walker y Steve Rogers <Avengers: Doomsday>: no van hasta que salgan sus fichas."
+   ]
   }
  ],
  "filas": [
@@ -240,6 +273,197 @@
     "world_boss_ability",
     "native"
    ]
+  },
+  {
+   "character": "Doctor Doom",
+   "uniform": "Marvel Studios' Avengers: Doomsday",
+   "uniformed": "True",
+   "portrait": "doctordoom3",
+   "type": "Universal",
+   "allies": "Human",
+   "gender": "Male",
+   "side": "Super Villain",
+   "instinct": "Cruelty",
+   "native": "Tier-2",
+   "ability": [
+    "Pure Evil",
+    "Magic"
+   ],
+   "original": "MCU",
+   "skill6": "Tier-3",
+   "tier-4": "True",
+   "new": "True",
+   "id": "183",
+   "striker_skill": 4,
+   "world_boss_ability": "Magic",
+   "stats": {
+    "recovery_rate": "1.00",
+    "fire_resist": "0.00",
+    "cold_resist": "0.00",
+    "lightning_resist": "0.00",
+    "poison_resist": "0.00",
+    "mind_resist": "0.00"
+   },
+   "tuc": [],
+   "base_portrait": "doctordoom",
+   "uniform_id": "10300183",
+   "uniform_cost": "2500 Crystals",
+   "fuente": [
+    "foro-1898987"
+   ],
+   "sin_confirmar": [
+    "portrait",
+    "uniform_id",
+    "stats",
+    "original",
+    "striker_skill",
+    "world_boss_ability",
+    "native"
+   ]
+  },
+  {
+   "character": "Thor",
+   "uniform": "Marvel Studios' Avengers: Doomsday",
+   "uniformed": "True",
+   "portrait": "thor11",
+   "type": "Universal",
+   "allies": "Alien",
+   "gender": "Male",
+   "side": "Super Hero",
+   "instinct": "Order",
+   "native": "Tier-1",
+   "ability": [
+    "Shock",
+    "Leadership"
+   ],
+   "original": "MCU",
+   "skill6": "Tier-3",
+   "tier-4": "True",
+   "new": "True",
+   "id": "8",
+   "striker_skill": 4,
+   "world_boss_ability": "Shock",
+   "stats": {
+    "recovery_rate": "1.10",
+    "fire_resist": "0.05",
+    "cold_resist": "0.05",
+    "lightning_resist": "0.10",
+    "poison_resist": "0.05",
+    "mind_resist": "0.05"
+   },
+   "tuc": [
+    "Avengers Part 1"
+   ],
+   "base_portrait": "thor",
+   "uniform_id": "11000008",
+   "uniform_cost": "1750 Crystals",
+   "fuente": [
+    "foro-1898987"
+   ],
+   "sin_confirmar": [
+    "portrait",
+    "uniform_id",
+    "stats",
+    "original",
+    "striker_skill",
+    "world_boss_ability",
+    "native",
+    "tuc"
+   ]
+  },
+  {
+   "character": "M'Baku",
+   "uniform": "Marvel Studios' Avengers: Doomsday",
+   "uniformed": "True",
+   "portrait": "mbaku2",
+   "type": "Combat",
+   "allies": "Human",
+   "gender": "Male",
+   "side": "Super Hero",
+   "instinct": "Justice",
+   "native": "Tier-1",
+   "ability": [
+    "Leadership",
+    "Strong"
+   ],
+   "original": "MCU",
+   "skill6": "Transcended",
+   "tier-4": "True",
+   "new": "True",
+   "id": "255",
+   "striker_skill": 4,
+   "world_boss_ability": "Leadership",
+   "stats": {
+    "recovery_rate": "1.00",
+    "fire_resist": "0.00",
+    "cold_resist": "0.00",
+    "lightning_resist": "0.00",
+    "poison_resist": "0.00",
+    "mind_resist": "0.00"
+   },
+   "tuc": [],
+   "base_portrait": "mbaku1",
+   "uniform_id": "10100255",
+   "uniform_cost": "1750 Crystals",
+   "fuente": [
+    "foro-1898987"
+   ],
+   "sin_confirmar": [
+    "portrait",
+    "uniform_id",
+    "stats",
+    "original",
+    "striker_skill",
+    "world_boss_ability",
+    "native"
+   ]
+  },
+  {
+   "character": "Shang-Chi",
+   "uniform": "Marvel Studios' Avengers: Doomsday",
+   "uniformed": "True",
+   "portrait": "shangchi3",
+   "type": "Combat",
+   "allies": "Human",
+   "gender": "Male",
+   "side": "Super Hero",
+   "instinct": "Justice",
+   "native": "Tier-1",
+   "ability": [
+    "Agility",
+    "Leadership"
+   ],
+   "original": "MCU",
+   "skill6": "Tier-3",
+   "tier-4": "True",
+   "new": "True",
+   "id": "89",
+   "striker_skill": 4,
+   "world_boss_ability": "Leadership",
+   "stats": {
+    "recovery_rate": "1.00",
+    "fire_resist": "0.00",
+    "cold_resist": "0.00",
+    "lightning_resist": "0.00",
+    "poison_resist": "0.00",
+    "mind_resist": "0.00"
+   },
+   "tuc": [],
+   "base_portrait": "shangchi",
+   "uniform_id": "10300089",
+   "uniform_cost": "1750 Crystals",
+   "fuente": [
+    "foro-1898987"
+   ],
+   "sin_confirmar": [
+    "portrait",
+    "uniform_id",
+    "stats",
+    "original",
+    "striker_skill",
+    "world_boss_ability",
+    "native"
+   ]
   }
  ],
  "cambios": [
@@ -268,6 +492,15 @@
    },
    "fuente": [
     "juego-universo-es"
+   ]
+  },
+  {
+   "portrait": "mbaku1",
+   "campos": {
+    "tier-4": "True"
+   },
+   "fuente": [
+    "foro-1898987"
    ]
   }
  ],
@@ -342,6 +575,50 @@
    "fuente": [
     "foro-1898569",
     "cafe-3192248"
+   ]
+  },
+  "doctordoom3": {
+   "cost": "2500 Crystals",
+   "update": "12.5",
+   "flags": [
+    "Crystal2500"
+   ],
+   "opciones_normal": "All Basic Attacks Increase +20% / All Basic Defenses Increase +20%",
+   "fuente": [
+    "foro-1898987"
+   ]
+  },
+  "thor11": {
+   "cost": "1750 Crystals",
+   "update": "12.5",
+   "flags": [
+    "Crystal1750"
+   ],
+   "opciones_normal": "All Basic Attacks Increase +15% / All Basic Defenses Increase +15%",
+   "fuente": [
+    "foro-1898987"
+   ]
+  },
+  "mbaku2": {
+   "cost": "1750 Crystals",
+   "update": "12.5",
+   "flags": [
+    "Crystal1750"
+   ],
+   "opciones_normal": "All Basic Attacks Increase +15% / All Basic Defenses Increase +15%",
+   "fuente": [
+    "foro-1898987"
+   ]
+  },
+  "shangchi3": {
+   "cost": "1750 Crystals",
+   "update": "12.5",
+   "flags": [
+    "Crystal1750"
+   ],
+   "opciones_normal": "All Basic Attacks Increase +15% / All Basic Defenses Increase +15%",
+   "fuente": [
+    "foro-1898987"
    ]
   }
  }

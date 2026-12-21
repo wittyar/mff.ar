@@ -1,0 +1,338 @@
+{
+ "portrait": "shangchi3",
+ "desde": "shangchi2",
+ "fuente": [
+  "foro-1898987"
+ ],
+ "notas": [
+  "Tier-2 (Rising Spirit), striker (The Chi-Master) y liderazgo (Master of Kung-Fu): los de Shang-Chi — Marvel Animation's Marvel Zombies (shangchi2) en thanosvibs; la Tier-2, la ficha la repite cifra por cifra (50% al atacar: acumula 10% del daño puro, hasta 100%, y +0,9% a todos los ataques básicos y a la tasa de crítico por cada 1% acumulado, 10 s; recarga 20 s).",
+  "Definitiva (Tranquil Focus): la de la base más el reflejo que la ficha agrega («Reflects 80% of damage received, regardless of the attacker's evasion. (100% of Max Attack)(10 Sec.)»); el resto, como la base (thanosvibs reparte esos efectos en etapas repetidas; acá van en una).",
+  "Pasiva: «Flowing Strikes» reemplaza a Chi Reflect (la ficha: «Original Skill: Chi Reflect»). La API escribe la skill que se reinicia con un código («Resets Cooldown for skill, 100895600.»); la ficha da el nombre (Ten Rings Dance) y va el nombre.",
+  "Active 5: la ficha dice «Enables attacking enemies who have activated the \"Ignore Targeting\" effect.»: va con la etiqueta de la API para eso (Guaranteed Targeting, id 319), en la etapa de daño, como en Dormammu <The Living Dark Planet>.",
+  "Active 5: la ficha dice «Recovers 20% of HP.(2 Sec.)»: va con 2 s de duración y un tic por segundo, como las demás recuperaciones de la API.",
+  "La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada activa: cada activa va con un golpe y sin carga."
+ ],
+ "slots": {
+  "Uniform Passive": {
+   "type": "Uniform Passive",
+   "name": "Marvel Studios' Avengers: Doomsday",
+   "cooldown": 0,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 208,
+       "ability": "SUPER ARMOR",
+       "description": "Super Armor, increases all Basic Defenses by <b>40%</b>."
+      },
+      {
+       "abilityId": 304,
+       "ability": "SKILL AND BONUS DAMAGE ↑",
+       "description": "Increases Skill damage by <b>45%</b>, increases Bonus Damage by <b>40%</b>."
+      },
+      {
+       "abilityId": 314,
+       "ability": "Decreases all basic damage",
+       "description": "Decreases basic damage received by <b>40%</b>."
+      }
+     ]
+    }
+   ]
+  },
+  "Active Ult": {
+   "type": "Active Ult",
+   "name": "Tranquil Focus",
+   "cooldown": 1,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 18,
+       "ability": "HP RECOVERY",
+       "description": "Recovers <b>100%</b> of HP.",
+       "duration": 1,
+       "tick": 1
+      },
+      {
+       "abilityId": 41,
+       "ability": "CHAIN HIT DMG DEALT ↑",
+       "description": "Increases Chain Hit damage by <b>90%</b> when attacking.",
+       "duration": 13
+      },
+      {
+       "abilityId": 120,
+       "ability": "PIERCE",
+       "description": "<b>80%</b> chance to penetrate with <b>Invincible, All Damage Immune, Shield, Barrier, Super Armor</b> effect.",
+       "duration": 13
+      },
+      {
+       "abilityId": 202,
+       "ability": "INVINCIBLE",
+       "description": "Invincible",
+       "duration": 8
+      },
+      {
+       "abilityId": 284,
+       "ability": "SKILL DAMAGE ↑",
+       "description": "Increases basic damage by <b>150%</b> for <b>1</b> attack(s).",
+       "duration": 13
+      },
+      {
+       "abilityId": 317,
+       "ability": "Always Reflect All Damage",
+       "description": "Reflects <b>80%</b> of damage received, regardless of the attacker's evasion. (<b>100%</b> of Max Attack)",
+       "duration": 10
+      },
+      {
+       "abilityId": 319,
+       "ability": "Guaranteed Targeting",
+       "description": "Targets enemies with the Ignore Targeting effect",
+       "duration": 13
+      },
+      {
+       "abilityId": 356,
+       "ability": "Increases all Basic Attacks",
+       "description": "Increases all Basic Attacks by <b>90%</b>.",
+       "duration": 13
+      }
+     ]
+    }
+   ]
+  },
+  "Passive": {
+   "type": "Passive",
+   "name": "Flowing Strikes",
+   "cooldown": 1,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 254,
+       "ability": "COOLDOWN RESET",
+       "description": "Resets Cooldown for skill, <b>Ten Rings Dance</b>."
+      }
+     ],
+     "activation": "when skill <b>Ten Rings Convergence</b> is used"
+    }
+   ]
+  },
+  "Active 1": {
+   "type": "Active 1",
+   "name": "Ten Rings Whip",
+   "cooldown": 8,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>70%</b> of Physical Attack.<br>Additional <b>323</b> Physical Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  },
+  "Active 2": {
+   "type": "Active 2",
+   "name": "Ten Rings Leap",
+   "cooldown": 9,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>60%</b> of Physical Attack.<br>Additional <b>269</b> Physical Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      },
+      {
+       "abilityId": 331,
+       "ability": "Incapacitation",
+       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
+       "duration": 3
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  },
+  "Active 3": {
+   "type": "Active 3",
+   "name": "Ten Rings Convergence",
+   "cooldown": 12,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 18,
+       "ability": "HP RECOVERY",
+       "description": "Recovers <b>20%</b> of HP.",
+       "duration": 1,
+       "tick": 1
+      },
+      {
+       "abilityId": 252,
+       "ability": "FRENZY",
+       "description": "Increases all Basic Attacks and Defense by <b>50%</b>, all speed by <b>1%</b>, and Critical Rate by <b>35%</b>, removes Incapacitation",
+       "duration": 6
+      },
+      {
+       "abilityId": 258,
+       "ability": "ALL DAMAGE IMMUNE",
+       "description": "<b>100%</b> chance to grant All Damage Immunity",
+       "duration": 5
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>60%</b> of Physical Attack.<br>Additional <b>537</b> Physical Damage."
+      },
+      {
+       "abilityId": 331,
+       "ability": "Incapacitation",
+       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
+       "duration": 3
+      },
+      {
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "description": "Paralysis (Ignores immunity)",
+       "duration": 3
+      },
+      {
+       "abilityId": 31060,
+       "ability": "Decreases all Basic Defenses (Can stack, ignores immunity)",
+       "description": "Decreases all Basic Defenses by <b>10%</b>. (Stacks up to <b>50%</b>, ignores immunity)",
+       "duration": 5
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  },
+  "Active 4": {
+   "type": "Active 4",
+   "name": "Ten Rings Downpour",
+   "cooldown": 18,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 112,
+       "ability": "IGNORE DODGE",
+       "description": "Ignores target's Dodge Rate by <b>100%</b>.",
+       "duration": 6
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>80%</b> of Physical Attack.<br>Additional <b>60</b> Physical Damage."
+      },
+      {
+       "abilityId": 31060,
+       "ability": "Decreases all Basic Defenses (Can stack, ignores immunity)",
+       "description": "Decreases all Basic Defenses by <b>10%</b>. (Stacks up to <b>50%</b>, ignores immunity)",
+       "duration": 5
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  },
+  "Active 5": {
+   "type": "Active 5",
+   "name": "Ten Rings Dance",
+   "cooldown": 20,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 18,
+       "ability": "HP RECOVERY",
+       "description": "Recovers <b>20%</b> of HP.",
+       "duration": 2,
+       "tick": 1
+      },
+      {
+       "abilityId": 202,
+       "ability": "INVINCIBLE",
+       "description": "Invincible",
+       "duration": 5
+      },
+      {
+       "abilityId": 206,
+       "ability": "Removes all Debuffs. ",
+       "description": "Removes all Debuffs.",
+       "duration": 5
+      },
+      {
+       "abilityId": 263,
+       "ability": "Increases all basic stats",
+       "description": "Increases all Basic Attacks by <b>50%</b>, all Basic Defenses by <b>50%</b>, and all Speeds by <b>1%</b>.",
+       "duration": 8
+      },
+      {
+       "abilityId": 317,
+       "ability": "Always Reflect All Damage",
+       "description": "Reflects <b>80%</b> of damage received, regardless of the attacker's evasion. (<b>80%</b> of Max Attack)",
+       "duration": 8
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 100,
+       "ability": "PHYSICAL ATK DAMAGE",
+       "description": "Physical Damage: <b>140%</b> of Physical Attack.<br>Additional <b>62</b> Physical Damage."
+      },
+      {
+       "abilityId": 207,
+       "ability": "CANCEL",
+       "description": "Removes <b>Active Buffs</b> from Target.",
+       "duration": 3
+      },
+      {
+       "abilityId": 331,
+       "ability": "Incapacitation",
+       "description": "Incapacitation (Removes <b>Active Buffs</b> from target)",
+       "duration": 3
+      },
+      {
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "description": "Paralysis (Ignores immunity)",
+       "duration": 3
+      },
+      {
+       "abilityId": 319,
+       "ability": "Guaranteed Targeting",
+       "description": "Targets enemies with the Ignore Targeting effect"
+      }
+     ],
+     "element": "Physical"
+    }
+   ]
+  }
+ }
+}

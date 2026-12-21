@@ -1,0 +1,31 @@
+{
+ "portrait": "mbaku1",
+ "desde": "mbaku1",
+ "fuente": [
+  "foro-1898987"
+ ],
+ "notas": [
+  "La Tier-4 es del personaje: el striker va en todos sus retratos (la nota da los valores de Lv.6).",
+  "Striker (Tier-4, «The bravery of Jabari»): los valores de Lv.6 de la ficha («The Tier-4 Striker Skill effects are based on Lv.6 stats.»), con la forma de la API del mismo efecto en otros strikers («Explosion», id 542: «Physical Attack increases by X% every 1 sec (up to Y%)», como el de Falcon y el de Kingpin); la ficha no dice recarga: 1, como los demás strikers."
+ ],
+ "slots": {
+  "Striker Skill": {
+   "type": "Striker Skill",
+   "name": "The bravery of Jabari",
+   "cooldown": 1,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 542,
+       "ability": "Explosion",
+       "description": "Physical Attack increases by <b>40%</b> every <b>1</b> sec (up to <b>120%</b>)",
+       "duration": 10
+      }
+     ],
+     "activation": "When Striker Skill is used"
+    }
+   ]
+  }
+ }
+}

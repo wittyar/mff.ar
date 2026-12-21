@@ -1,0 +1,249 @@
+{
+ "portrait": "thor11",
+ "desde": "thor10",
+ "fuente": [
+  "foro-1898987"
+ ],
+ "notas": [
+  "Definitiva (Thunder Blow), pasiva (The Power of Asgard), Tier-2 (Protector of Asgard), striker (King of the Realms) y liderazgo (God of Thunder): los de Thor — All-Father Reborn (thor10) en thanosvibs, que la ficha repite cifra por cifra (definitiva: electrocución 35% por 5 s, aturdimiento y parálisis 2 s, −10% a las defensas básicas hasta −70% por 10 s; 80% de perforar superarmadura, barrera, escudo, inmunidad a todo el daño e invencibilidad e invencible por 8 s, +35% de daño básico en 1 ataque por 5 s; 220% del ataque de energía y 149 adicionales. Pasiva: ignora 35% de la esquiva, +25% de daño eléctrico. Tier-2: 70% de perforar barrera e inmunidad a todo el daño, +65% de daño eléctrico, se reactiva 8 s después de quitada).",
+  "Efecto de uniforme: «Effect reactivates in 1 sec after removed» va como en la API (activación «by default and reactivates 1 sec. after removed», recarga 1), como el de All-Father Reborn.",
+  "Active 3: la ficha dice «Move using the V-Pad while using a Skill.» (se mueve con el pad mientras la usa); la API no tiene una etiqueta para eso y no va.",
+  "Active 4: la ficha dice «Move using the V-Pad while using a Skill.» (se mueve con el pad mientras la usa); la API no tiene una etiqueta para eso y no va.",
+  "La ficha no dice la carga de definitiva ni de striker, ni cuántos golpes da cada activa: cada activa va con un golpe y sin carga."
+ ],
+ "slots": {
+  "Uniform Passive": {
+   "type": "Uniform Passive",
+   "name": "Marvel Studios' Avengers: Doomsday",
+   "cooldown": 1,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 41,
+       "ability": "CHAIN HIT DMG DEALT ↑",
+       "description": "Increases Chain Hit damage by <b>20%</b> when attacking."
+      },
+      {
+       "abilityId": 304,
+       "ability": "SKILL AND BONUS DAMAGE ↑",
+       "description": "Increases Skill damage by <b>35%</b>, increases Bonus Damage by <b>35%</b>."
+      },
+      {
+       "abilityId": 314,
+       "ability": "Decreases all basic damage",
+       "description": "Decreases basic damage received by <b>30%</b>."
+      }
+     ],
+     "activation": "by default and reactivates 1 sec. after removed"
+    }
+   ]
+  },
+  "Active 1": {
+   "type": "Active 1",
+   "name": "Mjolnir and Stormbreaker",
+   "cooldown": 7,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Lightning Damage: <b>65%</b> of Energy Attack <br>Additional <b>423</b> Energy Lightning Damage."
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      }
+     ],
+     "element": "Energy Lightning"
+    }
+   ]
+  },
+  "Active 2": {
+   "type": "Active 2",
+   "name": "Mjolnir Shard Scatter",
+   "cooldown": 7,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Lightning Damage: <b>90%</b> of Energy Attack <br>Additional <b>339</b> Energy Lightning Damage."
+      },
+      {
+       "abilityId": 108,
+       "ability": "SHOCK",
+       "description": "Shock: Deals additional <b>30%</b> Lightning Damage every <b>1</b> sec.",
+       "duration": 5
+      },
+      {
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "description": "Paralysis (Ignores immunity)",
+       "duration": 3
+      }
+     ],
+     "element": "Energy Lightning"
+    }
+   ]
+  },
+  "Active 3": {
+   "type": "Active 3",
+   "name": "Stormbreaker Whirlwind",
+   "cooldown": 12,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 258,
+       "ability": "ALL DAMAGE IMMUNE",
+       "description": "<b>100%</b> chance to grant All Damage Immunity",
+       "duration": 5
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Lightning Damage: <b>60%</b> of Energy Attack <br>Additional <b>94</b> Energy Lightning Damage."
+      },
+      {
+       "abilityId": 108,
+       "ability": "SHOCK",
+       "description": "Shock: Deals additional <b>30%</b> Lightning Damage every <b>1</b> sec.",
+       "duration": 5
+      },
+      {
+       "abilityId": 200,
+       "ability": "STUN",
+       "description": "Stun",
+       "duration": 3
+      },
+      {
+       "abilityId": 30084,
+       "ability": "Lightning Resist Decrease (Can stack, ignores immunity)",
+       "description": "Decreases Lightning Resist by <b>5%</b> (Stacks up to <b>50%</b>, ignores immunity)",
+       "duration": 5
+      }
+     ],
+     "element": "Energy Lightning"
+    }
+   ]
+  },
+  "Active 4": {
+   "type": "Active 4",
+   "name": "Thunder God's Throw",
+   "cooldown": 15,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 18,
+       "ability": "HP RECOVERY",
+       "description": "Recovers <b>30%</b> of HP.",
+       "duration": 1,
+       "tick": 1
+      },
+      {
+       "abilityId": 252,
+       "ability": "FRENZY",
+       "description": "Increases all Basic Attacks and Defense by <b>65%</b>, all speed by <b>1%</b>, and Critical Rate by <b>35%</b>, removes Incapacitation",
+       "duration": 7
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Lightning Damage: <b>80%</b> of Energy Attack <br>Additional <b>141</b> Energy Lightning Damage."
+      },
+      {
+       "abilityId": 107,
+       "ability": "BLEED",
+       "description": "Bleed: Deals additional <b>50%</b> Damage every <b>1</b> sec. (Removes Elasticity)",
+       "duration": 5
+      },
+      {
+       "abilityId": 108,
+       "ability": "SHOCK",
+       "description": "Shock: Deals additional <b>50%</b> Lightning Damage every <b>1</b> sec.",
+       "duration": 5
+      },
+      {
+       "abilityId": 30264,
+       "ability": "Paralysis (Ignores immunity)",
+       "description": "Paralysis (Ignores immunity)",
+       "duration": 1
+      }
+     ],
+     "element": "Energy Lightning"
+    }
+   ]
+  },
+  "Active 5": {
+   "type": "Active 5",
+   "name": "The Worthy",
+   "cooldown": 16,
+   "stages": [
+    {
+     "abils": [
+      {
+       "abilityId": 202,
+       "ability": "INVINCIBLE",
+       "description": "Invincible",
+       "duration": 5
+      },
+      {
+       "abilityId": 309,
+       "ability": "ACCUMULATE PURE DMG DEALT",
+       "description": "Accumulates <b>10%</b> of pure damage when attacking (Max 100%)",
+       "duration": 10
+      },
+      {
+       "abilityId": 310,
+       "ability": "STAT ↑ PROPORTIONAL TO TOTAL DMG",
+       "description": "<b>0.8%</b> Increase of <b>All Basic Attacks</b> each 1% of pure damage accumulated",
+       "duration": 10
+      }
+     ]
+    },
+    {
+     "abils": [
+      {
+       "abilityId": 109,
+       "ability": "ENERGY ATK DAMAGE",
+       "description": "Energy Lightning Damage: <b>80%</b> of Energy Attack <br>Additional <b>100</b> Energy Lightning Damage."
+      },
+      {
+       "abilityId": 108,
+       "ability": "SHOCK",
+       "description": "Shock: Deals additional <b>60%</b> Lightning Damage every <b>1</b> sec.",
+       "duration": 5
+      },
+      {
+       "abilityId": 209,
+       "ability": "SILENCE",
+       "description": "Silence",
+       "duration": 3
+      },
+      {
+       "abilityId": 30084,
+       "ability": "Lightning Resist Decrease (Can stack, ignores immunity)",
+       "description": "Decreases Lightning Resist by <b>5%</b> (Stacks up to <b>50%</b>, ignores immunity)",
+       "duration": 5
+      }
+     ],
+     "element": "Energy Lightning"
+    }
+   ]
+  }
+ }
+}
