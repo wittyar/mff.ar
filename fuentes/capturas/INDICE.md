@@ -18,7 +18,7 @@ del zip: `es/NNN.jpg`, `ko/NNN.jpg` y `galactus/NNN.jpg`, con NNN el número de 
 
 En `crudo/` el número de captura es `n`, **desde 1** (`ko`: la captura N del álbum es la `n` N+1; `en`: la `n` es el
 orden en que se subieron). Cada renglón trae la pantalla, la pestaña, el título, el texto literal, los datos, lo que no se
-leyó bien (`legibilidad`) y las dudas. Las instrucciones con que se transcribieron, en `crudo/*/INSTRUCCIONES.md`.
+leyó bien (`legibilidad`) y las dudas.
 
 
 ## Español
