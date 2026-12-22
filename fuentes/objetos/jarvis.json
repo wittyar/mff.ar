@@ -236,17 +236,24 @@
   ]
  },
  "modos": {
-  "en": "Applicable Contents: World Boss, Alliance Battle, Team Battle Arena, Otherworld Battle, Giant Boss Raid, Zombie Survival.",
+  "en": "Applicable Contents: World Boss, Alliance Battle, Team Battle Arena, Otherworld Battle, Giant Boss Raid, Zombie Survival. Since December 21, 2026: Dispatch Missions, Story, Dimension Missions, Dimension Rift, Epic Quest, Timeline Battle, and Ranked Tournament events.",
   "ids": [
    "world-boss",
    "alliance-battle",
    "team-battle-arena",
    "otherworld-battle",
    "giant-boss-raid",
-   "zombie-survival"
+   "zombie-survival",
+   "dispatch-mission",
+   "story-ultimate",
+   "dimension-missions",
+   "dimension-rift",
+   "epic-quests",
+   "timeline-battle"
   ],
   "fuente": [
-   "foro-1895951"
+   "foro-1895951",
+   "foro-1898987"
   ]
  },
  "notas": [
