@@ -113,7 +113,7 @@ PIEZAS = [
 ]
 
 # Tipos de faltante: pieza, título, nivel (variante o personaje), de dónde podría salir, rótulo corto (para
-# la lista por personaje) y por qué falta. Cada uno se detecta abajo; el orden es el de las tablas.
+# el resumen del build) y por qué falta. Cada uno se detecta abajo; el orden es el de las tablas.
 TIPOS = collections.OrderedDict([
     ('identidad', ('identidad', 'Dato de identidad vacío', 'variante', 'thanosvibs', 'identidad',
                    'thanosvibs publica estos datos para todos los personajes.')),
@@ -699,23 +699,6 @@ def _quien(r, vs):
     return f"{r['ch']['name']} ({', '.join(v['uni'] or 'base' for v in vs)})"
 
 
-def _breve(fs):
-    """Los faltantes de una variante, cortos: el rótulo de cada tipo y, si son de skills o de Leads & Supports,
-    en cuáles."""
-    por = collections.OrderedDict()
-    for f in fs:
-        d = f.get('datos') or {}
-        donde = SLOT_ES.get(d.get('slot')) or SLOT_LS.get(d.get('slot_ls')) or d.get('valor') or \
-            {'pvp': 'PvP', 'pve': 'PvE'}.get(d.get('contexto'))
-        por.setdefault(f['tipo'], collections.Counter())
-        if donde:
-            por[f['tipo']][donde] += 1
-    out = []
-    for t, c in por.items():
-        out.append(TIPOS[t][4] + (': ' + ', '.join(k + (f' ({n})' if n > 1 else '') for k, n in c.items()) if c else ''))
-    return '; '.join(out)
-
-
 def informe(X, res, R):
     ver = X.D['MFF_VERSION']
     s = ['# Completitud de los datos\n']
@@ -752,7 +735,7 @@ def informe(X, res, R):
     s += conocidos(X, res, R)
     s += no_cuenta(res)
     s.append('## Por tipo de faltante\n')
-    s.append('Las variantes de un personaje con el mismo faltante van en una fila.\n')
+    s.append('Las variantes y los personajes con el mismo faltante van en una fila.\n')
     for t in TIPOS:
         filas = []
         for r in res:
@@ -779,29 +762,16 @@ def informe(X, res, R):
                  + f'. {TIPOS[t][5]}\n')
         s.append(f"| {'Personaje' if nivel == 'personaje' else 'Variante'} | Qué falta | De dónde podría salir |")
         s.append('|---|---|---|')
+        # Lo mismo en varios personajes va en una sola fila (la rotación, los strikers que la wiki no trae).
+        iguales = collections.OrderedDict()
         for quien, fs in filas:
             ques = collections.Counter(f['que'] for f in fs)
-            fuentes = list(dict.fromkeys(f['fuente'] for f in fs))
-            s.append(f"| {_celda(quien)} | {_celda('; '.join(q + (f' ({n} veces)' if n > 1 else '') for q, n in ques.items()))} "
-                     f"| {_celda('; '.join(fuentes))} |")
+            clave = ('; '.join(q + (f' ({n} veces)' if n > 1 else '') for q, n in ques.items()),
+                     '; '.join(dict.fromkeys(f['fuente'] for f in fs)))
+            iguales.setdefault(clave, []).append(quien)
+        for (que, fuente), quienes in iguales.items():
+            s.append(f"| {_celda('; '.join(quienes))} | {_celda(que)} | {_celda(fuente)} |")
         s.append('')
-    s.append('## Por personaje\n')
-    s.append('Los personajes con algún faltante, en orden alfabético: primero lo del personaje y después cada variante '
-             'incompleta. El detalle está en las tablas de arriba.\n')
-    for r in res:
-        n = len(r['faltantes']) + sum(len(x['faltantes']) for x in r['variantes'])
-        if not n:
-            continue
-        inc = sum(1 for x in r['variantes'] if r['faltantes'] or x['faltantes'])
-        nv = len(r['variantes'])
-        s.append(f"<details><summary>{r['ch']['name']}: {n} {'faltante' if n == 1 else 'faltantes'}, {inc} de {nv} "
-                 f"{'variante incompleta' if nv == 1 else 'variantes incompletas'}</summary>\n")
-        if r['faltantes']:
-            s.append('- **Personaje:** ' + _breve(r['faltantes']))
-        for x in r['variantes']:
-            if x['faltantes']:
-                s.append(f"- **{x['v']['uni'] or 'Base'}:** " + _breve(x['faltantes']))
-        s.append('\n</details>\n')
     return '\n'.join(s)
 
 
