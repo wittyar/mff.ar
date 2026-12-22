@@ -14,7 +14,9 @@ Casos (contra un modelo armado acá desde data.js, sin app.js):
      Esc devuelve el foco al nombre.
   4. Comparativa «Por potenciador», 1366×768: cada «?» abierto cerca del borde de abajo queda dentro de la ventana
      (el error que vio Ezequiel: se abría hacia abajo, fuera de la pantalla); desactivada, ningún «?» a la vista.
-  5. Celular: tocar una skill abre la hoja, sin tooltip.
+  5. Celular: tocar una skill abre la hoja, sin tooltip; tocar lo que da un soporte muestra qué es, y otro toque lo cierra.
+  6. Las demás menciones (1.0.66, #39): lo que dan los soportes (el nombre del efecto del catálogo), la skill que lo da en
+     el «Por qué» de un equipo (dentro de la ventana modal) y los enlaces al Glosario.
 Sin errores de página ni de consola."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: E401
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
@@ -167,6 +169,28 @@ try:
         ok('compu: sin errores de página ni de consola', not errores, errores[:3])
         b.close()
 
+        # ---- 6. las demás menciones ----
+        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1366, 'height': 768}); escuchar(pg)
+        pg.goto(url); pg.wait_for_selector('.ccard')
+        abrir_ficha(pg, 'doctor-voodoo', VOODOO['id'])
+        pg.evaluate("location.hash = '#/personaje/doctor-voodoo/" + VOODOO['id'] + "/equipos'"); pg.wait_for_selector('main [data-a="pqAbrir"]', timeout=60000)
+        pg.locator('main [data-a="pqAbrir"]').first.click(); pg.wait_for_selector('#pqdlg[open]')
+        panel = '#pqdlg [role="tabpanel"]:not([hidden]) '
+        s = pg.locator(panel + '[data-ay="stat"]').first; stat = s.get_attribute('data-s'); s.hover(); pg.wait_for_timeout(150)
+        f = flotante(pg); efs = [x['es'] for x in CAT['efectos'] if x['id'] in CAT['soporte'][stat]['efectos']]
+        ok('«Por qué»: lo que recibe dice qué es, encima de la ventana modal', f and f['dentro'] and all(x in f['txt'] for x in efs)
+           and pg.evaluate("!!document.querySelector('#pqdlg #flotay')"), (stat, efs, f))
+        e = pg.locator(panel + '[data-a="irSkill"][data-ay="sk"]').first; e.hover(); pg.wait_for_timeout(150)
+        cid, uid = e.get_attribute('data-k').split('::'); u = next((x for x in PJ[cid]['uniforms'] if x['id'] == uid), PJ[cid])
+        nom = TB['name'][SK[u['p']][int(e.get_attribute('data-si'))]['n']]; f = flotante(pg)
+        ok('«Por qué»: la skill que lo da, con su nombre y a dónde lleva el clic', f and f['dentro'] and nom['es'] in f['txt'] and 'Clic: la skill en su ficha' in f['txt'], (nom, f))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
+        pg.evaluate("location.hash = '#/glosario/app'"); pg.wait_for_selector('#ef-escudo'); pg.evaluate("document.querySelector('#ef-escudo').open = true")
+        g = '#ef-escudo [data-a="irGlos"]'; pasar(pg, g, 300); f = flotante(pg)
+        ok('Glosario: un enlace a un término dice qué es', f and f['dentro'] and 'Clic: en el Glosario' in f['txt'] and len(f['txt']) > 60, f)
+        ok('las demás menciones: sin errores de página ni de consola', not errores, errores[:3])
+        b.close()
+
         # ---- 5. celular ----
         b = p.chromium.launch()
         pg = b.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True); escuchar(pg)
@@ -174,6 +198,12 @@ try:
         abrir_ficha(pg, 'doctor-voodoo', VOODOO['id'])
         pg.tap(f'#skt-{SI_T2}'); pg.wait_for_timeout(250)
         ok('celular: tocar la skill abre la hoja, sin tooltip', pg.locator('#skpop').count() == 1 and flotante(pg) is None)
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
+        pg.evaluate("location.hash = '#/personaje/doctor-voodoo/" + VOODOO['id'] + "/equipos'"); pg.wait_for_selector('main [data-a="pqAbrir"]', timeout=60000)
+        pg.locator('main [data-a="pqAbrir"]').first.tap(); pg.wait_for_selector('#pqdlg[open]')
+        pg.locator('#pqdlg [role="tabpanel"]:not([hidden]) [data-ay="stat"]').first.tap(); pg.wait_for_timeout(200); f = flotante(pg)
+        pg.locator('#pqm-t').tap(); pg.wait_for_timeout(200)
+        ok('celular: tocar lo que recibe dice qué es, y otro toque lo cierra', f and f['dentro'] and flotante(pg) is None, f)
         ok('celular: sin errores de página ni de consola', not errores, errores[:3])
         b.close()
 finally:

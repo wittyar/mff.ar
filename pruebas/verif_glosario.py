@@ -112,7 +112,7 @@ try:
         r = pg.evaluate(A_LA_VISTA, 'gle-golpe')
         ok('enlace: abre los errores', pg.locator('details.glerrs').get_attribute('open') is not None)
         ok('enlace: el error queda a la vista debajo de la barra y marcado', r and r['nav'] <= r['top'] <= r['nav'] + 40 and r['foco'], r)
-        ok('enlace: no cambia la dirección', '#' not in pg.url, pg.url)
+        ok('enlace: la dirección sigue siendo la del Glosario', pg.url.endswith('#/glosario/juego'), pg.url)
         pg.wait_for_timeout(1800)
         ok('enlace: la marca se va sola', not pg.evaluate(A_LA_VISTA, 'gle-golpe')['foco'])
         # del término al efecto: cambia de pestaña y abre el efecto

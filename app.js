@@ -972,6 +972,8 @@ const T = {
   s_lanz:            { es:'Lanzamiento',         en:'Release' },
   ay_toggle:         { es:'Ayuda',               en:'Help' },
   ay_toggle_t:       { es:'Mostrar u ocultar la ayuda: los «?» y, al pasar el mouse, qué hace cada skill y cada efecto', en:'Show or hide help: the «?» and, on hover, what each skill and effect does' },
+  ay_clic_ficha:     { es:'Clic: la skill en su ficha', en:'Click: the skill in its sheet' },
+  ay_clic_gl:        { es:'Clic: en el Glosario', en:'Click: in the Glossary' },
   ay_clic:           { es:'Clic: el detalle',    en:'Click: details' },
   // El recorrido guiado (RECORRIDO): los botones de su tarjeta, el selector de áreas y la bienvenida.
   rc_btn:            { es:'Recorrido',           en:'Tour' },
@@ -2864,7 +2866,7 @@ function efectoSoporteTxt (x, f) {
 /** Un renglón de efecto en HTML, con el mismo texto que efectoSoporteTxt: el stat, el valor en negrita, lo
  *  que va pegado al valor (extra: el «*» de la suma del «Por qué») y, atenuada, la condición. */
 function renglonHtml (s, val, cond, extra) {
-  return `${trHtml(s)}${val ? ` <b>${h(val)}</b>` : ''}${extra || ''}${cond ? ` <span class="muted">(${h(cond)})</span>` : ''}${
+  return `${statAyudaHtml(s)}${val ? ` <b>${h(val)}</b>` : ''}${extra || ''}${cond ? ` <span class="muted">(${h(cond)})</span>` : ''}${
     sinClasificar(s) ? ` <span class="muted">(${h(t('sy_unclassified'))})</span>` : ''}`;
 }
 function efectoSoporteHtml (x, f) { const e = efectoSoporte(x, f); return renglonHtml(e.s, e.val, e.cond); }
@@ -3723,12 +3725,30 @@ function ubicarAyuda (d) {
   if (matchMedia(AYUDA_CELULAR).matches) { tx.removeAttribute('style'); return; }
   ubicarFlotante(tx, d.querySelector('summary').getBoundingClientRect());
 }
-/** El tooltip de la ayuda: con la ayuda activada, al pasar el mouse por el nombre de
- *  una skill dice qué hace (sus efectos, con a quién le llegan, y lo que la distingue) y por la etiqueta de un efecto, qué
- *  es ese efecto (el término del glosario del juego o, si no tiene, su grupo). El clic abre el «Cómo funciona». */
+/** Qué es un efecto del catálogo, en el tooltip: el término del glosario del juego o, si no tiene, su grupo. `extra` va
+ *  junto al nombre. */
+function queEsEfectoHtml (e, extra) {
+  const term = GL_DE[e.id].terminos[0], g = CATALOGO.grupos.find(y => y.id === e.grupo);
+  return `<div class="flotit">${nombreAnHtml(e)}${extra ? ' ' + extra : ''}</div><p>${h(bi(term ? term.que : g.que))}</p>`;
+}
+/** Lo que da un soporte, un liderazgo o un bono (un stat de CATALOGO.soporte), con el tooltip de lo que es. */
+function statAyudaHtml (s) {
+  return CATALOGO.soporte[s] ? `<span class="aytx" data-ay="stat" data-s="${h(s)}">${trHtml(s)}</span>` : trHtml(s);
+}
+/** El tooltip de la ayuda: con la ayuda activada, al pasar el mouse por el nombre de una skill (data-ay="sk") dice qué hace
+ *  (sus efectos, con a quién le llegan, y lo que la distingue); por la etiqueta de un efecto (fx) o un stat de un soporte
+ *  (stat), qué es; y por un enlace al Glosario (gl), lo que dice ahí. El clic de los que son botones abre el detalle; un
+ *  stat no es un botón, y en el celular el toque muestra su tooltip. */
 function ayudaFlotanteHtml (el) {
-  const o = el.closest('[data-a="skTip"]'), v = variantDeClave(o.dataset.k), si = +o.dataset.si, sk = v.skills[si];
-  const pie = `<div class="flopie">${h(t('ay_clic'))}</div>`;
+  if (el.dataset.ay === 'stat') return CATALOGO.soporte[el.dataset.s].efectos.map(id => queEsEfectoHtml(GL_DE[id].e)).join('');
+  if (el.dataset.ay === 'gl') {
+    const [, tipo, id] = el.dataset.v.match(/^(gl|ef|gle)-(.*)$/), pie = `<div class="flopie">${h(t('ay_clic_gl'))}</div>`;
+    if (tipo === 'ef') return queEsEfectoHtml(GL_DE[id].e) + pie;
+    const x = (tipo === 'gl' ? GLOSARIO.terminos : GLOSARIO.errores).find(y => y.id === id);
+    return `<div class="flotit"><b>${h(tipo === 'gl' ? nombreGl(x) : bi(x.titulo))}</b></div><p>${h(bi(tipo === 'gl' ? x.que : x.texto))}</p>${pie}`;
+  }
+  const o = el.closest('[data-a="skTip"], [data-a="irSkill"]'), v = variantDeClave(o.dataset.k), si = +o.dataset.si, sk = v.skills[si];
+  const pie = `<div class="flopie">${h(t(o.dataset.a === 'irSkill' ? 'ay_clic_ficha' : 'ay_clic'))}</div>`;
   if (el.dataset.ay === 'sk') {
     const es = entradasSkill(v, si).filter(x => !x.sc);
     return `<div class="flotit"><span class="slotbadge ${slotClase(sk.sl)}">${h(slotEs(sk.sl))}</span>${nombreSkill(sk)}</div>
@@ -3738,14 +3758,14 @@ function ayudaFlotanteHtml (el) {
   const ti = +o.dataset.st, fi = +o.dataset.fx;
   return entradasSkill(v, si).filter(x => tocaEfecto(x, ti, fi)).map(x => {
     if (x.sc) return `<p>${h(t('an_sc_t'))}</p>`;
-    const e = CATALOGO.efectos[x.ie], g = CATALOGO.grupos.find(y => y.id === e.grupo), term = GL_DE[e.id].terminos[0];
-    return `<div class="flotit">${nombreAnHtml(e)} ${destinoTipHtml(x)}</div><p>${h(bi(term ? term.que : g.que))}</p>`;
+    return queEsEfectoHtml(CATALOGO.efectos[x.ie], destinoTipHtml(x));
   }).join('') + pie;
 }
 let FLOTA_DE = null;
 function mostrarFlotante (el) {
   let caja = document.getElementById('flotay');
-  if (!caja) { caja = document.createElement('div'); caja.id = 'flotay'; caja.className = 'flotay'; caja.setAttribute('role', 'tooltip'); document.body.appendChild(caja); }
+  if (!caja) { caja = document.createElement('div'); caja.id = 'flotay'; caja.className = 'flotay'; caja.setAttribute('role', 'tooltip'); }
+  (el.closest('dialog') || document.body).appendChild(caja);   // la ventana del «Por qué» tapa todo lo que no está en ella
   caja.innerHTML = ayudaFlotanteHtml(el); caja.hidden = false; FLOTA_DE = el;
   ubicarFlotante(caja, el.getBoundingClientRect());
 }
@@ -4552,7 +4572,7 @@ function recibeFilaHtml (m, l, nombre, siempre) {
   const art = conArtefacto(l), val = l.rep ? '' : valorTxt(l.txt != null ? l.txt : tot(l.v), tot(l.i));
   const sin = art && (l.v[0] != null || l.i[0] != null) ? valorTxt(l.v[0], l.i[0]) : '';
   return `<div class="pqm-fila${l.rep ? ' rep' : ''}" role="row">
-      <div class="pqm-ef" role="cell">${trHtml(l.s)}${sinClasificar(l.s) ? ` <span class="muted">(${h(t('sy_unclassified'))})</span>` : ''}${
+      <div class="pqm-ef" role="cell">${statAyudaHtml(l.s)}${sinClasificar(l.s) ? ` <span class="muted">(${h(t('sy_unclassified'))})</span>` : ''}${
         l.cond ? ` <div class="muted pqm-cond">(${h(l.cond)})</div>` : ''}${topeFilaHtml(l, siempre)}</div>
       <div class="pqm-tot" role="cell">${val ? `<b>${h(val)}</b>` : ''}${art ? marcaArt() : ''}${
         sin ? ` <div class="muted">(${h(t('pq_sin_art').replace('{x}', sin))})</div>` : ''}</div>
@@ -4588,7 +4608,7 @@ function anclaSkill (sl) { return 'sk-' + slugId(sl); }
  *  su uniforme: la abre en la pestaña donde se ve, la lleva a la vista y la resalta. */
 function enlaceSkill ({ de, k, x }) {
   const rotulo = k === 'propio' ? slotEs(x.sk.sl) : t(CLAVE_SOPORTE[k]), sinSkill = `<span title="${h(t('pq_sin_skill'))}">${h(rotulo)}</span>`;
-  let tab, ancla, txt = rotulo, extra = '', titulo = t('pq_ver').replace('{x}', fullLabel(de));
+  let tab, ancla, ayuda = '', txt = rotulo, extra = '', titulo = t('pq_ver').replace('{x}', fullLabel(de));
   if (k === 'artifact') {
     const art = ARTES.find(y => y.p === de.ch.p);
     if (!art) return sinSkill;
@@ -4598,10 +4618,10 @@ function enlaceSkill ({ de, k, x }) {
     const sk = k === 'propio' ? x.sk : skillDeSoporte(de, k, x);
     if (!sk) return sinSkill;
     const f = fila('name', sk.n);
-    tab = 'skills'; ancla = anclaSkill(sk.sl); titulo += ': ' + slotEs(sk.sl) + (f ? ' · ' + f.en : '');
+    tab = 'skills'; ancla = anclaSkill(sk.sl); ayuda = ` data-ay="sk" data-k="${h(de.key)}" data-si="${de.skills.indexOf(sk)}"`; titulo += ': ' + slotEs(sk.sl) + (f ? ' · ' + f.en : '');
   }
-  return `<button class="objlink" data-a="irSkill" data-cid="${de.cid}" data-uid="${de.uid || ''}" data-tab="${tab}" data-ancla="${ancla}"
-    title="${h(titulo)}">${h(txt)}</button>${extra}${srcHtml(x)}`;
+  return `<button class="objlink" data-a="irSkill" data-cid="${de.cid}" data-uid="${de.uid || ''}" data-tab="${tab}" data-ancla="${ancla}"${ayuda}
+    ${ayuda && U.prefs.ayuda ? 'aria-label' : 'title'}="${h(titulo)}">${h(txt)}</button>${extra}${srcHtml(x)}`;
 }
 /** Lo que da el foco a los demás (sus soportes y, si es el líder de la tarjeta, su liderazgo, según
  *  recibe()), como grupos de agrupar(): uno por slot, con a quiénes les llega cada efecto. */
@@ -5807,7 +5827,7 @@ function nombreGl (x) { return LANG === 'es' ? x.es : x.en; }
 /** Los otros nombres de un término: el inglés (si la app está en español y es distinto) y el coreano. */
 function otrosNombresGl (x) { return [LANG === 'es' && x.en !== x.es ? x.en : '', x.ko].filter(Boolean); }
 function enlaceGl (destino, texto, titulo) {
-  return `<a href="#${destino}" class="tag ghost" data-a="irGlos" data-v="${destino}"${titulo ? ` title="${h(titulo)}"` : ''}>${h(texto)}</a>`;
+  return `<a href="#${destino}" class="tag ghost" data-a="irGlos" data-ay="gl" data-v="${destino}"${titulo && !U.prefs.ayuda ? ` title="${h(titulo)}"` : ''}>${h(texto)}</a>`;
 }
 /** Con el Glosario a la vista, lleva a una entrada (gl-<término> o ef-<efecto>): su pestaña, los plegados que la contienen
  *  abiertos y la marca un momento. Si la búsqueda la deja afuera, se vacía para que aparezca (sin volver a poner el foco en
@@ -9524,7 +9544,7 @@ function teclaRecorrido (e) {
 // EVENTOS
 // ============================================================================
 // La ayuda al pasar el mouse (ayudaFlotanteHtml): solo con la ayuda activada y con un mouse (en el celular, el toque abre
-// el «Cómo funciona»).
+// el «Cómo funciona» o, en un stat, el tooltip).
 let MOUSE = null;       // dónde está el mouse, para saber al desplazar si sigue sobre lo que muestra el tooltip
 document.addEventListener('mousemove', (e) => { MOUSE = [e.clientX, e.clientY]; });
 document.addEventListener('mouseover', (e) => {
@@ -9556,6 +9576,11 @@ document.addEventListener('click', (e) => {
   // Con el «Cómo funciona» de una skill abierto, tocar afuera (el fondo de la ventana modal) lo cierra. Si el
   // foco no quedó en otra cosa, vuelve a lo que lo abrió.
   if (ui.tip && !e.target.closest('#skpop')) cerrarTip(document.activeElement === document.body);
+  // En el celular, tocar un stat con ayuda (no es un botón) muestra su tooltip; otro toque lo cierra.
+  if (U.prefs.ayuda && !matchMedia('(hover: hover)').matches) {
+    const st = e.target.closest('[data-ay="stat"]');
+    if (st && st !== FLOTA_DE) mostrarFlotante(st); else ocultarFlotante();
+  }
   const el = e.target.closest('[data-a]'); if (!el) return;
   // Un «?» o un «≠» (ayudaHtml, dudaHtml) se abre solo: no hace lo de lo que lo contiene (la cabecera de una skill abre
   // su «Cómo funciona»).

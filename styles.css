@@ -709,6 +709,9 @@ body.sin-ayuda details.ayuda,body.sin-ayuda .sktit::after{display:none}
     padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 }
 [data-ay]{cursor:help}
+/* Lo que da un soporte: el subrayado dice que tiene ayuda. */
+body:not(.sin-ayuda) .aytx{text-decoration:underline dotted var(--text-3);text-underline-offset:3px}
+body.sin-ayuda .aytx{cursor:inherit}
 .cmpsk{display:block;padding:0;margin-bottom:4px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .cmpsk:hover{color:var(--accent)}
 .cmpfx[data-a]{cursor:pointer;border-radius:4px}
