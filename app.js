@@ -290,6 +290,8 @@ const T = {
   md_f_pvp:          { es:'PvP',                 en:'PvP' },
   md_f_diario:       { es:'Diario',              en:'Daily' },
   md_f_semanal:      { es:'Semanal',             en:'Weekly' },
+  md_f_siempre:      { es:'Siempre abierto',     en:'Always open' },
+  md_f_evento:       { es:'Por evento',          en:'Event only' },
   md_team:           { es:'Equipo',              en:'Team' },
   md_what:           { es:'Qué da y qué hacer',  en:'What it gives and what to do' },
   md_source:         { es:'Fuente',              en:'Source' },
@@ -8022,7 +8024,7 @@ function renderModos () {
       <div class="sub">${h(t('md_note'))}</div></div>
       <div class="row"><span class="tag dim">${h(t('md_guide'))} ${h(GUIA.version_guia)}</span>
         ${desact ? `<span class="tag solid" style="background:var(--gold)" title="${h(t('md_guide_old_t'))}">${h(t('md_guide_old'))} ${h(GUIA.version_fuente)}</span>` : ''}</div></div>
-    <div class="seg" style="margin-bottom:14px" data-rec="modos-filtro">${['todos', 'pve', 'pvp', 'diario', 'semanal'].map(k =>
+    <div class="seg" style="margin-bottom:14px" data-rec="modos-filtro">${['todos', 'pve', 'pvp', 'diario', 'semanal', 'siempre', 'evento'].map(k =>
       `<button class="${F === k ? 'on' : ''}" data-a="modoFiltro" data-v="${k}">${h(t('md_f_' + k))}</button>`).join('')}</div>
     <div class="modos">${lista.map(modoCard).join('')}</div>
     <div class="section" id="armado" style="margin-top:28px"><h3>${h(t('md_builds'))}</h3>

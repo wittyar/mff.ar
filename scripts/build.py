@@ -306,7 +306,10 @@ hoy = hoy.isoformat()
 #     Mítico, y lo que pide cada dificultad a los principales y a los aliados, para el planificador de Mi cuenta. Y
 #     MFF_GUIA_CORTA (scripts/guia_corta.py, de contenido/guia_corta.json): la sección Guía, que la app de formato 20 no
 #     tiene.
-FORMATO = 21
+# 22: cinco modos más en MFF_MODOS (misión de envío, batalla legendaria, evento mundial, supervivencia en la línea temporal y
+#     torneo de alianza; #46), con dos frecuencias nuevas («siempre» y «evento»). La app de formato 21 se cae en Modos: no
+#     tiene cómo nombrarlas.
+FORMATO = 22
 VERSION = {'juego': gv, 'generado': hoy, 'formato': FORMATO}
 header = f"""// data.js — TA GUIANAEL MFF (generado por scripts/build.py el {hoy}; juego {gv})
 // Fuentes: thanosvibs.money (personajes, uniformes, skills, tier lists, C.T.P., artefactos,

@@ -39,10 +39,12 @@ MODOS = {
     'dimension-rift': r'dimension(al)? rift', 'dimension-missions': r'dimension mission', 'timeline-battle': r'timeline battle',
     'otherworld-battle': r'otherworld battle', 'team-battle-arena': r'team battle arena', 'alliance-conquest': r'alliance conquest',
     'multiverse-saga': r'multiverse saga', 'epic-quests': r'epic quest', 'zombie-survival': r'zombie survival',
+    'dispatch-mission': r'dispatch mission', 'legendary-battle': r'legendary battle', 'world-event': r'world event',
+    'timeline-survival': r'timeline survival', 'alliance-tournament': r'alliance tournament',
     'shadowland': r'shadow ?lands?', 'story-ultimate': r'^(?!.*legendary).*\bstory\b',
 }
-# Modos del juego que las notas nombran y modos.json no tiene: van al informe, no a la app.
-OTROS_MODOS = r'danger room|villain siege|timeline survival|legendary battle|world event|dispatch mission|alliance tournament|' \
+# Modos que las notas nombran y el glosario de contenidos del juego ya no trae (#46): van al informe, no a la app.
+OTROS_MODOS = r'danger room|villain siege|' \
               r'world boss invasion|multiverse invasion|heroic quest|faction battle|squad battle|alliance raid|battle ?world|co-op'
 MAX_LINEAS = 6
 MAX_CHARS = 400
@@ -305,7 +307,7 @@ def informe(versiones, notas, por_version, hechos, sin_nombrar, sin_version, sin
     s += [f"- {n['fecha'].isoformat()}: {link(n['id'])} — {n['error']}" for n in errores]
     s.append('')
     s.append(f'## Secciones de modos que no están en scripts/contenido/modos.json ({len(otros_modos)})\n')
-    s.append('Las notas hablan de estos modos y la app no los tiene en Modos: no van al histórico de la app (#4).\n')
+    s.append('Las notas hablan de estos modos, pero el glosario de contenidos del juego (octubre de 2026) no los trae: no van a Modos ni al histórico de la app.\n')
     s += [f"- {notas[i]['fecha'].isoformat()}: {link(i)} — {t}" for i, t in sorted(otros_modos, key=lambda x: notas[x[0]]['fecha'])]
     s.append('')
     if sin_retrato:

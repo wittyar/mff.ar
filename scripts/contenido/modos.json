@@ -554,6 +554,176 @@
    "claves_guia": [
     "Story Mode"
    ]
+  },
+  {
+   "id": "dispatch-mission",
+   "nombre": "Dispatch Mission",
+   "nombre_es": "Misión de envío",
+   "tipo": "pve",
+   "frecuencia": "siempre",
+   "que": [
+    {
+     "es": "Superás las fases de una zona y después enviás personajes ahí: la zona da suministros cada cierto tiempo sin pelear. Dan más cuanto mayor es el poder de combate total de los enviados y según tu nivel VIP.",
+     "en": "You clear the stages of an area and then dispatch characters to it: the area gives supplies at regular intervals without battling. The higher the total Combat Power of the dispatched characters and your VIP Level, the more supplies."
+    },
+    {
+     "es": "Cuantas más fases completás en una zona, más personajes podés enviar. Completar fases da PEX de envío, y subir el nivel de envío da más suministros.",
+     "en": "The more stages you clear in an area, the more characters you can dispatch. Clearing stages gives Dispatch EXP, and a higher Dispatch Level gives more supplies."
+    },
+    {
+     "es": "Desde marzo de 2026, la mayoría de los modos se desbloquean según tu avance en la misión de envío, y también algunas categorías del equipo de los personajes.",
+     "en": "Since March 2026, most content unlocks depending on your Dispatch Mission progress, and so do some Gear categories."
+    },
+    {
+     "es": "La zona 14 suma carbonadium (material de Tier-4) a los suministros, y la 15 (mayo de 2026), Power of Demiurge, para el equipo de élite.",
+     "en": "Sector 14 adds Carbonadium (a Tier-4 material) to the supplies, and Sector 15 (May 2026) adds Power of Demiurge, for Elite Gear."
+    }
+   ],
+   "fuente": [
+    "juego-guia",
+    "juego-guia-es",
+    "juego-guia-ko",
+    "foro-1865098",
+    "foro-1829080",
+    "foro-1892117"
+   ],
+   "equipo": {
+    "tam": 3,
+    "es": "Los tres personajes pelean a la vez, y cambiar de uno a otro no tiene recarga.",
+    "en": "All three characters fight at the same time, and tagging has no cooldown.",
+    "fuente": [
+     "juego-guia",
+     "juego-guia-es",
+     "juego-guia-ko"
+    ]
+   },
+   "listas": [],
+   "ctp": null,
+   "claves_guia": [
+    "Dispatch"
+   ]
+  },
+  {
+   "id": "legendary-battle",
+   "nombre": "Legendary Battle",
+   "nombre_es": "Batalla legendaria",
+   "tipo": "pve",
+   "frecuencia": "siempre",
+   "que": [
+    {
+     "es": "Revive batallas de las películas de Marvel Studios. Se juega solo con los personajes del tema, los tengas o no.",
+     "en": "Relives battles from the Marvel Studios movies. It is played only with the characters of the theme, whether you own them or not."
+    },
+    {
+     "es": "Completar fases da recompensas, y hay más según la puntuación de crecimiento del personaje que tengas.",
+     "en": "Clearing stages gives rewards, with bonus rewards depending on the Growth Score of the character you own."
+    }
+   ],
+   "fuente": [
+    "juego-guia",
+    "juego-guia-es",
+    "juego-guia-ko"
+   ],
+   "listas": [],
+   "ctp": null,
+   "claves_guia": [
+    "Legendary Battle"
+   ]
+  },
+  {
+   "id": "world-event",
+   "nombre": "World Event",
+   "nombre_es": "Evento mundial",
+   "tipo": "pve",
+   "frecuencia": "diario",
+   "que": [
+    {
+     "es": "Se abre a una hora fija cada día. Todos juegan con personajes elegidos al azar al empezar y con los mismos ajustes de Tier, rango, equipo, ISO-8 y cromos: no cuenta el crecimiento de tu cuenta.",
+     "en": "It opens at a set time every day. Everyone plays with characters picked at random when it starts, with the same Tier, Rank, Gear, ISO-8 and Comic Card settings: your account growth does not count."
+    },
+    {
+     "es": "La recompensa individual sale de tu mejor puntuación mientras dura el evento; la mundial, del grado de batalla medio de todos los participantes.",
+     "en": "The individual reward comes from your best score during the event; the world reward, from the average battle grade of all participants."
+    }
+   ],
+   "fuente": [
+    "juego-guia",
+    "juego-guia-es",
+    "juego-guia-ko"
+   ],
+   "listas": [],
+   "ctp": null,
+   "claves_guia": [
+    "World Event"
+   ]
+  },
+  {
+   "id": "timeline-survival",
+   "nombre": "Timeline Survival",
+   "nombre_es": "Supervivencia en la línea temporal",
+   "tipo": "pve",
+   "frecuencia": "evento",
+   "que": [
+    {
+     "es": "Entrás a una línea temporal, vencés a los villanos y, si caen todos los jefes, cobrás la recompensa. El lugar del jefe cambia cada vez que entrás.",
+     "en": "You enter a timeline, defeat the villains and get the rewards once all its bosses are down. The boss location changes every time you enter."
+    },
+    {
+     "es": "Antes del jefe podés pasar por la oficina de administración de héroes, tiendas, recompensas y puntos de interés, que suben el poder de combate de los que participan.",
+     "en": "Before the boss you can stop at the Hero Admin Office, shops, rewards and landmarks, which raise the combat power of the participating characters."
+    },
+    {
+     "es": "Solo está abierto mientras dura el evento. Al terminar se reinician los PG, los efectos de supervivencia y las insignias de la AVT.",
+     "en": "It is open only while the event lasts. When it ends, HP, survival effects and TVA tokens are reset."
+    }
+   ],
+   "fuente": [
+    "juego-guia",
+    "juego-guia-es",
+    "juego-guia-ko"
+   ],
+   "equipo": {
+    "tam": 3,
+    "es": "Los tres personajes pelean a la vez, y cambiar de uno a otro no tiene recarga.",
+    "en": "All three characters fight at the same time, and tagging has no cooldown.",
+    "fuente": [
+     "juego-guia",
+     "juego-guia-es",
+     "juego-guia-ko"
+    ]
+   },
+   "listas": [],
+   "ctp": null,
+   "claves_guia": [
+    "Timeline Survival"
+   ]
+  },
+  {
+   "id": "alliance-tournament",
+   "nombre": "Alliance Tournament",
+   "nombre_es": "Torneo de alianza",
+   "tipo": "pvp",
+   "frecuencia": "evento",
+   "que": [
+    {
+     "es": "Competición con calendario propio entre las 16 mejores alianzas de la batalla de alianza.",
+     "en": "A scheduled competition among the top 16 Alliances of Alliance Battle."
+    },
+    {
+     "es": "Los que no participan pueden animar a una alianza: su recompensa depende del puesto final de la que eligieron, y la alianza cobra más cuanta más gente la anima.",
+     "en": "Players who are not in it can cheer an Alliance on: their reward depends on the final rank of the one they chose, and the Alliance gets more the more people cheer it on."
+    }
+   ],
+   "fuente": [
+    "juego-guia",
+    "juego-guia-es",
+    "juego-guia-ko"
+   ],
+   "listas": [],
+   "ctp": null,
+   "claves_guia": [
+    "Alliance Tournament"
+   ]
   }
  ]
 }

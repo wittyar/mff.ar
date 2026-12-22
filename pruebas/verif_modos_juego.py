@@ -16,6 +16,10 @@ try:
                  ('alliance-conquest', 'las batallas son automáticas', None), ('zombie-survival', 'cambian cada semana', None),
                  ('team-battle-arena', 'hasta 5 equipos de 3', None), ('story-ultimate', 'de Nv. 70 o más', None),
                  ('giant-boss-raid', 'Entran hasta 3 jugadores', None), ('dimension-rift', 'Es cooperativo', None)]
+        # Los que trae el glosario de contenidos del juego y la guía de thanosvibs no cubre (1.0.66, #46).
+        CASOS += [('dispatch-mission', 'suministros cada cierto tiempo', 'SIEMPRE ABIERTO'), ('legendary-battle', 'personajes del tema', None),
+                  ('world-event', 'a una hora fija cada día', 'DIARIO'), ('timeline-survival', 'mientras dura el evento', 'POR EVENTO'),
+                  ('alliance-tournament', '16 mejores alianzas', 'PVP')]
         def abrir(i):
             pg.click(f'[data-a="modoAbrir"][data-id="{i}"]'); pg.wait_for_timeout(150)
             return pg.locator('.modo.on')
