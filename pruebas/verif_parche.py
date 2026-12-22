@@ -78,6 +78,7 @@ def datos():
     os.symlink(os.path.join(DATOS, 'images'), os.path.join(d, 'images'))
     shutil.copy(os.path.join(DATOS, 'data.js'), d)
     json.dump(manifiesto_repo(), open(os.path.join(d, 'datos.json'), 'w', encoding='utf-8'))
+    json.dump({}, open(os.path.join(d, 'capa.json'), 'w'))   # sin capa, la bienvenida tapa la pantalla
     return d
 
 def lanzar(prog, dat, origen_app=None):
@@ -121,7 +122,7 @@ with sync_playwright() as pw:
     chequear('1 aviso de versión nueva con botón', esperar(pg, 'Versión 1.1.0 disponible') and pg.locator('[data-a="actualizarApp"]').count() == 1,
              avisos(pg)[:120])
     pid_viejo = p.pid
-    pg.click('[data-a="actualizarApp"]')
+    pg.click('#avisosbtn'); pg.click('#avisos [data-a="actualizarApp"]')
     visto_reinicio = esperar(pg, 'Reiniciando', 100)
     pg.wait_for_function("window.location && document.querySelector('.ccard')", timeout=30000)
     for _ in range(100):
@@ -145,7 +146,7 @@ with sync_playwright() as pw:
     antes = open(os.path.join(P, 'app.js'), encoding='utf-8').read()
     p, url = lanzar(P, D)
     pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard'); esperar(pg, 'Versión 1.2.0')
-    pg.click('[data-a="actualizarApp"]')
+    pg.click('#avisosbtn'); pg.click('#avisos [data-a="actualizarApp"]')
     chequear('3 sha distinto: error y el programa no cambia', esperar(pg, 'No se pudo actualizar la app')
              and 'llegó distinto' in avisos(pg) and open(os.path.join(P, 'app.js'), encoding='utf-8').read() == antes
              and not [f for f in os.listdir(P) if f.endswith('.nuevo')], avisos(pg)[:140])
@@ -156,7 +157,7 @@ with sync_playwright() as pw:
     P, D = programa(), datos()
     p, url = lanzar(P, D)
     pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard'); esperar(pg, 'Versión 1.2.1')
-    pg.click('[data-a="actualizarApp"]')
+    pg.click('#avisosbtn'); pg.click('#avisos [data-a="actualizarApp"]')
     chequear('4 archivo ajeno: error y no escribe', esperar(pg, 'No se pudo actualizar la app') and 'no son del programa' in avisos(pg)
              and not os.path.exists(os.path.join(P, 'scripts', 'malo.py')) and json.load(open(os.path.join(P, 'version.json')))['version'] == VERSION['version'],
              avisos(pg)[:140])

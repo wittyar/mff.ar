@@ -636,7 +636,7 @@ details.qhmas{display:flex;flex-direction:column;gap:8px}
 @media (max-width:760px){
   main{padding:18px 12px 70px}
   .toolbar{margin:-18px -12px 14px;padding:10px 12px}
-  .avisos{padding:12px 12px 0}
+  .seg{flex-wrap:wrap}
   .grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px}
   .grid.dense{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}
   .shot .nm{font-size:12px}
@@ -654,7 +654,7 @@ details.qhmas{display:flex;flex-direction:column;gap:8px}
   .fcab-uni span{display:none}
   .ftabs{gap:0}
   .ftab{flex:1 1 auto;padding:8px 2px;font-size:12px}   /* las siete pestañas entran: se reparten el ancho que sobra */
-  nav.topnav{overflow-x:auto;gap:2px}
+  nav.topnav{gap:2px}
   .tierlabel{width:96px;font-size:11px}
 }
 @media print{ nav.topnav,.toolbar{display:none} body{background:#fff;color:#000} }
@@ -826,13 +826,26 @@ table.cmpt td.num{font-variant-numeric:tabular-nums;font-weight:600}
 .tpl-ok{border-bottom:1px dotted var(--text-3);cursor:help}
 
 /* ---------- sincronización (app de escritorio) ---------- */
-/* Zona de avisos entre la barra de navegación y la vista (servidor caído, capa sin guardar,
-   actualizaciones). Va fuera de <main> para que la barra del roster no la tape. */
-.avisos{max-width:1360px;margin:0 auto;padding:14px 20px 0}
-.avisos:empty{display:none}
-.avisos > :last-child{margin-bottom:0}
+/* Los avisos de la app: un botón en la barra con el que más importa y, al abrirlo, el panel con todos. Va debajo de la
+   barra y encima de la vista, sin empujarla. */
+.avisosbtn{border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--text-2);cursor:pointer;
+  padding:5px 10px;margin-left:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.avisosbtn b{font:600 11px var(--font-mono)}
+/* La barra entera ocupa 1300 px: con un aviso, el botón entra en el lugar del nombre de la app; más angosta, la barra se
+   desplaza sola (no la página) y el botón queda a la vista. */
+@media (max-width:1480px){ nav.topnav:has(.avisosbtn:not([hidden])) .brandtx{display:none} }
+@media (max-width:1300px){
+  nav.topnav{overflow-x:auto;scrollbar-width:none}
+  .topnav > *{flex-shrink:0}
+  .avisosbtn{position:sticky;right:0}
+}
+.avisosbtn.error{border-color:var(--danger);color:var(--danger)}
+.avisosbtn.listo{border-color:var(--self);color:var(--self)}
+.avisosbtn.curso{border-color:var(--gold);color:var(--gold)}
+.avisos{position:fixed;top:calc(var(--nav-h) + 8px);right:12px;z-index:61;width:min(460px,calc(100vw - 24px));max-height:70vh;overflow:auto;
+  padding:12px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface-2);box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .avisos > *{overflow-wrap:anywhere}   /* los errores traen URLs largas sin espacios */
-/* Avisos de actualización arriba de la vista: descarga en curso, lista para usar, sin conexión. */
+/* Avisos de actualización: descarga en curso, lista para usar, sin conexión. */
 .aviso-app{border:1px solid var(--line-2);border-left:3px solid var(--gold);background:var(--surface);
   border-radius:var(--r-sm);padding:10px 14px;margin-bottom:12px;font-size:13px}
 .aviso-app.ok{border-left-color:var(--self)}
@@ -841,7 +854,7 @@ table.cmpt td.num{font-variant-numeric:tabular-nums;font-weight:600}
 .aviso-app .barra i{display:block;height:100%;background:var(--gold);transition:width .3s}
 .aviso-app details.notas{margin-top:6px;color:var(--text-2)}
 .aviso-app details.notas summary{cursor:pointer;color:var(--text)}
-/* Servidor de escritorio cerrado con la pestaña abierta: va arriba de cualquier vista. */
+/* Los errores: el servidor cerrado con la ventana abierta, lo que no se guardó o no se bajó. */
 .srvcaido{border:1px solid rgba(255,106,92,.45);border-left:3px solid var(--danger);background:var(--danger-soft);
   border-radius:var(--r-sm);padding:10px 14px;margin-bottom:18px;font-size:13px}
 .srvcaido b{color:var(--danger)}

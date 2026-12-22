@@ -1979,6 +1979,22 @@ const T = {
   av_dl_use_t:        { es:'Recarga la ventana',  en:'Reloads the window' },
   av_dl_err:          { es:'No se pudieron bajar los datos nuevos:', en:'The new data could not be downloaded:' },
   av_check_err:       { es:'No se pudo buscar actualizaciones:', en:'Could not check for updates:' },
+  av_c_srv:          { es:'Programa cerrado', en:'Program closed' },
+  av_c_guardar:      { es:'Sin guardar', en:'Not saved' },
+  av_c_dir:          { es:'Dirección desconocida', en:'Unknown address' },
+  av_dir:            { es:'Esa dirección no lleva a nada de la app; quedaste en el Roster:', en:'That address leads nowhere in the app; you are in the Roster:' },
+  av_c_datos:        { es:'Bajando datos {p}%', en:'Downloading data {p}%' },
+  av_c_datos_err:    { es:'No se bajaron los datos', en:'Data not downloaded' },
+  av_c_datos_ok:     { es:'Datos listos', en:'Data ready' },
+  av_c_img:          { es:'Bajando retratos {p}%', en:'Downloading portraits {p}%' },
+  av_c_img_err:      { es:'Faltan retratos', en:'Missing portraits' },
+  av_c_reinicio:     { es:'Reiniciando', en:'Restarting' },
+  av_c_app_baja:     { es:'Actualizando {p}%', en:'Updating {p}%' },
+  av_c_app_err:      { es:'No se actualizó', en:'Not updated' },
+  av_c_app:          { es:'Versión {v}', en:'Version {v}' },
+  av_c_revisar:      { es:'Sin revisar novedades', en:'Updates not checked' },
+  av_cerrar:         { es:'Cerrar', en:'Close' },
+  av_btn_t:          { es:'El estado de la app: descargas, versiones nuevas y errores', en:'App status: downloads, new versions and errors' },
   av_hide:            { es:'Ocultar',             en:'Hide' },
   ac_new_app:         { es:'Hay una versión nueva de la app.', en:'There is a new app version.' },
   ap_new:             { es:'Versión {v} disponible.', en:'Version {v} available.' },
@@ -2124,12 +2140,6 @@ function refrescarImagenes () {
     if (img.complete && img.naturalWidth === 0 && /\/images\//.test(img.src)) img.src = img.src.split('?')[0] + '?r=' + Date.now();
   });
 }
-/** Recarga la ventana volviendo a la misma sección (la ficha abierta no se conserva). */
-const VISTAS_PRINCIPALES = ['roster', 'tierlist', 'modos', 'objetos', 'teams', 'cuenta', 'glosario', 'historico', 'settings'];
-function recargar () {
-  try { sessionStorage.setItem('mff_volver', VISTAS_PRINCIPALES.includes(ui.view) ? ui.view : 'roster'); } catch (e) {}
-  location.reload();
-}
 function mb (bytes) { return (bytes / 1048576).toFixed(1).replace('.', LANG === 'es' ? ',' : '.') + ' MB'; }
 /** Primer arranque de una versión que usa otro formato de datos (o sin data.js): baja los publicados de su formato
  *  (datos/<formato>/, #1) antes de mostrar nada, porque la app no puede leer los que hay. Van por carpeta de formato
@@ -2154,7 +2164,7 @@ async function pantallaDatos () {
 // Si el servidor se cae con la ventana abierta, la página sigue con app.js y data.js ya
 // cargados: lo que no esté cargado (retratos, íconos, guardar la capa, la sincronización)
 // falla, y un retrato roto no dice por qué. Cuando algo no carga se le pregunta al
-// servidor si sigue ahí; si no contesta, se avisa arriba de todo. Una consulta a la vez:
+// servidor si sigue ahí; si no contesta, se avisa (avisos). Una consulta a la vez:
 // una página de retratos rotos dispara decenas de errores juntos.
 let SERVIDOR_CAIDO = false, verificandoServidor = false;
 function verificarServidor () {
@@ -2164,57 +2174,67 @@ function verificarServidor () {
     .then(() => {}, () => { SERVIDOR_CAIDO = true; pintarAvisos(); })
     .finally(() => { verificandoServidor = false; });
 }
-/** Avisos de la app que van arriba de cualquier vista: servidor cerrado y capa sin
- *  guardar. Se repintan solos (pintarAvisos) sin redibujar la vista. */
-function avisosHtml () {
-  const out = [];
-  if (SERVIDOR_CAIDO) out.push(`<div class="srvcaido"><b>${h(t('sy_srv_down'))}</b> ${h(t('sy_srv_down_note'))}</div>`);
-  if (GUARDADO.error) out.push(`<div class="srvcaido"><b>${h(t('gd_error'))}</b> ${h(GUARDADO.error)}
-    <button class="btn sm" data-a="reintentarGuardado">${h(t('gd_retry'))}</button></div>`);
+/** Los avisos de la app como un estado (#41): cada uno con su tipo ('error', 'curso', 'listo' o 'info'), lo que dice en el
+ *  botón de la barra y su detalle, que va en el panel que ese botón abre. No empujan la pantalla. */
+function avisos () {
+  const out = [], pct = (p) => p.total ? Math.round(100 * p.hecho / p.total) : 0;
+  const sumar = (tipo, corto, html, vars) => out.push({ tipo, html: `<div class="${tipo === 'error' ? 'srvcaido' : 'aviso-app' + (tipo === 'listo' ? ' ok' : '')}">${html}</div>`,
+    corto: Object.entries(vars || {}).reduce((x, [k, v]) => x.replace(`{${k}}`, v), t(corto)) });
+  const barra = (p) => `<div class="barra"><i style="width:${pct(p)}%"></i></div>`;
+  if (SERVIDOR_CAIDO) sumar('error', 'av_c_srv', `<b>${h(t('sy_srv_down'))}</b> ${h(t('sy_srv_down_note'))}`);
+  if (GUARDADO.error) sumar('error', 'av_c_guardar', `<b>${h(t('gd_error'))}</b> ${h(GUARDADO.error)}
+    <button class="btn sm" data-a="reintentarGuardado">${h(t('gd_retry'))}</button>`);
+  if (ui.avisoDireccion) sumar('error', 'av_c_dir', `<b>${h(t('av_dir'))}</b> ${h(ui.avisoDireccion)}
+    <button class="btn sm" data-a="ocultarDireccion">${h(t('av_hide'))}</button>`);
   const p = PROG.datos, r = (NOV.datos && NOV.datos.remoto) || {};
-  if (p && p.corriendo) {
-    const pct = p.total ? Math.round(100 * p.hecho / p.total) : 0;
-    out.push(`<div class="aviso-app"><b>${h(t('av_dl'))} ${h(r.juego || '')}</b> ${p.total ? h(mb(p.hecho) + ' / ' + mb(p.total)) : ''}
-      <div class="barra"><i style="width:${pct}%"></i></div></div>`);
-  } else if (p && p.terminado && p.error) {
-    out.push(`<div class="srvcaido"><b>${h(t('av_dl_err'))}</b> ${h(p.error)}
-      <button class="btn sm" data-a="reintentarDatos">${h(t('gd_retry'))}</button></div>`);
-  } else if (p && p.terminado) {
-    out.push(`<div class="aviso-app ok"><b>${h(t('av_dl_done'))} ${h(r.juego || '')}.</b>
-      <button class="btn sm primary" data-a="usarDatos" title="${h(t('av_dl_use_t'))}">${h(t('av_dl_use'))}</button></div>`);
-  }
+  if (p && p.corriendo) sumar('curso', 'av_c_datos', `<b>${h(t('av_dl'))} ${h(r.juego || '')}</b> ${p.total ? h(mb(p.hecho) + ' / ' + mb(p.total)) : ''}
+      ${barra(p)}`, { p: pct(p) });
+  else if (p && p.terminado && p.error) sumar('error', 'av_c_datos_err', `<b>${h(t('av_dl_err'))}</b> ${h(p.error)}
+      <button class="btn sm" data-a="reintentarDatos">${h(t('gd_retry'))}</button>`);
+  else if (p && p.terminado) sumar('listo', 'av_c_datos_ok', `<b>${h(t('av_dl_done'))} ${h(r.juego || '')}.</b>
+      <button class="btn sm primary" data-a="usarDatos" title="${h(t('av_dl_use_t'))}">${h(t('av_dl_use'))}</button>`);
   const im = PROG.imagenes;
-  if (ESCRITORIO.imagenes.error) out.push(`<div class="srvcaido"><b>${h(t('av_img_err'))}</b> ${h(ESCRITORIO.imagenes.error)}</div>`);
-  if (im && im.corriendo) {
-    const pct = im.total ? Math.round(100 * im.hecho / im.total) : 0;
-    out.push(`<div class="aviso-app"><b>${h(t('av_img'))}</b> ${h(t('av_img_n').replace('{n}', im.hecho).replace('{total}', im.total))}
-      <div class="barra"><i style="width:${pct}%"></i></div></div>`);
-  } else if (im && im.terminado && im.error) {
-    out.push(`<div class="srvcaido"><b>${h(t('av_img_err'))}</b> ${h(im.error)}
-      <button class="btn sm" data-a="reintentarImagenes">${h(t('gd_retry'))}</button></div>`);
-  }
+  if (ESCRITORIO.imagenes.error) sumar('error', 'av_c_img_err', `<b>${h(t('av_img_err'))}</b> ${h(ESCRITORIO.imagenes.error)}`);
+  if (im && im.corriendo) sumar('curso', 'av_c_img', `<b>${h(t('av_img'))}</b> ${h(t('av_img_n').replace('{n}', im.hecho).replace('{total}', im.total))}
+      ${barra(im)}`, { p: pct(im) });
+  else if (im && im.terminado && im.error) sumar('error', 'av_c_img_err', `<b>${h(t('av_img_err'))}</b> ${h(im.error)}
+      <button class="btn sm" data-a="reintentarImagenes">${h(t('gd_retry'))}</button>`);
   const ap = PROG.app, na = NOV.app;
-  if (REINICIANDO) out.push(`<div class="aviso-app ok"><b>${h(t('ap_restart').replace('{v}', REINICIANDO))}</b></div>`);
-  else if (ap && ap.corriendo) {
-    const pct = ap.total ? Math.round(100 * ap.hecho / ap.total) : 0;
-    out.push(`<div class="aviso-app"><b>${h(t('ap_updating').replace('{v}', na.version))}</b><div class="barra"><i style="width:${pct}%"></i></div></div>`);
-  } else if (ap && ap.terminado && ap.error) {
-    out.push(`<div class="srvcaido"><b>${h(t('ap_err'))}</b> ${h(ap.error)}
-      <button class="btn sm" data-a="actualizarApp">${h(t('gd_retry'))}</button></div>`);
-  } else if (na && na.hay) {
+  if (REINICIANDO) sumar('listo', 'av_c_reinicio', `<b>${h(t('ap_restart').replace('{v}', REINICIANDO))}</b>`);
+  else if (ap && ap.corriendo) sumar('curso', 'av_c_app_baja', `<b>${h(t('ap_updating').replace('{v}', na.version))}</b>${barra(ap)}`, { p: pct(ap) });
+  else if (ap && ap.terminado && ap.error) sumar('error', 'av_c_app_err', `<b>${h(t('ap_err'))}</b> ${h(ap.error)}
+      <button class="btn sm" data-a="actualizarApp">${h(t('gd_retry'))}</button>`);
+  else if (na && na.hay) {
     const notas = na.notas ? `<details class="notas"><summary>${h(t('ap_notes'))}</summary>${h(na.notas)}</details>` : '';
-    if (ESCRITORIO.desde_repo) out.push(`<div class="aviso-app"><b>${h(t('ap_new').replace('{v}', na.version))}</b> ${h(t('ap_repo'))}${notas}</div>`);
-    else if (na.aplicable) out.push(`<div class="aviso-app"><b>${h(t('ap_new').replace('{v}', na.version))}</b>
-      <button class="btn sm primary" data-a="actualizarApp">${h(t('ap_go'))}</button>${notas}</div>`);
-    else out.push(`<div class="aviso-app"><b>${h(t('ap_new').replace('{v}', na.version))}</b> ${h(t('ap_installer'))}
-      <a class="btn sm primary" href="${h(na.instalador)}" target="_blank" rel="noopener">${h(t('ap_installer_go'))}</a>${notas}</div>`);
+    sumar('listo', 'av_c_app', `<b>${h(t('ap_new').replace('{v}', na.version))}</b> ` + (ESCRITORIO.desde_repo ? h(t('ap_repo'))
+      : na.aplicable ? `<button class="btn sm primary" data-a="actualizarApp">${h(t('ap_go'))}</button>`
+        : `${h(t('ap_installer'))}
+      <a class="btn sm primary" href="${h(na.instalador)}" target="_blank" rel="noopener">${h(t('ap_installer_go'))}</a>`) + notas, { v: na.version });
   }
   const errores = [NOV.datos && NOV.datos.error, NOV.app && NOV.app.error].filter(Boolean);
-  if (errores.length && !NOV.oculto) out.push(`<div class="aviso-app">${h(t('av_check_err'))} ${h([...new Set(errores)].join(' · '))}
-    <button class="btn sm" data-a="ocultarAviso">${h(t('av_hide'))}</button></div>`);
-  return out.join('');
+  if (errores.length && !NOV.oculto) sumar('info', 'av_c_revisar', `${h(t('av_check_err'))} ${h([...new Set(errores)].join(' · '))}
+    <button class="btn sm" data-a="ocultarAviso">${h(t('av_hide'))}</button>`);
+  return out;
 }
-function pintarAvisos () { const el = $('#avisos'); if (el) el.innerHTML = avisosHtml(); }
+/** El panel de los avisos: lo abre su botón; un error que no se había visto lo abre solo. `errores`: los que había. */
+const PANEL_AVISOS = { abierto: false, errores: [] };
+const PESO_AVISO = ['error', 'listo', 'curso', 'info'];
+/** Se repinta sin redibujar la vista. El botón dice el aviso que más importa y cuántos más hay. */
+function pintarAvisos () {
+  const btn = $('#avisosbtn'), panel = $('#avisos');
+  if (!btn || !panel) return;
+  const xs = avisos().sort((a, b) => PESO_AVISO.indexOf(a.tipo) - PESO_AVISO.indexOf(b.tipo));
+  const errores = xs.filter(x => x.tipo === 'error').map(x => x.corto);
+  if (errores.some(x => !PANEL_AVISOS.errores.includes(x))) PANEL_AVISOS.abierto = true;
+  PANEL_AVISOS.errores = errores;
+  if (!xs.length) PANEL_AVISOS.abierto = false;
+  btn.hidden = !xs.length;
+  btn.className = 'avisosbtn' + (xs.length ? ' ' + xs[0].tipo : '');
+  btn.setAttribute('aria-expanded', PANEL_AVISOS.abierto);
+  btn.innerHTML = xs.length ? h(xs[0].corto) + (xs.length > 1 ? ` <b>+${xs.length - 1}</b>` : '') : '';
+  panel.hidden = !PANEL_AVISOS.abierto;
+  panel.innerHTML = xs.length ? xs.map(x => x.html).join('') + `<button class="btn sm" data-a="avisosToggle">${h(t('av_cerrar'))}</button>` : '';
+}
 /** La ventana avisa que sigue abierta: el servidor se apaga solo cuando ninguna late
  *  (desktop/lanzador.py). Al volver a primer plano late enseguida, porque minimizada el
  *  navegador espacia los timers. */
@@ -2231,6 +2251,7 @@ let ui = {
   pickDe: null,                // el personaje desde cuya ficha se empezó a comparar: sus versiones van primero (pickPrimero)
   charId: null, uniformId: 'base',
   tierList: (TIERLISTS_SEED[0] || {}).id || '',
+  avisoDireccion: null,              // la dirección que se abrió y no es de la app (abrirDireccion)
   avisoMesa: null,                   // { txt, ok }: por qué la mesa no sumó al último que se puso, o que se guardó (ok)
   movil: 'centro',                   // ventana angosta: qué panel se ve ('lista', 'centro' o 'mesa')
   plFiltros: false,                  // la lista de la izquierda con el panel de filtros abierto
@@ -9060,7 +9081,7 @@ function renderNav () {
   return `<nav class="topnav">
     <span class="brand" data-a="back">${U.images['brand-logo']
       ? `<img src="${U.images['brand-logo']}" style="height:26px">`
-      : `<span class="dot"></span>TA GUIANAEL <span style="color:var(--accent)">MFF</span>`}</span>
+      : `<span class="dot"></span><span class="brandtx">TA GUIANAEL</span> <span style="color:var(--accent)">MFF</span>`}</span>
     <div class="navgrupo" role="group" aria-label="${h(t('nav_juego'))}" data-rec="nav-juego">
       ${link(VISTAS_ROSTER, 'nav_roster', 'back')}
       ${link(['tierlist'], 'nav_tierlists', 'goTier')}
@@ -9084,6 +9105,7 @@ function renderNav () {
       </button>
       ${link(['settings'], 'nav_settings', 'goSettings')}
     </div>
+    <button id="avisosbtn" class="avisosbtn" data-a="avisosToggle" aria-controls="avisos" title="${h(t('av_btn_t'))}" hidden></button>
   </nav>`;
 }
 function render () {
@@ -9115,14 +9137,13 @@ function render () {
   // El panel de la derecha: la mesa de armado (si está a la vista) y la bandeja de lo que se va a comparar (si hay algo).
   const conMesa = mesaVisible(), conBandeja = bandejaVisible(), derecha = conMesa || conBandeja;
   if (ui.movil === 'mesa' && !derecha) ui.movil = 'centro';
-  // Los avisos van fuera de <main>: la barra del roster se pega arriba de main con margen
-  // negativo y los taparía.
+  // El panel de los avisos va fuera de la barra, que en el celular se desplaza y lo recortaría.
   // Tres paneles (ver MESA DE TRABAJO): la lista y la mesa conservan su desplazamiento al repintar.
   const conLista = (ui.view === 'detail' && ui.charId != null) || ui.view === 'teams', previo = {};
   for (const sel of ['.plista', '.mesa']) { const x = $(sel); if (x) previo[sel] = x.scrollTop; }
   // En Objetos, lo que estaba abierto sigue abierto al repintar (cambiar el grado o un filtro no lo cierra).
   const abiertosObj = [...document.querySelectorAll('main details.objitem[open]')].map(x => x.id);
-  $('#app').innerHTML = renderNav() + '<div id="avisos" class="avisos">' + avisosHtml() + '</div>'
+  $('#app').innerHTML = renderNav() + '<div id="avisos" class="avisos" role="status" hidden></div>'
     + `<div class="trabajo${conLista ? ' con-lista' : ''}${derecha ? '' : ' sin-mesa'}" data-movil="${ui.movil}">`
     + (conLista ? `<aside class="plista" aria-label="${h(t('ms_lista_tab'))}">${panelListaHtml()}</aside>` : '')
     + '<main>' + body + '</main>'
@@ -9136,6 +9157,7 @@ function render () {
     pl.scrollTop = actual.offsetTop - pl.clientHeight / 2;
   const q = $('#q');
   if (q && ui.focusSearch) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  pintarAvisos();
   sincronizarLugar();
   document.body.classList.toggle('sin-ayuda', !U.prefs.ayuda);
   ocultarFlotante();
@@ -9151,10 +9173,58 @@ function render () {
 // Alt+← o el botón de volver del mouse— vuelve a ese lugar tal cual. Ir a una skill desde un
 // «Por qué» abre otra entrada aunque sea la ficha del mismo personaje (el líder puede ser él).
 // ============================================================================
+/** La dirección de cada vista (#41): la palabra que va después de #/ y las partes que dicen qué se mira ahí. Recargar la
+ *  ventana o abrir una dirección lleva a ese lugar. El editor de personajes no tiene la suya (lo que se escribe no está
+ *  guardado): da la de los personajes propios, desde donde se abre. */
+const DIRECCIONES = {
+  roster: { palabra: 'roster', partes: () => [], abrir: () => true },
+  detail: { palabra: 'personaje', partes: () => [ui.charId, ui.uniformId, ui.fichaTab],
+            abrir: ([cid, uid = 'base', tab = 'resumen']) => {
+              const ch = CHAR_BY_ID[cid];
+              if (!ch || !(uid === 'base' || findUniform(ch, uid)) || !FICHA_TABS.includes(tab)) return false;
+              Object.assign(ui, { charId: ch.id, uniformId: uid, fichaTab: tab }); return true; } },
+  compare: { palabra: 'comparar', partes: () => ui.picks.map(x => x.key),
+             abrir: (claves) => {
+               const vs = claves.map(k => { const [cid, uid] = k.split('::'); return uid === 'base' || (CHAR_BY_ID[cid] && findUniform(CHAR_BY_ID[cid], uid)) ? variant(cid, uid) : null; });
+               if (vs.length > MAX_COMPARAR || !vs.every(Boolean)) return false;
+               ui.picks = vs.map(v => ({ cid: v.cid, uid: v.uid, key: v.key })); return true; } },
+  tierlist: { palabra: 'tier-lists', partes: () => [ui.tierList],
+              abrir: ([id]) => id === undefined || (LISTS.some(x => x.id === id) && (ui.tierList = id, true)) },
+  modos: { palabra: 'modos', partes: () => ui.modoAbierto ? [ui.modoAbierto] : [],
+           abrir: ([id]) => { if (id !== undefined && !MODOS.some(m => m.id === id)) return false; ui.modoAbierto = id || null; return true; } },
+  objetos: { palabra: 'objetos', partes: () => [ui.objTab], abrir: ([k = 'ctp']) => OBJ_TABS.includes(k) && (ui.objTab = k, true) },
+  glosario: { palabra: 'glosario', partes: () => [ui.glTab], abrir: ([k = 'juego']) => ['juego', 'app'].includes(k) && (ui.glTab = k, true) },
+  historico: { palabra: 'historico', partes: () => ui.hiPj ? [ui.hiTipo, ui.hiPj] : [ui.hiTipo],
+               abrir: ([tipo = 'todos', pj = '']) => {
+                 if (!['todos', ...HI_TIPOS].includes(tipo) || (pj && !CHAR_BY_ID[pj])) return false;
+                 Object.assign(ui, { hiTipo: tipo, hiPj: pj }); return true; } },
+  guia: { palabra: 'guia', partes: () => [ui.guiaTab], abrir: ([k = GUIA_CORTA.temas[0].id]) => GUIA_CORTA.temas.some(x => x.id === k) && (ui.guiaTab = k, true) },
+  teams: { palabra: 'equipos', partes: () => [], abrir: () => true },
+  cuenta: { palabra: 'mi-cuenta', partes: () => [ui.cuentaTab], abrir: ([k = 'resumen']) => CUENTA_TABS.includes(k) && (ui.cuentaTab = k, true) },
+  settings: { palabra: 'ajustes', partes: () => [], abrir: () => true }
+};
+function direccion () {
+  if (ui.view === 'editor') return '#/mi-cuenta/propios';
+  const d = DIRECCIONES[ui.view];
+  return '#/' + [d.palabra, ...d.partes()].map(encodeURIComponent).join('/');
+}
+/** Lleva ui al lugar que dice la dirección de la ventana; si no dice ninguno, al roster, y si dice uno que no existe,
+ *  también, con el aviso. */
+function abrirDireccion () {
+  ui.avisoDireccion = null;
+  const [palabra, ...crudas] = location.hash.replace(/^#\/?/, '').split('/');
+  if (!palabra) { ui.view = 'roster'; return; }
+  let partes = null;
+  try { partes = crudas.map(decodeURIComponent); } catch (e) { /* un % suelto: no es una dirección de la app */ }
+  const vista = Object.keys(DIRECCIONES).find(k => DIRECCIONES[k].palabra === palabra);
+  if (vista && partes && DIRECCIONES[vista].abrir(partes)) { ui.view = vista; return; }
+  ui.view = 'roster'; ui.avisoDireccion = location.hash;
+}
 function lugar () { return ui.view === 'detail' ? 'detail:' + ui.charId : ui.view; }
 function fotoLugar () {
   return { lugar: lugar(), view: ui.view, charId: ui.charId, uniformId: ui.uniformId, fichaTab: ui.fichaTab, cuentaTab: ui.cuentaTab,
-           objTab: ui.objTab, guiaTab: ui.guiaTab, eqPagina: ui.eqPagina, eqCon: ui.eqCon, eqVerDescartados: ui.eqVerDescartados, page: ui.page, tierList: ui.tierList };
+           objTab: ui.objTab, guiaTab: ui.guiaTab, glTab: ui.glTab, hiPj: ui.hiPj, hiTipo: ui.hiTipo, modoAbierto: ui.modoAbierto,
+           eqPagina: ui.eqPagina, eqCon: ui.eqCon, eqVerDescartados: ui.eqVerDescartados, page: ui.page, tierList: ui.tierList };
 }
 /** Antes de pintar: si cambió el lugar, el anterior queda anotado con su posición y se abre
  *  una entrada nueva que recuerda de dónde se vino. */
@@ -9162,19 +9232,19 @@ function anotarLugar () {
   if (ui.rec) return;            // lo que abre el recorrido no es un lugar al que se vuelva (RECORRIDO)
   const previo = history.state, nueva = ui.entradaNueva;
   ui.entradaNueva = false;
-  if (!previo || !previo.lugar) { history.replaceState({ ...fotoLugar(), n: 0, y: 0, abiertos: [], desde: null }, ''); return; }
+  if (!previo || !previo.lugar) { history.replaceState({ ...fotoLugar(), n: 0, y: 0, abiertos: [], desde: null }, '', direccion()); return; }
   if (previo.lugar === lugar() && !nueva) return;
   history.replaceState({ ...previo, y: scrollY, abiertos: [...document.querySelectorAll('main details[open][id]')].map(d => d.id), pq: pqAnotado() }, '');
   ui.volverY = null;
   history.pushState({ ...fotoLugar(), n: previo.n + 1, y: 0, abiertos: [],
-                      desde: { view: previo.view, charId: previo.charId, uniformId: previo.uniformId, fichaTab: previo.fichaTab } }, '');
+                      desde: { view: previo.view, charId: previo.charId, uniformId: previo.uniformId, fichaTab: previo.fichaTab } }, '', direccion());
 }
 /** Después de pintar: la entrada actual sigue lo que cambió en el lugar (pestaña, uniforme,
  *  página), para volver a él como quedó. */
 function sincronizarLugar () {
   if (ui.rec) return;
   const s = history.state, nuevo = { ...s, ...fotoLugar() };
-  if (JSON.stringify(nuevo) !== JSON.stringify(s)) history.replaceState(nuevo, '');
+  if (JSON.stringify(nuevo) !== JSON.stringify(s) || location.hash !== direccion()) history.replaceState(nuevo, '', direccion());
 }
 /** El lugar del que se vino, si lo hay. */
 function lugarAnterior () { const s = history.state; return s && s.n > 0 ? s.desde : null; }
@@ -9190,11 +9260,18 @@ function nombreLugar (d, largo) {
 }
 window.addEventListener('popstate', (e) => {
   const s = e.state;
-  if (!s || !s.lugar) return;
+  // Una dirección escrita a mano o un enlace a otra: es un lugar nuevo, sin nada anotado.
+  if (!s || !s.lugar) {
+    if (ui.rec) cerrarRecorrido();
+    if (ui.pq) cerrarPq(false);
+    abrirDireccion(); Object.assign(ui, { aliados: null, tip: null, tlPick: null, focusSearch: false }); render(); window.scrollTo(0, 0);
+    return;
+  }
   // «Atrás» con el recorrido abierto lo cierra (la pantalla vuelve a como estaba) y va al lugar anterior, como siempre.
   if (ui.rec) cerrarRecorrido();
   if (ui.pq) cerrarPq(false);
   Object.assign(ui, { view: s.view, charId: s.charId, uniformId: s.uniformId, fichaTab: s.fichaTab, cuentaTab: s.cuentaTab, objTab: s.objTab, guiaTab: s.guiaTab,
+                      glTab: s.glTab, hiPj: s.hiPj, hiTipo: s.hiTipo, modoAbierto: s.modoAbierto,
                       objVer: null, eqPagina: s.eqPagina,
                       eqCon: s.eqCon, eqVerDescartados: s.eqVerDescartados, page: s.page, tierList: s.tierList,
                       aliados: null, tip: null, tlPick: null, focusSearch: false, volverY: s.y,
@@ -9745,7 +9822,9 @@ document.addEventListener('click', (e) => {
     case 'reintentarDatos': arrancarTarea('datos', '/api/datos/actualizar'); break;
     case 'reintentarImagenes': arrancarTarea('imagenes', '/api/imagenes/bajar'); break;
     case 'actualizarApp': actualizarApp(); break;
-    case 'usarDatos': recargar(); break;
+    case 'usarDatos': location.reload(); break;
+    case 'avisosToggle': PANEL_AVISOS.abierto = !PANEL_AVISOS.abierto; pintarAvisos(); break;
+    case 'ocultarDireccion': ui.avisoDireccion = null; pintarAvisos(); break;
     case 'ocultarAviso': NOV.oculto = true; pintarAvisos(); break;
     case 'modeAdd': U.modes.push({ id:'modo-' + Date.now(), name:t('st_new_mode'), teamSize:3 }); commit(); break;
     case 'modeDel': U.modes.splice(parseInt(d.i, 10), 1); commit(); break;
@@ -9899,6 +9978,7 @@ document.addEventListener('keydown', (e) => {
   // Con el «Cómo funciona» abierto: Esc lo cierra (el foco vuelve a la skill) y Tab no sale de él.
   if (ui.tip && e.key === 'Escape') { e.preventDefault(); cerrarTip(true); return; }
   if (ui.tip && e.key === 'Tab') { atraparFoco(e, document.getElementById('skpop')); return; }
+  if (e.key === 'Escape' && PANEL_AVISOS.abierto) { PANEL_AVISOS.abierto = false; pintarAvisos(); return; }
   if (e.key === 'Escape' && ui.tlPick) { ui.tlPick = null; render(); }
   if (e.key === 'Escape' && ui.aliados != null) { ui.aliados = null; render(); }
   // En la ficha, ← y → pasan al anterior y al siguiente del listado (no mientras se escribe ni con algo abierto).
@@ -10047,11 +10127,7 @@ async function arrancar () {
   try {
     iniciarDatos();
     rebuild();
-    try {
-      const v = sessionStorage.getItem('mff_volver');
-      if (VISTAS_PRINCIPALES.includes(v)) ui.view = v;
-      sessionStorage.removeItem('mff_volver');
-    } catch (e) {}
+    abrirDireccion();
     render();
   } catch (e) { return fallaArranque(t('ar_err_t'), e.message); }
   avisarArranque({ ok: true });
