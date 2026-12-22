@@ -124,7 +124,7 @@ try:
         ok('4 en la capa: los dos mazos con {id, op, cal}', c == {'mazos': [[{'id': WK3['id'], 'op': {'3': clave(OP3), '4': clave(ACT4)}, 'cal': 4},
                                                                          {'id': OTRO['id'], 'op': {'6': clave(OP6)}, 'cal': 7}],
                                                                         [{'id': WK3['id'], 'op': {}}]]}, c)
-        pg.reload(); pg.wait_for_selector('.ccard'); ir()
+        pg.reload(); pg.wait_for_selector('main'); ir()
         ok('4 al recargar, siguen', pg.locator(sel(0, 0, '4')).input_value() == clave(ACT4) and pg.locator('select[data-a="crOp"][data-m="1"]').count() == 4
            and pg.locator(cal(0, 1)).input_value() == '7')
 

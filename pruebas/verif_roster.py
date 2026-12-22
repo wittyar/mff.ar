@@ -84,7 +84,7 @@ try:
         # Un paso intermedio (Nv. 70, marcado en la ficha) no se pisa con el toque de su categoría; otro toque sí lo cambia.
         pg.evaluate("""(c) => fetch('/api/capa', { headers: { 'X-MFF': '1' } }).then(r => r.json()).then(x => {
             x.capa.ruta[c] = 'n70'; return fetch('/api/capa', { method: 'PUT', headers: { 'X-MFF': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(x.capa) }); })""", 'hulk')
-        pg.reload(); pg.wait_for_selector('.ccard'); ir()
+        pg.reload(); pg.wait_for_selector('main'); ir()
         f = fila(PJ['hulk'])
         ok('2 un paso intermedio se ve en su categoría y se dice', f.locator('[data-a="rosPaso"].on').inner_text() == 'T2' and 'Nv. 70' in f.inner_text(), f.inner_text())
         tocar(PJ['hulk'], 't2')
@@ -119,7 +119,7 @@ try:
 
         # 4. al recargar
         antes = capa()
-        pg.reload(); pg.wait_for_selector('.ccard'); ir()
+        pg.reload(); pg.wait_for_selector('main'); ir()
         ok('4 al recargar, sigue todo', fila(CON_UNI).locator('[data-a="rosPaso"].on').inner_text() == 'T4'
            and fila(CON_UNI).locator('select[data-a="rosUni"]').input_value() == uni['id'] and capa()['ruta'] == antes['ruta'])
 

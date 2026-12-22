@@ -169,7 +169,7 @@ try:
 
         # Con el roster de la prueba.
         json.dump(CAPA, open(os.path.join(DIR, 'capa.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-        pg.reload(); pg.wait_for_selector('.ccard'); plan(); caso_knull()
+        pg.reload(); pg.wait_for_selector('main'); plan(); caso_knull()
 
         # 2. Jefe mundial
         p1 = pg.locator('.plpaso').nth(0).inner_text()
