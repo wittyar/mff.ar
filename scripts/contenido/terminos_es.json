@@ -216,7 +216,7 @@
    "fuente": "skills",
    "captura": 239,
    "propias": [
-    "\\bvida\\b"
+    "(?<!semilla de )(?<!semillas de )\\bvida\\b"
    ],
    "excepto": []
   },
@@ -551,6 +551,228 @@
    "captura": 235,
    "propias": [
     "\\buno mismo\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "World Boss",
+   "es": "jefe mundial",
+   "fuente": "objetos",
+   "captura": 100,
+   "propias": [
+    "\\bworld boss(es)?\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Alliance Battle",
+   "es": "batalla de alianza",
+   "fuente": "objetos",
+   "captura": 96,
+   "propias": [
+    "\\balliance battle\\b"
+   ],
+   "excepto": [
+    "thanosvibs: Alliance Battle"
+   ]
+  },
+  {
+   "en": "Timeline Battle",
+   "es": "duelo dimensional",
+   "fuente": "objetos",
+   "captura": 95,
+   "propias": [
+    "\\btimeline\\b(?! challenger)"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Otherworld Battle",
+   "es": "batalla de otro mundo",
+   "fuente": "objetos",
+   "captura": 99,
+   "propias": [
+    "\\botherworld\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Giant Boss Raid",
+   "es": "incursión de jefe gigante",
+   "fuente": "objetos",
+   "captura": 108,
+   "propias": [
+    "\\bgiant boss\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Dimension Rift",
+   "es": "brecha dimensional",
+   "fuente": "objetos",
+   "captura": 111,
+   "propias": [
+    "\\bdimension(al)? rift\\b"
+   ],
+   "excepto": [
+    "wiki: Dimension Rift"
+   ]
+  },
+  {
+   "en": "Dimension Mission",
+   "es": "misión dimensional",
+   "fuente": "objetos",
+   "captura": 93,
+   "propias": [
+    "\\bdimension mission\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Shadowland",
+   "es": "tierra de sombras",
+   "fuente": "objetos",
+   "captura": 103,
+   "propias": [
+    "\\bshadowland\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Epic Quest",
+   "es": "misión épica",
+   "fuente": "objetos",
+   "captura": 92,
+   "propias": [
+    "\\bepic quest\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Legendary Battle",
+   "es": "batalla legendaria",
+   "fuente": "objetos",
+   "captura": 105,
+   "propias": [
+    "\\blegendary battle\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Zombie Survival",
+   "es": "supervivencia contra zombis",
+   "fuente": "objetos",
+   "captura": 113,
+   "propias": [
+    "\\bzombie survival\\b"
+   ],
+   "excepto": [
+    "wiki: Zombie Survival"
+   ]
+  },
+  {
+   "en": "Multiverse Saga",
+   "es": "saga del multiverso",
+   "fuente": "objetos",
+   "captura": 102,
+   "propias": [
+    "\\bmultiverse saga\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Alliance Conquest",
+   "es": "conquista de alianza",
+   "fuente": "objetos",
+   "captura": 106,
+   "propias": [
+    "\\balliance conquest\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Dispatch Mission",
+   "es": "misión de envío",
+   "fuente": "objetos",
+   "captura": 94,
+   "propias": [
+    "\\bdispatch\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Team Battle Arena",
+   "es": "arena de batalla por equipos",
+   "fuente": "objetos",
+   "captura": 115,
+   "propias": [
+    "\\bteam battle arena\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Custom Gear",
+   "es": "equipo personalizado",
+   "fuente": "objetos",
+   "captura": 83,
+   "propias": [
+    "\\bgears?\\b",
+    "\\bequipo especial\\b"
+   ],
+   "excepto": [
+    "wiki: Character Gear",
+    "Equipo (gear)"
+   ]
+  },
+  {
+   "en": "Comic Card",
+   "es": "cromo de cómic",
+   "fuente": "objetos",
+   "captura": 76,
+   "propias": [
+    "\\bcartas?\\b"
+   ],
+   "excepto": [
+    "al usar la skill Tormenta de cartas"
+   ]
+  },
+  {
+   "en": "X-Genes",
+   "es": "genes-X",
+   "fuente": "objetos",
+   "captura": 64,
+   "propias": [
+    "\\bx-genes?\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Odin's Blessing",
+   "es": "bendición de Odín",
+   "fuente": "objetos",
+   "captura": 87,
+   "propias": [
+    "\\bodin's blessing\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Life Seed",
+   "es": "semilla de vida",
+   "fuente": "objetos",
+   "captura": 153,
+   "propias": [
+    "\\blife seeds?\\b"
+   ],
+   "excepto": []
+  },
+  {
+   "en": "Phoenix Feather",
+   "es": "pluma de fénix",
+   "fuente": "objetos",
+   "captura": 135,
+   "propias": [
+    "\\bphoenix feathers?\\b"
    ],
    "excepto": []
   }

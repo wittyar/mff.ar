@@ -43,7 +43,7 @@ try:
         ok('2 el equipo guardado está', card.count() == 1, pg.locator('main').inner_text()[:300])
         card.locator('.ga-eq summary').click(); pg.wait_for_timeout(150)
         ok('2 el equipo de Alliance Battle: la regla de la guía, no las columnas de PvE', card.locator('.ctpabx').count() == 1
-           and 'Alliance Battle' in card.locator('.ga-eq summary').inner_text(), card.locator('.ga-eq').inner_text()[:200])
+           and 'Batalla de alianza' in card.locator('.ga-eq summary').inner_text(), card.locator('.ga-eq').inner_text()[:200])
 
         ok('sin errores de página', not errores, errores[:3])
         b.close()

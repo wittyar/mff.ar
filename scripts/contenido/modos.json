@@ -9,11 +9,11 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "La fuente principal de materiales de Tier-2 y Tier-3 al principio. Apuntá a pasar Ultimate y después Legend, que dan recompensas extra.",
+     "es": "La fuente principal de materiales de Tier-2 y Tier-3 al principio. Apuntá a pasar la dificultad definitiva y después la legendaria, que dan recompensas extra.",
      "en": "The main source of Tier-2 and Tier-3 materials early-game. Work towards clearing Ultimate and then Legend for bonus rewards."
     },
     {
-     "es": "World Boss Legend da más de todo que Ultimate (salvo libros específicos) y además materiales de Tier-4: cuando puedas hacer WBL 5 veces por día, casi no hay razón para jugar WBU.",
+     "es": "La legendaria da más de todo que la definitiva (salvo libros específicos) y además materiales de Tier-4: cuando puedas hacerla 5 veces por día, casi no hay razón para jugar la definitiva.",
      "en": "World Boss Legend drops more of everything than Ultimate (except specific books) plus Tier-4 materials: once you can do WBL 5 times a day there is very little reason to play WBU."
     },
     {
@@ -21,11 +21,11 @@
      "en": "There are 5 World Boss entries per day: the guide recommends one strong DPS for each (the \"Starting 5\")."
     },
     {
-     "es": "El Potencial se realiza jugando World Boss y el 2.º Potencial jugando World Boss Legend.",
+     "es": "El Potencial se realiza jugando Jefe mundial y el 2.º Potencial, en la dificultad legendaria.",
      "en": "Potential is realised by running World Boss, and 2nd Potential by running World Boss Legend."
     },
     {
-     "es": "El juego tiene 6 dificultades: Beginner, Normal, Ultimate (Tier-2 o más), Legend (Tier-3 o Potencial Trascendido), Legend+ (Tier-4) y Mythic (Tier-4, después de dominar Legend+). La guía de thanosvibs habla de Ultimate y Legend.",
+     "es": "El juego tiene 6 dificultades: principiante, normal, definitiva (Tier-2 o más), legendaria (Tier-3 o Potencial Trascendido), leyenda+ (Tier-4) y mítica (Tier-4, después de dominar leyenda+). La guía de thanosvibs habla de la definitiva (WBU, Ultimate) y la legendaria (WBL, Legend).",
      "en": "The game has 6 difficulties: Beginner, Normal, Ultimate (Tier-2 or higher), Legend (Tier-3 or Transcended Potential), Legend+ (Tier-4) and Mythic (Tier-4, after mastering Legend+). The thanosvibs guide covers Ultimate and Legend."
     }
    ],
@@ -36,7 +36,7 @@
    ],
    "equipo": {
     "tam": 3,
-    "es": "Líder / principal / soporte, más cinco strikers de World Boss: cada uno le da al equipo el bono de su habilidad de World Boss y todos aparecen a pegar cuando se usa la skill cooperativa (la guía recomienda a Groot con el uniforme Guardians of the Galaxy 2, que deja cápsulas de curación). En Legend tienen que ser de Tier-2, 6★, maestría 6 y Nv. 60, y el que se usó en una victoria no se repite ese día. La guía menciona además a Ghost Rider como «Tier-4 Striker», el striker que se elige para cada personaje: es otro sistema.",
+    "es": "Líder / principal / soporte, más cinco strikers de Jefe mundial: cada uno le da al equipo el bono de su habilidad de Jefe mundial y todos aparecen a pegar cuando se usa la skill cooperativa (la guía recomienda a Groot con el uniforme Guardians of the Galaxy 2, que deja cápsulas de curación). En la legendaria tienen que ser de Tier-2, 6★, maestría 6 y Nv. 60, y el que se usó en una victoria no se repite ese día. La guía menciona además a Ghost Rider como «Tier-4 Striker», el striker que se elige para cada personaje: es otro sistema.",
     "en": "Lead / main / support, plus five World Boss strikers: each gives the team the bonus of its World Boss ability and all of them show up to attack when the co-op skill is used (the guide recommends Groot in the Guardians of the Galaxy 2 uniform, who leaves healing pods). In Legend they must be Tier-2, 6★, mastery 6 and Lv. 60, and one used in a clear cannot be used again that day. The guide also mentions Ghost Rider as a \"Tier-4 Striker\", the striker set for each character: that is a different system.",
     "fuente": [
      "tv-guia-4",
@@ -47,11 +47,11 @@
    },
    "avisos": [
     {
-     "es": "Los artefactos genéricos con daño extra a \"Pure Evil\" no ayudan en WBL: Netmarble confirmó que los jefes de WBL no tienen habilidades asociadas.",
+     "es": "Los artefactos genéricos con daño extra a \"Pure Evil\" no ayudan en la dificultad legendaria: Netmarble confirmó que sus jefes no tienen habilidades asociadas.",
      "en": "Generic Artifacts with increased damage to \"Pure Evil\" do not help in WBL: Netmarble confirmed the WBL bosses have no abilities associated with them."
     },
     {
-     "es": "En Legend, los jefes ignoran incluso los controles que ignoran la inmunidad, así que se les gana con daño; el daño de perforación adicional de las cartas sí les entra (NamuWiki).",
+     "es": "En la legendaria, los jefes ignoran incluso los controles que ignoran la inmunidad, así que se les gana con daño; el daño de perforación adicional de los cromos sí les entra (NamuWiki).",
      "en": "In Legend, bosses ignore even the crowd controls that ignore immunity, so they are beaten with damage; Additional Pierce Damage from cards still gets through (NamuWiki)."
     },
     {
@@ -85,15 +85,15 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "Da recompensas al azar y, sobre todo, materiales de Despertar y Trascendencia. Pasá Normal una vez por día y hacé todo el puntaje que puedas en Extreme: no es difícil llegar a los materiales de Despertar.",
+     "es": "Da recompensas al azar y, sobre todo, materiales de Despertar y Trascendencia. Pasá el modo normal una vez por día y hacé todo el puntaje que puedas en el extremo: no es difícil llegar a los materiales de Despertar.",
      "en": "Drops random rewards but, most importantly, Awakening/Transcending materials. Clear Normal once a day and score as high as you can in Extreme: it is not very hard to score enough for the Awakening materials."
     },
     {
-     "es": "Legend (más adelante): el puntaje alto no importa tanto; alcanza con lo necesario para los materiales de Despertar extra.",
+     "es": "Leyenda (más adelante): el puntaje alto no importa tanto; alcanza con lo necesario para los materiales de Despertar extra.",
      "en": "Legend (late game): scoring high does not matter much; just do enough to get the bonus Awakening Materials."
     },
     {
-     "es": "Boss Battle se abre en orden: Normal, Extreme y Legend, que pide pasar Extreme con 1.000.000 de puntos o más; Relay Battle abre Infinite Challenge, y al pasar Extreme, Legend e Infinite Challenge se abre Challenge. Un personaje que hizo el récord más alto en un modo no puede participar en los otros.",
+     "es": "La batalla contra jefe se abre en orden: normal, extremo y leyenda, que pide pasar extremo con 1.000.000 de puntos o más; la batalla de relevos abre el desafío infinito, y al pasar extremo, leyenda y desafío infinito se abre el modo desafío. Un personaje que hizo el récord más alto en un modo no puede participar en los otros.",
      "en": "Boss Battle opens in order: Normal, Extreme and Legend, which requires clearing Extreme with 1,000,000 points or more; Relay Battle opens Infinite Challenge, and clearing Extreme, Legend and Infinite Challenge opens Challenge. A character that set the highest record in one mode cannot take part in the others."
     },
     {
@@ -101,7 +101,7 @@
      "en": "Only players in an alliance can take part."
     },
     {
-     "es": "Además de lo que da el puntaje de cada modo, paga cada semana según el puesto de la alianza, que suma los puntos de todos sus miembros, y el que hizo el mejor puntaje en la alianza que sale primera se lleva la recompensa MVP (guía en coreano: la captura en inglés se corta antes).",
+     "es": "Además de lo que da el puntaje de cada modo, paga cada semana según el puesto de la alianza, que suma los puntos de todos sus miembros, y el que hizo el mejor puntaje en la alianza que sale primera se lleva la recompensa de JMV (guía en coreano: la captura en inglés se corta antes).",
      "en": "Besides the rewards for each mode's score, it pays weekly by the alliance's rank, which adds up the points of all its members, and the top scorer of the alliance that comes first gets the MVP reward (Korean guide: the English screenshot is cut off before this)."
     }
    ],
@@ -122,7 +122,7 @@
    },
    "abx": true,
    "cancels_nota": {
-    "es": "Los jefes de Extreme y los de Legend se cortan con controles distintos, y thanosvibs marca qué skills de cada personaje los aplican:",
+    "es": "Los jefes de extremo y los de leyenda se cortan con controles distintos, y thanosvibs marca qué skills de cada personaje los aplican:",
     "en": "Extreme and Legend bosses are cancelled with different crowd controls, and thanosvibs marks which of each character's skills apply them:"
    },
    "cancels_fuente": [
@@ -158,7 +158,7 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "Buena fuente de fichas de cartas premium: 600 se cambian por una carta premium.",
+     "es": "Buena fuente de fichas de cromo premium: 600 se cambian por un cromo premium.",
      "en": "A good source of Premium Card Tokens: 600 can be exchanged for a Premium Card."
     },
     {
@@ -166,19 +166,19 @@
      "en": "Clear Galactus as soon as you are able (or get carried): he drops Tier-4 materials."
     },
     {
-     "es": "Dormammu (más adelante): da Souls of the Faltine, necesarias para el Tier-4. La guía de thanosvibs dice que es la única forma de conseguirlas; el glosario de ítems del juego nombra también Timeline Battle, Otherworld Battle, Shadowland, Zombie Survival y, en coreano (la captura en inglés se corta ahí), Team Battle Arena. Si no estás cerca del 10% de perforación, buscá quien te cargue.",
+     "es": "Dormammu (más adelante): da almas de los Faltine, necesarias para el Tier-4. La guía de thanosvibs dice que es la única forma de conseguirlas; el glosario de ítems del juego nombra también Duelo dimensional, Batalla de otro mundo, Tierra de sombras, Supervivencia contra zombis y, en coreano (la captura en inglés se corta ahí), Arena de batalla por equipos. Si no estás cerca del 10% de perforación, buscá quien te cargue.",
      "en": "Dormammu (late game): drops Souls of the Faltine, required for Tier-4. The thanosvibs guide says it is the only way to get them; the in-game item glossary also names Timeline Battle, Otherworld Battle, Shadowland, Zombie Survival and, in Korean (the English screenshot is cut off there), Team Battle Arena. Find someone to carry you if you are not around 10% Pierce yet."
     },
     {
-     "es": "Entran hasta 3 jugadores (se puede con 1 o 2): con más jugadores, el jefe es más difícil y da más recompensas. Los jefes cambian cada día, y en cada batalla hay un personaje bonus elegido al azar: fortalecerlo sube la chance de recompensa. En la sala de espera, los Boost Points suben la cantidad de recompensas: al ganar se cobran tantas extra como las que se fijaron.",
+     "es": "Entran hasta 3 jugadores (se puede con 1 o 2): con más jugadores, el jefe es más difícil y da más recompensas. Los jefes cambian cada día, y en cada batalla hay un personaje bonus elegido al azar: fortalecerlo sube la chance de recompensa. En el punto de encuentro, los puntos de aumento suben la cantidad de recompensas: al ganar se cobran tantas extra como las que se fijaron.",
      "en": "Up to 3 players enter (1 or 2 also works): with more players the boss is harder and gives more rewards. Bosses change daily, and each battle has a randomly selected Bonus Character: strengthening it raises the chance of rewards. In the lobby, Boost Points raise the reward count: on a win you get as many extra rewards as the count you set."
     },
     {
-     "es": "Onslaught (desde el 14 de octubre de 2026): da Souls of the Faltine y Book of the Vishanti. Para entrar hacen falta al menos 3 héroes con Tier-4, 6★ de rango, 6★ de maestría y nivel 80; un héroe que ya participó no se puede volver a usar en ninguna dificultad hasta el reinicio. Cada recompensa extra cuesta 40 Boost Points (como Dormammu), y el bonus por personaje es para héroes de Tier-4, al azar, y cambia al pasar la etapa.",
+     "es": "Onslaught (desde el 14 de octubre de 2026): da almas de los Faltine y libros de los Vishanti. Para entrar hacen falta al menos 3 héroes con Tier-4, 6★ de rango, 6★ de maestría y nivel 80; un héroe que ya participó no se puede volver a usar en ninguna dificultad hasta el reinicio. Cada recompensa extra cuesta 40 puntos de aumento (como Dormammu), y el bonus por personaje es para héroes de Tier-4, al azar, y cambia al pasar la etapa.",
      "en": "Onslaught (from October 14, 2026): drops Soul of the Faltine and Book of the Vishanti. Entry needs at least 3 heroes at Tier-4, 6★ Rank, 6★ Mastery and Lv.80; a hero that participated cannot be used again in any difficulty until the reset. Each additional reward costs 40 Boost Points (as with Dormammu), and the Owned Character Bonus goes to Tier-4 heroes at random and changes on clearing the stage."
     },
     {
-     "es": "En Onslaught cada potenciador le llega solo a quien lo tiene: el liderazgo, las pasivas y la pasiva Tier-2, los efectos de uniforme, el C.T.P. y los artefactos no les llegan a los compañeros (el liderazgo de Cyclops — X-Men '97 que da «a todos los aliados» pasa a darle solo a él). Siguen igual los de las skills activas (el «a todos los aliados» de la Activa 5 de Nick Fury — Secret Avengers), los de la cuenta (cartas de cómic, emblemas, colecciones, X of Swords, bonus de agente), los bonos de equipo y J.A.R.V.I.S.",
+     "es": "En Onslaught cada potenciador le llega solo a quien lo tiene: el liderazgo, las pasivas y la pasiva Tier-2, los efectos de uniforme, el C.T.P. y los artefactos no les llegan a los compañeros (el liderazgo de Cyclops — X-Men '97 que da «a todos los aliados» pasa a darle solo a él). Siguen igual los de las skills activas (el «a todos los aliados» de la Activa 5 de Nick Fury — Secret Avengers), los de la cuenta (cromos de cómic, emblemas, colecciones, X of Swords, bonus de agente), los bonos de equipo y J.A.R.V.I.S.",
      "en": "In Onslaught every buff applies to the self only: leadership, passives and Tier-2 passive, uniform effects, the C.T.P. and artifacts do not reach teammates (Cyclops — X-Men '97's «All Allies» leadership only buffs himself). Unchanged: buffs from active skills (Nick Fury — Secret Avengers' Active 5 «All Allies»), account effects (Comic Cards, Emblems, collections, X of Swords, Agent Bonus), team bonuses and J.A.R.V.I.S."
     }
    ],
@@ -190,7 +190,7 @@
     "cafe-3187937"
    ],
    "corrobora": {
-    "es": "La wiki confirma que los materiales de Tier-4 salen de Giant Boss Raid: Dormammu y de World Boss Legend.",
+    "es": "La wiki confirma que los materiales de Tier-4 salen de la incursión de jefe gigante (Dormammu) y del Jefe mundial legendario.",
     "en": "The wiki confirms Tier-4 materials come from Giant Boss Raid: Dormammu and World Boss Legend."
    },
    "corrobora_fuente": [
@@ -216,7 +216,7 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "La fuente principal de cubos para craftear cartas, muy importantes a mitad y final de juego. Completá 2 rifts por día: 350 cubos el primero y 400 el segundo.",
+     "es": "La fuente principal de cubos de creación de cromo, muy importantes a mitad y final de juego. Completá 2 brechas por día: 350 cubos la primera y 400 la segunda.",
      "en": "The main source of Card Crafting Cubes, very important mid-to-late game. Clear 2 rifts to completion each day: 350 Cubes for the first and 400 for the second."
     },
     {
@@ -224,7 +224,7 @@
      "en": "They also reward exclusive Artifacts."
     },
     {
-     "es": "Es cooperativo: un rift se abre con piedras de invocación (más tier, más recompensas) y se comparte con amigos o con la alianza; cada vez que alguien lo despeja sube su progreso.",
+     "es": "Es cooperativo: una brecha se abre con piedras de invocación (más categoría, más recompensas) y se comparte con amigos o con la alianza; cada vez que alguien lo despeja sube su progreso.",
      "en": "It is cooperative: a rift is opened with Summon Stones (higher tier, more rewards) and shared with friends or the alliance; each clear by anyone raises its progress."
     }
    ],
@@ -257,7 +257,7 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "Fichas de soporte, oro (primera recompensa) y X-Genes al azar (octava). Hacé 40 corridas por día en el nivel más alto que puedas pasar en automático, para 8 recompensas.",
+     "es": "Insignias de apoyo, oro (primera recompensa) y genes-X al azar (octava). Hacé 40 corridas por día en el nivel más alto que puedas pasar en automático, para 8 recompensas.",
      "en": "Support Tokens, Gold (first reward) and random X-Genes (8th reward). Do 40 runs a day at the highest level you can auto-clear, for 8 reward acquisitions."
     }
    ],
@@ -278,7 +278,7 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "La única fuente de Glory Tokens, y paga cristales cada semana según tu puesto. Jugá 10 partidas por día: aunque pierdas, recuperás algunas fichas.",
+     "es": "La única fuente de insignias de gloria, y paga cristales cada semana según tu puesto. Jugá 10 partidas por día: aunque pierdas, recuperás algunas insignias.",
      "en": "The only source of Glory Tokens, with a weekly Crystal payout based on rank. Play 10 matches a day: even if you lose, you get some Glory Tokens back."
     },
     {
@@ -314,7 +314,7 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "Fuente de espadas y de fichas de Otherworld. Jugá las partidas con recompensa diaria e, idealmente, algunas más hasta completar los desafíos diarios.",
+     "es": "Fuente de espadas y de recuerdos de guerrero. Jugá las partidas con recompensa diaria e, idealmente, algunas más hasta completar los desafíos diarios.",
      "en": "Source of Swords and Otherworld Tokens. Play your daily reward matches, and ideally extra until you complete the Daily Challenges."
     },
     {
@@ -353,7 +353,7 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "Fuente de Arena Tokens, que compran materiales de Tier-4. Jugá tus 10 partidas diarias; paga algunos cristales al final de la semana.",
+     "es": "Fuente de insignias de arena, que compran materiales de Tier-4. Jugá tus 10 partidas diarias; paga algunos cristales al final de la semana.",
      "en": "Source of Arena Tokens, used to purchase Tier-4 Materials. Play your 10 daily matches; a few extra Crystals at the end of each week."
     },
     {
@@ -455,8 +455,8 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "Las misiones que se desbloquean con las Epic Quests suelen valer la pena por los materiales; las que dan materiales mutantes (Phoenix Feathers, M'Kraan Crystals) son especialmente importantes.",
-     "en": "Missions unlocked through Epic Quests are usually worth running for materials; the ones that drop Mutant materials (Phoenix Feathers, M'Kraan Crystals) are particularly important."
+     "es": "Las misiones que se desbloquean con las misiones épicas suelen valer la pena por los materiales; las que dan materiales mutantes (plumas de Fénix, cristales M'Kraan) son especialmente importantes.",
+     "en": "Missions unlocked through Epic Quests are usually worth running for materials; the ones that drop Mutant materials (plumas de Fénix, cristales M'Kraan) are particularly important."
     }
    ],
    "fuente": [
@@ -480,7 +480,7 @@
      "en": "Crazy rewards with Tier-4 Materials available. Do all the challenges every week, even if it means just clearing Stage 1 and not going for ranking rewards."
     },
     {
-     "es": "Se desbloquea pasando una vez World Boss Legend: Knull y teniendo 5 o más héroes Tier-3 o con Potencial Trascendido en Nv. 70.",
+     "es": "Se desbloquea pasando una vez a Knull en Jefe mundial legendario y teniendo 5 o más héroes Tier-3 o con Potencial Trascendido en Nv. 70.",
      "en": "Unlocked by clearing World Boss Legend Knull once and owning five or more Tier-3 or Potential Transcended heroes at Lv.70."
     },
     {
@@ -507,7 +507,7 @@
    "frecuencia": "semanal",
    "que": [
     {
-     "es": "Muy buenas recompensas y la fuente principal de selectores de biométricos. Avanzá todo lo que puedas cada semana; incluso pasado el piso 35 sirve para juntar fichas.",
+     "es": "Muy buenas recompensas y la fuente principal de selectores de biometrías. Avanzá todo lo que puedas cada semana; incluso pasado el piso 35 sirve para juntar fichas.",
      "en": "Drops a bunch of great rewards and is the main source of Biometric Selectors. Work through as much as you can each week; even past Floor 35 is good for farming tokens."
     },
     {
@@ -532,15 +532,15 @@
    "frecuencia": "diario",
    "que": [
     {
-     "es": "Buena forma de sumar Titan Component Packs y Essence of Dimension, con una chance chica de C.T.P.s, Odin's Blessings y cartas premium.",
+     "es": "Buena forma de sumar paquetes de componentes de Titán y esencia dimensional, con una chance chica de C.T.P., bendiciones de Odín y cromos premium.",
      "en": "A great way to boost Titan Component Pack and Essence of Dimension income, with a tiny chance at CTPs, Odin's Blessings and Premium Cards."
     },
     {
-     "es": "Dimensional Clash es donde se farmean los tickets de Type Enhancement.",
+     "es": "Dimensional Clash es donde se farmean los tickets de mejora de tipo.",
      "en": "Dimensional Clash is where Type Enhancement Tickets are primarily farmed."
     },
     {
-     "es": "Ultimate pide personajes Tier-3 o con Potencial Trascendido, de Nv. 70 o más; Normal acepta cualquiera.",
+     "es": "La dificultad definitiva pide personajes Tier-3 o con Potencial Trascendido, de Nv. 70 o más; la normal acepta cualquiera.",
      "en": "Ultimate requires Tier-3 or Transcended Potential characters at Lv.70 or higher; Normal accepts any."
     }
    ],

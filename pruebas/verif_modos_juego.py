@@ -12,7 +12,7 @@ try:
         pg.on('pageerror', lambda e: errores.append(str(e)))
         pg.goto(url); pg.wait_for_selector('.ccard')
         pg.click('[data-a="goModos"]'); pg.wait_for_timeout(400)
-        CASOS = [('world-boss', 'Legend+', 'Mythic (Tier-4'), ('alliance-battle', 'Infinite Challenge', '1.000.000'),
+        CASOS = [('world-boss', 'leyenda+', 'mítica (Tier-4'), ('alliance-battle', 'desafío infinito', '1.000.000'),
                  ('alliance-conquest', 'las batallas son automáticas', None), ('zombie-survival', 'cambian cada semana', None),
                  ('team-battle-arena', 'hasta 5 equipos de 3', None), ('story-ultimate', 'de Nv. 70 o más', None),
                  ('giant-boss-raid', 'Entran hasta 3 jugadores', None), ('dimension-rift', 'Es cooperativo', None)]

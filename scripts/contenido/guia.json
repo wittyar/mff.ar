@@ -466,27 +466,27 @@
    },
    {
     "id": "t1",
-    "es": "Llevarlo a 6★, Maestría 6, Nv. 60 y gear +20.",
+    "es": "Llevarlo a 6★, Maestría 6, Nv. 60 y equipo +20.",
     "en": "Upgrade to 6 Stars, 6 Mastery, Lv.60, Character Gear +20."
    },
    {
     "id": "t2",
-    "es": "Subirlo a Tier-2 y realizar su Potencial jugando World Boss.",
+    "es": "Subirlo a Tier-2 y realizar su Potencial jugando Jefe mundial.",
     "en": "Upgrade to Tier-2, and Realise Potential by running World Boss."
    },
    {
     "id": "n70",
-    "es": "Nv. 70 y gear +25.",
+    "es": "Nv. 70 y equipo +25.",
     "en": "Upgrade to Lv.70, Character Gear +25."
    },
    {
     "id": "t3",
-    "es": "Subirlo a Tier-3 o Trascender su Potencial, y realizar el 2.º Potencial jugando World Boss Legend.",
+    "es": "Subirlo a Tier-3 o Trascender su Potencial, y realizar el 2.º Potencial jugando Jefe mundial legendario.",
     "en": "Upgrade to either Tier-3 or Transcended Potential, and Realise 2nd Potential by running World Boss Legend."
    },
    {
     "id": "n80",
-    "es": "Nv. 80, gear +30 y skills en Nv. 10.",
+    "es": "Nv. 80, equipo +30 y skills en Nv. 10.",
     "en": "Upgrade to Lv.80, Character Gear +30, Skill Lv.10."
    },
    {
@@ -524,7 +524,7 @@
    "items": [
     {
      "id": "t3",
-     "es": "Tier-3: primero Tier-2 y gear +20 en las cuatro piezas; realizar el Potencial en World Boss y subirlo (cada nivel sube el nivel máximo de 62 a 70 y el gear de +21 a +25); con Nv. 70 y gear +25 se habilita el Tier-3.",
+     "es": "Tier-3: primero Tier-2 y equipo +20 en las cuatro piezas; realizar el Potencial en Jefe mundial y subirlo (cada nivel sube el nivel máximo de 62 a 70 y el equipo de +21 a +25); con Nv. 70 y equipo +25 se habilita el Tier-3.",
      "en": "Tier-3: first Tier-2 and 20/20/20/20 gear; realise Potential in World Boss and raise it (each level raises the max level from 62 to 70 and gear from +21 to +25); Lv.70 and +25 gear enable Tier-3.",
      "fuente": [
       "wiki-t3",
@@ -534,7 +534,7 @@
     },
     {
      "id": "tp",
-     "es": "Potencial Trascendido: skill de Potencial Despertado en Nv. 6 y las cuatro piezas de gear en +25.",
+     "es": "Potencial Trascendido: skill de Potencial Despertado en Nv. 6 y las cuatro piezas de equipo en +25.",
      "en": "Transcend Potential: Potential Awakening Skill at Lv.6 and all character gear at +25.",
      "fuente": [
       "wiki-tp"
@@ -542,7 +542,7 @@
     },
     {
      "id": "t4",
-     "es": "Tier-4: personaje Tier-3 o con Potencial Trascendido, Nv. 80, gear +30 y todas las skills en Nv. 10. Desbloquea la Striker Skill. Los materiales son el Book of the Vishanti de su clase, Life Seed, Carbonadium y Soul of the Faltine: salen de Giant Boss Raid: Dormammu y World Boss Legend y, según el glosario de ítems del juego, Life Seed, Carbonadium y Soul of the Faltine también de Timeline Battle, Otherworld Battle, Zombie Survival y otros modos; el Book of the Vishanti, solo de Giant Boss Raid (lo dice el coreano: la captura en inglés se corta).",
+     "es": "Tier-4: personaje Tier-3 o con Potencial Trascendido, Nv. 80, equipo +30 y todas las skills en Nv. 10. Desbloquea la Striker Skill. Los materiales son el libro de los Vishanti de su clase, semillas de vida, carbonadium y almas de los Faltine: salen de la incursión de jefe gigante (Dormammu) y del Jefe mundial legendario y, según el glosario de ítems del juego, semillas de vida, carbonadium y almas de los Faltine también de Duelo dimensional, Batalla de otro mundo, Supervivencia contra zombis y otros modos; el libro de los Vishanti, solo de la incursión de jefe gigante (lo dice el coreano: la captura en inglés se corta).",
      "en": "Tier-4: a Tier-3 or Potential Transcended character at Lv.80 with all gear at +30 and all skills at Lv.10. Unlocks the Striker Skill. Materials are the Book of the Vishanti for its type, Life Seed, Carbonadium and Soul of the Faltine: they come from Giant Boss Raid: Dormammu and World Boss Legend and, per the in-game item glossary, Life Seed, Carbonadium and Soul of the Faltine also from Timeline Battle, Otherworld Battle, Zombie Survival and other modes; the Book of the Vishanti, only from Giant Boss Raid (the Korean says so: the English screenshot is cut off).",
      "fuente": [
       "wiki-t4",
@@ -657,7 +657,7 @@
     "en": "Upgrade all useful skills to Level 6, keeping in mind the stat buffs they give."
    },
    {
-    "es": "Elegir y equipar un Custom Gear viable (obelisco o C.T.P.).",
+    "es": "Elegir un equipo personalizado viable y ponérselo (obelisco o C.T.P.).",
     "en": "Pick a viable Custom Gear and equip it."
    },
    {
@@ -665,11 +665,11 @@
     "en": "Roll one of the three Attack ISO sets and activate the Set Bonus."
    },
    {
-    "es": "Ajustar con la opción del 4.º gear, los urus y, si se puede, las mejoras de uniforme, hasta llevar al tope los stats más importantes.",
+    "es": "Ajustar con la opción de la 4.ª pieza de equipo, los urus y, si se puede, las mejoras de uniforme, hasta llevar al tope los stats más importantes.",
     "en": "Use the 4th gear option, Urus and potentially Uniform Upgrades to fine-tune stats and cap the most important ones."
    },
    {
-    "es": "Con recursos, pasar a Type Enhancement y artefactos.",
+    "es": "Con recursos, pasar a mejora de tipo y artefactos.",
     "en": "Once you have the resources, look into Type Enhancement and Artifacts."
    }
   ]
@@ -687,7 +687,7 @@
   ],
   "notas": [
    {
-    "es": "La 4.ª pieza de gear tiene un stat azul aleatorio que se puede volver a rolear: usalo para el stat más importante que todavía no esté en el tope.",
+    "es": "La 4.ª pieza de equipo tiene un stat azul aleatorio que se puede volver a rolear: usalo para el stat más importante que todavía no esté en el tope.",
     "en": "Every character's 4th gear has a randomised blue stat that can be rerolled: use it for the most important stat that isn't capped yet."
    },
    {
@@ -713,7 +713,7 @@
   ],
   "reglas": [
    {
-    "es": "Cada una de las 4 piezas tiene 5 ranuras de uru: 2 se habilitan con el gear en +8 y una más en +12, +16 y +20.",
+    "es": "Cada una de las 4 piezas tiene 5 ranuras de uru: 2 se habilitan con el equipo en +8 y una más en +12, +16 y +20.",
     "en": "Each of the four gears has 5 Uru slots: 2 unlock with the gear at +8 and one more at +12, +16 and +20."
    },
    {
@@ -725,11 +725,11 @@
     "en": "Amplify slots before equipping: 4 amplified slots per gear is the accepted balance of stats vs. Gold. An Uru in a non-amplified slot gives less than half the bonus."
    },
    {
-    "es": "Lo que se amplifica es la ranura, no el uru: desde la 4.0 (abril de 2018) se puede amplificar sin urus equipados, con el gear en +20. Cada intento vuelve a sortear qué ranuras quedan amplificadas, y si salen menos que antes queda lo anterior; la amplificación en cadena prueba hasta 10 veces o hasta tener las 5 (foro oficial). La guía del juego, en inglés y en coreano, habla en cambio de amplificar los urus equipados.",
+    "es": "Lo que se amplifica es la ranura, no el uru: desde la 4.0 (abril de 2018) se puede amplificar sin urus equipados, con el equipo en +20. Cada intento vuelve a sortear qué ranuras quedan amplificadas, y si salen menos que antes queda lo anterior; la amplificación en cadena prueba hasta 10 veces o hasta tener las 5 (foro oficial). La guía del juego, en inglés y en coreano, habla en cambio de amplificar los urus equipados.",
     "en": "What gets amplified is the slot, not the Uru: since 4.0 (April 2018) slots can be amplified with no Urus equipped, with the gear at +20. Each attempt rerolls which slots end up amplified, and if fewer come out than before, the previous result stays; Chain Amplification tries up to 10 times or until all 5 are amplified (official forum). The in-game guide, in English and Korean, talks instead about amplifying the equipped Urus."
    },
    {
-    "es": "Urus de 4★ para la mayoría; los de más estrellas u Odin's Blessing, para los personajes que más uses.",
+    "es": "Urus de 4★ para la mayoría; los de más estrellas o las bendiciones de Odín, para los personajes que más uses.",
     "en": "4-Star Urus for most builds; higher ranks or Odin's Blessings for the characters you use most."
    }
   ],
@@ -750,7 +750,7 @@
    "en": "Fill the other slots up to the caps in this order (HP only once everything before is capped)."
   },
   "odin": {
-   "es": "Odin's Blessing: urus premium con 2 stats cada uno (17 tipos). Va uno por pieza: la guía de urus del foro oficial (diciembre de 2021) dice «Only a single Odin's Blessings can be equipped on a Character Gear». La del juego, en inglés y en coreano, dice que se puede equipar uno, sin decir si por pieza: el «por pieza» (en coreano, 장비별로) lo pone en las 5 ranuras y en el límite de 2 del mismo stat, no en el Odin's Blessing. La de thanosvibs dice uno solo del mismo tipo por pieza, y las notas de los despertados (noviembre de 2024) prohíben un Odin's Blessing y uno despertado del mismo tipo en la misma pieza: puede que el límite ahora sea por tipo.",
+   "es": "Bendición de Odín: urus premium con 2 stats cada uno (17 tipos). Va una por pieza: la guía de urus del foro oficial (diciembre de 2021) dice «Only a single Odin's Blessings can be equipped on a Character Gear». La del juego, en inglés y en coreano, dice que se puede equipar una, sin decir si por pieza: el «por pieza» (en coreano, 장비별로) lo pone en las 5 ranuras y en el límite de 2 del mismo stat, no en la bendición de Odín. La de thanosvibs dice una sola del mismo tipo por pieza, y las notas de los despertados (noviembre de 2024) prohíben una bendición de Odín y una despertada del mismo tipo en la misma pieza: puede que el límite ahora sea por tipo.",
    "en": "Odin's Blessings: premium Urus with 2 stats each (17 types). One per gear: the official forum's Uru guide (December 2021) says \"Only a single Odin's Blessings can be equipped on a Character Gear\". The in-game guide, in English and Korean, says one can be equipped, without saying whether per gear: it puts the \"per gear\" (장비별로 in Korean) on the 5 slots and on the limit of 2 of the same stat, not on the Odin's Blessing. The thanosvibs guide says only one of the same type per gear, and the notes for the Awakened ones (November 2024) forbid an Odin's Blessing and an Awakened one of the same type on the same gear: the limit may now be per type."
   },
   "corrobora": {
@@ -915,7 +915,7 @@
   ],
   "notas_pve": [
    {
-    "es": "Hawk's Eye rinde algo menos en el mid-game, pero ayuda mucho si a tus cartas les falta velocidad atq. y recarga. Se puede rolear otro después.",
+    "es": "Hawk's Eye rinde algo menos en el mid-game, pero ayuda mucho si a tus cromos les falta velocidad atq. y recarga. Se puede rolear otro después.",
     "en": "Hawk's Eye is slightly worse mid-game, but helps a lot if your cards lack Attack Speed and Cooldown. You can reroll it later."
    },
    {
@@ -1030,7 +1030,7 @@
     "en": "Each uniform upgrade gives a flat +2% to All Basic Attacks and Defenses (+3% for double-cost uniforms) and reveals an option."
    },
    {
-    "es": "La opción de cada rango se habilita si tenés el uniforme asociado a esa opción; mejorar ese otro uniforme sube el valor (en Mythic, el doble que en Normal).",
+    "es": "La opción de cada rango se habilita si tenés el uniforme asociado a esa opción; mejorar ese otro uniforme sube el valor (en Mítico, el doble que en Normal).",
     "en": "Each rank's option unlocks if you own the uniform tied to it; upgrading that option uniform increases the boost (twice as much at Mythic as at Normal)."
    },
    {
@@ -1127,7 +1127,7 @@
   ],
   "notas": [
    {
-    "es": "El Custom Gear es probablemente la parte más importante del armado.",
+    "es": "El equipo personalizado es probablemente la parte más importante del armado.",
     "en": "Custom Gear is arguably the most important part of character building."
    },
    {

@@ -366,7 +366,7 @@
    "ko": "유혹",
    "es": "Persuasión",
    "que": {
-    "es": "El rival no se mueve ni usa skills y camina despacio hacia quien lo sedujo. Sirve contra World Bosses y rivales a los que no se les aplican mermas, pero no contra quien tiene un efecto que elimina todas las mermas.",
+    "es": "El rival no se mueve ni usa skills y camina despacio hacia quien lo sedujo. Sirve contra jefes mundiales y rivales a los que no se les aplican mermas, pero no contra quien tiene un efecto que elimina todas las mermas.",
     "en": "The foe cannot move or use skills and slowly walks toward whoever enticed it. It works on World Bosses and foes that debuffs do not apply to, but not on targets with an effect that removes all debuffs."
    },
    "difiere": {
@@ -389,7 +389,7 @@
    "ko": "정신 지배",
    "es": "Control mental",
    "que": {
-    "es": "El rival pasa a pelear del lado propio y recibe más daño. Sirve contra World Bosses y rivales a los que no se les aplican mermas, pero no contra quien tiene un efecto que elimina todas las mermas.",
+    "es": "El rival pasa a pelear del lado propio y recibe más daño. Sirve contra jefes mundiales y rivales a los que no se les aplican mermas, pero no contra quien tiene un efecto que elimina todas las mermas.",
     "en": "The foe fights on your side and takes more damage. It works on World Bosses and foes that debuffs do not apply to, but not on targets with an effect that removes all debuffs."
    },
    "difiere": {
@@ -937,7 +937,7 @@
    "ko": "공황",
    "es": "Pánico",
    "que": {
-    "es": "Le aplica miedo al rival y lo hace recibir más daño. Se le puede aplicar a World Bosses y a rivales a los que no se les aplican mermas, pero no a quien tiene un efecto que elimina todas las mermas.",
+    "es": "Le aplica miedo al rival y lo hace recibir más daño. Se le puede aplicar a jefes mundiales y a rivales a los que no se les aplican mermas, pero no a quien tiene un efecto que elimina todas las mermas.",
     "en": "Applies fear to the foe and makes it take more damage. It can be applied to World Bosses and foes that cannot be debuffed, but not to targets with an effect that removes all debuffs."
    },
    "efectos": [
@@ -996,7 +996,7 @@
    "ko": "표식",
    "es": "Marca",
    "que": {
-    "es": "Le pone una marca al rival: las skills que le aplican efectos al marcado hacen más daño. Alcanza a World Bosses, a jefes grandes a los que no se les aplican mermas y a quien elimina todas las mermas, y no la cambian los aumentos ni las bajas del efecto de las mermas.",
+    "es": "Le pone una marca al rival: las skills que le aplican efectos al marcado hacen más daño. Alcanza a jefes mundiales, a jefes grandes a los que no se les aplican mermas y a quien elimina todas las mermas, y no la cambian los aumentos ni las bajas del efecto de las mermas.",
     "en": "Puts a mark on the foe: skills that apply effects to the marked target deal more damage. It reaches World Bosses, large bosses that debuffs do not apply to and targets that remove all debuffs, and increases or decreases in debuff effect do not change it."
    },
    "efectos": [],

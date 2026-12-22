@@ -77,5 +77,6 @@ listas de autor, no rankings oficiales.
 - **Nunca se emite una traducción aproximada**: lo que no tiene traducción viaja en inglés, la app lo marca y el build lo
   lista en `work/sin_traducir_*.json`.
 - El español del juego manda sobre las traducciones propias (`docs/PROPIO.md`, *Idiomas y dudas*).
-- Los nombres de personaje, uniforme, C.T.P., artefacto y modo quedan en inglés a propósito: son el identificador con el que
-  la app se cruza con el juego, la wiki y thanosvibs.
+- Los nombres de personaje, uniforme, C.T.P. y artefacto quedan en inglés a propósito: son el identificador con el que la app
+  se cruza con el juego, la wiki y thanosvibs. Los modos, los objetos y lo demás que nombra el glosario del juego van como en
+  el juego en español; `vocabulario` (`scripts/contenido/terminos_es.json`) hace parar el build si vuelve el término viejo.
