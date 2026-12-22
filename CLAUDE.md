@@ -1,12 +1,17 @@
 # MFF.ar: notas para Claude
 
-Comparador personal de MARVEL Future Fight de Ezequiel, como app de escritorio (README.md). El
-modelo del juego, con las reglas y decisiones de Ezequiel y de dónde sale cada dato, está en
-`docs/MODELO.md`; lo que no cierra entre fuentes, en `docs/AUDITORIA.md`; lo que le falta a cada
-variante, en `docs/COMPLETITUD.md`.
+Comparador personal de MARVEL Future Fight de Ezequiel, como app de escritorio. Índice: leer solo el documento del área que
+la tarea toca.
 
-Docs de área: `docs/PROPIO.md` (lo propio contra thanosvibs, adelantos, retratos, textos de las skills, dudas) y
-`docs/PUBLICAR.md` (entregas, datos, release, versiones y formatos, workflows).
+- `README.md`: qué es la app, instalación, estructura del repo.
+- `docs/MODELO.md`: variante, perfil de combate, catálogo de efectos, roles, liderazgos y soportes derivados.
+- `docs/EQUIPOS.md`: reglas de Ezequiel para armar equipos, tabla de valor, casos de referencia, bonos y strikers.
+- `docs/JUEGO.md`: lo que dice el juego y no es evidente (coreano contra inglés, pantallas), y las dudas.
+- `docs/DATOS.md`: de dónde sale cada dato, skills, marcadores, guía de armado, traducciones.
+- `docs/PROPIO.md`: lo propio contra thanosvibs, adelantos, retratos, textos de las skills, dudas entre idiomas.
+- `docs/PUBLICAR.md`: entregas, datos, release, versiones y formatos, workflows.
+- Generados por el build, no se editan: `docs/AUDITORIA.md` (lo que no cierra entre fuentes), `docs/COMPLETITUD.md` (lo que le
+  falta a cada variante), `docs/CATALOGO.md`, `docs/HISTORICO.md` y `docs/NOTAS_COREANO.md`. Son largos: buscar, no leer enteros.
 
 ## Cómo trabajamos
 
@@ -29,19 +34,10 @@ Docs de área: `docs/PROPIO.md` (lo propio contra thanosvibs, adelantos, retrato
   Claude no toca `.github/`. Los dos workflows (`actualizar.yml` y `publicar.yml`) siguen en el repo y están
   **desactivados a mano en GitHub** (`disabled_manually`, comprobado por la API el 11 de diciembre de 2026); borrarlos lo
   decide Ezequiel. Triggers y qué pasaría si se reactivan: `docs/PUBLICAR.md`.
-- Entregas (detalle en `docs/PUBLICAR.md`): por defecto, un `git bundle` (`origin/main..main`) en la carpeta del repo,
-  `mff-AAAAMMDD-HHMM-<tema>-<versión>.bundle` (UTC), cuyo último commit es el de la versión, con los cuatro archivos de
-  la release para `dist\` y el commit sobre el que se armó. Push solo a la rama de trabajo `claude/...` cuando la sesión
-  lo permite; a main, nunca sin permiso explícito de Ezequiel. El push, los datos y la release los hace Ezequiel, con
-  los pasos «1. Código», «2. Datos» y «3. Release» en PowerShell, siempre los tres. No se reescribe historia entregada;
-  en su carpeta, solo git de lectura.
-- Datos: `scripts/actualizar_datos.py` en la PC de Ezequiel (la secuencia de `actualizar.yml`: fetch_all, parse_instinto,
-  foro, cafe y build; commit «Datos actualizados AAAA-MM-DD» y push). Tarea semanal escrita y sin registrar.
-- Release: `python3 desktop/construir.py release vX.Y.Z` en la sesión (Inno Setup bajo Wine), sobre la punta de main con
-  origin/main adentro; Ezequiel la sube con `construir.py subir vX.Y.Z <commit>`.
-- Versiones: `version.json` (versión, notas, formato de datos). Formato nuevo (`FORMATO` en `scripts/build.py`): dos
-  vueltas (código, datos) y la release sobre el commit «Datos actualizados» de ese formato. Sin formato nuevo, sobre el
-  de la versión. Una versión por vez.
+- Entregas, datos, release y versiones: `docs/PUBLICAR.md`, antes de entregar. Lo que no se negocia: push solo a la rama de
+  trabajo `claude/...`; a main, nunca sin permiso explícito de Ezequiel. El push a main, los datos y la release los hace él,
+  con los pasos «1. Código», «2. Datos» y «3. Release» en PowerShell, siempre los tres. No se reescribe historia entregada; en
+  su carpeta, solo git de lectura. Una versión por vez.
 - Build: `python3 scripts/build.py`, sobre lo bajado en `work/` (sin red). Regenera `data.js`, `datos.json`,
   `docs/AUDITORIA.md`, `docs/CATALOGO.md` y `docs/COMPLETITUD.md`; para con un mensaje si el contenido curado
   (`scripts/contenido/`) no cierra con los datos. Sin `work/`, el contenido curado se valida con `catalogo.validar` (con
@@ -69,12 +65,10 @@ tamaño original, `<url>=w<ancho>-h<alto>`. Claude también captura el juego en 
 (maneja él; Ezequiel no toca el juego mientras tanto): cómo, en el doc del proyecto de Claude
 «claude/mff-captura-ldplayer.md»; las imágenes, en `capturas-ldplayer-AAAAMMDD.zip` de la carpeta de Ezequiel.
 
-## Estado (21 de diciembre de 2026)
+## Estado (22 de diciembre de 2026)
 
-- Publicadas hasta la 1.0.64 (con «Datos actualizados 2026-12-21», 5c67c3f). La 1.0.65 (retratos temporales de los cuatro
-  uniformes Doomsday) está sin publicar. Formato de datos 21; juego 12.4.5 según thanosvibs (12.5 con lo propio).
-- Los workflows de GitHub Actions, desactivados a mano. La historia de cada versión está en git y en las notas de
-  `version.json`.
+- Publicada la 1.0.65. Formato de datos 21; juego 12.4.5 según thanosvibs (12.5 con lo propio).
+- La historia de cada versión está en git y en las notas de `version.json`.
 
 ## Pendiente
 
