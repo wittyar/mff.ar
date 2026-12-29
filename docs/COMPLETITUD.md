@@ -1,6 +1,6 @@
 # Completitud de los datos
 
-Generado por `scripts/completitud.py` sobre `data.js` (juego 12.5, datos del 2026-12-21, formato 21) y `datos.json`.
+Generado por `scripts/completitud.py` sobre `data.js` (juego 12.5, datos del 2026-12-29, formato 22) y `datos.json`.
 
 Qué le falta a cada variante (un personaje con un uniforme) para tener la información que la app muestra y usa, y de dónde podría salir. Lo que dos fuentes dicen distinto está en `docs/AUDITORIA.md`; esto es lo que no está. Lo que no existe en el juego no es un faltante (un personaje sin artefacto, si ninguna fuente dice que tenga uno), y lo que una fuente dice a propósito va aparte.
 
@@ -27,18 +27,20 @@ Una variante está completa si no le falta nada de esto. Lo del personaje (insti
 
 ## Resumen
 
-262 de 902 variantes completas (29%); 57 de 294 personajes con todas sus variantes completas.
+0 de 904 variantes completas (0%); 0 de 294 personajes con todas sus variantes completas.
 
 Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo que falta en el personaje cuenta en todas sus variantes):
 
 | Faltante | Variantes | Personajes | Casos | De dónde podría salir |
 |---|---|---|---|---|
-| [Strikers](#strikers) | 364 | 126 | 126 | la wiki (pestaña Striker), el juego o foros |
-| [Rotación](#rotación) | 198 | 115 | 198 | thanosvibs (rotaciones), la guía de armado o foros |
-| [Fila vacía en la guía de armado](#fila-vacía-en-la-guía-de-armado) | 77 | 36 | 36 | la guía de armado o foros |
+| [Perfil de combate o roles](#perfil-de-combate-o-roles) | 895 | 292 | 895 | thanosvibs (API de skills) |
+| [Efecto que el catálogo no clasifica](#efecto-que-el-catálogo-no-clasifica) | 412 | 180 | 570 | a mano (scripts/contenido/catalogo.json) |
+| [Strikers](#strikers) | 366 | 126 | 126 | la wiki (pestaña Striker), el juego o foros |
+| [Rotación](#rotación) | 199 | 116 | 199 | thanosvibs (rotaciones), la guía de armado o foros |
+| [Fila vacía en la guía de armado](#fila-vacía-en-la-guía-de-armado) | 78 | 36 | 36 | la guía de armado o foros |
 | [«Give Power» sin lo que otorga](#give-power-sin-lo-que-otorga) | 68 | 27 | 78 | thanosvibs (Leads & Supports), la wiki o foros |
 | [Skill sin efectos](#skill-sin-efectos) | 48 | 31 | 48 | la wiki (en la pasiva de uniforme, el «Bonus» del uniforme) o foros |
-| [Bonos de equipo que faltan](#bonos-de-equipo-que-faltan) | 37 | 36 | 36 | la wiki (sección Team Bonus), capturas del juego o foros |
+| [Bonos de equipo que faltan](#bonos-de-equipo-que-faltan) | 38 | 36 | 36 | la wiki (sección Team Bonus), capturas del juego o foros |
 | [Facción, tipo, raza o habilidad sin resolver ($HEROSUBTYPE1)](#facción-tipo-raza-o-habilidad-sin-resolver-herosubtype1) | 31 | 18 | 42 | el juego o foros, y a mano en scripts/contenido/marcadores.csv |
 | [Sin el C.T.P. de su contexto en la guía de armado](#sin-el-ctp-de-su-contexto-en-la-guía-de-armado) | 29 | 27 | 31 | la guía de armado o foros |
 | [Retrato o ícono](#retrato-o-ícono) | 26 | 24 | 27 | thanosvibs (imágenes) |
@@ -47,20 +49,20 @@ Lo que falta, de lo que deja incompletas más variantes a lo que deja menos (lo 
 | [Valores del artefacto incompletos](#valores-del-artefacto-incompletos) | 13 | 5 | 5 | la wiki (página Artifact) o el juego |
 | [Liderazgo sin completar](#liderazgo-sin-completar) | 10 | 4 | 10 | thanosvibs (Leads & Supports), el juego o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | [Soporte que Leads & Supports no publica](#soporte-que-leads--supports-no-publica) | 7 | 5 | 7 | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
-| [Datos del uniforme](#datos-del-uniforme) | 6 | 6 | 12 | thanosvibs (uniformes) |
 | [Activa sin recarga](#activa-sin-recarga) | 4 | 2 | 4 | la wiki o el juego |
 | [Sin lugar en la tier list General](#sin-lugar-en-la-tier-list-general) | 4 | 4 | 4 | thanosvibs (tier list General) |
 | [Bono de equipo sin nombre](#bono-de-equipo-sin-nombre) | 4 | 2 | 2 | capturas del juego o foros |
 | [Objetivo sin nombre (Target ID)](#objetivo-sin-nombre-target-id) | 3 | 3 | 3 | thanosvibs (Leads & Supports) o foros |
 | [Sin C.T.P. en la guía de armado](#sin-ctp-en-la-guía-de-armado) | 3 | 2 | 2 | la guía de armado o foros |
 | [Skill que falta](#skill-que-falta) | 1 | 1 | 5 | thanosvibs (API de skills), la wiki o foros |
+| [Código en lugar de un nombre](#código-en-lugar-de-un-nombre) | 1 | 1 | 1 | thanosvibs (ids de la API de skills), la wiki o foros |
 
-Sin casos: Dato de identidad vacío; Stats; Efecto que el catálogo no clasifica; Duración sin publicar ($TIME); Código en lugar de un nombre; Artefacto que falta; Sin fila en la Ideal CTP List; Perfil de combate o roles.
+Sin casos: Dato de identidad vacío; Stats; Duración sin publicar ($TIME); Artefacto que falta; Sin fila en la Ideal CTP List; Datos del uniforme.
 
 ### Lo que ya se sabía que no cierra
 
 - **Marcadores sin resolver:** 42 efectos en 31 variantes. docs/AUDITORIA.md (sección 8) los cuenta por id de la API, que se repite en los uniformes que comparten la skill.
-- **Liderazgos:** Leads & Supports publica el de 418 variantes, y el build deriva el de 474 más de su Leader Skill (492 slots, con "src": "api"; docs/AUDITORIA.md, sección 12) y 12 soportes de las pasivas. 10 slots de 10 variantes no se pudieron derivar (efecto sin stat, 10; un slot puede tener más de un motivo).
+- **Liderazgos:** Leads & Supports publica el de 418 variantes, y el build deriva el de 476 más de su Leader Skill (494 slots, con "src": "api"; docs/AUDITORIA.md, sección 12) y 12 soportes de las pasivas. 10 slots de 10 variantes no se pudieron derivar (efecto sin stat, 10; un slot puede tener más de un motivo).
 - **Strikers:** 123 personajes sin la pestaña Striker en la wiki y 3 con la pestaña sin filas que se puedan leer.
 - **Bonos de equipo por confirmar:** los que se vieron en capturas del juego y esperan confirmación no están en data.js, así que este informe no los ve. Sí ve 34 personajes sin ningún bono y 2 solo con los del juego (Annihilus y Galactus). Los 49 bonos con versiones empatadas entre páginas de la wiki son diferencias entre fuentes (docs/AUDITORIA.md, sección 10): van en «Lo que no cuenta».
 - **Nombres de Leads & Supports que no son los de la API de skills:** 16 en 15 variantes; 5 con el nombre de otra skill de la variante, entre ellos Jeff the Land Shark y Polaris — Uncanny X-Men.
@@ -75,7 +77,7 @@ Sin casos: Dato de identidad vacío; Stats; Efecto que el catálogo no clasifica
 
 ## Por tipo de faltante
 
-Las variantes de un personaje con el mismo faltante van en una fila.
+Las variantes y los personajes con el mismo faltante van en una fila.
 
 ### Skill que falta
 
@@ -91,54 +93,91 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
-| Beast — Age of Apocalypse | Pasiva de uniforme «Age of Apocalypse»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
+| Beast — Age of Apocalypse; Cyclops — Age of Apocalypse; Rogue — Age of Apocalypse | Pasiva de uniforme «Age of Apocalypse»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Beast — Uncanny X-Men | Pasiva de uniforme «Uncanny X-Men»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Black Panther — Marvel Studios' Captain America: Civil War | Pasiva de uniforme «Marvel Studios' Captain America: Civil War»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
+| Black Panther — Marvel Studios' Captain America: Civil War; Iron Man — Marvel Studios' Captain America: Civil War; War Machine — Marvel Studios' Captain America: Civil War; Winter Soldier — Marvel Studios' Captain America: Civil War | Pasiva de uniforme «Marvel Studios' Captain America: Civil War»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Blade — 70's Classic | Pasiva de uniforme «70's Classic»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Captain Marvel — Secret Wars: Captain Marvel & The Carol Corps | Pasiva de uniforme «Secret Wars: Captain Marvel & The Carol Corps»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Captain Marvel — Ms. Marvel | Pasiva de uniforme «Ms. Marvel»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Captain Marvel — Marvel Studios' Captain Marvel | Pasiva de uniforme «Marvel Studios' Captain Marvel»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
+| Captain Marvel — Marvel Studios' Captain Marvel; Nick Fury — Marvel Studios' Captain Marvel | Pasiva de uniforme «Marvel Studios' Captain Marvel»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Crystal — Royal Suit | Pasiva de uniforme «Royal Suit»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Crystal — Fantastic Four | Pasiva de uniforme «Fantastic Four»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Cyclops — Age of Apocalypse | Pasiva de uniforme «Age of Apocalypse»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Cyclops — Marvel NOW! | Pasiva de uniforme «Marvel NOW!»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Daisy Johnson — Marvel Studios' Agents of S.H.I.E.L.D. (Quake) | Pasiva de uniforme «Marvel Studios' Agents of S.H.I.E.L.D. (Quake)»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Gamora — All-New, All-Different | Pasiva de uniforme «All-New, All-Different»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
+| Gamora — All-New, All-Different; Luke Cage — All-New, All-Different; Rocket Raccoon — All-New, All-Different; Sister Grimm — All-New, All-Different; Spider-Man — All-New, All-Different | Pasiva de uniforme «All-New, All-Different»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Ghost — Marvel Studios' Ant-Man and the Wasp | Pasiva de uniforme «Marvel Studios' Ant-Man and the Wasp»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Ghost Rider — King of Hell | Pasiva de uniforme «King of Hell»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Gwenpool — Gwen Poole | Pasiva de uniforme «Gwen Poole»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Hulk — Marvel Studios' Thor: Ragnarok | Pasiva de uniforme «Marvel Studios' Thor: Ragnarok»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
+| Hulk — Marvel Studios' Thor: Ragnarok; Loki — Marvel Studios' Thor: Ragnarok | Pasiva de uniforme «Marvel Studios' Thor: Ragnarok»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Hulk — Marvel Studios' Avengers: Endgame | Pasiva de uniforme «Marvel Studios' Avengers: Endgame»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Hulk — Team Suit | Pasiva de uniforme «Team Suit»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Iron Man — Secret Wars: 2099 | Pasiva de uniforme «Secret Wars: 2099»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Iron Man — Marvel Studios' Captain America: Civil War | Pasiva de uniforme «Marvel Studios' Captain America: Civil War»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Loki — Lady Loki | Pasiva de uniforme «Lady Loki»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Loki — Marvel Studios' Thor: Ragnarok | Pasiva de uniforme «Marvel Studios' Thor: Ragnarok»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Loki — Classic | Pasiva de uniforme «Classic»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Luke Cage — All-New, All-Different | Pasiva de uniforme «All-New, All-Different»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
+| Loki — Classic; Nebula — Classic | Pasiva de uniforme «Classic»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Luke Cage — Marvel Studios' Luke Cage | Pasiva de uniforme «Marvel Studios' Luke Cage»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | M.O.D.O.K. — SPIDOC | Pasiva de uniforme «SPIDOC»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Magik — Phoenix Five | Pasiva de uniforme «Phoenix Five»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Medusa — Monsters Unleashed! (MFF Variant) | Pasiva de uniforme «Monsters Unleashed! (MFF Variant)»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Medusa — Inhumans vs X-Men | Pasiva de uniforme «Inhumans vs X-Men»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Moon Knight — Armored | Pasiva de uniforme «Armored»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Nebula — Classic | Pasiva de uniforme «Classic»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Nick Fury — Marvel Studios' Captain Marvel | Pasiva de uniforme «Marvel Studios' Captain Marvel»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Proxima Midnight — Marvel Studios' Avengers: Infinity War | Pasiva de uniforme «Marvel Studios' Avengers: Infinity War»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Rocket Raccoon — All-New, All-Different | Pasiva de uniforme «All-New, All-Different»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Rogue — Age of Apocalypse | Pasiva de uniforme «Age of Apocalypse»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
+| Proxima Midnight — Marvel Studios' Avengers: Infinity War; Winter Soldier — Marvel Studios' Avengers: Infinity War | Pasiva de uniforme «Marvel Studios' Avengers: Infinity War»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Rogue — Uncanny Avengers | Pasiva de uniforme «Uncanny Avengers»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Ronan — Annihilation | Pasiva de uniforme «Annihilation»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Satana — Marvel Legacy | Pasiva de uniforme «Marvel Legacy»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Sister Grimm — All-New, All-Different | Pasiva de uniforme «All-New, All-Different»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Spider-Man — Secret Wars: Renew Your Vows | Pasiva de uniforme «Secret Wars: Renew Your Vows»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Spider-Man — All-New, All-Different | Pasiva de uniforme «All-New, All-Different»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | Storm — X-Men Red | Pasiva de uniforme «X-Men Red»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | War Machine — Iron Patriot | Pasiva de uniforme «Iron Patriot»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
 | War Machine — Avengers: The Initiative | Pasiva de uniforme «Avengers: The Initiative»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| War Machine — Marvel Studios' Captain America: Civil War | Pasiva de uniforme «Marvel Studios' Captain America: Civil War»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Winter Soldier — Marvel Studios' Captain America: Civil War | Pasiva de uniforme «Marvel Studios' Captain America: Civil War»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
-| Winter Soldier — Marvel Studios' Avengers: Infinity War | Pasiva de uniforme «Marvel Studios' Avengers: Infinity War»: la API la publica sin ningún efecto | la wiki (el «Bonus» del uniforme) o foros |
+
+### Efecto que el catálogo no clasifica
+
+570 casos en 180 personajes y 412 variantes. Una etiqueta de efecto que el catálogo no clasifica (docs/AUDITORIA.md, sección 9).
+
+| Variante | Qué falta | De dónde podría salir |
+|---|---|---|
+| Absorbing Man (sus 2 variantes); Aero (sus 2 variantes); Agent 13 (sus 2 variantes); Arachknight (sus 2 variantes); Athena; Baron Mordo (base, Marvel Studios' Doctor Strange (Mordo)); Baron Zemo (sus 2 variantes); Black Dwarf (sus 3 variantes); Black Widow (base, Avengers: Age of Ultron, Secret Wars: 2099, Marvel Studios' Captain America: Civil War, Marvel Studios' Avengers: Infinity War, Marvel Studios' Avengers: Endgame, Team Suit, Avengers 3099, Marvel Studios' Black Widow, Marvel Studios' Black Widow (Snow Suit)); Colossus (sus 4 variantes); Corvus Glaive (sus 3 variantes); Crossbones (sus 3 variantes); Daisy Johnson (sus 3 variantes); Domino (Marvel NOW!, Krakoa X-Force); Electro (sus 2 variantes); Elsa Bloodstone (sus 3 variantes); Fandral; Fantomex; Franklin Richards; Ghost Panther; Ghost Rider (Robbie Reyes) (sus 2 variantes); Giant-Man (sus 3 variantes); Gilgamesh; Goliath; Gorgon; Heimdall; Hellcat; Hogun; Hope Summers; Hulk (Amadeus Cho) (sus 4 variantes); Hydro-Man; Ikon; Inferno (sus 2 variantes); Iron Fist (sus 5 variantes); Iron Hammer; Jessica Jones (sus 2 variantes); Kaecilius; Kahhori; Katy; Kid Kaiju (sus 2 variantes); Killmonger (sus 2 variantes); Kingo (sus 2 variantes); Korath; Kraven The Hunter (sus 2 variantes); Lash (sus 2 variantes); Lincoln Campbell; Lizard; Luke Cage (base, All-New, All-Different, Marvel Studios' Luke Cage); Magik (sus 4 variantes); Man-Thing; Mantis; Maximus; Minn-Erva (sus 2 variantes); Mister Fantastic (sus 5 variantes); Misty Knight; Mockingbird (sus 3 variantes); Molten Man; Moon Girl (sus 2 variantes); Moonstone; Morbius; Mysterio (sus 3 variantes); Nebula (sus 5 variantes); Nightcrawler (sus 3 variantes); Nova (Sam Alexander); Quasar (Avril Kincaid); Quasar (Wendell Vaughn); Quicksilver (base, Marvel Legacy, Uncanny Avengers, Summer Days); Rachel Summers (sus 2 variantes); Red Hulk (sus 4 variantes); Red She-Hulk; Rescue; Satana (sus 3 variantes); Scarlet Witch (sus 8 variantes); Scream (sus 2 variantes); Sif (sus 3 variantes); Silk (sus 3 variantes); Skurge; Slapstick; Spectrum (sus 2 variantes); Spider-Woman — Spider-Man: Across the Spider-Verse; Spot; Star-Lord (sus 7 variantes); Sun Bird (sus 2 variantes); Sword Master (sus 2 variantes); Taskmaster (sus 3 variantes); Titania (sus 2 variantes); Toxin; Ulik; Ulysses Klaue; Valeria Richards; Volstagg; Vulture (sus 2 variantes); War Tiger (sus 2 variantes); Warpath; Warwolf; Wave (sus 2 variantes); Whiplash; White Tiger (sus 2 variantes); Wong (base, Marvel Studios' Doctor Strange); Yellowjacket (sus 2 variantes) | Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Adam Warlock (Infinity Countdown, Marvel Studios' Guardians of the Galaxy 3); Elektra (Woman Without Fear, Elektra); Gorr — The God Butcher; Hulk (Fear Itself, Titan, Marvel Studios' Spider-Man: Brand New Day); Hulkbuster (Iron Man Mark 44) — Celestial Hulkbuster (Hulkbuster); Kang the Conqueror — Rama-Tut; Sabretooth — Ultimate; Sentry (Merged, Marvel Studios' Thunderbolts*) | Activa 2: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| America Chavez — Marvel Studios' Doctor Strange 2; Echo; Sylvie | Activa 4: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| America Chavez — Young Avengers; Ancient One (base, Marvel Studios' Doctor Strange); Bishop — Marvel Animation's X-Men '97; Black Cat (Winter Criminal, Queen in Black); Drax — Classic; Hyperion (sus 3 variantes); Silver Samurai | Activa 3: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Ancient One (Unleashed Mystic, The Monk of Kamar-Taj); Ebony Maw — General's Hand; Hulk — Immortal Hulk; Jeff the Land Shark | Activa 5: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Angel (base, X-Force (Archangel), All-New X-Men); Black Swan; Carnage (Fallen Soul, Superior Carnage); Cassandra Nova; Doctor Doom (base, 3099, Marvel Studios' Avengers: Doomsday); Invisible Woman — Classic; Madelyne Pryor; Mephisto; Odin (base, All-Father); Sentinel (Nimrod The Lesser, Stark Sentinels Mk II); Sentry; Stryfe; Thane (sus 2 variantes); Wenwu (sus 2 variantes) | Liderazgo: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Angel — Fallen One; Ghost — Marvel Studios' Thunderbolts*; Invisible Woman — The Fall of the Fantastic Four; Stryfe — Classic; Weapon Hex — Infected Bioweapon | Pasiva de uniforme: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Angela (sus 4 variantes); Captain America (base, Avengers: Age of Ultron, Secret Wars: 2099, Marvel Studios' Captain America: The Winter Soldier, Marvel Studios' Captain America: Civil War, Marvel NOW!, Marvel Studios' Avengers: Infinity War, Marvel Studios' Avengers: Endgame, Team Suit, Avengers 3099, Hydra Supreme, Enter the Phoenix); Exodus; Mister Sinister (sus 2 variantes); Quasar (Avril Kincaid) — Classic; Sersi (sus 2 variantes) | Pasiva: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Apocalypse (Heralds of Apocalypse, Marvel Animation's X-Men '97 (Young Apocalypse)); Black Bolt (sus 6 variantes); Blade (Avengers, Vampire Slayer); Captain America (Back to Basics, What If... Zombies?!, Galactic Talon, Marvel Studios' Avengers: Doomsday (Steve Rogers)); Marvel Boy; Ms. Marvel (Kamala Khan) — Inhumans: Attilan Rising; Nick Fury (sus 4 variantes); Sin; Sister Grimm (Runaways, Princess Tsukimi); Sleeper | Pasiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Baron Mordo — Marvel Studios' Doctor Strange 2 (Mordo); Black Widow (Golden Gate Vigilante, Venomous); Heimdall — Asgard Invasion | Pasiva de uniforme: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Cassie Lang; Rescue (3099, Invincible Iron Man) | Activa 3: «Removes all Debuffs.» (2 veces); Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Daredevil — Marvel Television's Daredevil: Born Again; Hawkeye (Kate Bishop) — Young Avengers; Valkyrie — Asgardians of the Galaxy | Activa 3: «Removes all Debuffs.» (2 veces) | a mano (scripts/contenido/catalogo.json) |
+| Darkhawk | Activa 3: «REFLECT ALL ATTACKS» (2 veces) | a mano (scripts/contenido/catalogo.json) |
+| Doctor Doom — God Emperor; Galactus; Madelyne Pryor — Winter Queen | Liderazgo: «Removes all Debuffs.»; Activa 2: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Doctor Strange (Marvel Studios' Doctor Strange, Marvel Studios' Avengers: Infinity War) | Pasiva de uniforme: «REFLECT ALL ATTACKS» | a mano (scripts/contenido/catalogo.json) |
+| Doctor Strange (Space Suit, Marvel Studios' Doctor Strange 2, Death of Doctor Strange, What If... Zombies?!) | Activa 2: «REFLECT ALL ATTACKS» | a mano (scripts/contenido/catalogo.json) |
+| Domino | Activa 3: «REFLECT ALL ATTACKS»; Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Dormammu (base, Damnation) | Pasiva T2: «Removes all Debuffs.»; Activa 4: «REFLECT ALL ATTACKS» | a mano (scripts/contenido/catalogo.json) |
+| Drax — Annihilation | Activa 5: «Removes all Debuffs.» (3 veces) | a mano (scripts/contenido/catalogo.json) |
+| Emma Frost (sus 5 variantes); Gwenpool (sus 5 variantes); Hela (sus 4 variantes); Namor (sus 3 variantes); Thanos (base, Secret Wars: Infinity, Marvel Studios' Avengers: Infinity War, Marvel Studios' Avengers: Endgame, Wise Harvester) | Definitiva: «Removes all Debuffs.» (3 veces) | a mano (scripts/contenido/catalogo.json) |
+| Falcon (Marvel Studios' The Falcon and the Winter Soldier (Captain America (Sam Wilson)), What If... Zombies?!); Juggernaut (Fear Itself, Savage Avengers); Kid Omega; Knull | Pasiva T2: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Gilgamesh — Marvel Studios' Eternals; Spider-Man — Marvel Studios' Spider-Man: Brand New Day | Activa 3: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Gorilla-Man; Negasonic Teenage Warhead | Activa 5: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Hulkling; Wasp (sus 4 variantes) | Pasiva T2: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Jean Grey (base, X-Men Red, Marvel Girl, Dark Phoenix) | Liderazgo: «Removes all Debuffs.»; Striker: «REFLECT ALL ATTACKS» | a mano (scripts/contenido/catalogo.json) |
+| Jean Grey — Summer Flare Phoenix | Liderazgo: «Removes all Debuffs.»; Activa 2: «Removes all Debuffs.»; Striker: «REFLECT ALL ATTACKS» | a mano (scripts/contenido/catalogo.json) |
+| Karnak — All-New, All-Different | Pasiva de uniforme: «Removes all Debuffs.»; Activa 3: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Knull — Ancient History | Pasiva T2: «Removes all Debuffs.»; Activa 2: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Luke Cage — Uptown Suit; Malekith (sus 3 variantes); Spider-Woman; Supergiant (sus 2 variantes); Venus (Aphrodite) | Liderazgo: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Makkari (sus 2 variantes); Wong — What If... Zombies?! | Activa 2: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Mantis — Marvel Studios' Guardians of the Galaxy 3 | Activa 3: «Removes all Debuffs.» (3 veces); Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Proxima Midnight (sus 3 variantes) | Definitiva: «Removes all Debuffs.» (2 veces) | a mano (scripts/contenido/catalogo.json) |
+| Quicksilver — Mighty Avengers | Activa 4: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Sentinel | Liderazgo: «Removes all Debuffs.»; Activa 3: «Removes all Debuffs.» (3 veces) | a mano (scripts/contenido/catalogo.json) |
+| Silver Surfer (base, Black) | Liderazgo: «Removes all Debuffs.»; Pasiva T2: «REFLECT ALL ATTACKS» | a mano (scripts/contenido/catalogo.json) |
+| Silver Surfer — Void Knight | Liderazgo: «Removes all Debuffs.»; Pasiva T2: «REFLECT ALL ATTACKS»; Activa 3: «Removes all Debuffs.» (3 veces) | a mano (scripts/contenido/catalogo.json) |
+| Silver Surfer (Shalla-Bal) | Pasiva: «Removes all Debuffs.»; Pasiva T2: «REFLECT ALL ATTACKS» | a mano (scripts/contenido/catalogo.json) |
+| Spider-Man (Spider-Man: No Way Home (Integrated Suit), Spider-Man: No Way Home (Black & Gold Suit), Back to Basics, The Symbiote Suit) | Activa 4: «Removes all Debuffs.» (2 veces); Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Thanos — Obsidian King | Liderazgo: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» (3 veces) | a mano (scripts/contenido/catalogo.json) |
+| Thanos (Thanos Wins, Annihilation) | Activa 1: «Removes all Debuffs.»; Definitiva: «Removes all Debuffs.» (3 veces) | a mano (scripts/contenido/catalogo.json) |
+| Valkyrie — Marvel Studios' Thor: Love and Thunder | Activa 3: «Removes all Debuffs.» (3 veces) | a mano (scripts/contenido/catalogo.json) |
+| Wasp (Nadia Van Dyne) | Activa 5: «Removes all Debuffs.» (3 veces); Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
+| Wong — Marvel Studios' Doctor Strange 2 | Activa 2: «Removes all Debuffs.» (3 veces); Definitiva: «Removes all Debuffs.» | a mano (scripts/contenido/catalogo.json) |
 
 ### Facción, tipo, raza o habilidad sin resolver ($HEROSUBTYPE1)
 
@@ -164,6 +203,14 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Ulik | Activa 3 «Troll's Roar»: «Increases basic damage dealt to $HEROSUBTYPE1 faction by 30%.» | el juego o foros, y a mano en scripts/contenido/marcadores.csv |
 | Ultron (Avengers: Age of Ultron (Ultron Prime), Avengers: Age of Ultron (Ultron Mark 1), Avengers: Age of Ultron (Ultron Mark 3)) | Pasiva de uniforme «Avengers: Age of Ultron»: «Decreases basic damage received from $HEROCLASS1 types by 10%.»; Pasiva de uniforme «Avengers: Age of Ultron»: «Increases basic damage dealt to $HEROCLASS1 types by 10%.» | el juego o foros, y a mano en scripts/contenido/marcadores.csv |
 | Whiplash | Pasiva «Mechanical Engineering»: «Increases basic damage dealt to enemies with $HEROSUBTYPE1 ability by 80%.» | el juego o foros, y a mano en scripts/contenido/marcadores.csv |
+
+### Código en lugar de un nombre
+
+1 caso en 1 personaje y 1 variante. El texto trae un número donde va el nombre de un efecto, de un elemento o de unas ranuras, y el build no lo pudo nombrar (scripts/codigos.py: ni es un id de habilidad de la API ni está en scripts/contenido/codigos.json): la app lo muestra como viene.
+
+| Variante | Qué falta | De dónde podría salir |
+|---|---|---|
+| Ghost — Marvel Studios' Thunderbolts* | Activa 4 «Quantum Wave», Selective Removal: «Removes the effect 206 from 0.» | la wiki o foros |
 
 ### Objetivo sin nombre (Target ID)
 
@@ -232,8 +279,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
 | Blade (base, 70's Classic, Avengers) | Liderazgo: no se pudo derivar de la Leader Skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Recovers HP equal to 8% of damage dealt to a target<br>Cannot recover more than 0.5% HP each time damage is dealt.» (HP STEAL) | thanosvibs (Leads & Supports), el juego o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
-| Silk (sus 3 variantes) | Liderazgo: no se pudo derivar de la Leader Skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Bleed: Deals additional 10% Damage every 0.7 sec. (Removes Elasticity)» (BLEED) | thanosvibs (Leads & Supports), el juego o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
-| White Tiger (sus 2 variantes) | Liderazgo: no se pudo derivar de la Leader Skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Bleed: Deals additional 10% Damage every 0.7 sec. (Removes Elasticity)» (BLEED) | thanosvibs (Leads & Supports), el juego o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
+| Silk (sus 3 variantes); White Tiger (sus 2 variantes) | Liderazgo: no se pudo derivar de la Leader Skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Bleed: Deals additional 10% Damage every 0.7 sec. (Removes Elasticity)» (BLEED) | thanosvibs (Leads & Supports), el juego o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | Yellowjacket (sus 2 variantes) | Liderazgo: no se pudo derivar de la Leader Skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Paralyze» (PARALYZE) | thanosvibs (Leads & Supports), el juego o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 
 ### Soporte que Leads & Supports no publica
@@ -242,7 +288,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
-| Blue Marvel — Classic | Pasiva de uniforme «Classic» le da al equipo «Daño contra ciertos rivales», «Resistencias elementales», Leads & Supports no lo publica y no se pudo derivar de la skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases damage dealt to targets with 206 effect by 30%» (Natural Enemy); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases damage dealt to targets with 401 effect by 30%» (Natural Enemy) | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
+| Blue Marvel — Classic | Pasiva de uniforme «Classic» le da al equipo «Daño contra ciertos rivales», «Resistencias elementales», Leads & Supports no lo publica y no se pudo derivar de la skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases Skill damage dealt to targets with 206 effect by 30%» (Natural Enemy); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases Skill damage dealt to targets with 401 effect by 30%» (Natural Enemy) | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | Invisible Woman (base, Future Foundation, Classic) | Pasiva «Invisibility Shift» le da al equipo «Barrera», Leads & Supports no lo publica y no se pudo derivar de la skill: una activación sin correspondencia (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «when hit»; un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Barrier 1 time(s)» (BARRIER) | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | Karnak — Deadly Hands | Pasiva «Inhuman Strategist» le da al equipo «Daño contra ciertos rivales», «Menos daño recibido de ciertos rivales», Leads & Supports no lo publica y no se pudo derivar de la skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 45%.» (Increases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 35%.» (Decreases basic damage based on character's faction) | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
 | M'Baku — Marvel Studios' Avengers: Doomsday | Pasiva T2 «Hanuman's blessing» le da al equipo «Daño contra ciertos rivales», «Menos daño recibido de ciertos rivales», «PG», Leads & Supports no lo publica y no se pudo derivar de la skill: un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Increases basic damage dealt to $HEROSUBTYPE1 faction by 50%.» (Increases basic damage based on character's faction); un efecto sin stat (no se aprende de Leads & Supports ni está en scripts/contenido/liderazgos_api.json): «Decreases basic damage received from $HEROSUBTYPE1 faction by 40%.» (Decreases basic damage based on character's faction) | thanosvibs (Leads & Supports) o a mano con su fuente (scripts/contenido/liderazgos_api.json) |
@@ -287,132 +333,8 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 | Personaje | Qué falta | De dónde podría salir |
 |---|---|---|
-| Adam Warlock (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Agatha Harkness | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Agent Venom (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Angel (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Annihilus | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Ant-Man (sus 7 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Apocalypse (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Arachknight (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Athena | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Beast (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Bishop (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Black Bolt (sus 6 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Black Knight | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Black Swan | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Black Widow (sus 12 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Captain America (sus 15 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Carnage (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Cassandra Nova | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Cassie Lang | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Colossus (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Cyclops (sus 6 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Deathbird | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Destroyer (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Doctor Doom (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Doctor Octopus (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Doctor Voodoo (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Elektra (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Emma Frost (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Exodus | la pestaña Striker de la wiki no trae ninguna fila que se pueda leer | la wiki (pestaña Striker), el juego o foros |
-| Falcon (Joaquin Torres) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Fantomex | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Franklin Richards | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Galactus | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Gambit (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Ghost Panther | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Ghost Rider (Robbie Reyes) (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Giant-Man (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Gorr (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Green Goblin (sus 6 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Gwenpool (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Hades (Pluto) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Havok | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Hercules | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Hope Summers | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Hulk (sus 10 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Iceman (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Ikon | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Iron Hammer | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Ironheart (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Jean Grey (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Jeff the Land Shark | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Jubilee (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Juggernaut (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Kahhori | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Kang the Conqueror (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Kid Omega (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Kitty Pryde (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Kraven The Hunter (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Leader | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Lilandra | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Lizard | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| M'Baku (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Madelyne Pryor (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Magik (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Magneto (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Man-Thing | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Mantis (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Marvel Boy | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Maximus | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Moon Girl (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Morgan le Fay (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Morph | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Ms. Marvel (Kamala Khan) (sus 6 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Namor (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Nightcrawler (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Nova (Sam Alexander) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Odin (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Okoye | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Omega Red | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Polaris (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Professor X (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Psylocke (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Punisher (sus 8 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Quasar (Wendell Vaughn) | la pestaña Striker de la wiki no trae ninguna fila que se pueda leer | la wiki (pestaña Striker), el juego o foros |
-| Quicksilver (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Rachel Summers (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Rhino (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Rogue (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Sabretooth (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Scarlet Spider (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Scarlet Witch (sus 8 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Scorpion (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Scream (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Shadow Shell (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| She-Hulk (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Shuri (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Silver Samurai | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Silver Surfer (Shalla-Bal) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Skurge | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Sleeper | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Songbird | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Spider-Man (sus 13 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Spider-Man (Miles Morales) (sus 6 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Spot | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Squirrel Girl (sus 3 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Storm (sus 5 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Sun Bird (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Sunspot | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Sylvie | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| The Hood | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Thor (Jane Foster) (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Titania (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Toxin | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| U.S. Agent | la pestaña Striker de la wiki no trae ninguna fila que se pueda leer | la wiki (pestaña Striker), el juego o foros |
-| Valeria Richards | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Valkyrie (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Venom (sus 7 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Venus (Aphrodite) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Vulcan | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| War Tiger (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Wasp (Nadia Van Dyne) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Weapon Hex (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| White Tiger (sus 2 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Wolverine (sus 8 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| X-23 (sus 4 variantes) | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
-| Zeus | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
+| Adam Warlock (sus 3 variantes); Agatha Harkness; Agent Venom (sus 4 variantes); Angel (sus 4 variantes); Annihilus; Ant-Man (sus 7 variantes); Apocalypse (sus 4 variantes); Arachknight (sus 2 variantes); Athena; Beast (sus 5 variantes); Bishop (sus 2 variantes); Black Bolt (sus 6 variantes); Black Knight; Black Swan; Black Widow (sus 12 variantes); Captain America (sus 16 variantes); Carnage (sus 4 variantes); Cassandra Nova; Cassie Lang; Colossus (sus 4 variantes); Cyclops (sus 6 variantes); Deathbird; Destroyer (sus 3 variantes); Doctor Doom (sus 4 variantes); Doctor Octopus (sus 5 variantes); Doctor Voodoo (sus 3 variantes); Elektra (sus 4 variantes); Emma Frost (sus 5 variantes); Falcon (Joaquin Torres); Fantomex; Franklin Richards; Galactus; Gambit (sus 3 variantes); Ghost Panther; Ghost Rider (Robbie Reyes) (sus 2 variantes); Giant-Man (sus 3 variantes); Gorr (sus 2 variantes); Green Goblin (sus 6 variantes); Gwenpool (sus 5 variantes); Hades (Pluto); Havok; Hercules; Hope Summers; Hulk (sus 10 variantes); Iceman (sus 3 variantes); Ikon; Iron Hammer; Ironheart (sus 3 variantes); Jean Grey (sus 5 variantes); Jeff the Land Shark; Jubilee (sus 2 variantes); Juggernaut (sus 3 variantes); Kahhori; Kang the Conqueror (sus 2 variantes); Kid Omega (sus 2 variantes); Kitty Pryde (sus 2 variantes); Kraven The Hunter (sus 2 variantes); Leader; Lilandra; Lizard; M'Baku (sus 2 variantes); Madelyne Pryor (sus 2 variantes); Magik (sus 4 variantes); Magneto (sus 5 variantes); Man-Thing; Mantis (sus 2 variantes); Marvel Boy; Maximus; Moon Girl (sus 2 variantes); Morgan le Fay (sus 3 variantes); Morph; Ms. Marvel (Kamala Khan) (sus 6 variantes); Namor (sus 3 variantes); Nightcrawler (sus 3 variantes); Nova (Sam Alexander); Odin (sus 4 variantes); Okoye; Omega Red; Polaris (sus 2 variantes); Professor X (sus 3 variantes); Psylocke (sus 4 variantes); Punisher (sus 8 variantes); Quicksilver (sus 5 variantes); Rachel Summers (sus 2 variantes); Rhino (sus 2 variantes); Rogue (sus 5 variantes); Sabretooth (sus 3 variantes); Scarlet Spider (sus 3 variantes); Scarlet Witch (sus 8 variantes); Scorpion (sus 2 variantes); Scream (sus 2 variantes); Shadow Shell (sus 2 variantes); She-Hulk (sus 5 variantes); Shuri (sus 4 variantes); Silver Samurai; Silver Surfer (Shalla-Bal); Skurge; Sleeper; Songbird; Spider-Man (sus 13 variantes); Spider-Man (Miles Morales) (sus 6 variantes); Spot; Squirrel Girl (sus 3 variantes); Storm (sus 5 variantes); Sun Bird (sus 2 variantes); Sunspot; Sylvie; The Hood; Thor (Jane Foster) (sus 2 variantes); Titania (sus 2 variantes); Toxin; Valeria Richards; Valkyrie (sus 4 variantes); Venom (sus 7 variantes); Venus (Aphrodite); Vulcan; War Tiger (sus 2 variantes); Wasp (Nadia Van Dyne); Weapon Hex (sus 2 variantes); White Tiger (sus 2 variantes); Wolverine (sus 8 variantes); X-23 (sus 4 variantes); Zeus | la wiki no tiene la pestaña Striker de su página | la wiki (pestaña Striker), el juego o foros |
+| Exodus; Quasar (Wendell Vaughn); U.S. Agent (sus 2 variantes) | la pestaña Striker de la wiki no trae ninguna fila que se pueda leer | la wiki (pestaña Striker), el juego o foros |
 
 ### Bonos de equipo que faltan
 
@@ -420,42 +342,8 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 | Personaje | Qué falta | De dónde podría salir |
 |---|---|---|
-| Agatha Harkness | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Annihilus | solo tiene los 2 que se vieron en el juego: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Athena | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Black Knight | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Black Swan | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Cassandra Nova | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Deathbird | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Exodus | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Falcon (Joaquin Torres) | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Franklin Richards | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Galactus | solo tiene los 2 que se vieron en el juego: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Hades (Pluto) | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Havok | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Hercules | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Hope Summers | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Ikon | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Jeff the Land Shark | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Kahhori | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Leader | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Lilandra | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Madelyne Pryor (sus 2 variantes) | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Man-Thing | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Marvel Boy | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Morph | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Okoye | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Quasar (Wendell Vaughn) | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Silver Surfer (Shalla-Bal) | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Sleeper | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Sunspot | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Sylvie | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| The Hood | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| U.S. Agent | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Valeria Richards | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Venus (Aphrodite) | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Vulcan | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
-| Zeus | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
+| Agatha Harkness; Athena; Black Knight; Black Swan; Cassandra Nova; Deathbird; Exodus; Falcon (Joaquin Torres); Franklin Richards; Hades (Pluto); Havok; Hercules; Hope Summers; Ikon; Jeff the Land Shark; Kahhori; Leader; Lilandra; Madelyne Pryor (sus 2 variantes); Man-Thing; Marvel Boy; Morph; Okoye; Quasar (Wendell Vaughn); Silver Surfer (Shalla-Bal); Sleeper; Sunspot; Sylvie; The Hood; U.S. Agent (sus 2 variantes); Valeria Richards; Venus (Aphrodite); Vulcan; Zeus | no tiene ningún bono de equipo: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
+| Annihilus; Galactus | solo tiene los 2 que se vieron en el juego: la wiki no lista ninguno con él | la wiki (sección Team Bonus), capturas del juego o foros |
 
 ### Bono de equipo sin nombre
 
@@ -481,34 +369,9 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
-| Abomination | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Ancient One (Unleashed Mystic, The Monk of Kamar-Taj) | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Ares — Punisher | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Beast — Marvel Animation's X-Men '97 | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
-| Black Cat — Queen in Black | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
-| Bullseye — Wastelanders | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Dazzler — X-Song | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Deadpool — Marvel Studios' Deadpool & Wolverine (Nicepool) | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Gambit — X-Men Year-End Party | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Hawkeye — Wastelanders | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Invisible Woman — The Fall of the Fantastic Four | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Invisible Woman — Marvel Studios' The Fantastic Four: First Steps | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP; tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Kid Omega — Uncanny X-Men | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| M'Baku | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
-| Malekith — All-New, All-Different | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
-| Mephisto — Master of Hell | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
-| Nick Fury — Secret Avengers | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
-| Nova (Richard Rider) — Marvel Cosmic Invasion | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP; tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Proxima Midnight — Dark Obsidian Armor | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Psylocke — Summer Vacation | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Ronan — Annihilators | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
-| Shuri — Marvel Studios' Black Panther: Wakanda Forever (Black Panther) | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
-| Sin — Rage Returned | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Valeria Richards | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Victorious — Emperor Guarder | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
-| Wolverine — Marvel Studios' Deadpool & Wolverine | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Wong — What If... Zombies?! | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
-| Yelena Belova — Marvel Studios' Thunderbolts* | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
+| Abomination; Ancient One (Unleashed Mystic, The Monk of Kamar-Taj); Ares — Punisher; Bullseye — Wastelanders; Dazzler — X-Song; Deadpool — Marvel Studios' Deadpool & Wolverine (Nicepool); Gambit — X-Men Year-End Party; Hawkeye — Wastelanders; Invisible Woman — The Fall of the Fantastic Four; Kid Omega — Uncanny X-Men; Proxima Midnight — Dark Obsidian Armor; Psylocke — Summer Vacation; Sin — Rage Returned; Valeria Richards; Wolverine — Marvel Studios' Deadpool & Wolverine; Wong — What If... Zombies?!; Yelena Belova — Marvel Studios' Thunderbolts* | tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
+| Beast — Marvel Animation's X-Men '97; Black Cat — Queen in Black; M'Baku; Malekith — All-New, All-Different; Mephisto — Master of Hell; Nick Fury — Secret Avengers; Ronan — Annihilators; Shuri — Marvel Studios' Black Panther: Wakanda Forever (Black Panther); Victorious — Emperor Guarder | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP | la guía de armado o foros |
+| Invisible Woman — Marvel Studios' The Fantastic Four: First Steps; Nova (Richard Rider) — Marvel Cosmic Invasion | tiene función en PvP y la guía de armado no le da el C.T.P. meta de PvP; tiene función en PvE y la guía de armado no le da el C.T.P. meta de PvE | la guía de armado o foros |
 
 ### Fila vacía en la guía de armado
 
@@ -517,41 +380,17 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Personaje | Qué falta | De dónde podría salir |
 |---|---|---|
 | Agatha Harkness | la guía de armado no tiene su fila | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
-| Annihilus | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Competition» |
-| Apocalypse (sus 4 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
-| Athena | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
-| Baron Mordo (sus 3 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
-| Black Knight | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
+| Annihilus; Hades (Pluto); Zeus | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Competition» |
+| Apocalypse (sus 4 variantes); Galactus; Hercules; Madelyne Pryor (sus 2 variantes); Silver Surfer (Shalla-Bal) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
+| Athena; Hulk (Amadeus Cho) (sus 4 variantes); Ironheart (sus 3 variantes); Morph; Scarlet Spider (sus 3 variantes); The Thing (sus 5 variantes); Venus (Aphrodite) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
+| Baron Mordo (sus 3 variantes); Gorilla-Man; Killmonger (sus 2 variantes); Man-Thing; Marvel Boy; Nebula (sus 5 variantes); Spectrum (sus 2 variantes); Sun Bird (sus 2 variantes); The Hood; U.S. Agent (sus 2 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
+| Black Knight; Echo (sus 3 variantes); Jeff the Land Shark; Silver Samurai | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
 | Deathbird | la guía de armado no tiene su fila | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Rage» |
-| Echo (sus 3 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
 | Falcon (sus 7 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Energy» |
-| Galactus | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
-| Gorilla-Man | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
-| Hades (Pluto) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Competition» |
-| Hercules | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
-| Hulk (Amadeus Cho) (sus 4 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
 | Hulkbuster (Iron Man Mark 44) (sus 5 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Regeneration» |
-| Ironheart (sus 3 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
-| Jeff the Land Shark | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
-| Killmonger (sus 2 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
 | Lilandra | la guía de armado no tiene su fila | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
-| Madelyne Pryor (sus 2 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
-| Man-Thing | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
-| Marvel Boy | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
-| Morph | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
-| Nebula (sus 5 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
-| Scarlet Spider (sus 3 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
-| Silver Samurai | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Liberation» |
-| Silver Surfer (Shalla-Bal) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
-| Spectrum (sus 2 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
-| Sun Bird (sus 2 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
-| The Hood | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
-| The Thing (sus 5 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
-| U.S. Agent | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Not worth» |
 | Ultron (sus 6 variantes) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Destruction» |
-| Venus (Aphrodite) | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Insight / Ascent» |
 | Vulcan | la guía de armado no tiene su fila | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Conquest» |
-| Zeus | su fila en la guía de armado está vacía: sin C.T.P., ISO-8, obelisco, lugar en su tier list ni cómo se consigue | la guía de armado o foros; la Ideal CTP List (CrisisCardio) lo pone en «Competition» |
 
 ### ISO-8 u obelisco sin dato en la guía de armado
 
@@ -559,12 +398,8 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 | Personaje | Qué falta | De dónde podría salir |
 |---|---|---|
-| Dazzler (sus 2 variantes) | su fila en la guía de armado no trae ISO-8 ni obelisco | la guía de armado o foros |
-| Deadpool (sus 9 variantes) | su fila en la guía de armado no trae ISO-8 ni obelisco | la guía de armado o foros |
-| Exodus | su fila en la guía de armado no trae obelisco | la guía de armado o foros |
-| Franklin Richards | su fila en la guía de armado no trae obelisco | la guía de armado o foros |
-| Jubilee (sus 2 variantes) | su fila en la guía de armado no trae ISO-8 ni obelisco | la guía de armado o foros |
-| Wolverine (sus 8 variantes) | su fila en la guía de armado no trae ISO-8 ni obelisco | la guía de armado o foros |
+| Dazzler (sus 2 variantes); Deadpool (sus 9 variantes); Jubilee (sus 2 variantes); Wolverine (sus 8 variantes) | su fila en la guía de armado no trae ISO-8 ni obelisco | la guía de armado o foros |
+| Exodus; Franklin Richards | su fila en la guía de armado no trae obelisco | la guía de armado o foros |
 
 ### Sin lugar en la tier list General
 
@@ -572,10 +407,7 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 
 | Personaje | Qué falta | De dónde podría salir |
 |---|---|---|
-| Agatha Harkness | no está en la tier list General | thanosvibs (tier list General) |
-| Deathbird | no está en la tier list General | thanosvibs (tier list General) |
-| Lilandra | no está en la tier list General | thanosvibs (tier list General) |
-| Vulcan | no está en la tier list General | thanosvibs (tier list General) |
+| Agatha Harkness; Deathbird; Lilandra; Vulcan | no está en la tier list General | thanosvibs (tier list General) |
 
 ### Retrato o ícono
 
@@ -584,44 +416,20 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
 | Agatha Harkness | el ícono de «Neutral» no está en datos.json; el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Agent 13 | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Annihilus | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Deathbird | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
+| Agent 13; Annihilus; Deathbird; Dormammu; Falcon (Joaquin Torres); Galactus; Ghost Rider (Robbie Reyes); Gorr; Hawkeye (Kate Bishop); Hulk (Amadeus Cho); Lilandra; M'Baku; Minn-Erva; Nick Fury; Nova (Sam Alexander); Quasar (Wendell Vaughn); Red Skull; Thor (Jane Foster); Venus (Aphrodite); Vulcan; Wasp (Nadia Van Dyne); X-23 | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 | Destroyer (sus 3 variantes) | el ícono de «Neutral» no está en datos.json | thanosvibs (imágenes) |
-| Dormammu | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Falcon (Joaquin Torres) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Galactus | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Ghost Rider (Robbie Reyes) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Gorr | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Hawkeye (Kate Bishop) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Hulk (Amadeus Cho) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Lilandra | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| M'Baku | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Minn-Erva | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Nick Fury | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Nova (Sam Alexander) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Quasar (Wendell Vaughn) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Red Skull | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Thor (Jane Foster) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Venus (Aphrodite) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Vulcan | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| Wasp (Nadia Van Dyne) | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
-| X-23 | el ícono de su artefacto no está en datos.json | thanosvibs (imágenes) |
 
 ### Rotación
 
-198 casos en 115 personajes y 198 variantes. thanosvibs publica rotaciones por uniforme, y la guía de armado, la del mejor uniforme de cada personaje. Se dice si otro uniforme del personaje tiene la suya.
+199 casos en 116 personajes y 199 variantes. thanosvibs publica rotaciones por uniforme, y la guía de armado, la del mejor uniforme de cada personaje. Se dice si otro uniforme del personaje tiene la suya.
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
-| Agatha Harkness | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
-| Agent 13 (sus 2 variantes) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
-| Annihilus | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
+| Agatha Harkness; Agent 13 (sus 2 variantes); Annihilus; Drax (sus 4 variantes); Fandral; Galactus; Gorgon; Hercules; Hogun; Jeff the Land Shark; Karnak (sus 3 variantes); Kid Kaiju (sus 2 variantes); Lash (sus 2 variantes); Lizard; Mockingbird (sus 3 variantes); Silver Samurai; Silver Surfer (Shalla-Bal); Volstagg; Vulcan; Warwolf | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
+| Captain America — Marvel Studios' Avengers: Doomsday (Steve Rogers) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Avengers: Age of Ultron, Secret Wars: 2099, Marvel Studios' Captain America: The Winter Soldier, Marvel Studios' Captain America: Civil War, Marvel NOW!, Marvel Studios' Avengers: Infinity War, Marvel Studios' Avengers: Endgame, Team Suit, Avengers 3099, Hydra Supreme, Enter the Phoenix, Back to Basics, What If... Zombies?! y Galactic Talon |
 | Captain America (Sharon Rogers) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Star Light Armor, Dark Star Armor, Star Night Armor, Light Sirius Armor, Poseidon Armor y Arctic Warrior; la guía de armado tiene la de Arctic Warrior |
-| Dazzler — X-Song | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
-| Doctor Doom — Marvel Studios' Avengers: Doomsday | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, 3099 y God Emperor; la guía de armado tiene la de God Emperor |
+| Dazzler — X-Song; Hellstorm — TVA; Kang the Conqueror — Rama-Tut; Kid Omega — Uncanny X-Men; Madelyne Pryor — Winter Queen; Nightcrawler (X-Force, Classic); Polaris — Uncanny X-Men; Sun Bird — Moon Temple Defenders; Wiccan — Young Avengers | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
 | Dormammu — The Living Dark Planet | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Damnation; la guía de armado tiene la de Damnation |
-| Drax (sus 4 variantes) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Ebony Maw | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Infinity War, Dark Obsidian Armor y General's Hand |
 | Echo — Marvel Studios' Hawkeye (Maya Lopez) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Marvel Studios' Echo (Maya Lopez (Echo)); la guía de armado tiene la de Marvel Studios' Echo (Maya Lopez (Echo)) |
 | Electro | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Spider-Man: No Way Home; la guía de armado tiene la de Spider-Man: No Way Home |
@@ -629,61 +437,42 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Emma Frost — Summer Queen | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Marvel NOW!, Phoenix Five y Hellfire Gala |
 | Enchantress | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Summer Days y War of the Realms; la guía de armado tiene la de War of the Realms |
 | Falcon (base, All-New Captain America, Marvel Studios' Captain America: Civil War) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Legacy, Marvel Studios' The Falcon and the Winter Soldier (Captain America (Sam Wilson)), What If... Zombies?! y Marvel Studios' Captain America: Brave New World (Captain America (Sam Wilson)); la guía de armado tiene la de Marvel Studios' Captain America: Brave New World (Captain America (Sam Wilson)) |
-| Fandral | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
-| Galactus | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Gamora (base, All-New, All-Different) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Guardians of the Galaxy 2, Requiem, Marvel Studios' Guardians of the Galaxy 3 y Wastelanders; la guía de armado tiene la de Wastelanders |
 | Ghost (base, Marvel Studios' Ant-Man and the Wasp) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Thunderbolts*; la guía de armado tiene la de Marvel Studios' Thunderbolts* |
 | Ghost Rider (base, 70's Classic) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Inhumans: Attilan Rising, King of Hell, Rage Returned y Savage Avengers; la guía de armado tiene la de Savage Avengers |
 | Ghost Rider (Robbie Reyes) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Lord of Vengeance; la guía de armado tiene la de Lord of Vengeance |
 | Giant-Man (base, Modern (Goliath)) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Ultron Pym |
-| Gilgamesh | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Eternals; la guía de armado tiene la de Marvel Studios' Eternals |
-| Gorgon | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
+| Gilgamesh; Makkari | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Eternals; la guía de armado tiene la de Marvel Studios' Eternals |
 | Green Goblin — Ultimate | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Dark Avengers, Spider-Man: No Way Home, Red Goblin y Gold Goblin |
 | Groot (base, Secret Wars: Thors, Marvel Studios' Avengers: Infinity War, Planet X Palm) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Guardians of the Galaxy 2, Snowflake Festival y Marvel Studios' Guardians of the Galaxy 3 |
 | Hawkeye (base, Avengers: Age of Ultron, Marvel Studios' Captain America: Civil War, Classic) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Endgame (Ronin), Marvel Studios' Hawkeye (Hero Suit) y Wastelanders; la guía de armado tiene la de Wastelanders |
 | Hawkeye (Kate Bishop) — Young Avengers | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Marvel Studios' Hawkeye |
 | Hela (base, Asgard Invasion) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Thor: Ragnarok y Marvel Studios' What If...?; la guía de armado tiene la de Marvel Studios' What If...? |
-| Hellstorm — TVA | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
-| Hercules | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
-| Hogun | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Hulk (base, Secret Wars: Future Imperfect (Maestro), World War Hulk, Marvel Studios' Thor: Ragnarok) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Endgame, Team Suit, Immortal Hulk, Fear Itself, Titan y Marvel Studios' Spider-Man: Brand New Day; la guía de armado tiene la de Marvel Studios' Spider-Man: Brand New Day |
 | Hulkbuster (Iron Man Mark 44) (base, Heavy Duty Armor (Hulkbuster (Iron Man Mark 43))) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Infinity War (Hulkbuster 2.0), 3099 y Celestial Hulkbuster (Hulkbuster); la guía de armado tiene la de Celestial Hulkbuster (Hulkbuster) |
-| Human Torch — Marvel Studios' The Fantastic Four: First Steps | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Future Foundation, Classic y The Fall of the Fantastic Four |
+| Human Torch — Marvel Studios' The Fantastic Four: First Steps; Invisible Woman — Marvel Studios' The Fantastic Four: First Steps | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Future Foundation, Classic y The Fall of the Fantastic Four |
 | Hyperion | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Classic y Enter the Phoenix; la guía de armado tiene la de Enter the Phoenix |
-| Invisible Woman — Marvel Studios' The Fantastic Four: First Steps | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Future Foundation, Classic y The Fall of the Fantastic Four |
 | Iron Fist (base, New Avengers, All-New, All-Different) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Iron Fist y The Living Weapon; la guía de armado tiene la de The Living Weapon |
 | Iron Man (base, Avengers: Age of Ultron, Secret Wars: 2099, Marvel Studios' Captain America: Civil War, Marvel Studios' Avengers: Endgame, Team Suit) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Infinity War, Avengers 3099, Superior Iron Man, Back to Basics y Model Nil; la guía de armado tiene la de Model Nil |
 | Ironheart — Marvel Television's Ironheart | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Black Panther: Wakanda Forever (Riri Williams) |
-| Jeff the Land Shark | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Juggernaut — Savage Avengers | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Fear Itself |
-| Kang the Conqueror — Rama-Tut | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
-| Karnak (sus 3 variantes) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
-| Kid Kaiju (sus 2 variantes) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
-| Kid Omega — Uncanny X-Men | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
 | Killmonger | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Black Panther (Erik Killmonger (Black Panther)); la guía de armado tiene la de Marvel Studios' Black Panther (Erik Killmonger (Black Panther)) |
 | Kingpin (base, Secret Wars: Armor Wars, Marvel Television's Daredevil: Born Again) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Winter Criminal |
-| Lash (sus 2 variantes) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
-| Lizard | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Luke Cage (base, All-New, All-Different) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Luke Cage y Uptown Suit; la guía de armado tiene la de Uptown Suit |
-| M'Baku — Marvel Studios' Avengers: Doomsday | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base; la guía de armado tiene la de la base |
+| M'Baku — Marvel Studios' Avengers: Doomsday; U.S. Agent — Marvel Studios' Avengers: Doomsday (John Walker) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base; la guía de armado tiene la de la base |
 | M.O.D.O.K. (base, CAPDOC) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de SPIDOC y Ant-Man and the Wasp: Quantumania; la guía de armado tiene la de Ant-Man and the Wasp: Quantumania |
-| Madelyne Pryor — Winter Queen | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
 | Magik — Marvel Rivals | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Phoenix Five y Krakoan Winter |
 | Magneto (base, Marvel NOW!) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de House of X, Krakoan Winter y Marvel Animation's X-Men '97 |
-| Makkari | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Eternals; la guía de armado tiene la de Marvel Studios' Eternals |
 | Malekith (base, All-New, All-Different) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de War of the Realms; la guía de armado tiene la de War of the Realms |
 | Mantis | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Guardians of the Galaxy 3; la guía de armado tiene la de Marvel Studios' Guardians of the Galaxy 3 |
 | Minn-Erva | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Captain Marvel; la guía de armado tiene la de Marvel Studios' Captain Marvel |
 | Mister Fantastic — Marvel Studios' The Fantastic Four: First Steps | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Future Foundation, The Maker y The Fall of the Fantastic Four |
-| Mockingbird (sus 3 variantes) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Morgan le Fay — Classic | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Fallen Soul; la guía de armado tiene la de Fallen Soul |
 | Ms. Marvel (Kamala Khan) (base, Karachi Costume) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Inhumans: Attilan Rising, Marvel Studios' Ms. Marvel, Marvel Studios' The Marvels y Marvel Animation's Marvel Zombies; la guía de armado tiene la de Marvel Animation's Marvel Zombies |
 | Nebula (base, Classic) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Endgame, Team Suit y Marvel Studios' What If...? (Super Nova Nebula); la guía de armado tiene la de Marvel Studios' What If...? (Super Nova Nebula) |
 | Nick Fury — Secret Avengers | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Marvel Studios' Captain Marvel y Marvel Studios' The Marvels |
-| Nightcrawler (X-Force, Classic) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
 | Odin | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de All-Father, Avengers 1,000,000 BC y Lord of Asgard; la guía de armado tiene la de Lord of Asgard |
 | Phil Coulson (base, A.O.S. Season 3) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Winter Ops; la guía de armado tiene la de Winter Ops |
-| Polaris — Uncanny X-Men | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
 | Punisher (base, Noir, War Journal) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Daredevil, Marvel Legacy, Cosmic Ghost Rider, Fist of the Beast y Marvel Television's Daredevil: Born Again; la guía de armado tiene la de Marvel Television's Daredevil: Born Again |
 | Quicksilver (base, Marvel Legacy) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Uncanny Avengers, Summer Days y Mighty Avengers; la guía de armado tiene la de Mighty Avengers |
 | Red Hulk | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel NOW!, Symbiote of Vengeance y Marvel Studios' Captain America: Brave New World; la guía de armado tiene la de Marvel Studios' Captain America: Brave New World |
@@ -701,16 +490,13 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | She-Hulk (base, All-New) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Fantastic Four, Avengers y Marvel Studios' She-Hulk: Attorney at Law; la guía de armado tiene la de Marvel Studios' She-Hulk: Attorney at Law |
 | Shuri | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Black Panther, Black Panther: Wakanda Forever y Marvel Studios' Black Panther: Wakanda Forever (Black Panther); la guía de armado tiene la de Marvel Studios' Black Panther: Wakanda Forever (Black Panther) |
 | Sif | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Modern y Asgard Invasion; la guía de armado tiene la de Asgard Invasion |
-| Silver Samurai | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Silver Surfer | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Black y Void Knight |
-| Silver Surfer (Shalla-Bal) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | Spider-Gwen | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Gwendolyne Stacy, Gwenom y Spider-Man: Across the Spider-Verse; la guía de armado tiene la de Spider-Man: Across the Spider-Verse |
 | Spider-Man (base, Secret Wars: Renew Your Vows, All-New, All-Different, Marvel Studios' Captain America: Civil War, Spider-Man: Homecoming Homemade Suit, Spider-Man: Far From Home) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Infinity War, Spider-Man: Far From Home (Stealth Suit), Spider-Man: No Way Home (Integrated Suit), Spider-Man: No Way Home (Black & Gold Suit), Back to Basics, The Symbiote Suit y Marvel Studios' Spider-Man: Brand New Day; la guía de armado tiene la de Marvel Studios' Spider-Man: Brand New Day |
 | Spider-Man (Miles Morales) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Into the Spider-Verse, Absolute Carnage, Anniversary Special, Spider-Man: Across the Spider-Verse y Ancient Curse; la guía de armado tiene la de Ancient Curse |
 | Star-Lord (base, Space Armor) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Guardians of the Galaxy 2, Marvel Studios' Avengers: Infinity War, Grounded, Marvel Studios' Guardians of the Galaxy 3 y Wastelanders; la guía de armado tiene la de Wastelanders |
 | Storm — X-Men Red | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Inhumans vs X-Men, Krakoan Summer y Marvel Animation's X-Men '97 |
 | Stryfe — The Tyrant of Spring | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Classic |
-| Sun Bird — Moon Temple Defenders | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
 | Taskmaster — Marvel Studios' Thunderbolts* | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base y Marvel Studios' Black Widow |
 | Thanos (Secret Wars: Infinity, Annihilation) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Marvel Studios' Avengers: Infinity War, Marvel Studios' Avengers: Endgame, Obsidian King, Wise Harvester y Thanos Wins |
 | The Thing (base, Future Foundation, Marvel Studios' The Fantastic Four: First Steps) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Classic y The Fall of the Fantastic Four |
@@ -718,1714 +504,18 @@ Las variantes de un personaje con el mismo faltante van en una fila.
 | Ultron (base, Avengers: Age of Ultron (Ultron Prime), Avengers: Age of Ultron (Ultron Mark 1), Avengers: Age of Ultron (Ultron Mark 3)) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' What If...? (Infinity Ultron) y All-Father Ultron; la guía de armado tiene la de All-Father Ultron |
 | Venom (base, Secret Wars: Marvel Zombies, Anti-Venom) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de War of the Realms, King in Black, Warstar y Snow Symbiote; la guía de armado tiene la de Snow Symbiote |
 | Vision — Ultimate Vision | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Avengers: Age of Ultron, Uncanny Avengers y Marvel Studios' WandaVision |
-| Volstagg | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
-| Vulcan | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | War Machine (base, Iron Patriot, Avengers: The Initiative, Marvel Studios' Captain America: Civil War, Marvel Studios' Avengers: Infinity War) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Endgame, Team Suit, 3099 y Invincible Iron Man; la guía de armado tiene la de Invincible Iron Man |
-| Warwolf | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros |
 | White Tiger | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Television's Daredevil: Born Again; la guía de armado tiene la de Marvel Television's Daredevil: Born Again |
-| Wiccan — Young Avengers | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base |
 | Winter Soldier (base, Marvel Studios' Captain America: Civil War, Captain America) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Avengers: Infinity War, Marvel Studios' The Falcon and the Winter Soldier, Revolution y Marvel Studios' Thunderbolts*; la guía de armado tiene la de Marvel Studios' Thunderbolts* |
 | Wolverine (Age of Apocalypse, All-New Marvel NOW!) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, X-Force, House of X, Enter the Phoenix, X Deaths of Wolverine y Marvel Studios' Deadpool & Wolverine; la guía de armado tiene la de Marvel Studios' Deadpool & Wolverine |
 | Wong (base, Marvel Studios' Doctor Strange) | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de Marvel Studios' Doctor Strange 2 y What If... Zombies?!; la guía de armado tiene la de What If... Zombies?! |
 | Yelena Belova — Marvel Studios' Thunderbolts* | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Marvel Studios' Black Widow y Marvel Studios' Black Widow (Snow Suit) |
 | Yondu — All-New, All-Different | ni thanosvibs ni la guía de armado le dan rotación | thanosvibs (rotaciones), la guía de armado o foros; thanosvibs publica la de la base, Guardians of the Galaxy 2 y Summer Vacation; la guía de armado tiene la de Summer Vacation |
 
-### Datos del uniforme
+### Perfil de combate o roles
 
-12 casos en 6 personajes y 6 variantes. thanosvibs publica costo, materiales y opciones de cada uniforme.
+895 casos en 292 personajes y 895 variantes. El build calcula el perfil de las skills activas.
 
 | Variante | Qué falta | De dónde podría salir |
 |---|---|---|
-| Black Bolt — War of Kings | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
-| Doctor Doom — Marvel Studios' Avengers: Doomsday | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
-| Karnak — Deadly Hands | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
-| M'Baku — Marvel Studios' Avengers: Doomsday | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
-| Shang-Chi — Marvel Studios' Avengers: Doomsday | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
-| Thor — Marvel Studios' Avengers: Doomsday | sin materiales de mejora; las opciones de uniforme no son cinco retratos del roster | thanosvibs (uniformes) |
-
-## Por personaje
-
-Los personajes con algún faltante, en orden alfabético: primero lo del personaje y después cada variante incompleta. El detalle está en las tablas de arriba.
-
-<details><summary>Abomination: 1 faltante, 1 de 2 variantes incompletas</summary>
-
-- **Base:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Adam Warlock: 1 faltante, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Agatha Harkness: 7 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
-- **Base:** retrato o ícono: Neutral; rotación
-
-</details>
-
-<details><summary>Agent 13: 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Base:** retrato o ícono; rotación
-- **Marvel Studios' Captain America: Civil War:** rotación
-
-</details>
-
-<details><summary>Agent Venom: 2 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Agent Anti-Venom:** marcador sin resolver: Pasiva de uniforme
-
-</details>
-
-<details><summary>Ancient One: 6 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Base:** «Give Power» vacío: Striker
-- **Marvel Studios' Doctor Strange:** «Give Power» vacío: Striker
-- **Unleashed Mystic:** «Give Power» vacío: Striker; C.T.P. de su contexto: PvE
-- **The Monk of Kamar-Taj:** «Give Power» vacío: Striker; C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Angel: 1 faltante, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Angela: 1 faltante, 1 de 4 variantes incompletas</summary>
-
-- **Secret Wars: 1602 Witch Hunter Angela:** marcador sin resolver: Pasiva de uniforme
-
-</details>
-
-<details><summary>Annihilus: 5 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Base:** retrato o ícono; rotación
-
-</details>
-
-<details><summary>Ant-Man: 1 faltante, 7 de 7 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Apocalypse: 3 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers; fila vacía en la guía de armado
-- **Marvel Animation's X-Men '97 (Young Apocalypse):** nombre en Leads & Supports: Liderazgo
-
-</details>
-
-<details><summary>Arachknight: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Arachknight 2099:** nombre en Leads & Supports: Liderazgo
-
-</details>
-
-<details><summary>Ares: 1 faltante, 1 de 2 variantes incompletas</summary>
-
-- **Punisher:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Athena: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-
-</details>
-
-<details><summary>Baron Mordo: 1 faltante, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-
-</details>
-
-<details><summary>Beast: 4 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Age of Apocalypse:** skill sin efectos: Pasiva de uniforme
-- **Uncanny X-Men:** skill sin efectos: Pasiva de uniforme
-- **Marvel Animation's X-Men '97:** C.T.P. de su contexto: PvP
-
-</details>
-
-<details><summary>Bishop: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Black Bolt: 3 faltantes, 6 de 6 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **War of Kings:** datos del uniforme
-
-</details>
-
-<details><summary>Black Cat: 1 faltante, 1 de 5 variantes incompletas</summary>
-
-- **Queen in Black:** C.T.P. de su contexto: PvP
-
-</details>
-
-<details><summary>Black Knight: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-
-</details>
-
-<details><summary>Black Panther: 1 faltante, 1 de 5 variantes incompletas</summary>
-
-- **Marvel Studios' Captain America: Civil War:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Black Swan: 8 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-- **Base:** falta la skill: Pasiva, Pasiva T2, Activa 4, Activa 5, Definitiva; sin recarga: Activa 3
-
-</details>
-
-<details><summary>Black Widow: 1 faltante, 12 de 12 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Blade: 4 faltantes, 3 de 4 variantes incompletas</summary>
-
-- **Base:** liderazgo sin completar: Liderazgo
-- **70's Classic:** skill sin efectos: Pasiva de uniforme; liderazgo sin completar: Liderazgo
-- **Avengers:** liderazgo sin completar: Liderazgo
-
-</details>
-
-<details><summary>Blue Dragon: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Base:** «Give Power» vacío: Liderazgo
-- **Moon Temple Defenders:** «Give Power» vacío: Liderazgo
-
-</details>
-
-<details><summary>Blue Marvel: 1 faltante, 1 de 2 variantes incompletas</summary>
-
-- **Classic:** soporte sin Leads & Supports: Pasiva de uniforme
-
-</details>
-
-<details><summary>Bullseye: 2 faltantes, 1 de 4 variantes incompletas</summary>
-
-- **Wastelanders:** nombre en Leads & Supports: Liderazgo; C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Cable: 6 faltantes, 6 de 6 variantes incompletas</summary>
-
-- **Base:** «Give Power» vacío: Striker
-- **X-Force:** «Give Power» vacío: Striker
-- **Cable & Deadpool:** «Give Power» vacío: Striker
-- **Summer Days:** «Give Power» vacío: Striker
-- **X of Swords:** «Give Power» vacío: Striker
-- **Heart of Darkness:** «Give Power» vacío: Striker
-
-</details>
-
-<details><summary>Captain America: 1 faltante, 15 de 15 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Captain America (Sharon Rogers): 8 faltantes, 7 de 7 variantes incompletas</summary>
-
-- **Base:** «Give Power» vacío: Striker; rotación
-- **Star Light Armor:** «Give Power» vacío: Striker
-- **Dark Star Armor:** «Give Power» vacío: Striker
-- **Star Night Armor:** «Give Power» vacío: Striker
-- **Light Sirius Armor:** «Give Power» vacío: Striker
-- **Poseidon Armor:** «Give Power» vacío: Striker
-- **Arctic Warrior:** «Give Power» vacío: Striker
-
-</details>
-
-<details><summary>Captain Marvel: 5 faltantes, 4 de 8 variantes incompletas</summary>
-
-- **Secret Wars: Captain Marvel & The Carol Corps:** skill sin efectos: Pasiva de uniforme
-- **Ms. Marvel:** skill sin efectos: Pasiva de uniforme
-- **Marvel Studios' Captain Marvel:** skill sin efectos: Pasiva de uniforme
-- **Marvel Studios' Avengers: Endgame:** marcador sin resolver: Pasiva de uniforme (2)
-
-</details>
-
-<details><summary>Carnage: 1 faltante, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Cassandra Nova: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-
-</details>
-
-<details><summary>Cassie Lang: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Colossus: 1 faltante, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Crystal: 6 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Base:** «Give Power» vacío: Striker
-- **Royal Suit:** «Give Power» vacío: Striker; skill sin efectos: Pasiva de uniforme
-- **Fantastic Four:** «Give Power» vacío: Striker; skill sin efectos: Pasiva de uniforme
-- **Spring Lady:** «Give Power» vacío: Striker
-
-</details>
-
-<details><summary>Cyclops: 3 faltantes, 6 de 6 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Age of Apocalypse:** skill sin efectos: Pasiva de uniforme
-- **Marvel NOW!:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Daisy Johnson: 1 faltante, 1 de 3 variantes incompletas</summary>
-
-- **Marvel Studios' Agents of S.H.I.E.L.D. (Quake):** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Dazzler: 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** ISO-8 u obelisco en la guía de armado
-- **X-Song:** rotación; C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Deadpool: 3 faltantes, 9 de 9 variantes incompletas</summary>
-
-- **Personaje:** ISO-8 u obelisco en la guía de armado
-- **Marvel Studios' Deadpool & Wolverine:** «Give Power» vacío: Liderazgo
-- **Marvel Studios' Deadpool & Wolverine (Nicepool):** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Deathbird: 5 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
-- **Base:** retrato o ícono
-
-</details>
-
-<details><summary>Deathlok: 4 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Base:** marcador sin resolver: Pasiva (2)
-- **Modern:** marcador sin resolver: Pasiva (2)
-
-</details>
-
-<details><summary>Destroyer: 8 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** sin recarga: Activa 5; retrato o ícono: Neutral
-- **Prometheus:** sin recarga: Activa 5; retrato o ícono: Neutral
-- **The Mighty Thor:** sin recarga: Activa 5; nombre en Leads & Supports: Pasiva 4★; retrato o ícono: Neutral
-
-</details>
-
-<details><summary>Doctor Doom: 5 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **3099:** «Give Power» vacío: Pasiva de uniforme
-- **Marvel Studios' Avengers: Doomsday:** rotación; datos del uniforme
-
-</details>
-
-<details><summary>Doctor Octopus: 1 faltante, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Doctor Voodoo: 1 faltante, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Domino: 1 faltante, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** valores del artefacto
-
-</details>
-
-<details><summary>Dormammu: 2 faltantes, 2 de 3 variantes incompletas</summary>
-
-- **Base:** retrato o ícono
-- **The Living Dark Planet:** rotación
-
-</details>
-
-<details><summary>Drax: 4 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-- **All-New, All-Different:** rotación
-- **Classic:** rotación
-- **Annihilation:** rotación
-
-</details>
-
-<details><summary>Ebony Maw: 1 faltante, 1 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Echo: 7 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-- **Base:** «Give Power» vacío: Striker
-- **Marvel Studios' Hawkeye (Maya Lopez):** «Give Power» vacío: Striker, Liderazgo; rotación
-- **Marvel Studios' Echo (Maya Lopez (Echo)):** «Give Power» vacío: Striker, Liderazgo
-
-</details>
-
-<details><summary>Electro: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Spider-Man: No Way Home:** nombre en Leads & Supports: Pasiva 4★
-
-</details>
-
-<details><summary>Elektra: 1 faltante, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Elsa Bloodstone: 2 faltantes, 2 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Secret Wars: Marvel Zombies:** rotación
-
-</details>
-
-<details><summary>Emma Frost: 2 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Summer Queen:** rotación
-
-</details>
-
-<details><summary>Enchantress: 1 faltante, 1 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Exodus: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; ISO-8 u obelisco en la guía de armado
-
-</details>
-
-<details><summary>Falcon: 4 faltantes, 7 de 7 variantes incompletas</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-- **Base:** rotación
-- **All-New Captain America:** rotación
-- **Marvel Studios' Captain America: Civil War:** rotación
-
-</details>
-
-<details><summary>Falcon (Joaquin Torres): 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-- **Base:** retrato o ícono
-
-</details>
-
-<details><summary>Fandral: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Fantomex: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Franklin Richards: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; ISO-8 u obelisco en la guía de armado
-
-</details>
-
-<details><summary>Galactus: 5 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Base:** retrato o ícono; rotación
-
-</details>
-
-<details><summary>Gambit: 2 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **X-Men Year-End Party:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Gamora: 3 faltantes, 2 de 6 variantes incompletas</summary>
-
-- **Base:** rotación
-- **All-New, All-Different:** skill sin efectos: Pasiva de uniforme; rotación
-
-</details>
-
-<details><summary>Ghost: 3 faltantes, 2 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Marvel Studios' Ant-Man and the Wasp:** skill sin efectos: Pasiva de uniforme; rotación
-
-</details>
-
-<details><summary>Ghost Panther: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Ghost Rider: 7 faltantes, 4 de 6 variantes incompletas</summary>
-
-- **Base:** marcador sin resolver: Pasiva T2; rotación
-- **70's Classic:** marcador sin resolver: Pasiva T2; rotación
-- **Inhumans: Attilan Rising:** marcador sin resolver: Pasiva T2
-- **King of Hell:** marcador sin resolver: Pasiva T2; skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Ghost Rider (Robbie Reyes): 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** retrato o ícono; rotación
-
-</details>
-
-<details><summary>Giant-Man: 3 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Modern (Goliath):** rotación
-
-</details>
-
-<details><summary>Gilgamesh: 1 faltante, 1 de 2 variantes incompletas</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Gorgon: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Base:** marcador sin resolver: Activa 3; rotación
-
-</details>
-
-<details><summary>Gorilla-Man: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-
-</details>
-
-<details><summary>Gorr: 8 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** «Give Power» vacío: Pasiva, Pasiva T2, Liderazgo; retrato o ícono
-- **The God Butcher:** «Give Power» vacío: Pasiva, Pasiva T2, Liderazgo
-
-</details>
-
-<details><summary>Green Goblin: 2 faltantes, 6 de 6 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Ultimate:** rotación
-
-</details>
-
-<details><summary>Groot: 6 faltantes, 5 de 7 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Secret Wars: Thors:** rotación
-- **Marvel Studios' Avengers: Infinity War:** rotación
-- **Marvel Studios' Guardians of the Galaxy 3:** «Give Power» vacío: Pasiva T2
-- **Planet X Palm:** «Give Power» vacío: Pasiva T2; rotación
-
-</details>
-
-<details><summary>Gwenpool: 2 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Gwen Poole:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Hades (Pluto): 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-
-</details>
-
-<details><summary>Havok: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-
-</details>
-
-<details><summary>Hawkeye: 5 faltantes, 5 de 7 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Avengers: Age of Ultron:** rotación
-- **Marvel Studios' Captain America: Civil War:** rotación
-- **Classic:** rotación
-- **Wastelanders:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Hawkeye (Kate Bishop): 2 faltantes, 2 de 3 variantes incompletas</summary>
-
-- **Base:** retrato o ícono
-- **Young Avengers:** rotación
-
-</details>
-
-<details><summary>Hela: 2 faltantes, 2 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Asgard Invasion:** rotación
-
-</details>
-
-<details><summary>Hellstorm: 1 faltante, 1 de 2 variantes incompletas</summary>
-
-- **TVA:** rotación
-
-</details>
-
-<details><summary>Hercules: 4 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Base:** rotación
-
-</details>
-
-<details><summary>Hogun: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Hope Summers: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-
-</details>
-
-<details><summary>Hulk: 8 faltantes, 10 de 10 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Secret Wars: Future Imperfect (Maestro):** rotación
-- **World War Hulk:** rotación
-- **Marvel Studios' Thor: Ragnarok:** skill sin efectos: Pasiva de uniforme; rotación
-- **Marvel Studios' Avengers: Endgame:** skill sin efectos: Pasiva de uniforme
-- **Team Suit:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Hulk (Amadeus Cho): 2 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-- **Base:** retrato o ícono
-
-</details>
-
-<details><summary>Hulkbuster (Iron Man Mark 44): 4 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** valores del artefacto; fila vacía en la guía de armado
-- **Base:** rotación
-- **Heavy Duty Armor (Hulkbuster (Iron Man Mark 43)):** rotación
-
-</details>
-
-<details><summary>Human Torch: 6 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Base:** «Give Power» vacío: Striker
-- **Future Foundation:** «Give Power» vacío: Striker
-- **Classic:** «Give Power» vacío: Striker
-- **The Fall of the Fantastic Four:** «Give Power» vacío: Striker
-- **Marvel Studios' The Fantastic Four: First Steps:** «Give Power» vacío: Striker; rotación
-
-</details>
-
-<details><summary>Hyperion: 1 faltante, 1 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Iceman: 1 faltante, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Ikon: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-
-</details>
-
-<details><summary>Inferno: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** valores del artefacto
-
-</details>
-
-<details><summary>Invisible Woman: 8 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Base:** soporte sin Leads & Supports: Pasiva
-- **Future Foundation:** soporte sin Leads & Supports: Pasiva
-- **Classic:** soporte sin Leads & Supports: Pasiva
-- **The Fall of the Fantastic Four:** C.T.P. de su contexto: PvE
-- **Marvel Studios' The Fantastic Four: First Steps:** «Give Power» vacío: Pasiva de uniforme; rotación; C.T.P. de su contexto: PvP, PvE
-
-</details>
-
-<details><summary>Iron Fist: 3 faltantes, 3 de 5 variantes incompletas</summary>
-
-- **Base:** rotación
-- **New Avengers:** rotación
-- **All-New, All-Different:** rotación
-
-</details>
-
-<details><summary>Iron Hammer: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Iron Man: 10 faltantes, 6 de 11 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Avengers: Age of Ultron:** rotación
-- **Secret Wars: 2099:** skill sin efectos: Pasiva de uniforme; rotación
-- **Marvel Studios' Captain America: Civil War:** skill sin efectos: Pasiva de uniforme; rotación
-- **Marvel Studios' Avengers: Endgame:** marcador sin resolver: Activa 3; rotación
-- **Team Suit:** marcador sin resolver: Activa 3; rotación
-
-</details>
-
-<details><summary>Ironheart: 3 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers; fila vacía en la guía de armado
-- **Marvel Television's Ironheart:** rotación
-
-</details>
-
-<details><summary>Jean Grey: 1 faltante, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Jeff the Land Shark: 5 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Base:** nombre en Leads & Supports: Pasiva 4★ (secundaria); rotación
-
-</details>
-
-<details><summary>Jubilee: 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers; C.T.P. en la guía de armado; ISO-8 u obelisco en la guía de armado
-
-</details>
-
-<details><summary>Juggernaut: 2 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Savage Avengers:** rotación
-
-</details>
-
-<details><summary>Kahhori: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-
-</details>
-
-<details><summary>Kang the Conqueror: 4 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** «Give Power» vacío: Liderazgo
-- **Rama-Tut:** «Give Power» vacío: Liderazgo; rotación
-
-</details>
-
-<details><summary>Karnak: 6 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-- **All-New, All-Different:** rotación
-- **Deadly Hands:** soporte sin Leads & Supports: Pasiva; rotación; datos del uniforme
-
-</details>
-
-<details><summary>Kid Kaiju: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Monsters Unleashed! (MFF Variant):** rotación
-
-</details>
-
-<details><summary>Kid Omega: 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Uncanny X-Men:** rotación; C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Killmonger: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-- **Base:** rotación
-
-</details>
-
-<details><summary>Kingpin: 3 faltantes, 3 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Secret Wars: Armor Wars:** rotación
-- **Marvel Television's Daredevil: Born Again:** rotación
-
-</details>
-
-<details><summary>Kitty Pryde: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Kraven The Hunter: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Lash: 4 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Base:** nombre en Leads & Supports: Liderazgo; rotación
-- **Modern:** nombre en Leads & Supports: Liderazgo; rotación
-
-</details>
-
-<details><summary>Leader: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; C.T.P. en la guía de armado
-
-</details>
-
-<details><summary>Lilandra: 5 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
-- **Base:** retrato o ícono
-
-</details>
-
-<details><summary>Lizard: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-
-</details>
-
-<details><summary>Loki: 3 faltantes, 3 de 9 variantes incompletas</summary>
-
-- **Lady Loki:** skill sin efectos: Pasiva de uniforme
-- **Marvel Studios' Thor: Ragnarok:** skill sin efectos: Pasiva de uniforme
-- **Classic:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Luke Cage: 4 faltantes, 3 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-- **All-New, All-Different:** skill sin efectos: Pasiva de uniforme; rotación
-- **Marvel Studios' Luke Cage:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>M'Baku: 7 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** retrato o ícono; C.T.P. de su contexto: PvP
-- **Marvel Studios' Avengers: Doomsday:** soporte sin Leads & Supports: Pasiva T2; rotación; datos del uniforme
-
-</details>
-
-<details><summary>M.O.D.O.K.: 3 faltantes, 3 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-- **SPIDOC:** skill sin efectos: Pasiva de uniforme
-- **CAPDOC:** rotación
-
-</details>
-
-<details><summary>Madelyne Pryor: 4 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Winter Queen:** rotación
-
-</details>
-
-<details><summary>Magik: 3 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Phoenix Five:** skill sin efectos: Pasiva de uniforme
-- **Marvel Rivals:** rotación
-
-</details>
-
-<details><summary>Magneto: 4 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Marvel NOW!:** marcador sin resolver: Pasiva de uniforme; rotación
-
-</details>
-
-<details><summary>Makkari: 1 faltante, 1 de 2 variantes incompletas</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Malekith: 7 faltantes, 2 de 3 variantes incompletas</summary>
-
-- **Base:** marcador sin resolver: Pasiva T2 (2); rotación
-- **All-New, All-Different:** marcador sin resolver: Pasiva T2 (2); rotación; C.T.P. de su contexto: PvP
-
-</details>
-
-<details><summary>Man-Thing: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-
-</details>
-
-<details><summary>Mantis: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-
-</details>
-
-<details><summary>Marvel Boy: 4 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Base:** nombre en Leads & Supports: Pasiva 4★
-
-</details>
-
-<details><summary>Maximus: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-- **Base:** marcador sin resolver: Pasiva
-
-</details>
-
-<details><summary>Medusa: 2 faltantes, 2 de 4 variantes incompletas</summary>
-
-- **Monsters Unleashed! (MFF Variant):** skill sin efectos: Pasiva de uniforme
-- **Inhumans vs X-Men:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Mephisto: 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Base:** marcador sin resolver: Pasiva T2
-- **Master of Hell:** marcador sin resolver: Pasiva T2; C.T.P. de su contexto: PvP
-
-</details>
-
-<details><summary>Minn-Erva: 2 faltantes, 1 de 2 variantes incompletas</summary>
-
-- **Base:** retrato o ícono; rotación
-
-</details>
-
-<details><summary>Mister Fantastic: 1 faltante, 1 de 5 variantes incompletas</summary>
-
-- **Marvel Studios' The Fantastic Four: First Steps:** rotación
-
-</details>
-
-<details><summary>Mockingbird: 3 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Marvel Studios' Agents of S.H.I.E.L.D. (Bobbi Morse):** rotación
-- **All-New, All-Different:** rotación
-
-</details>
-
-<details><summary>Molecule Man: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Base:** «Give Power» vacío: Liderazgo
-
-</details>
-
-<details><summary>Molten Man: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Base:** marcador sin resolver: Pasiva
-
-</details>
-
-<details><summary>Moon Girl: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Moon Knight: 1 faltante, 1 de 5 variantes incompletas</summary>
-
-- **Armored:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Morgan le Fay: 2 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Classic:** rotación
-
-</details>
-
-<details><summary>Morph: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-
-</details>
-
-<details><summary>Ms. Marvel (Kamala Khan): 3 faltantes, 6 de 6 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Karachi Costume:** rotación
-
-</details>
-
-<details><summary>Mysterio: 1 faltante, 1 de 3 variantes incompletas</summary>
-
-- **Summer Mystery:** «Give Power» vacío: Pasiva T2
-
-</details>
-
-<details><summary>Namor: 1 faltante, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Nebula: 4 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-- **Base:** rotación
-- **Classic:** skill sin efectos: Pasiva de uniforme; rotación
-
-</details>
-
-<details><summary>Nick Fury: 4 faltantes, 3 de 4 variantes incompletas</summary>
-
-- **Base:** retrato o ícono
-- **Marvel Studios' Captain Marvel:** skill sin efectos: Pasiva de uniforme
-- **Secret Avengers:** rotación; C.T.P. de su contexto: PvP
-
-</details>
-
-<details><summary>Nightcrawler: 3 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **X-Force:** rotación
-- **Classic:** rotación
-
-</details>
-
-<details><summary>Nova (Richard Rider): 2 faltantes, 1 de 2 variantes incompletas</summary>
-
-- **Marvel Cosmic Invasion:** C.T.P. de su contexto: PvP, PvE
-
-</details>
-
-<details><summary>Nova (Sam Alexander): 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-- **Base:** retrato o ícono
-
-</details>
-
-<details><summary>Odin: 4 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Avengers 1,000,000 BC:** «Give Power» vacío: Liderazgo
-- **Lord of Asgard:** «Give Power» vacío: Liderazgo
-
-</details>
-
-<details><summary>Okoye: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-
-</details>
-
-<details><summary>Omega Red: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Phil Coulson: 2 faltantes, 2 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-- **A.O.S. Season 3:** rotación
-
-</details>
-
-<details><summary>Polaris: 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Uncanny X-Men:** nombre en Leads & Supports: Pasiva de Tier-2; rotación
-
-</details>
-
-<details><summary>Professor X: 1 faltante, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Proxima Midnight: 2 faltantes, 2 de 3 variantes incompletas</summary>
-
-- **Marvel Studios' Avengers: Infinity War:** skill sin efectos: Pasiva de uniforme
-- **Dark Obsidian Armor:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Psylocke: 2 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Summer Vacation:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Punisher: 4 faltantes, 8 de 8 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Noir:** rotación
-- **War Journal:** rotación
-
-</details>
-
-<details><summary>Quasar (Wendell Vaughn): 4 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-- **Base:** «Give Power» vacío: Liderazgo; retrato o ícono
-
-</details>
-
-<details><summary>Quicksilver: 3 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Marvel Legacy:** rotación
-
-</details>
-
-<details><summary>Rachel Summers: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **X-Men: Days of Future Past:** «Give Power» vacío: Liderazgo
-
-</details>
-
-<details><summary>Red Hulk: 1 faltante, 1 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Red Skull: 10 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Base:** marcador sin resolver: Pasiva T2 (2); retrato o ícono; rotación
-- **Secret Wars: Red Skull:** marcador sin resolver: Pasiva T2 (2); rotación
-- **Hydra Armor:** marcador sin resolver: Pasiva T2 (2)
-- **The Crimson Fall:** rotación
-
-</details>
-
-<details><summary>Rhino: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Rocket Raccoon: 5 faltantes, 4 de 7 variantes incompletas</summary>
-
-- **Base:** rotación
-- **All-New, All-Different:** skill sin efectos: Pasiva de uniforme; rotación
-- **Guardians of the Galaxy 2:** rotación
-- **Marvel Studios' Avengers: Infinity War:** rotación
-
-</details>
-
-<details><summary>Rogue: 4 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Age of Apocalypse:** skill sin efectos: Pasiva de uniforme; rotación
-- **Uncanny Avengers:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Ronan: 4 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Annihilation:** skill sin efectos: Pasiva de uniforme
-- **Marvel Studios' Captain Marvel:** marcador sin resolver: Pasiva de uniforme
-- **Annihilators:** C.T.P. de su contexto: PvP
-
-</details>
-
-<details><summary>Sabretooth: 2 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-
-</details>
-
-<details><summary>Satana: 2 faltantes, 2 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Marvel Legacy:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Scarlet Spider: 3 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers; fila vacía en la guía de armado
-- **Gift Deliverer:** rotación
-
-</details>
-
-<details><summary>Scarlet Witch: 3 faltantes, 8 de 8 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Marvel Studios' Avengers: Infinity War:** rotación
-
-</details>
-
-<details><summary>Scorpion: 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** «Give Power» vacío: Striker
-- **Marvel Studios' Spider-Man: Brand New Day:** «Give Power» vacío: Striker
-
-</details>
-
-<details><summary>Scream: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Sentinel: 2 faltantes, 2 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Stark Sentinels Mk II:** rotación
-
-</details>
-
-<details><summary>Sentry: 5 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Base:** «Give Power» vacío: Striker
-- **Merged:** «Give Power» vacío: Striker, Liderazgo
-- **Marvel Studios' Thunderbolts*:** «Give Power» vacío: Striker; rotación
-
-</details>
-
-<details><summary>Shadow Shell: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Shang-Chi: 5 faltantes, 3 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Marvel Animation's Marvel Zombies:** rotación
-- **Marvel Studios' Avengers: Doomsday:** rotación; datos del uniforme
-
-</details>
-
-<details><summary>She-Hulk: 3 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **All-New:** rotación
-
-</details>
-
-<details><summary>Shuri: 3 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Marvel Studios' Black Panther: Wakanda Forever (Black Panther):** C.T.P. de su contexto: PvP
-
-</details>
-
-<details><summary>Sif: 1 faltante, 1 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Silk: 3 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Base:** liderazgo sin completar: Liderazgo
-- **Web Suit:** liderazgo sin completar: Liderazgo
-- **Summer Days:** liderazgo sin completar: Liderazgo
-
-</details>
-
-<details><summary>Silver Samurai: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; fila vacía en la guía de armado
-- **Base:** rotación
-
-</details>
-
-<details><summary>Silver Surfer: 1 faltante, 1 de 3 variantes incompletas</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Silver Surfer (Shalla-Bal): 4 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Base:** rotación
-
-</details>
-
-<details><summary>Sin: 1 faltante, 1 de 2 variantes incompletas</summary>
-
-- **Rage Returned:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Sister Grimm: 1 faltante, 1 de 4 variantes incompletas</summary>
-
-- **All-New, All-Different:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Skurge: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Sleeper: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-- **Base:** «Give Power» vacío: Pasiva T2
-
-</details>
-
-<details><summary>Songbird: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Spectrum: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-
-</details>
-
-<details><summary>Spider-Gwen: 1 faltante, 1 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Spider-Man: 9 faltantes, 13 de 13 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Secret Wars: Renew Your Vows:** skill sin efectos: Pasiva de uniforme; rotación
-- **All-New, All-Different:** skill sin efectos: Pasiva de uniforme; rotación
-- **Marvel Studios' Captain America: Civil War:** rotación
-- **Spider-Man: Homecoming Homemade Suit:** rotación
-- **Spider-Man: Far From Home:** rotación
-
-</details>
-
-<details><summary>Spider-Man (Miles Morales): 7 faltantes, 6 de 6 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** marcador sin resolver: Pasiva T2; rotación
-- **Into the Spider-Verse:** marcador sin resolver: Pasiva T2
-- **Absolute Carnage:** objetivo sin nombre: Liderazgo; marcador sin resolver: Pasiva T2
-- **Anniversary Special:** nombre en Leads & Supports: Liderazgo
-
-</details>
-
-<details><summary>Spider-Woman: 2 faltantes, 1 de 2 variantes incompletas</summary>
-
-- **Spider-Man: Across the Spider-Verse:** «Give Power» vacío: Liderazgo; nombre en Leads & Supports: Liderazgo
-
-</details>
-
-<details><summary>Spot: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Squirrel Girl: 1 faltante, 3 de 3 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Star-Lord: 2 faltantes, 2 de 7 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Space Armor:** rotación
-
-</details>
-
-<details><summary>Storm: 3 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **X-Men Red:** skill sin efectos: Pasiva de uniforme; rotación
-
-</details>
-
-<details><summary>Stryfe: 2 faltantes, 1 de 3 variantes incompletas</summary>
-
-- **The Tyrant of Spring:** «Give Power» vacío: Pasiva de uniforme; rotación
-
-</details>
-
-<details><summary>Sun Bird: 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers; fila vacía en la guía de armado
-- **Moon Temple Defenders:** rotación
-
-</details>
-
-<details><summary>Sunspot: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** valores del artefacto; strikers; bonos de equipo
-
-</details>
-
-<details><summary>Sylvie: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-
-</details>
-
-<details><summary>Taskmaster: 5 faltantes, 3 de 3 variantes incompletas</summary>
-
-- **Base:** «Give Power» vacío: Striker
-- **Marvel Studios' Black Widow:** «Give Power» vacío: Striker
-- **Marvel Studios' Thunderbolts*:** «Give Power» vacío: Striker; nombre en Leads & Supports: Pasiva de Tier-2; rotación
-
-</details>
-
-<details><summary>Thanos: 9 faltantes, 5 de 8 variantes incompletas</summary>
-
-- **Secret Wars: Infinity:** rotación
-- **Obsidian King:** «Give Power» vacío: Pasiva de uniforme
-- **Wise Harvester:** «Give Power» vacío: Pasiva de uniforme, Liderazgo
-- **Thanos Wins:** «Give Power» vacío: Pasiva de uniforme, Liderazgo
-- **Annihilation:** «Give Power» vacío: Pasiva de uniforme, Liderazgo; rotación
-
-</details>
-
-<details><summary>The Hood: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-
-</details>
-
-<details><summary>The Thing: 4 faltantes, 5 de 5 variantes incompletas</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-- **Base:** rotación
-- **Future Foundation:** rotación
-- **Marvel Studios' The Fantastic Four: First Steps:** rotación
-
-</details>
-
-<details><summary>Thor: 6 faltantes, 4 de 11 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Avengers: Age of Ultron:** rotación
-- **Unworthy:** rotación
-- **Marvel Studios' Avengers: Doomsday:** rotación; datos del uniforme
-
-</details>
-
-<details><summary>Thor (Jane Foster): 3 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers; bono sin nombre
-- **Base:** retrato o ícono
-
-</details>
-
-<details><summary>Titania: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers; bono sin nombre
-
-</details>
-
-<details><summary>Toxin: 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-- **Base:** nombre en Leads & Supports: Liderazgo
-
-</details>
-
-<details><summary>U.S. Agent: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-
-</details>
-
-<details><summary>Ulik: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Base:** marcador sin resolver: Activa 3
-
-</details>
-
-<details><summary>Ultron: 17 faltantes, 6 de 6 variantes incompletas</summary>
-
-- **Personaje:** fila vacía en la guía de armado
-- **Base:** «Give Power» vacío: Striker; rotación
-- **Avengers: Age of Ultron (Ultron Prime):** «Give Power» vacío: Striker; marcador sin resolver: Pasiva de uniforme (2); rotación
-- **Avengers: Age of Ultron (Ultron Mark 1):** «Give Power» vacío: Striker; marcador sin resolver: Pasiva de uniforme (2); rotación
-- **Avengers: Age of Ultron (Ultron Mark 3):** «Give Power» vacío: Striker; marcador sin resolver: Pasiva de uniforme (2); rotación
-- **Marvel Studios' What If...? (Infinity Ultron):** «Give Power» vacío: Striker
-- **All-Father Ultron:** «Give Power» vacío: Striker
-
-</details>
-
-<details><summary>Valeria Richards: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo
-- **Base:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Valkyrie: 1 faltante, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Venom: 5 faltantes, 7 de 7 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** rotación
-- **Secret Wars: Marvel Zombies:** rotación
-- **Anti-Venom:** rotación
-- **King in Black:** soporte sin Leads & Supports: Pasiva de uniforme
-
-</details>
-
-<details><summary>Venus (Aphrodite): 4 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-- **Base:** retrato o ícono
-
-</details>
-
-<details><summary>Victorious: 4 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Base:** objetivo sin nombre: Liderazgo
-- **Emperor Guarder:** nombre en Leads & Supports: Liderazgo, Pasiva 4★; C.T.P. de su contexto: PvP
-
-</details>
-
-<details><summary>Vision: 1 faltante, 1 de 5 variantes incompletas</summary>
-
-- **Ultimate Vision:** rotación
-
-</details>
-
-<details><summary>Volstagg: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Vulcan: 6 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado; tier list General
-- **Base:** retrato o ícono; rotación
-
-</details>
-
-<details><summary>War Machine: 8 faltantes, 5 de 9 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Iron Patriot:** skill sin efectos: Pasiva de uniforme; rotación
-- **Avengers: The Initiative:** skill sin efectos: Pasiva de uniforme; rotación
-- **Marvel Studios' Captain America: Civil War:** skill sin efectos: Pasiva de uniforme; rotación
-- **Marvel Studios' Avengers: Infinity War:** rotación
-
-</details>
-
-<details><summary>War Tiger: 1 faltante, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-
-</details>
-
-<details><summary>Warwolf: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Base:** rotación
-
-</details>
-
-<details><summary>Wasp (Nadia Van Dyne): 2 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers
-- **Base:** retrato o ícono
-
-</details>
-
-<details><summary>Wave: 1 faltante, 1 de 2 variantes incompletas</summary>
-
-- **Base:** objetivo sin nombre: Liderazgo
-
-</details>
-
-<details><summary>Weapon Hex: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Infected Bioweapon:** «Give Power» vacío: Pasiva T2
-
-</details>
-
-<details><summary>Whiplash: 1 faltante, 1 de 1 variante incompleta</summary>
-
-- **Base:** marcador sin resolver: Pasiva
-
-</details>
-
-<details><summary>White Tiger: 4 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** liderazgo sin completar: Liderazgo; rotación
-- **Marvel Television's Daredevil: Born Again:** liderazgo sin completar: Liderazgo
-
-</details>
-
-<details><summary>Wiccan: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Personaje:** valores del artefacto
-- **Young Avengers:** rotación
-
-</details>
-
-<details><summary>Winter Soldier: 5 faltantes, 4 de 7 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Marvel Studios' Captain America: Civil War:** skill sin efectos: Pasiva de uniforme; rotación
-- **Captain America:** rotación
-- **Marvel Studios' Avengers: Infinity War:** skill sin efectos: Pasiva de uniforme
-
-</details>
-
-<details><summary>Wolverine: 5 faltantes, 8 de 8 variantes incompletas</summary>
-
-- **Personaje:** strikers; ISO-8 u obelisco en la guía de armado
-- **Age of Apocalypse:** rotación
-- **All-New Marvel NOW!:** rotación
-- **Marvel Studios' Deadpool & Wolverine:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Wong: 3 faltantes, 3 de 4 variantes incompletas</summary>
-
-- **Base:** rotación
-- **Marvel Studios' Doctor Strange:** rotación
-- **What If... Zombies?!:** C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>X-23: 2 faltantes, 4 de 4 variantes incompletas</summary>
-
-- **Personaje:** strikers
-- **Base:** retrato o ícono
-
-</details>
-
-<details><summary>Yelena Belova: 2 faltantes, 1 de 4 variantes incompletas</summary>
-
-- **Marvel Studios' Thunderbolts*:** rotación; C.T.P. de su contexto: PvE
-
-</details>
-
-<details><summary>Yellowjacket: 2 faltantes, 2 de 2 variantes incompletas</summary>
-
-- **Base:** liderazgo sin completar: Liderazgo
-- **Marvel NOW!:** liderazgo sin completar: Liderazgo
-
-</details>
-
-<details><summary>Yondu: 1 faltante, 1 de 4 variantes incompletas</summary>
-
-- **All-New, All-Different:** rotación
-
-</details>
-
-<details><summary>Zeus: 3 faltantes, 1 de 1 variante incompleta</summary>
-
-- **Personaje:** strikers; bonos de equipo; fila vacía en la guía de armado
-
-</details>
+| Abomination (sus 2 variantes); Absorbing Man (sus 2 variantes); Adam Warlock (sus 3 variantes); Aero (sus 2 variantes); Agatha Harkness; Agent 13 (sus 2 variantes); Agent Venom (sus 4 variantes); America Chavez (sus 4 variantes); Ancient One (sus 4 variantes); Angel (sus 4 variantes); Angela (sus 4 variantes); Annihilus; Ant-Man (sus 7 variantes); Anti-Man (sus 2 variantes); Apocalypse (sus 4 variantes); Arachknight (sus 2 variantes); Ares (sus 2 variantes); Athena; Baron Mordo (sus 3 variantes); Baron Zemo (sus 2 variantes); Beast (sus 5 variantes); Beta Ray Bill (sus 2 variantes); Bishop (sus 2 variantes); Black Bolt (base, All-New, All-Different, Inhumans: Attilan Rising, Marvels X, Fallen Soul); Black Cat (sus 5 variantes); Black Dwarf (sus 3 variantes); Black Knight; Black Panther (sus 5 variantes); Black Swan; Black Widow (sus 12 variantes); Blade (sus 4 variantes); Blue Dragon (sus 2 variantes); Blue Marvel (sus 2 variantes); Bullseye (sus 4 variantes); Cable (sus 6 variantes); Captain America (sus 16 variantes); Captain America (Sharon Rogers) (sus 7 variantes); Captain Marvel (sus 8 variantes); Carnage (sus 4 variantes); Cassandra Nova; Cassie Lang; Clea (sus 2 variantes); Colossus (sus 4 variantes); Corvus Glaive (sus 3 variantes); Crescent (sus 4 variantes); Crossbones (sus 3 variantes); Crystal (sus 4 variantes); Cyclops (sus 6 variantes); Daisy Johnson (sus 3 variantes); Daken (sus 2 variantes); Daredevil (sus 5 variantes); Darkhawk; Dazzler (sus 2 variantes); Deadpool (sus 9 variantes); Deathbird; Deathlok (sus 2 variantes); Destroyer (sus 3 variantes); Doctor Doom (base, 3099, God Emperor); Doctor Octopus (sus 5 variantes); Doctor Strange (sus 7 variantes); Doctor Voodoo (sus 3 variantes); Domino (sus 3 variantes); Dormammu (base, Damnation); Drax (sus 4 variantes); Ebony Maw (sus 4 variantes); Echo (sus 3 variantes); Electro (sus 2 variantes); Elektra (sus 4 variantes); Elsa Bloodstone (sus 3 variantes); Emma Frost (sus 5 variantes); Enchantress (sus 3 variantes); Exodus; Falcon (sus 7 variantes); Falcon (Joaquin Torres); Fandral; Fantomex; Franklin Richards; Galactus; Gambit (sus 3 variantes); Gamora (sus 6 variantes); Ghost (sus 3 variantes); Ghost Panther; Ghost Rider (sus 6 variantes); Ghost Rider (Robbie Reyes) (sus 2 variantes); Giant-Man (sus 3 variantes); Gilgamesh (sus 2 variantes); Gladiator (sus 2 variantes); Goliath; Gorgon; Gorilla-Man; Gorr (sus 2 variantes); Green Goblin (sus 6 variantes); Groot (sus 7 variantes); Gwenpool (sus 5 variantes); Hades (Pluto); Havok; Hawkeye (sus 7 variantes); Hawkeye (Kate Bishop) (sus 3 variantes); Heimdall (sus 2 variantes); Hela (sus 4 variantes); Hellcat; Hellstorm (sus 2 variantes); Hercules; Hogun; Hope Summers; Hulk (sus 10 variantes); Hulk (Amadeus Cho) (sus 4 variantes); Hulkbuster (Iron Man Mark 44) (sus 5 variantes); Hulkling; Human Torch (sus 5 variantes); Hydro-Man; Hyperion (sus 3 variantes); Iceman (sus 3 variantes); Ikaris (sus 2 variantes); Ikon; Inferno (sus 2 variantes); Invisible Woman (sus 5 variantes); Iron Fist (sus 5 variantes); Iron Hammer; Iron Man (sus 11 variantes); Ironheart (sus 3 variantes); Jean Grey (sus 5 variantes); Jeff the Land Shark; Jessica Jones (sus 2 variantes); Jubilee (sus 2 variantes); Juggernaut (sus 3 variantes); Kaecilius; Kahhori; Kang the Conqueror (sus 2 variantes); Karnak (base, All-New, All-Different); Katy; Kid Kaiju (sus 2 variantes); Kid Omega (sus 2 variantes); Killmonger (sus 2 variantes); Kingo (sus 2 variantes); Kingpin (sus 4 variantes); Kitty Pryde (sus 2 variantes); Knull (sus 2 variantes); Korath; Kraven The Hunter (sus 2 variantes); Lash (sus 2 variantes); Leader; Lincoln Campbell; Lizard; Loki (sus 9 variantes); Luke Cage (sus 4 variantes); Luna Snow (sus 6 variantes); M'Baku; M.O.D.O.K. (sus 4 variantes); Madelyne Pryor (sus 2 variantes); Magik (sus 4 variantes); Magneto (sus 5 variantes); Makkari (sus 2 variantes); Malekith (sus 3 variantes); Man-Thing; Mantis (sus 2 variantes); Marvel Boy; Maximus; Medusa (sus 4 variantes); Mephisto (sus 2 variantes); Minn-Erva (sus 2 variantes); Mister Fantastic (sus 5 variantes); Mister Sinister (sus 2 variantes); Misty Knight; Mockingbird (sus 3 variantes); Molecule Man; Molten Man; Moon Girl (sus 2 variantes); Moon Knight (sus 5 variantes); Moonstone; Morbius; Morgan le Fay (sus 3 variantes); Morph; Ms. Marvel (Kamala Khan) (sus 6 variantes); Mysterio (sus 3 variantes); Mystique (sus 2 variantes); Namor (sus 3 variantes); Nebula (sus 5 variantes); Negasonic Teenage Warhead; Nick Fury (sus 4 variantes); Nightcrawler (sus 3 variantes); Nova (Richard Rider) (sus 2 variantes); Nova (Sam Alexander); Odin (sus 4 variantes); Okoye; Omega Red; Phil Coulson (sus 3 variantes); Phyla-Vell (sus 2 variantes); Polaris (sus 2 variantes); Professor X (sus 3 variantes); Proxima Midnight (sus 3 variantes); Psylocke (sus 4 variantes); Punisher (sus 8 variantes); Quasar (Avril Kincaid) (sus 2 variantes); Quasar (Wendell Vaughn); Quicksilver (sus 5 variantes); Rachel Summers (sus 2 variantes); Red Guardian (sus 3 variantes); Red Hulk (sus 4 variantes); Red She-Hulk; Red Skull (sus 4 variantes); Rescue (sus 3 variantes); Rhino (sus 2 variantes); Rocket Raccoon (sus 7 variantes); Rogue (sus 5 variantes); Ronan (sus 4 variantes); Sabretooth (sus 3 variantes); Sandman (sus 2 variantes); Satana (sus 3 variantes); Scarlet Spider (sus 3 variantes); Scarlet Witch (sus 8 variantes); Scorpion (sus 2 variantes); Scream (sus 2 variantes); Sentinel (sus 3 variantes); Sentry (sus 3 variantes); Sersi (sus 2 variantes); Shadow Shell (sus 2 variantes); Shang-Chi (base, Marvel Studios' Shang-Chi, Marvel Animation's Marvel Zombies); She-Hulk (sus 5 variantes); Shuri (sus 4 variantes); Sif (sus 3 variantes); Silk (sus 3 variantes); Silver Samurai; Silver Surfer (sus 3 variantes); Silver Surfer (Shalla-Bal); Sin (sus 2 variantes); Singularity; Sister Grimm (sus 4 variantes); Skurge; Slapstick; Sleeper; Songbird; Spectrum (sus 2 variantes); Spider-Gwen (sus 4 variantes); Spider-Man (sus 13 variantes); Spider-Man (Miles Morales) (sus 6 variantes); Spider-Man 2099 (sus 3 variantes); Spider-Woman (sus 2 variantes); Spot; Squirrel Girl (sus 3 variantes); Star-Lord (sus 7 variantes); Storm (sus 5 variantes); Stryfe (sus 3 variantes); Sun Bird (sus 2 variantes); Sunspot; Supergiant (sus 2 variantes); Sword Master (sus 2 variantes); Sylvie; Taskmaster (sus 3 variantes); Thane (sus 2 variantes); Thanos (sus 8 variantes); The Hood; The Thing (sus 5 variantes); Thena (sus 2 variantes); Thor (base, Avengers: Age of Ultron, Unworthy, Marvel Studios' Thor: Ragnarok, Marvel Studios' Avengers: Infinity War, Marvel Studios' Avengers: Endgame, Team Suit, Herald of Thunder, Marvel Studios' Thor: Love and Thunder, All-Father Reborn); Thor (Jane Foster) (sus 2 variantes); Titania (sus 2 variantes); Toxin; U.S. Agent (sus 2 variantes); Ulik; Ultron (sus 6 variantes); Ulysses Klaue; Valeria Richards; Valkyrie (sus 4 variantes); Venom (sus 7 variantes); Venus (Aphrodite); Victorious (sus 2 variantes); Viper; Vision (sus 5 variantes); Volstagg; Vulture (sus 2 variantes); War Machine (sus 9 variantes); War Tiger (sus 2 variantes); Warpath; Warwolf; Wasp (sus 4 variantes); Wasp (Nadia Van Dyne); Wave (sus 2 variantes); Weapon Hex (sus 2 variantes); Wenwu (sus 2 variantes); Whiplash; White Fox (sus 4 variantes); White Tiger (sus 2 variantes); Wiccan (sus 2 variantes); Winter Soldier (sus 7 variantes); Wolverine (sus 8 variantes); Wong (sus 4 variantes); X-23 (sus 4 variantes); Yelena Belova (sus 4 variantes); Yellowjacket (sus 2 variantes); Yondu (sus 4 variantes); Zeus | sin perfil de combate: no se sabe con qué pega | thanosvibs (API de skills) |

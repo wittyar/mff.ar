@@ -1,6 +1,6 @@
 # Catálogo de efectos
 
-Generado por `scripts/catalogo.py` el 2026-12-21, sobre los datos del juego 12.5, desde `scripts/contenido/catalogo.json` (contenido curado: se edita ahí, no acá).
+Generado por `scripts/catalogo.py` el 2026-12-29, sobre los datos del juego 12.5, desde `scripts/contenido/catalogo.json` (contenido curado: se edita ahí, no acá).
 
 thanosvibs publica el mismo efecto de dos lados que no se cruzan: las skills lo traen como una etiqueta (`ALL BASIC ATTACKS INCREASE`) y Leads & Supports como un stat (`All Basic Attacks`). Acá los dos apuntan al mismo efecto, y cada efecto dice qué es, a quién le sirve y cómo se lee en PvE y en PvP. Cuándo se activa y a quién le llega no es del efecto sino de cada skill o soporte (su activación, su objetivo, su restricción): eso lo muestra la ficha.
 
@@ -16,7 +16,7 @@ thanosvibs publica el mismo efecto de dos lados que no se cruzan: las skills lo 
 - **Skills:** las etiquetas que apuntan al efecto, de la más usada a la menos, con cuántos retratos la usan.
 - **Leads & Supports y bonos de equipo:** los stats que apuntan al efecto, con cuántos retratos y cuántos bonos los dan, si se acumulan y su tope (ver *Qué se acumula y los topes*, al final).
 
-16 grupos, 132 efectos, 229 etiquetas de skills y 90 stats de Leads & Supports y de bonos de equipo. Todo lo que traen los datos está clasificado.
+16 grupos, 132 efectos, 229 etiquetas de skills y 90 stats de Leads & Supports y de bonos de equipo. **Sin clasificar: 2** (docs/AUDITORIA.md, sección 9).
 
 ## Golpe
 
@@ -30,7 +30,7 @@ El daño de la skill: lo que todo lo demás potencia.
 `golpe` · Skill hit · Se aplica al rival · Le sirve: a él (es parte de su kit).
 
 - **Skills:**
-  - `PHYSICAL ATK DAMAGE` (506 retratos)
+  - `PHYSICAL ATK DAMAGE` (508 retratos)
   - `ENERGY ATK DAMAGE` (398 retratos)
   - `HP DAMAGE` (6 retratos)
 
@@ -46,7 +46,7 @@ Sube un ataque, el stat del que sale el daño.
 `ataque_fisico` · Physical Attack · Se aplica a su lado · Le sirve: a quien escala con el ataque físico.
 
 - **Skills:**
-  - `PHYSICAL ATTACK ↑` (116 retratos)
+  - `PHYSICAL ATTACK ↑` (117 retratos)
   - `Explosion`, con `Physical Attack increases by #% every # sec (up to #%)` (28 retratos) — varía: crece cada unos segundos
 - **Leads & Supports y bonos de equipo:**
   - `Physical Attack` (58 retratos, 253 bonos de equipo) — se acumula
@@ -69,12 +69,12 @@ Sube un ataque, el stat del que sale el daño.
 - **PvE:** Le rinde a cualquiera igual que su propio ataque. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Le rinde a cualquiera igual que su propio ataque. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `FRENZY` (504 retratos)
-  - `ALL BASIC ATTACKS INCREASE` (422 retratos)
-  - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks each #% of pure damage accumulated` (333 retratos) — varía: crece con el daño puro acumulado
-  - `Increases all Basic Attacks` (273 retratos)
-  - `Increases all basic stats` (224 retratos)
-  - `Increases all Basic Attacks and Defenses` (217 retratos)
+  - `FRENZY` (506 retratos)
+  - `ALL BASIC ATTACKS INCREASE` (424 retratos)
+  - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks each #% of pure damage accumulated` (335 retratos) — varía: crece con el daño puro acumulado
+  - `Increases all Basic Attacks` (274 retratos)
+  - `Increases all basic stats` (225 retratos)
+  - `Increases all Basic Attacks and Defenses` (212 retratos)
   - `INCREASES ALL BASIC ATTACKS PER HP LOST` (77 retratos) — varía: crece con el daño recibido
   - `ENLARGE`, con `Increases character size by #%, all Basic Attacks by #%^, all Basic Defenses by #%.` (35 retratos)
   - `ATK PER SUPER HIT SHIELD INCREASE` (12 retratos) — varía: según su escudo
@@ -110,7 +110,7 @@ Sube el daño que hace, aparte del ataque.
 - **PvE:** Sube el daño. Es el efecto del proc de los obeliscos («Increases basic damage by x% for 1 attack(s)»), que según la guía sube mucho el daño. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Sube el daño. Es el efecto del proc de los obeliscos («Increases basic damage by x% for 1 attack(s)»), que según la guía sube mucho el daño. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `SKILL DAMAGE ↑` (478 retratos) — dura unos ataques
+  - `SKILL DAMAGE ↑` (480 retratos) — dura unos ataques
   - `Basic Damage Increase (Influence)` (53 retratos) — varía: baja con el tiempo
   - `Evasion Reload` (26 retratos)
   - `Increases a stack of basic damage` (21 retratos) — varía: se acumula
@@ -125,7 +125,7 @@ Sube el daño que hace, aparte del ataque.
 
 - **Nota:** La guía llama «Skill Damage» a la parte del golpe que sale del ataque y «Additional Damage» al daño fijo extra. Según una guía de mecánicas de un jugador en el foro oficial (2018), «Bonus Damage» es ese daño fijo y las pasivas de Tier-2 suben las dos partes: es lo probable, pero ninguna fuente oficial lo dice.
 - **Skills:**
-  - `SKILL AND BONUS DAMAGE ↑` (640 retratos)
+  - `SKILL AND BONUS DAMAGE ↑` (642 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Skill Damage` (6 retratos) — se acumula
 
@@ -135,7 +135,7 @@ Sube el daño que hace, aparte del ataque.
 
 - **Nota:** La guía llama «Skill Damage» a la parte del golpe que sale del ataque y «Additional Damage» al daño fijo extra, el único que sube con el nivel de la skill (NamuWiki dice lo mismo del 추가 피해량, «daño adicional»). Una guía de mecánicas de un jugador en el foro oficial (2018) dice que «Bonus Damage» es ese daño fijo: en «Physical Damage: #% of Physical Attack. Additional # Physical Damage.», la primera parte es el daño de skill y la segunda, el «Bonus Damage», y las pasivas de Tier-2 suben las dos. Es lo probable, pero ninguna fuente oficial lo dice. El juego en coreano usa para las dos la misma palabra, 추가 (adicional): la pasiva de Tier-2 de Mephisto — Master of Hell dice «스킬 피해량 40% 상승, 추가 피해량 40% 상승» (los valores de su «Increases Skill damage by #%, increases Bonus Damage by #%.»), y sus skills escriben el daño fijo «추가 화염 피해 672» (capturas del 4 de octubre de 2026). En inglés, «Bonus damage» nombra también el daño continuo de la maldición y de la pérdida.
 - **Skills:**
-  - `SKILL AND BONUS DAMAGE ↑` (640 retratos)
+  - `SKILL AND BONUS DAMAGE ↑` (642 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Bonus Damage` (6 retratos) — se acumula
 
@@ -168,7 +168,7 @@ Sube el daño que hace, aparte del ataque.
 `dano_contra` · Damage against some foes · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
 - **PvE:** Sube el daño solo contra esos rivales. [Probable]
-- **PvP:** Sube el daño solo contra esos rivales. Contra una facción, es lo que suele aportar el tercero del equipo en Timeline, el «buffer»: según NamuWiki, un personaje con aumentos o bajas de daño entre facciones en su pasiva o su uniforme, como Colossus. [Comprobado] ([NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
+- **PvP:** Sube el daño solo contra esos rivales. Contra una facción, es lo que suele aportar el tercero del equipo en Duelo dimensional, el «buffer»: según NamuWiki, un personaje con aumentos o bajas de daño entre facciones en su pasiva o su uniforme, como Colossus. [Comprobado] ([NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
 - **Skills:**
   - `Increases basic damage based on character's faction` (143 retratos) — contra una facción (cada skill dice cuál)
   - `Vigor` (33 retratos) — contra rivales con los PG bajos
@@ -203,8 +203,8 @@ Sube el daño que hace, aparte del ataque.
 - **PvE:** Más golpes críticos. En pelea se reduce según el nivel del rival: la guía dice contar la mitad. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Más golpes críticos, con la misma reducción por nivel. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `FRENZY` (504 retratos)
-  - `CRITICAL RATE ↑` (308 retratos)
+  - `FRENZY` (506 retratos)
+  - `CRITICAL RATE ↑` (305 retratos)
   - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks, Critical Rate each #% of pure damage accumulated` (8 retratos) — varía: crece con el daño puro acumulado
   - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks, Critical Rate, Critical Damage each #% of pure damage accumulated` (1 retrato) — varía: crece con el daño puro acumulado
 - **Leads & Supports y bonos de equipo:**
@@ -230,7 +230,7 @@ Sube el daño que hace, aparte del ataque.
 - **PvE:** Multiplica el golpe crítico. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Multiplica el golpe crítico. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `CRITICAL DAMAGE ↑` (343 retratos)
+  - `CRITICAL DAMAGE ↑` (340 retratos)
   - `DOUBLE CRITICAL` (47 retratos)
   - `Precision` (16 retratos)
   - `STAT ↑ PROPORTIONAL TO TOTAL DMG`, con `#% Increase of All Basic Attacks, Critical Damage each #% of pure damage accumulated` (1 retrato) — varía: crece con el daño puro acumulado
@@ -245,7 +245,7 @@ Sube el daño que hace, aparte del ataque.
 - **PvE:** Sube el daño. La guía no sabe bien cómo funciona, pero recomienda llevarla al tope y la pone primera en las prioridades del equipo 4. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Sube el daño. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `IGNORE DEFENSE` (140 retratos)
+  - `IGNORE DEFENSE` (141 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Ignore Defense` (2 retratos, 217 bonos de equipo) — se acumula; tope: Ignorar defensa 50%
 
@@ -274,7 +274,7 @@ Sube el daño que hace, aparte del ataque.
 
 `ignorar_faccion` · Ignores damage modifiers between factions · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
-- **PvP:** Anula los aumentos y las bajas de daño entre su facción y la del rival. En Timeline, eso es lo que suele aportar el «buffer» del equipo (Colossus, según NamuWiki), así que lo neutraliza. [Probable] ([NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
+- **PvP:** Anula los aumentos y las bajas de daño entre su facción y la del rival. En Duelo dimensional, eso es lo que suele aportar el «buffer» del equipo (Colossus, según NamuWiki), así que lo neutraliza. [Probable] ([NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
 - **Skills:**
   - `Ignores Damage Increase effect between factions` (1 retrato)
 - **Leads & Supports y bonos de equipo:**
@@ -286,7 +286,7 @@ Sube el daño que hace, aparte del ataque.
 
 - **Nota:** Parte de su propio kit: carga una reserva de daño que otro efecto suyo convierte en ataque o en daño.
 - **Skills:**
-  - `ACCUMULATE PURE DMG DEALT` (345 retratos)
+  - `ACCUMULATE PURE DMG DEALT` (347 retratos)
   - `ACCUMULATE PURE DMG` (78 retratos)
   - `Charge Rate Increase` (36 retratos)
   - `Accumulate All True Element Damage Dealt` (9 retratos)
@@ -395,7 +395,7 @@ Sube el daño de un elemento.
   - `Element Damage ↑ Proportional to Accumulated Element Damage` (9 retratos) — varía: crece con el daño elemental acumulado
   - `ELEMENT CONVERSION` (7 retratos) — varía: según su resistencia a ese elemento
 
-## Precisión
+## Atravesar protecciones
 
 Que el golpe entre o atraviese protecciones.
 
@@ -456,7 +456,7 @@ Daño que sigue unos segundos después del golpe.
 
 `continuo_quemadura` · Burn · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
-- **PvE:** Poco daño, pero corta el ataque especial de los jefes de Alliance Battle Extreme. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
+- **PvE:** Poco daño, pero corta el ataque especial de los jefes de Batalla de alianza (extremo). [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **Skills:**
   - `BURN` (420 retratos)
 
@@ -466,15 +466,15 @@ Daño que sigue unos segundos después del golpe.
 
 - **Nota:** Además le saca la Elasticidad al rival.
 - **Skills:**
-  - `BLEED` (341 retratos)
+  - `BLEED` (343 retratos)
 
 ### Electrochoque
 
 `continuo_electrochoque` · Shock · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
-- **PvE:** Poco daño, pero corta el ataque especial de los jefes de Alliance Battle Legend. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
+- **PvE:** Poco daño, pero corta el ataque especial de los jefes de Batalla de alianza (leyenda). [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **Skills:**
-  - `SHOCK` (166 retratos)
+  - `SHOCK` (167 retratos)
 
 ### Veneno
 
@@ -532,30 +532,30 @@ Inmoviliza o domina al rival.
 `aturdir` · Stun · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `STUN` (776 retratos)
+  - `STUN` (778 retratos)
 
 ### Parálisis
 
 `paralizar` · Paralyze · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
-- **PvE:** Frena a los enemigos y corta el ataque especial de los jefes de Alliance Battle Extreme. [Comprobado] ([THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
+- **PvE:** Frena a los enemigos y corta el ataque especial de los jefes de Batalla de alianza (extremo). [Comprobado] ([THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **Skills:**
-  - `Paralysis (Ignores immunity)` (487 retratos) — Nota: La etiqueta dice que ignora la inmunidad. Según NamuWiki (World Boss Legend), los jefes de World Boss Legend ignoran incluso los controles que ignoran la inmunidad.
+  - `Paralysis (Ignores immunity)` (489 retratos) — Nota: La etiqueta dice que ignora la inmunidad. Según NamuWiki, los jefes de la dificultad legendaria de Jefe mundial ignoran incluso los controles que ignoran la inmunidad.
   - `PARALYZE` (85 retratos)
 
 ### Silencio
 
 `silenciar` · Silence · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
-- **PvE:** Frena a los enemigos y corta el ataque especial de los jefes de Alliance Battle Extreme. [Comprobado] ([THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
+- **PvE:** Frena a los enemigos y corta el ataque especial de los jefes de Batalla de alianza (extremo). [Comprobado] ([THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **Skills:**
-  - `SILENCE` (356 retratos)
+  - `SILENCE` (358 retratos)
 
 ### Trampa
 
 `atrapar` · Snare · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
-- **PvE:** No puede moverse, atacar ni usar skills por un rato. Corta el ataque especial de los jefes de Alliance Battle Legend. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
+- **PvE:** No puede moverse, atacar ni usar skills por un rato. Corta el ataque especial de los jefes de Batalla de alianza (leyenda). [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **PvP:** No puede moverse, atacar ni usar skills por un rato. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Skills:**
   - `SNARE` (319 retratos)
@@ -573,7 +573,7 @@ Inmoviliza o domina al rival.
 
 - **Skills:**
   - `WEB` (38 retratos)
-  - `Web (ignores immunity)` (14 retratos) — Nota: La etiqueta dice que ignora la inmunidad. Según NamuWiki (World Boss Legend), los jefes de World Boss Legend ignoran incluso los controles que ignoran la inmunidad.
+  - `Web (ignores immunity)` (14 retratos) — Nota: La etiqueta dice que ignora la inmunidad. Según NamuWiki, los jefes de la dificultad legendaria de Jefe mundial ignoran incluso los controles que ignoran la inmunidad.
 
 ### Miedo
 
@@ -588,8 +588,8 @@ Inmoviliza o domina al rival.
 
 `control_mental` · Mind control · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
-- **PvE:** Pasa a pelear del lado propio y recibe más daño. Sirve contra World Bosses y rivales a los que no se les aplican mermas, pero no contra quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
-- **PvP:** Pasa a pelear del lado propio y recibe más daño. Sirve contra World Bosses y rivales a los que no se les aplican mermas, pero no contra quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
+- **PvE:** Pasa a pelear del lado propio y recibe más daño. Sirve contra jefes mundiales y rivales a los que no se les aplican mermas, pero no contra quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
+- **PvP:** Pasa a pelear del lado propio y recibe más daño. Sirve contra jefes mundiales y rivales a los que no se les aplican mermas, pero no contra quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Nota:** El glosario en inglés dice «enemies that don't have debuffs» (rivales sin mermas encima); según el coreano, los rivales a los que no se les aplican mermas: los inmunes.
 - **Skills:**
   - `Mind Control` (67 retratos)
@@ -622,8 +622,8 @@ Inmoviliza o domina al rival.
 
 `panico` · Panic · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
-- **PvE:** Le aplica miedo y recibe más daño. Se puede aplicar a World Bosses y a rivales a los que no se les aplican mermas, pero no a quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
-- **PvP:** Le aplica miedo y recibe más daño. Se puede aplicar a World Bosses y a rivales a los que no se les aplican mermas, pero no a quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
+- **PvE:** Le aplica miedo y recibe más daño. Se puede aplicar a jefes mundiales y a rivales a los que no se les aplican mermas, pero no a quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
+- **PvP:** Le aplica miedo y recibe más daño. Se puede aplicar a jefes mundiales y a rivales a los que no se les aplican mermas, pero no a quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Skills:**
   - `Panic` (31 retratos)
 
@@ -631,8 +631,8 @@ Inmoviliza o domina al rival.
 
 `seducir` · Entice · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
-- **PvE:** No puede moverse ni usar skills y camina despacio hacia quien lo aplicó. Sirve contra World Bosses y rivales a los que no se les aplican mermas, pero no contra quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
-- **PvP:** No puede moverse ni usar skills y camina despacio hacia quien lo aplicó. Sirve contra World Bosses y rivales a los que no se les aplican mermas, pero no contra quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
+- **PvE:** No puede moverse ni usar skills y camina despacio hacia quien lo aplicó. Sirve contra jefes mundiales y rivales a los que no se les aplican mermas, pero no contra quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
+- **PvP:** No puede moverse ni usar skills y camina despacio hacia quien lo aplicó. Sirve contra jefes mundiales y rivales a los que no se les aplican mermas, pero no contra quien elimina todas las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Nota:** El glosario en inglés dice «enemies that don't have debuffs» (rivales sin mermas encima); según el coreano, los rivales a los que no se les aplican mermas: los inmunes.
 - **Skills:**
   - `Entice` (9 retratos)
@@ -677,18 +677,18 @@ Le baja algo al rival o le quita potenciadores.
 
 `fracturar` · Fracture · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
-- **PvE:** Le baja todos los ataques básicos al rival (se acumula). Cada curación del rival le saca una carga y lo cura menos; «quitar todos los debuffs» no la saca. Además corta el ataque especial de los jefes de Alliance Battle Legend. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
+- **PvE:** Le baja todos los ataques básicos al rival (se acumula). Cada curación del rival le saca una carga y lo cura menos; «quitar todos los debuffs» no la saca. Además corta el ataque especial de los jefes de Batalla de alianza (leyenda). [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026), [THANO$VIB$ — Alliance Battle (ABX/ABL)](https://thanosvibs.money/abxl))
 - **PvP:** Le baja todos los ataques básicos al rival (se acumula). Cada curación del rival le saca una carga y lo cura menos; «quitar todos los debuffs» no la saca. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Skills:**
-  - `Fracture` (224 retratos)
+  - `Fracture` (226 retratos)
 
 ### Baja las defensas del rival
 
 `defensas_rival` · Lowers the foe's defenses · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `Decreases all Basic Defenses (Can stack, ignores immunity)` (555 retratos)
-  - `Incapacitation` (312 retratos) — Nota: La skill dice que le quita los potenciadores; el glosario del juego agrega que después le baja todas las defensas (se acumula) y que no sirve contra quien elimina todas las mermas.
+  - `Decreases all Basic Defenses (Can stack, ignores immunity)` (557 retratos)
+  - `Incapacitation` (314 retratos) — Nota: La skill dice que le quita los potenciadores; el glosario del juego agrega que después le baja todas las defensas (se acumula) y que no sirve contra quien elimina todas las mermas.
   - `ALL BASIC DEFENSES DECREASE` (59 retratos)
   - `DECREASES ALL BASIC DEFENSES (CAN STACK)` (58 retratos)
   - `MINIATURIZE`, con `Decreases character size by #%, all Basic Attacks by #%^, all Basic Defenses by #%.` (18 retratos) — Nota: Achica al personaje (y le sube ataques y defensas) o al rival (y le baja los suyos): lo distingue el texto. Que el segundo vaya al rival lo dicen el texto y la activación «When attacking an enemy with MINIATURIZE effect applied».
@@ -781,8 +781,8 @@ Le baja algo al rival o le quita potenciadores.
 `quitar_buffs` · Strips the foe's buffs · Se aplica al rival · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `Incapacitation` (312 retratos) — Nota: La skill dice que le quita los potenciadores; el glosario del juego agrega que después le baja todas las defensas (se acumula) y que no sirve contra quien elimina todas las mermas.
-  - `CANCEL` (105 retratos)
+  - `Incapacitation` (314 retratos) — Nota: La skill dice que le quita los potenciadores; el glosario del juego agrega que después le baja todas las defensas (se acumula) y que no sirve contra quien elimina todas las mermas.
+  - `CANCEL` (106 retratos)
   - `REMOVE` (21 retratos) — Nota: La fuente publica qué quita como un código; la wiki (Spider-Man, «Hero's Responsibility») dice que le quita los potenciadores activos al rival.
   - `Loss` (5 retratos)
   - `Selective Removal` (1 retrato) — Nota: Le quita al rival un efecto que la fuente publica como código.
@@ -837,10 +837,10 @@ Sube las defensas.
 `defensas_todas` · All defenses · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `FRENZY` (504 retratos)
-  - `SUPER ARMOR` (335 retratos)
-  - `Increases all basic stats` (224 retratos)
-  - `Increases all Basic Attacks and Defenses` (217 retratos)
+  - `FRENZY` (506 retratos)
+  - `SUPER ARMOR` (337 retratos)
+  - `Increases all basic stats` (225 retratos)
+  - `Increases all Basic Attacks and Defenses` (212 retratos)
   - `ALL BASIC DEFENSES INCREASE` (91 retratos)
   - `ENLARGE`, con `Increases character size by #%, all Basic Attacks by #%^, all Basic Defenses by #%.` (35 retratos)
   - `Increases all Attacks, Defense and Speed relative to HP` (6 retratos) — varía: según sus PG
@@ -884,7 +884,7 @@ Sube las defensas.
 - **PvE:** Los golpes no lo interrumpen ni le rompen la guardia, pero recibe el daño. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **PvP:** Los golpes no lo interrumpen ni le rompen la guardia, pero recibe el daño. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Skills:**
-  - `SUPER ARMOR` (335 retratos)
+  - `SUPER ARMOR` (337 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Super Armor, All Basic Defenses` (9 retratos) — se acumula; Nota: La superarmadura es una habilidad y no se acumula; las defensas se suman, sin límite (Ezequiel, 5 de octubre de 2026). El número es el de las defensas, así que el stat se suma.
 
@@ -902,7 +902,7 @@ PG, curación, escudos y revivir.
 - **PvE:** Lo mantiene vivo; sube el daño solo de los pocos que escalan con los PG. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **PvP:** Importante en PvP. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), [THANO$VIB$ Beginner's Guide, parte 4](https://thanosvibs.money/beginners/4))
 - **Skills:**
-  - `MAX HP ↑` (170 retratos)
+  - `MAX HP ↑` (172 retratos)
   - `Demonization (Darkchylde)` (1 retrato)
 - **Leads & Supports y bonos de equipo:**
   - `HP` (63 retratos, 342 bonos de equipo) — se acumula
@@ -912,7 +912,7 @@ PG, curación, escudos y revivir.
 `curacion` · Healing · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `HP RECOVERY` (567 retratos)
+  - `HP RECOVERY` (569 retratos)
   - `Misdirection` (9 retratos) — varía: crece cada vez que recibe un golpe
   - `Accumulate Damage HP Recovery` (7 retratos)
   - `FORTITUDE` (6 retratos)
@@ -965,7 +965,7 @@ PG, curación, escudos y revivir.
 - **PvP:** No recibe daño por un tiempo y una cantidad de golpes (las skills dicen cuántos: «Barrier # time(s)»), pero no frena la rotura de guardia ni las mermas. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026), [THANO$VIB$ — Characters (skills de cada personaje)](https://thanosvibs.money/characters))
 - **Nota:** El glosario en inglés dice solo «for a set amount of time»; según el coreano, dura un tiempo y una cantidad de golpes, como la cuentan las skills.
 - **Skills:**
-  - `BARRIER` (255 retratos)
+  - `BARRIER` (256 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Barrier` (2 retratos) — cuenta una vez (la de mayor valor)
 
@@ -1006,7 +1006,7 @@ Recibe menos daño o lo evita.
 - **PvP:** Los golpes no lo interrumpen ni lo mueven, y no lo afectan la rotura de guardia, el daño ni las mermas. Valiosa en PvP: la guía la sugiere en vez del proc de daño en el equipo de PvP. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026), [THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Nota:** El glosario en inglés dice que es inmune a los «basic attacks»; según el coreano, a la reacción al recibir un golpe (피격 모션). No tiene que ver con el stat de ataque básico.
 - **Skills:**
-  - `INVINCIBLE` (831 retratos)
+  - `INVINCIBLE` (833 retratos)
   - `Body Enhancement` (1 retrato) — varía: el daño crece con cada golpe que ignora
 
 ### Inmune a todo daño (probabilidad)
@@ -1016,7 +1016,7 @@ Recibe menos daño o lo evita.
 - **PvE:** Mientras dura no recibe daño ni mermas, pero los golpes lo mueven igual y la rotura de guardia lo afecta. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **PvP:** Mientras dura no recibe daño ni mermas, pero los golpes lo mueven igual y la rotura de guardia lo afecta. [Comprobado] (MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Skills:**
-  - `ALL DAMAGE IMMUNE` (567 retratos)
+  - `ALL DAMAGE IMMUNE` (569 retratos)
   - `Parry` (2 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `All Damage Immunity` (0 retratos) — cuenta una vez (la de mayor valor)
@@ -1026,7 +1026,7 @@ Recibe menos daño o lo evita.
 `dano_recibido` · Less damage taken · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `Decreases all basic damage` (390 retratos)
+  - `Decreases all basic damage` (392 retratos)
   - `Body Enhancement` (1 retrato) — varía: el daño crece con cada golpe que ignora
 - **Leads & Supports y bonos de equipo:**
   - `Basic Damage Received` (15 retratos) — se acumula
@@ -1036,7 +1036,7 @@ Recibe menos daño o lo evita.
 `dano_recibido_de` · Less damage taken from some foes · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
 - **PvE:** Solo contra esos rivales. [Probable]
-- **PvP:** Solo contra esos rivales. Contra una facción, es lo que suele aportar el tercero del equipo en Timeline, el «buffer»: según NamuWiki, un personaje con aumentos o bajas de daño entre facciones en su pasiva o su uniforme, como Colossus. [Comprobado] ([NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
+- **PvP:** Solo contra esos rivales. Contra una facción, es lo que suele aportar el tercero del equipo en Duelo dimensional, el «buffer»: según NamuWiki, un personaje con aumentos o bajas de daño entre facciones en su pasiva o su uniforme, como Colossus. [Comprobado] ([NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
 - **Skills:**
   - `Decreases basic damage based on character's faction` (59 retratos) — contra una facción (cada skill dice cuál)
   - `Bravery` (23 retratos) — según los PG máx. del rival frente a los suyos
@@ -1109,7 +1109,7 @@ Recibe menos daño o lo evita.
 - **PvE:** Lo protege de los golpes muy grandes. [Probable]
 - **PvP:** Lo protege de los golpes muy grandes. [Probable]
 - **Skills:**
-  - `Stubbornness` (31 retratos)
+  - `Stubbornness` (32 retratos)
 
 ### Inmune al elemento del mayor daño recibido (probabilidad)
 
@@ -1124,7 +1124,7 @@ Recibe menos daño o lo evita.
 `encadenados_recibidos` · Less chain hit damage taken · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
 - **Skills:**
-  - `CHAIN HIT DMG RECEIVED ↓` (24 retratos)
+  - `CHAIN HIT DMG RECEIVED ↓` (25 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Chain Hit Damage Received` (11 retratos) — se acumula
 
@@ -1134,7 +1134,7 @@ Recibe menos daño o lo evita.
 
 - **PvP:** Bueno en PvP (la guía lo dice de los artefactos con este efecto). [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Skills:**
-  - `Additional Pierce Damage Decrease` (5 retratos)
+  - `Additional Pierce Damage Decrease` (6 retratos)
 
 ### Menos daño reflejado recibido
 
@@ -1185,7 +1185,7 @@ Recibe menos daño o lo evita.
 - **PvP:** Suma un valor fijo a la esquiva, sin la reducción por nivel. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3), [THANO$VIB$ Beginner's Guide, parte 4](https://thanosvibs.money/beginners/4), MARVEL Future Fight — Skill Name Glossary (guía dentro del juego, octubre de 2026), MARVEL Future Fight — 스킬 용어 사전 (el mismo glosario de skills, en coreano; dentro del juego, octubre de 2026))
 - **Nota:** El glosario en inglés dice que esquiva «at a set rate»; según el coreano, le suma un valor fijo a la esquiva.
 - **Skills:**
-  - `GUARANTEED DODGE RATE ↑` (273 retratos)
+  - `GUARANTEED DODGE RATE ↑` (274 retratos)
 
 ### Invisibilidad
 
@@ -1237,10 +1237,10 @@ Le saca las mermas o lo hace inmune a ellas.
 
 `quita_debuffs` · Removes all debuffs · Se aplica a su lado · Le sirve: a cualquiera del equipo.
 
-- **PvP:** Muy útil en Timeline (la guía lo dice del soporte de Wasp). Cuando dura un tiempo, protege mientras dura: NamuWiki dice que el liderazgo de Malekith le da a todo el equipo 20 s de inmunidad a los estados alterados, y la guía de thanosvibs llama «Debuff Immunity» a la pasiva de Tier-2 de Wasp, que la API publica como «Removes all Debuffs» por 20 s. En los liderazgos y soportes casi siempre dura 12 s desde que recibe una merma: que esos protejan igual es lo probable, pero ninguna fuente lo dice. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 1](https://thanosvibs.money/beginners/1), [THANO$VIB$ Beginner's Guide, parte 4](https://thanosvibs.money/beginners/4), [NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
+- **PvP:** Muy útil en Duelo dimensional (la guía lo dice del soporte de Wasp). Cuando dura un tiempo, protege mientras dura: NamuWiki dice que el liderazgo de Malekith le da a todo el equipo 20 s de inmunidad a los estados alterados, y la guía de thanosvibs llama «Debuff Immunity» a la pasiva de Tier-2 de Wasp, que la API publica como «Removes all Debuffs» por 20 s. En los liderazgos y soportes casi siempre dura 12 s desde que recibe una merma: que esos protejan igual es lo probable, pero ninguna fuente lo dice. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 1](https://thanosvibs.money/beginners/1), [THANO$VIB$ Beginner's Guide, parte 4](https://thanosvibs.money/beginners/4), [NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
 - **Nota:** La API de skills a veces publica «Give Power» sin decir qué otorga; Leads & Supports trae que es esto (docs/AUDITORIA.md, sección 7).
 - **Skills:**
-  - `Removes all Debuffs. ` (414 retratos)
+  - `Removes all Debuffs. ` (8 retratos)
   - `Parry` (2 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Remove All Debuffs` (85 retratos) — cuenta una vez (la de mayor valor)
@@ -1309,8 +1309,8 @@ Velocidades, recarga de skills y cargas.
 - **PvP:** Incluye la velocidad de ataque, que importa; la de movimiento no. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 3](https://thanosvibs.money/beginners/3))
 - **Nota:** La regla de los liderazgos, soportes y bonos de equipo es de Ezequiel. En las skills sigue contando: el frenesí (FRENZY) lo trae, y la guía de thanosvibs lo usa en sus rotaciones.
 - **Skills:**
-  - `FRENZY` (504 retratos)
-  - `Increases all basic stats` (224 retratos)
+  - `FRENZY` (506 retratos)
+  - `Increases all basic stats` (225 retratos)
   - `ALL SPEED ↑` (149 retratos)
   - `Increases all Attacks, Defense and Speed relative to HP` (6 retratos) — varía: según sus PG
   - `ENLARGE`, con `Increases character size by #% and all Speeds, all Basic Attacks by #%.` (4 retratos)
@@ -1399,10 +1399,10 @@ Le devuelve al que pega parte del daño recibido.
 
 - **Skills:**
   - `PHYSICAL REFLECT` (21 retratos)
-  - `REFLECT ALL ATTACKS ` (20 retratos)
   - `ENERGY REFLECT` (16 retratos)
   - `Always Reflect All Damage` (6 retratos)
   - `MIND REFLECT` (2 retratos)
+  - `REFLECT ALL ATTACKS ` (1 retrato)
 
 ## Invocación
 
@@ -1441,7 +1441,7 @@ Mecánicas propias de un personaje.
 
 - **Nota:** Envoltorio: lo que da son los efectos que vienen después. A veces la API de skills no los trae y Leads & Supports sí.
 - **Skills:**
-  - `Give Power` (228 retratos)
+  - `Give Power` (230 retratos)
 
 ### Marca al rival
 
@@ -1638,10 +1638,10 @@ El glosario de skills del juego (Skill Name Glossary en inglés, 스킬 용어 �
   - **El inglés y el coreano:** El inglés dice «epic monsters that have no debuffs»; según el coreano, los jefes grandes a los que no se les aplican mermas.
   - **En el catálogo:** Hechizo, Daño mental del hechizo.
 - **Ignorar blanco** (Ignore Targeting) · 타겟팅 무시: Queda fuera de la mira del rival: las skills que apuntan a un objetivo lo ignoran y no recibe daño aunque lo ataquen. Usado justo cuando el rival ataca, ignora el ataque entero y deja seguir con el propio.
-- **Persuasión** (Entice) · 유혹: El rival no se mueve ni usa skills y camina despacio hacia quien lo sedujo. Sirve contra World Bosses y rivales a los que no se les aplican mermas, pero no contra quien tiene un efecto que elimina todas las mermas.
+- **Persuasión** (Entice) · 유혹: El rival no se mueve ni usa skills y camina despacio hacia quien lo sedujo. Sirve contra jefes mundiales y rivales a los que no se les aplican mermas, pero no contra quien tiene un efecto que elimina todas las mermas.
   - **El inglés y el coreano:** El inglés dice «enemies that don't have debuffs»; según el coreano, los rivales a los que no se les aplican mermas.
   - **En el catálogo:** Persuasión.
-- **Control mental** (Mind Control) · 정신 지배: El rival pasa a pelear del lado propio y recibe más daño. Sirve contra World Bosses y rivales a los que no se les aplican mermas, pero no contra quien tiene un efecto que elimina todas las mermas.
+- **Control mental** (Mind Control) · 정신 지배: El rival pasa a pelear del lado propio y recibe más daño. Sirve contra jefes mundiales y rivales a los que no se les aplican mermas, pero no contra quien tiene un efecto que elimina todas las mermas.
   - **El inglés y el coreano:** El inglés dice «enemies that don't have debuffs»; según el coreano, los rivales a los que no se les aplican mermas.
   - **En el catálogo:** Control mental.
 - **Recargar escudo** (Recharge Shield) · 리차지 쉴드: Un escudo que se recarga solo. Si recibe otro escudo del mismo tipo, lo absorbe y crece; uno del otro tipo (físico o de energía) no lo agranda: cada uno funciona aparte.
@@ -1699,14 +1699,14 @@ El glosario de skills del juego (Skill Name Glossary en inglés, 스킬 용어 �
   - **Nota:** En Conquest se activa con los PG al 50% o menos, según la ficha en coreano («HP가 50% 이하일 때»; en inglés, «below 50%»). En español el título dice «Muro» y el texto lo llama «Barrera» (y dice que no se usa con Barrera).
 - **Choque** (Clash) · 격돌: Da inmunidad a la rotura y a la superrotura de guardia y al daño reflejado, y sube el daño básico; la suba crece con la Concentración. Barra propia que se carga al recibir golpes; se activa sola y después no carga por 6 s.
   - **Lo da:** Conquest (opción de reforja).
-- **Pánico** (Panic) · 공황: Le aplica miedo al rival y lo hace recibir más daño. Se le puede aplicar a World Bosses y a rivales a los que no se les aplican mermas, pero no a quien tiene un efecto que elimina todas las mermas.
+- **Pánico** (Panic) · 공황: Le aplica miedo al rival y lo hace recibir más daño. Se le puede aplicar a jefes mundiales y a rivales a los que no se les aplican mermas, pero no a quien tiene un efecto que elimina todas las mermas.
   - **En el catálogo:** Pánico.
 - **Pérdida** (Loss) · 상실: Absorbe las habilidades del rival por un rato: no se mueve ni usa skills, pierde sus potenciadores y recibe más daño. No se le aplica a quien tiene un efecto que elimina todas las mermas.
   - **En el catálogo:** Pérdida, Daño de la pérdida.
 - **Agonía letal** (Death Throes) · 최후의 발악: Por un tiempo los PG no bajan de 1 y, al terminar, muere en el acto. Se activa sola cuando los PG bajan de cierto valor; la rotura de guardia lo afecta, pero no se puede quitar con efectos que quitan potenciadores.
   - **El inglés y el coreano:** El inglés dice que no se puede quitar («cannot be removed»); según el coreano, no lo quitan los efectos que quitan potenciadores (버프 제거 효과에 제거되지 않습니다).
   - **En el catálogo:** No muere por un tiempo.
-- **Marca** (Mark) · 표식: Le pone una marca al rival: las skills que le aplican efectos al marcado hacen más daño. Alcanza a World Bosses, a jefes grandes a los que no se les aplican mermas y a quien elimina todas las mermas, y no la cambian los aumentos ni las bajas del efecto de las mermas.
+- **Marca** (Mark) · 표식: Le pone una marca al rival: las skills que le aplican efectos al marcado hacen más daño. Alcanza a jefes mundiales, a jefes grandes a los que no se les aplican mermas y a quien elimina todas las mermas, y no la cambian los aumentos ni las bajas del efecto de las mermas.
 - **Furia** (Fury) · 맹렬: Al usar una skill, sube todo el daño y da inmunidad a romper guardia; la suba crece con la Concentración. Barra propia que se carga al usar skills (no los ataques básicos); después de usarse, no carga por 7 s.
   - **El inglés y el coreano:** Según el coreano, además, se activa al usar una skill (스킬 사용 시); el inglés no dice cuándo.
   - **Lo da:** Competition (opción de reforja).

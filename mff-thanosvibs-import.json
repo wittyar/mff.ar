@@ -1417,6 +1417,106 @@
       "odin2",
       "ironheart2"
      ]
+    },
+    {
+     "id": "captain-america-11500001",
+     "name": "Marvel Studios' Avengers: Doomsday (Steve Rogers)",
+     "tier": "T4",
+     "p": "captainamerica16",
+     "cost": "1750 Crystals",
+     "striker": 4,
+     "wba": "Liderazgo",
+     "trans": false,
+     "new": false,
+     "r": [
+      "Control",
+      "Daño"
+     ],
+     "up": {
+      "uniform_xp": [
+       10000,
+       16000,
+       27200,
+       48960,
+       93024
+      ],
+      "uniform_kits": [
+       30,
+       45,
+       90,
+       180,
+       330
+      ],
+      "gold": [
+       44000,
+       80000,
+       120000,
+       220000,
+       360000
+      ],
+      "totals": [
+       195184,
+       930,
+       945,
+       675,
+       824000
+      ],
+      "update": "12.5.5a",
+      "flags": [
+       "Crystal1750"
+      ],
+      "material1": [
+       {
+        "material": "bios",
+        "qty": 30
+       },
+       {
+        "material": "bios",
+        "qty": 60
+       },
+       {
+        "material": "bios",
+        "qty": 120
+       },
+       {
+        "material": "bios",
+        "qty": 240
+       },
+       {
+        "material": "bios",
+        "qty": 480
+       }
+      ],
+      "material2": [
+       {
+        "material": "norn_combat",
+        "qty": 90
+       },
+       {
+        "material": "norn_combat",
+        "qty": 135
+       },
+       {
+        "material": "norn_combat",
+        "qty": 195
+       },
+       {
+        "material": "norn_combat",
+        "qty": 240
+       },
+       {
+        "material": "norn_combat",
+        "qty": 285
+       }
+      ]
+     },
+     "op": [
+      "spidergwen3",
+      "hawkeye6",
+      "sabretooth1",
+      "rescue2",
+      "quicksilver4"
+     ]
     }
    ]
   },
@@ -6887,11 +6987,90 @@
       "Daño"
      ],
      "up": {
+      "uniform_xp": [
+       10000,
+       16000,
+       27200,
+       48960,
+       93024
+      ],
+      "uniform_kits": [
+       30,
+       45,
+       90,
+       180,
+       330
+      ],
+      "gold": [
+       44000,
+       80000,
+       120000,
+       220000,
+       360000
+      ],
+      "totals": [
+       195184,
+       930,
+       945,
+       675,
+       824000
+      ],
       "update": "12.5",
       "flags": [
        "Crystal1750"
+      ],
+      "material1": [
+       {
+        "material": "bios",
+        "qty": 30
+       },
+       {
+        "material": "bios",
+        "qty": 60
+       },
+       {
+        "material": "bios",
+        "qty": 120
+       },
+       {
+        "material": "bios",
+        "qty": 240
+       },
+       {
+        "material": "bios",
+        "qty": 480
+       }
+      ],
+      "material2": [
+       {
+        "material": "norn_universal",
+        "qty": 90
+       },
+       {
+        "material": "norn_universal",
+        "qty": 135
+       },
+       {
+        "material": "norn_universal",
+        "qty": 195
+       },
+       {
+        "material": "norn_universal",
+        "qty": 240
+       },
+       {
+        "material": "norn_universal",
+        "qty": 285
+       }
       ]
-     }
+     },
+     "op": [
+      "wasp3",
+      "ironman10",
+      "kidomega1",
+      "sentinel2",
+      "misterfantastic4"
+     ]
     }
    ]
   },
@@ -22156,11 +22335,90 @@
       "Daño"
      ],
      "up": {
+      "uniform_xp": [
+       10000,
+       16000,
+       27200,
+       48960,
+       93024
+      ],
+      "uniform_kits": [
+       30,
+       45,
+       90,
+       180,
+       330
+      ],
+      "gold": [
+       44000,
+       80000,
+       120000,
+       220000,
+       360000
+      ],
+      "totals": [
+       195184,
+       930,
+       945,
+       675,
+       824000
+      ],
       "update": "12.4.5",
       "flags": [
        "Crystal1750"
+      ],
+      "material1": [
+       {
+        "material": "bios",
+        "qty": 30
+       },
+       {
+        "material": "bios",
+        "qty": 60
+       },
+       {
+        "material": "bios",
+        "qty": 120
+       },
+       {
+        "material": "bios",
+        "qty": 240
+       },
+       {
+        "material": "bios",
+        "qty": 480
+       }
+      ],
+      "material2": [
+       {
+        "material": "norn_universal",
+        "qty": 90
+       },
+       {
+        "material": "norn_universal",
+        "qty": 135
+       },
+       {
+        "material": "norn_universal",
+        "qty": 195
+       },
+       {
+        "material": "norn_universal",
+        "qty": 240
+       },
+       {
+        "material": "norn_universal",
+        "qty": 285
+       }
       ]
-     }
+     },
+     "op": [
+      "drax2",
+      "hawkeye5",
+      "thane1",
+      "sentry1",
+      "storm5"
+     ]
     }
    ]
   },
@@ -36620,11 +36878,90 @@
       "foro-1898987"
      ],
      "up": {
+      "uniform_xp": [
+       10000,
+       16000,
+       27200,
+       48960,
+       93024
+      ],
+      "uniform_kits": [
+       30,
+       45,
+       90,
+       180,
+       330
+      ],
+      "gold": [
+       44000,
+       80000,
+       120000,
+       220000,
+       360000
+      ],
+      "totals": [
+       195184,
+       930,
+       945,
+       675,
+       824000
+      ],
       "update": "12.5",
       "flags": [
        "Crystal1750"
+      ],
+      "material1": [
+       {
+        "material": "bios",
+        "qty": 30
+       },
+       {
+        "material": "bios",
+        "qty": 60
+       },
+       {
+        "material": "bios",
+        "qty": 120
+       },
+       {
+        "material": "bios",
+        "qty": 240
+       },
+       {
+        "material": "bios",
+        "qty": 480
+       }
+      ],
+      "material2": [
+       {
+        "material": "norn_combat",
+        "qty": 90
+       },
+       {
+        "material": "norn_combat",
+        "qty": 135
+       },
+       {
+        "material": "norn_combat",
+        "qty": 195
+       },
+       {
+        "material": "norn_combat",
+        "qty": 240
+       },
+       {
+        "material": "norn_combat",
+        "qty": 285
+       }
       ]
-     }
+     },
+     "op": [
+      "doctoroctopus4",
+      "captainamerica14",
+      "wolverine5",
+      "yelenabelova3",
+      "ebonymaw3"
+     ]
     }
    ]
   },
@@ -39893,7 +40230,7 @@
     "poison_resist": "0.00",
     "mind_resist": "0.00"
    },
-   "striker": 0,
+   "striker": 3,
    "wba": "Sentidos Agudizados",
    "trans": true,
    "new": false,
@@ -39905,7 +40242,7 @@
      "tier": "T4",
      "p": "karnak1",
      "cost": "500000 Gold",
-     "striker": 0,
+     "striker": 3,
      "wba": "Sentidos Agudizados",
      "trans": true,
      "new": false,
@@ -40016,11 +40353,90 @@
       "Daño"
      ],
      "up": {
+      "uniform_xp": [
+       10000,
+       16000,
+       27200,
+       48960,
+       93024
+      ],
+      "uniform_kits": [
+       30,
+       45,
+       90,
+       180,
+       330
+      ],
+      "gold": [
+       44000,
+       80000,
+       120000,
+       220000,
+       360000
+      ],
+      "totals": [
+       195184,
+       930,
+       945,
+       675,
+       824000
+      ],
       "update": "12.4.5",
       "flags": [
        "Crystal1750"
+      ],
+      "material1": [
+       {
+        "material": "bios",
+        "qty": 30
+       },
+       {
+        "material": "bios",
+        "qty": 60
+       },
+       {
+        "material": "bios",
+        "qty": 120
+       },
+       {
+        "material": "bios",
+        "qty": 240
+       },
+       {
+        "material": "bios",
+        "qty": 480
+       }
+      ],
+      "material2": [
+       {
+        "material": "norn_speed",
+        "qty": 90
+       },
+       {
+        "material": "norn_speed",
+        "qty": 135
+       },
+       {
+        "material": "norn_speed",
+        "qty": 195
+       },
+       {
+        "material": "norn_speed",
+        "qty": 240
+       },
+       {
+        "material": "norn_speed",
+        "qty": 285
+       }
       ]
-     }
+     },
+     "op": [
+      "shehulk4",
+      "captainamerica13",
+      "echo2",
+      "misterfantastic3",
+      "beast4"
+     ]
     }
    ]
   },
@@ -40562,7 +40978,6 @@
    "f": "Supervillano",
    "r": [
     "Control",
-    "Soporte",
     "Daño"
    ],
    "ins": "Destrucción",
@@ -40599,10 +41014,6 @@
      "wba": "Magia",
      "trans": false,
      "new": false,
-     "r": [
-      "Control",
-      "Daño"
-     ],
      "up": {
       "uniform_xp": [
        20000,
@@ -40700,10 +41111,6 @@
      "wba": "Magia",
      "trans": false,
      "new": false,
-     "r": [
-      "Control",
-      "Daño"
-     ],
      "up": {
       "uniform_xp": [
        20000,
@@ -47676,11 +48083,6 @@
      "wba": "Maldad Pura",
      "trans": false,
      "new": false,
-     "r": [
-      "Control",
-      "Soporte",
-      "Daño"
-     ],
      "up": {
       "uniform_xp": [
        20000,
@@ -47779,11 +48181,6 @@
      "wba": "Maldad Pura",
      "trans": false,
      "new": false,
-     "r": [
-      "Control",
-      "Soporte",
-      "Daño"
-     ],
      "up": {
       "uniform_xp": [
        10000,
@@ -52254,7 +52651,6 @@
      "new": false,
      "r": [
       "Control",
-      "Soporte",
       "Tanque",
       "Daño"
      ],
@@ -54583,11 +54979,6 @@
      "wba": "Proyección de Energía",
      "trans": false,
      "new": false,
-     "r": [
-      "Control",
-      "Soporte",
-      "Daño"
-     ],
      "up": {
       "uniform_xp": [
        20000,
@@ -58722,11 +59113,90 @@
       "foro-1898987"
      ],
      "up": {
+      "uniform_xp": [
+       20000,
+       32000,
+       54400,
+       97920,
+       186048
+      ],
+      "uniform_kits": [
+       40,
+       60,
+       120,
+       240,
+       440
+      ],
+      "gold": [
+       88000,
+       160000,
+       240000,
+       440000,
+       720000
+      ],
+      "totals": [
+       390368,
+       30,
+       1260,
+       900,
+       1648000
+      ],
       "update": "12.5",
       "flags": [
        "Crystal2500"
+      ],
+      "material1": [
+       {
+        "material": "r2bam",
+        "qty": 10
+       },
+       {
+        "material": "r3bam",
+        "qty": 8
+       },
+       {
+        "material": "r4bam",
+        "qty": 6
+       },
+       {
+        "material": "r5bam",
+        "qty": 4
+       },
+       {
+        "material": "r6bam",
+        "qty": 2
+       }
+      ],
+      "material2": [
+       {
+        "material": "norn_chaos",
+        "qty": 120
+       },
+       {
+        "material": "norn_chaos",
+        "qty": 180
+       },
+       {
+        "material": "norn_chaos",
+        "qty": 260
+       },
+       {
+        "material": "norn_chaos",
+        "qty": 320
+       },
+       {
+        "material": "norn_chaos",
+        "qty": 380
+       }
       ]
-     }
+     },
+     "op": [
+      "scarletspider1",
+      "captainmarvel6",
+      "cyclops5",
+      "phylavell1",
+      "scarletwitch7"
+     ]
     }
    ]
   },
@@ -68586,11 +69056,90 @@
       "foro-1898987"
      ],
      "up": {
+      "uniform_xp": [
+       10000,
+       16000,
+       27200,
+       48960,
+       93024
+      ],
+      "uniform_kits": [
+       30,
+       45,
+       90,
+       180,
+       330
+      ],
+      "gold": [
+       44000,
+       80000,
+       120000,
+       220000,
+       360000
+      ],
+      "totals": [
+       195184,
+       930,
+       945,
+       675,
+       824000
+      ],
       "update": "12.5",
       "flags": [
        "Crystal1750"
+      ],
+      "material1": [
+       {
+        "material": "bios",
+        "qty": 30
+       },
+       {
+        "material": "bios",
+        "qty": 60
+       },
+       {
+        "material": "bios",
+        "qty": 120
+       },
+       {
+        "material": "bios",
+        "qty": 240
+       },
+       {
+        "material": "bios",
+        "qty": 480
+       }
+      ],
+      "material2": [
+       {
+        "material": "norn_combat",
+        "qty": 90
+       },
+       {
+        "material": "norn_combat",
+        "qty": 135
+       },
+       {
+        "material": "norn_combat",
+        "qty": 195
+       },
+       {
+        "material": "norn_combat",
+        "qty": 240
+       },
+       {
+        "material": "norn_combat",
+        "qty": 285
+       }
       ]
-     }
+     },
+     "op": [
+      "greengoblin4",
+      "falcon5",
+      "mystique1",
+      "ironheart2",
+      "doctorstrange6"
+     ]
     }
    ]
   },
@@ -69153,7 +69702,6 @@
    "f": "Superhéroe",
    "r": [
     "Control",
-    "Soporte",
     "Daño"
    ],
    "ins": "Orden",
@@ -69705,7 +70253,104 @@
    "trans": false,
    "new": false,
    "p": "usagent",
-   "uniforms": []
+   "uniforms": [
+    {
+     "id": "u-s-agent-10100278",
+     "name": "Marvel Studios' Avengers: Doomsday (John Walker)",
+     "tier": "T3",
+     "p": "usagent1",
+     "cost": "1750 Crystals",
+     "striker": 4,
+     "wba": "Liderazgo",
+     "trans": false,
+     "new": false,
+     "up": {
+      "uniform_xp": [
+       10000,
+       16000,
+       27200,
+       48960,
+       93024
+      ],
+      "uniform_kits": [
+       30,
+       45,
+       90,
+       180,
+       330
+      ],
+      "gold": [
+       44000,
+       80000,
+       120000,
+       220000,
+       360000
+      ],
+      "totals": [
+       195184,
+       930,
+       945,
+       675,
+       824000
+      ],
+      "update": "12.5.5a",
+      "flags": [
+       "Crystal1750"
+      ],
+      "material1": [
+       {
+        "material": "bios",
+        "qty": 30
+       },
+       {
+        "material": "bios",
+        "qty": 60
+       },
+       {
+        "material": "bios",
+        "qty": 120
+       },
+       {
+        "material": "bios",
+        "qty": 240
+       },
+       {
+        "material": "bios",
+        "qty": 480
+       }
+      ],
+      "material2": [
+       {
+        "material": "norn_combat",
+        "qty": 90
+       },
+       {
+        "material": "norn_combat",
+        "qty": 135
+       },
+       {
+        "material": "norn_combat",
+        "qty": 195
+       },
+       {
+        "material": "norn_combat",
+        "qty": 240
+       },
+       {
+        "material": "norn_combat",
+        "qty": 285
+       }
+      ]
+     },
+     "op": [
+      "sistergrimm2",
+      "redhulk3",
+      "professorx2",
+      "spectrum1",
+      "thanos6"
+     ]
+    }
+   ]
   },
   {
    "id": "sunspot",
@@ -69783,7 +70428,6 @@
    "f": "Supervillano",
    "r": [
     "Control",
-    "Soporte",
     "Daño"
    ],
    "ins": "Destrucción",
@@ -70029,7 +70673,6 @@
    "c": "Universal",
    "f": "Superhéroe",
    "r": [
-    "Soporte",
     "Daño"
    ],
    "ins": "Orden",
@@ -70408,6 +71051,16 @@
    "id": "alliance-conquest",
    "name": "Alliance Conquest",
    "teamSize": 3
+  },
+  {
+   "id": "dispatch-mission",
+   "name": "Dispatch Mission",
+   "teamSize": 3
+  },
+  {
+   "id": "timeline-survival",
+   "name": "Timeline Survival",
+   "teamSize": 3
   }
  ],
  "customTierLists": [
@@ -70429,7 +71082,7 @@
     "PvP"
    ],
    "rating": 4.9,
-   "ratings": 27,
+   "ratings": 28,
    "rows": [
     {
      "id": "tier-s",
@@ -70644,97 +71297,101 @@
    ]
   },
   {
-   "id": "tv-proj-1792942495553-qh98x",
+   "id": "tv-proj-1787634809961-ohych",
    "order": 100,
    "group": "comunidad",
-   "name": "Avengers: Doomsday Update Uniform Prediction",
-   "nameEn": "Avengers: Doomsday Update Uniform Prediction",
-   "source": "Avengers: Doomsday Update Uniform Prediction",
-   "author": "yenablusher",
-   "gameVersion": "12.4.5",
-   "published": "2026-12-18",
-   "description": "DOOMSDAY SPOILER ALERT!\n\nranking some characters that confirmed will appear in avengers doomsday (not counting the uncofirmed)",
-   "notes": "DOOMSDAY SPOILER ALERT! \n\ni alr watch the movie and i added some characters that i can confirmed shows up in the movie. here's the character that maybe got uniform if there's a update for part 2 (i hope).",
-   "tags": [
-    "General",
-    "Other"
-   ],
-   "rating": 3,
-   "ratings": 6,
-   "rows": [
-    {
-     "id": "tier-s",
-     "label": "confirmed for part 1"
-    },
-    {
-     "id": "tier-a",
-     "label": "definietly got in part 2"
-    },
-    {
-     "id": "tier-b",
-     "label": "probably(?)"
-    },
-    {
-     "id": "tier-c",
-     "label": "i guess bro"
-    },
-    {
-     "id": "tier-d",
-     "label": "no"
-    }
-   ]
-  },
-  {
-   "id": "tv-proj-1797577942874-ohvc6",
-   "order": 100,
-   "group": "comunidad",
-   "name": "Tier List",
-   "nameEn": "Tier List",
-   "source": "Tier List",
-   "author": "Dark_Shadow",
-   "gameVersion": "12.4.5",
-   "published": "2026-12-18",
-   "description": "",
-   "notes": "",
+   "name": "Personal Tier List (MVLSPY)",
+   "nameEn": "Personal Tier List (MVLSPY)",
+   "source": "Personal Tier List",
+   "author": "MVLSPY",
+   "gameVersion": "12.5.5a",
+   "published": "2026-12-29",
+   "description": "How good I consider characters based on my experience using them and seeing people use them",
+   "notes": "Upgraded Doom",
    "tags": [
     "General",
     "PvE",
     "PvP"
    ],
-   "rating": 1,
-   "ratings": 1,
+   "rating": 4,
+   "ratings": 17,
    "rows": [
     {
      "id": "tier-s",
+     "label": "HYBRID META (PVE+PVP)"
+    },
+    {
+     "id": "tier-a",
      "label": "PVE META"
     },
     {
      "id": "tier-b",
-     "label": "PVE VALUABLE"
-    },
-    {
-     "id": "tier-1797578134680",
-     "label": "PVE CONSIDERABLE"
-    },
-    {
-     "id": "tier-a",
      "label": "PVP META"
     },
     {
-     "id": "tier-1797579316533",
-     "label": "PVP HALF META"
+     "id": "tier-c",
+     "label": "PVE VIABLE"
+    },
+    {
+     "id": "tier-d",
+     "label": "PVP VIABLE"
+    },
+    {
+     "id": "tier-1787634920294",
+     "label": "SUPPORT"
+    },
+    {
+     "id": "tier-1787922323741",
+     "label": "MID"
+    },
+    {
+     "id": "tier-1787635842846",
+     "label": "BAD"
+    }
+   ]
+  },
+  {
+   "id": "tv-proj-1787850593408-b9cub",
+   "order": 100,
+   "group": "comunidad",
+   "name": "Uniform Design Tier List",
+   "nameEn": "Uniform Design Tier List",
+   "source": "Uniform Design Tier List",
+   "author": "MVLSPY",
+   "gameVersion": "12.5.5a",
+   "published": "2026-12-27",
+   "description": "Which uniform LOOKS the best?",
+   "notes": "Added new uniforms",
+   "tags": [
+    "Other",
+    "General"
+   ],
+   "rating": 2.8,
+   "ratings": 10,
+   "rows": [
+    {
+     "id": "tier-s",
+     "label": "PERFECTION"
+    },
+    {
+     "id": "tier-a",
+     "label": "PEAK"
+    },
+    {
+     "id": "tier-1787851014047",
+     "label": "GOOD"
+    },
+    {
+     "id": "tier-b",
+     "label": "OK"
     },
     {
      "id": "tier-c",
-     "label": "PVP VALUABLE"
+     "label": "MEH"
     },
     {
-     "id": "tier-1797578152738",
-     "label": "PVP CONSIDERABLE"
-    },
-    {
-     "id": "tier-1797577980104",
-     "label": "Support"
+     "id": "tier-d",
+     "label": "UGLY"
     }
    ]
   },
@@ -70746,10 +71403,10 @@
    "nameEn": "Ideal CTP List",
    "source": "Ideal CTP List",
    "author": "CrisisCardio",
-   "gameVersion": "12.4.5",
-   "published": "2026-12-09",
+   "gameVersion": "12.5",
+   "published": "2026-12-24",
    "description": "A list of the most Ideal CTP for each character (at least to my own current knowledge).\n\nPVE characters can sometimes use weaker CTP's if need be, but PVP almost always require their most ideal CTP to be effective.\n\nFor Insight, Liberation and Ascent, try to equip them in a way where each pair of supports have one of each for maximum effectiveness (Example: Insight Dazzler and Lib Cyclops). Ascents are most useful when paired with characters with Competitions.",
-   "notes": "Deathbird added to Rage\nVulcan added to Conquest\nLilandra and Karnak added to Insight / Ascent\nBlack Bolt stays in Rage\nInsight and Ascent tiers merged into one (Any character that works with Insights can also use Ascents)",
+   "notes": "Doom changed to Conquest (Was Authority)\nThor stays with Rage\nShang-Chi stays with Conquest\nM'Baku stays with Insight or Ascent\nWiccan changed to Conquest (Was Rage)",
    "tags": [
     "General",
     "PvE",
@@ -70817,56 +71474,97 @@
    ]
   },
   {
-   "id": "tv-proj-1787634809961-ohych",
+   "id": "tv-proj-1797577942874-ohvc6",
    "order": 100,
    "group": "comunidad",
-   "name": "Personal Tier List (MVLSPY)",
-   "nameEn": "Personal Tier List (MVLSPY)",
-   "source": "Personal Tier List",
-   "author": "MVLSPY",
+   "name": "Tier List",
+   "nameEn": "Tier List",
+   "source": "Tier List",
+   "author": "Dark_Shadow",
    "gameVersion": "12.4.5",
-   "published": "2026-11-29",
-   "description": "How good I consider characters based on my experience using them and seeing people use them",
-   "notes": "Added new characters",
+   "published": "2026-12-23",
+   "description": "",
+   "notes": "",
    "tags": [
     "General",
     "PvE",
     "PvP"
    ],
-   "rating": 3.9,
-   "ratings": 16,
+   "rating": 3,
+   "ratings": 2,
    "rows": [
     {
      "id": "tier-s",
-     "label": "HYBRID META (PVE+PVP)"
-    },
-    {
-     "id": "tier-a",
      "label": "PVE META"
     },
     {
      "id": "tier-b",
+     "label": "PVE VALUABLE"
+    },
+    {
+     "id": "tier-1797578134680",
+     "label": "PVE CONSIDERABLE"
+    },
+    {
+     "id": "tier-a",
      "label": "PVP META"
     },
     {
+     "id": "tier-1797579316533",
+     "label": "PVP HALF META"
+    },
+    {
      "id": "tier-c",
-     "label": "PVE VIABLE"
+     "label": "PVP VALUABLE"
+    },
+    {
+     "id": "tier-1797578152738",
+     "label": "PVP CONSIDERABLE"
+    },
+    {
+     "id": "tier-1797577980104",
+     "label": "Support"
+    }
+   ]
+  },
+  {
+   "id": "tv-proj-1792942495553-qh98x",
+   "order": 100,
+   "group": "comunidad",
+   "name": "Avengers: Doomsday Update Uniform Prediction",
+   "nameEn": "Avengers: Doomsday Update Uniform Prediction",
+   "source": "Avengers: Doomsday Update Uniform Prediction",
+   "author": "yenablusher",
+   "gameVersion": "12.4.5",
+   "published": "2026-12-18",
+   "description": "DOOMSDAY SPOILER ALERT!\n\nranking some characters that confirmed will appear in avengers doomsday (not counting the uncofirmed)",
+   "notes": "DOOMSDAY SPOILER ALERT! \n\ni alr watch the movie and i added some characters that i can confirmed shows up in the movie. here's the character that maybe got uniform if there's a update for part 2 (i hope).",
+   "tags": [
+    "General",
+    "Other"
+   ],
+   "rating": 2.5,
+   "ratings": 8,
+   "rows": [
+    {
+     "id": "tier-s",
+     "label": "confirmed for part 1"
+    },
+    {
+     "id": "tier-a",
+     "label": "definietly got in part 2"
+    },
+    {
+     "id": "tier-b",
+     "label": "probably(?)"
+    },
+    {
+     "id": "tier-c",
+     "label": "i guess bro"
     },
     {
      "id": "tier-d",
-     "label": "PVP VIABLE"
-    },
-    {
-     "id": "tier-1787634920294",
-     "label": "SUPPORT"
-    },
-    {
-     "id": "tier-1787922323741",
-     "label": "MID"
-    },
-    {
-     "id": "tier-1787635842846",
-     "label": "BAD"
+     "label": "no"
     }
    ]
   },
@@ -71374,51 +72072,6 @@
     {
      "id": "tier-1789084419675",
      "label": "you know them"
-    }
-   ]
-  },
-  {
-   "id": "tv-proj-1787850593408-b9cub",
-   "order": 100,
-   "group": "comunidad",
-   "name": "Uniform Design Tier List",
-   "nameEn": "Uniform Design Tier List",
-   "source": "Uniform Design Tier List",
-   "author": "MVLSPY",
-   "gameVersion": "12.2",
-   "published": "2026-09-03",
-   "description": "Which uniform LOOKS the best?",
-   "notes": "Added \"Annihilation\" looks",
-   "tags": [
-    "Other",
-    "General"
-   ],
-   "rating": 3,
-   "ratings": 9,
-   "rows": [
-    {
-     "id": "tier-s",
-     "label": "PERFECTION"
-    },
-    {
-     "id": "tier-a",
-     "label": "PEAK"
-    },
-    {
-     "id": "tier-1787851014047",
-     "label": "GOOD"
-    },
-    {
-     "id": "tier-b",
-     "label": "OK"
-    },
-    {
-     "id": "tier-c",
-     "label": "MEH"
-    },
-    {
-     "id": "tier-d",
-     "label": "UGLY"
     }
    ]
   },
@@ -74621,6 +75274,9 @@
    "apocalypse::apocalypse-10300141": [
     "tier-b"
    ],
+   "shang-chi::shang-chi-10300089": [
+    "tier-b"
+   ],
    "mister-fantastic::mister-fantastic-10400179": [
     "tier-b"
    ],
@@ -74633,16 +75289,13 @@
    "juggernaut::juggernaut-10200189": [
     "tier-b"
    ],
-   "shang-chi::shang-chi-10200089": [
-    "tier-b"
-   ],
    "hercules::base": [
     "tier-b"
    ],
    "valkyrie::valkyrie-10300144": [
     "tier-1787290059970"
    ],
-   "m-baku::base": [
+   "m-baku::m-baku-10100255": [
     "tier-1787290059970"
    ],
    "taskmaster::taskmaster-10200216": [
@@ -74768,9 +75421,6 @@
    "kid-omega::kid-omega-10100203": [
     "tier-s"
    ],
-   "wiccan::wiccan-10100084": [
-    "tier-s"
-   ],
    "psylocke::psylocke-10300167": [
     "tier-s"
    ],
@@ -74795,13 +75445,13 @@
    "jeff-the-land-shark::base": [
     "tier-1787290079605"
    ],
-   "jubilee::jubilee-10100194": [
-    "tier-1787290079605"
-   ],
    "agatha-harkness::base": [
     "tier-1787290079605"
    ],
    "ebony-maw::ebony-maw-10300077": [
+    "tier-1787290079605"
+   ],
+   "jubilee::jubilee-10100194": [
     "tier-1787290079605"
    ],
    "ancient-one::ancient-one-10300094": [
@@ -74810,10 +75460,10 @@
    "rescue::rescue-10200191": [
     "tier-1787290079605"
    ],
-   "weapon-hex::weapon-hex-10100172": [
+   "wasp::wasp-10300051": [
     "tier-1787290079605"
    ],
-   "wasp::wasp-10300051": [
+   "weapon-hex::weapon-hex-10100172": [
     "tier-1787290079605"
    ],
    "mantis::mantis-10100120": [
@@ -74835,6 +75485,9 @@
     "tier-b"
    ],
    "emma-frost::emma-frost-10400160": [
+    "tier-b"
+   ],
+   "wiccan::wiccan-10100084": [
     "tier-b"
    ],
    "magik::magik-10300157": [
@@ -74930,10 +75583,10 @@
    "karnak::karnak-10200111": [
     "tier-1787290059970"
    ],
-   "mystique::mystique-10100218": [
+   "misty-knight::base": [
     "tier-1787290059970"
    ],
-   "misty-knight::base": [
+   "mystique::mystique-10100218": [
     "tier-1787290059970"
    ],
    "hulk-amadeus-cho::hulk-amadeus-cho-10300068": [
@@ -74963,6 +75616,9 @@
    "gorr::gorr-10100253": [
     "tier-b"
    ],
+   "doctor-doom::doctor-doom-10300183": [
+    "tier-b"
+   ],
    "galactus::base": [
     "tier-b"
    ],
@@ -74984,10 +75640,10 @@
    "loki::loki-10800014": [
     "tier-s"
    ],
-   "black-bolt::black-bolt-10500038": [
+   "thor::thor-11000008": [
     "tier-s"
    ],
-   "thor::thor-10900008": [
+   "black-bolt::black-bolt-10500038": [
     "tier-s"
    ],
    "clea::clea-10100097": [
@@ -75001,9 +75657,6 @@
    ],
    "ultron::ultron-10500013": [
     "tier-1787289934119"
-   ],
-   "doctor-doom::doctor-doom-10200183": [
-    "tier-1787289935015"
    ],
    "doctor-voodoo::doctor-voodoo-10200204": [
     "tier-1787290059970"
@@ -75056,10 +75709,10 @@
    "nova-richard-rider::nova-richard-rider-10100225": [
     "tier-1787290079605"
    ],
-   "molecule-man::base": [
+   "franklin-richards::base": [
     "tier-1787290079605"
    ],
-   "franklin-richards::base": [
+   "molecule-man::base": [
     "tier-1787290079605"
    ],
    "vision::vision-10400029": [
@@ -75583,6 +76236,9 @@
    "mephisto::mephisto-10100244": [
     "tier-s"
    ],
+   "doctor-doom::doctor-doom-10300183": [
+    "tier-s"
+   ],
    "ghost-rider::ghost-rider-10500004": [
     "tier-s"
    ],
@@ -75595,6 +76251,9 @@
    "odin::odin-10300105": [
     "tier-a"
    ],
+   "thor::thor-11000008": [
+    "tier-a"
+   ],
    "scarlet-witch::scarlet-witch-10700140": [
     "tier-a"
    ],
@@ -75602,9 +76261,6 @@
     "tier-a"
    ],
    "loki::loki-10800014": [
-    "tier-a"
-   ],
-   "thor::thor-10900008": [
     "tier-a"
    ],
    "hades-pluto::base": [
@@ -75665,9 +76321,6 @@
    "silver-surfer-shalla-bal::base": [
     "tier-d"
    ],
-   "doctor-doom::doctor-doom-10200183": [
-    "tier-d"
-   ],
    "sentinel::sentinel-10200175": [
     "tier-d"
    ],
@@ -75685,6 +76338,9 @@
    ],
    "apocalypse::apocalypse-10300141": [
     "tier-b"
+   ],
+   "shang-chi::shang-chi-10300089": [
+    "tier-d"
    ],
    "agent-venom::agent-venom-10300121": [
     "tier-d",
@@ -75872,6 +76528,9 @@
    "nebula::nebula-10400047": [
     "tier-c"
    ],
+   "m-baku::m-baku-10100255": [
+    "tier-1787634920294"
+   ],
    "taskmaster::taskmaster-10200216": [
     "tier-1787634920294"
    ],
@@ -75909,9 +76568,6 @@
     "tier-1787634920294"
    ],
    "red-hulk::red-hulk-10300025": [
-    "tier-1787634920294"
-   ],
-   "m-baku::base": [
     "tier-1787634920294"
    ],
    "morph::base": [
@@ -76317,9 +76973,6 @@
     "tier-1787922323741"
    ],
    "namor::namor-10200198": [
-    "tier-1787922323741"
-   ],
-   "shang-chi::shang-chi-10200089": [
     "tier-1787922323741"
    ],
    "juggernaut::juggernaut-10200189": [
@@ -77247,6 +77900,9 @@
    "thor::thor-10400008": [
     "tier-s"
    ],
+   "thor::thor-11000008": [
+    "tier-s"
+   ],
    "thor::thor-10700008": [
     "tier-s"
    ],
@@ -77302,6 +77958,12 @@
     "tier-s"
    ],
    "silver-surfer::silver-surfer-10200199": [
+    "tier-s"
+   ],
+   "dormammu::dormammu-10200116": [
+    "tier-s"
+   ],
+   "black-bolt::black-bolt-10500038": [
     "tier-s"
    ],
    "mephisto::mephisto-10100244": [
@@ -77428,6 +78090,12 @@
     "tier-a"
    ],
    "hela::hela-10100106": [
+    "tier-a"
+   ],
+   "clea::clea-10100097": [
+    "tier-a"
+   ],
+   "morgan-le-fay::morgan-le-fay-10200177": [
     "tier-a"
    ],
    "captain-marvel::captain-marvel-10200026": [
@@ -77670,6 +78338,9 @@
    "heimdall::heimdall-10100145": [
     "tier-1787851014047"
    ],
+   "doctor-doom::doctor-doom-10300183": [
+    "tier-1787851014047"
+   ],
    "thor::base": [
     "tier-1787851014047"
    ],
@@ -77862,10 +78533,19 @@
    "venom::venom-10100042": [
     "tier-d"
    ],
+   "shang-chi::shang-chi-10300089": [
+    "tier-a"
+   ],
    "captain-america::captain-america-10600001": [
     "tier-a"
    ],
    "kingpin::kingpin-10300043": [
+    "tier-a"
+   ],
+   "m-baku::m-baku-10100255": [
+    "tier-a"
+   ],
+   "captain-america::captain-america-11500001": [
     "tier-a"
    ],
    "captain-america::base": [
@@ -78279,6 +78959,9 @@
    "m-baku::base": [
     "tier-1787851014047"
    ],
+   "deathbird::base": [
+    "tier-1787851014047"
+   ],
    "omega-red::base": [
     "tier-1787851014047"
    ],
@@ -78346,6 +79029,9 @@
     "tier-1787851014047"
    ],
    "crossbones::crossbones-10200078": [
+    "tier-1787851014047"
+   ],
+   "u-s-agent::u-s-agent-10100278": [
     "tier-1787851014047"
    ],
    "the-thing::the-thing-10100182": [
@@ -78507,6 +79193,9 @@
    "titania::base": [
     "tier-c"
    ],
+   "wiccan::wiccan-10100084": [
+    "tier-a"
+   ],
    "annihilus::base": [
     "tier-a"
    ],
@@ -78514,6 +79203,9 @@
     "tier-a"
    ],
    "captain-america::captain-america-11000001": [
+    "tier-a"
+   ],
+   "vulcan::base": [
     "tier-a"
    ],
    "blue-dragon::blue-dragon-10100210": [
@@ -78780,6 +79472,12 @@
    "adam-warlock::adam-warlock-10100152": [
     "tier-s"
    ],
+   "sister-grimm::sister-grimm-10300053": [
+    "tier-s"
+   ],
+   "red-skull::red-skull-10300015": [
+    "tier-s"
+   ],
    "mysterio::mysterio-10200134": [
     "tier-1787851014047"
    ],
@@ -78796,6 +79494,9 @@
     "tier-1787851014047"
    ],
    "rocket-raccoon::rocket-raccoon-10300005": [
+    "tier-1787851014047"
+   ],
+   "agatha-harkness::base": [
     "tier-1787851014047"
    ],
    "doctor-strange::doctor-strange-10400028": [
@@ -79293,6 +79994,9 @@
    "ghost::ghost-10200162": [
     "tier-a"
    ],
+   "lilandra::base": [
+    "tier-a"
+   ],
    "nick-fury::nick-fury-10300185": [
     "tier-a"
    ],
@@ -79447,6 +80151,9 @@
     "tier-1787851014047"
    ],
    "daredevil::daredevil-10100016": [
+    "tier-1787851014047"
+   ],
+   "karnak::karnak-10200111": [
     "tier-1787851014047"
    ],
    "ant-man::ant-man-10200049": [
@@ -84372,6 +85079,9 @@
    "taskmaster::taskmaster-10200216": [
     "tier-1797577980104"
    ],
+   "m-baku::base": [
+    "tier-1797577980104"
+   ],
    "america-chavez::america-chavez-10300147": [
     "tier-1797577980104"
    ],
@@ -84379,9 +85089,6 @@
     "tier-1797577980104"
    ],
    "black-knight::base": [
-    "tier-1797577980104"
-   ],
-   "m-baku::base": [
     "tier-1797577980104"
    ],
    "athena::base": [
@@ -84647,12 +85354,8 @@
    "thanos::thanos-10700075": [
     "tier-a"
    ],
-   "dormammu::dormammu-10200116": [
-    "tier-c"
-   ],
-   "ghost-rider::ghost-rider-10500004": [
-    "tier-s",
-    "tier-c"
+   "doctor-doom::doctor-doom-10200183": [
+    "tier-a"
    ],
    "silver-surfer::silver-surfer-10200199": [
     "tier-c"
@@ -84661,20 +85364,21 @@
     "tier-s",
     "tier-c"
    ],
-   "doctor-doom::doctor-doom-10200183": [
-    "tier-c"
-   ],
    "silver-surfer-shalla-bal::base": [
     "tier-c"
    ],
    "odin::odin-10300105": [
     "tier-s"
    ],
-   "scarlet-witch::scarlet-witch-10700140": [
+   "thor::thor-10900008": [
     "tier-s"
    ],
-   "thor::thor-10900008": [
-    "tier-b"
+   "ghost-rider::ghost-rider-10500004": [
+    "tier-s",
+    "tier-1797579316533"
+   ],
+   "scarlet-witch::scarlet-witch-10700140": [
+    "tier-s"
    ],
    "loki::loki-10800014": [
     "tier-b"
@@ -84950,6 +85654,9 @@
     "tier-1797579316533"
    ],
    "captain-america::captain-america-11400001": [
+    "tier-1797579316533"
+   ],
+   "dormammu::dormammu-10200116": [
     "tier-1797579316533"
    ]
   },
@@ -85817,6 +86524,7 @@
   "portrait-captain-america-11200001": "images/captainamerica13.png",
   "portrait-captain-america-11300001": "images/captainamerica14.png",
   "portrait-captain-america-11400001": "images/captainamerica15.png",
+  "portrait-captain-america-11500001": "images/captainamerica16.png",
   "portrait-captain-america": "images/captainamerica.png",
   "portrait-hulk-10100002": "images/hulk1.png",
   "portrait-hulk-10200002": "images/hulk2.png",
@@ -86685,6 +87393,7 @@
   "portrait-sleeper": "images/sleeper.png",
   "portrait-leader": "images/leader.png",
   "portrait-falcon-joaquin-torres": "images/joaquintorres.png",
+  "portrait-u-s-agent-10100278": "images/usagent1.png",
   "portrait-u-s-agent": "images/usagent.png",
   "portrait-sunspot": "images/sunspot.png",
   "portrait-the-hood": "images/thehood.png",
