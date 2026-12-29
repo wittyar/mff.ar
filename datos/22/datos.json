@@ -4,12 +4,12 @@
  "generado": "2026-12-29",
  "archivos": {
   "data.js": {
-   "sha256": "ce2efa7996728ad4ebfe537613835cf72f2941528c61870c3d0632fbf9e50b9a",
-   "bytes": 7202007
+   "sha256": "6acf8fed3db271d828a372d43dde64f0336e8b50bae245ec5436584f91e8c28f",
+   "bytes": 7077906
   },
   "docs/AUDITORIA.md": {
-   "sha256": "8e35c893f158e55c44a68994740fb50d050a1a9b1e44b4dc32af296355a62aa3",
-   "bytes": 371186
+   "sha256": "9cf6f1b01c870f9ce6068cc6064dc27fe4c5c6bea895c8a9d9ac65700331b3f4",
+   "bytes": 234552
   }
  },
  "imagenes": [

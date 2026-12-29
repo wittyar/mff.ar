@@ -40978,6 +40978,7 @@
    "f": "Supervillano",
    "r": [
     "Control",
+    "Soporte",
     "Daño"
    ],
    "ins": "Destrucción",
@@ -41014,6 +41015,10 @@
      "wba": "Magia",
      "trans": false,
      "new": false,
+     "r": [
+      "Control",
+      "Daño"
+     ],
      "up": {
       "uniform_xp": [
        20000,
@@ -41111,6 +41116,10 @@
      "wba": "Magia",
      "trans": false,
      "new": false,
+     "r": [
+      "Control",
+      "Daño"
+     ],
      "up": {
       "uniform_xp": [
        20000,
@@ -48083,6 +48092,11 @@
      "wba": "Maldad Pura",
      "trans": false,
      "new": false,
+     "r": [
+      "Control",
+      "Soporte",
+      "Daño"
+     ],
      "up": {
       "uniform_xp": [
        20000,
@@ -48181,6 +48195,11 @@
      "wba": "Maldad Pura",
      "trans": false,
      "new": false,
+     "r": [
+      "Control",
+      "Soporte",
+      "Daño"
+     ],
      "up": {
       "uniform_xp": [
        10000,
@@ -52651,6 +52670,7 @@
      "new": false,
      "r": [
       "Control",
+      "Soporte",
       "Tanque",
       "Daño"
      ],
@@ -54979,6 +54999,11 @@
      "wba": "Proyección de Energía",
      "trans": false,
      "new": false,
+     "r": [
+      "Control",
+      "Soporte",
+      "Daño"
+     ],
      "up": {
       "uniform_xp": [
        20000,
@@ -69702,6 +69727,7 @@
    "f": "Superhéroe",
    "r": [
     "Control",
+    "Soporte",
     "Daño"
    ],
    "ins": "Orden",
@@ -70428,6 +70454,7 @@
    "f": "Supervillano",
    "r": [
     "Control",
+    "Soporte",
     "Daño"
    ],
    "ins": "Destrucción",
@@ -70673,6 +70700,7 @@
    "c": "Universal",
    "f": "Superhéroe",
    "r": [
+    "Soporte",
     "Daño"
    ],
    "ins": "Orden",

@@ -16,7 +16,7 @@ thanosvibs publica el mismo efecto de dos lados que no se cruzan: las skills lo 
 - **Skills:** las etiquetas que apuntan al efecto, de la más usada a la menos, con cuántos retratos la usan.
 - **Leads & Supports y bonos de equipo:** los stats que apuntan al efecto, con cuántos retratos y cuántos bonos los dan, si se acumulan y su tope (ver *Qué se acumula y los topes*, al final).
 
-16 grupos, 132 efectos, 229 etiquetas de skills y 90 stats de Leads & Supports y de bonos de equipo. **Sin clasificar: 2** (docs/AUDITORIA.md, sección 9).
+16 grupos, 132 efectos, 229 etiquetas de skills y 90 stats de Leads & Supports y de bonos de equipo. Todo lo que traen los datos está clasificado.
 
 ## Golpe
 
@@ -114,7 +114,7 @@ Sube el daño que hace, aparte del ataque.
   - `Basic Damage Increase (Influence)` (53 retratos) — varía: baja con el tiempo
   - `Evasion Reload` (26 retratos)
   - `Increases a stack of basic damage` (21 retratos) — varía: se acumula
-  - `ENLARGE`, con `Increases character size #%, Basic Damage #%^, all Basic Defenses by #%` (3 retratos)
+  - `ENLARGE`, con `Increases character size #%, Basic Damage #%^, all Basic Defenses #%` (3 retratos)
   - `Increases skill damage relative to HP` (3 retratos) — varía: crece con los PG que gana
   - `Damage Increase with Fewer Enemies` (2 retratos) — con pocos enemigos cerca
   - `Body Enhancement` (1 retrato) — varía: el daño crece con cada golpe que ignora
@@ -845,7 +845,7 @@ Sube las defensas.
   - `ENLARGE`, con `Increases character size by #%, all Basic Attacks by #%^, all Basic Defenses by #%.` (35 retratos)
   - `Increases all Attacks, Defense and Speed relative to HP` (6 retratos) — varía: según sus PG
   - `MINIATURIZE`, con `Decreases character size by #%, increases all Basic Attacks by #%^, all Basic Defenses by #%.` (6 retratos) — Nota: Achica al personaje (y le sube ataques y defensas) o al rival (y le baja los suyos): lo distingue el texto. Que el segundo vaya al rival lo dicen el texto y la activación «When attacking an enemy with MINIATURIZE effect applied».
-  - `ENLARGE`, con `Increases character size #%, Basic Damage #%^, all Basic Defenses by #%` (3 retratos)
+  - `ENLARGE`, con `Increases character size #%, Basic Damage #%^, all Basic Defenses #%` (3 retratos)
   - `Condensed Power` (1 retrato) — varía: se acumula
 - **Leads & Supports y bonos de equipo:**
   - `All Basic Defenses` (50 retratos, 280 bonos de equipo) — se acumula
@@ -1240,7 +1240,7 @@ Le saca las mermas o lo hace inmune a ellas.
 - **PvP:** Muy útil en Duelo dimensional (la guía lo dice del soporte de Wasp). Cuando dura un tiempo, protege mientras dura: NamuWiki dice que el liderazgo de Malekith le da a todo el equipo 20 s de inmunidad a los estados alterados, y la guía de thanosvibs llama «Debuff Immunity» a la pasiva de Tier-2 de Wasp, que la API publica como «Removes all Debuffs» por 20 s. En los liderazgos y soportes casi siempre dura 12 s desde que recibe una merma: que esos protejan igual es lo probable, pero ninguna fuente lo dice. [Comprobado] ([THANO$VIB$ Beginner's Guide, parte 1](https://thanosvibs.money/beginners/1), [THANO$VIB$ Beginner's Guide, parte 4](https://thanosvibs.money/beginners/4), [NamuWiki — MARVEL 퓨처파이트/타임라인 배틀 (en coreano)](https://namu.wiki/w/MARVEL%20%ED%93%A8%EC%B2%98%ED%8C%8C%EC%9D%B4%ED%8A%B8/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%ED%8B%80))
 - **Nota:** La API de skills a veces publica «Give Power» sin decir qué otorga; Leads & Supports trae que es esto (docs/AUDITORIA.md, sección 7).
 - **Skills:**
-  - `Removes all Debuffs. ` (8 retratos)
+  - `Removes all Debuffs.` (412 retratos)
   - `Parry` (2 retratos)
 - **Leads & Supports y bonos de equipo:**
   - `Remove All Debuffs` (85 retratos) — cuenta una vez (la de mayor valor)
@@ -1399,10 +1399,10 @@ Le devuelve al que pega parte del daño recibido.
 
 - **Skills:**
   - `PHYSICAL REFLECT` (21 retratos)
+  - `REFLECT ALL ATTACKS` (20 retratos)
   - `ENERGY REFLECT` (16 retratos)
   - `Always Reflect All Damage` (6 retratos)
   - `MIND REFLECT` (2 retratos)
-  - `REFLECT ALL ATTACKS ` (1 retrato)
 
 ## Invocación
 
@@ -1485,7 +1485,7 @@ Mecánicas propias de un personaje.
   - `ENLARGE`, con `Increases character size by #%, all Basic Attacks by #%^, all Basic Defenses by #%.` (35 retratos)
   - `MINIATURIZE`, con `Decreases character size by #%, increases all Basic Attacks by #%^, all Basic Defenses by #%.` (6 retratos) — Nota: Achica al personaje (y le sube ataques y defensas) o al rival (y le baja los suyos): lo distingue el texto. Que el segundo vaya al rival lo dicen el texto y la activación «When attacking an enemy with MINIATURIZE effect applied».
   - `ENLARGE`, con `Increases character size by #% and all Speeds, all Basic Attacks by #%.` (4 retratos)
-  - `ENLARGE`, con `Increases character size #%, Basic Damage #%^, all Basic Defenses by #%` (3 retratos)
+  - `ENLARGE`, con `Increases character size #%, Basic Damage #%^, all Basic Defenses #%` (3 retratos)
 
 ## Qué se acumula y los topes
 
