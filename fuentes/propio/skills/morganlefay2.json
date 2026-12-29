@@ -34,7 +34,7 @@
      "abils": [
       {
        "abilityId": 206,
-       "ability": "Removes all Debuffs. ",
+       "ability": "Removes all Debuffs.",
        "description": "Removes all Debuffs.",
        "duration": 10
       }

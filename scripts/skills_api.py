@@ -50,6 +50,8 @@ NUM = re.compile(r'\d+(?:\.\d+)?')
 # atributo, y daño extra plano. Se anotan los índices para que la app pueda leer esos
 # números sin volver a parsear el texto.
 DMG_HEAD = re.compile(r'^(?P<elem>[A-Za-z ]+?) Damage:\s*#%\s*of\s*(?P<src>Physical Attack|Energy Attack|HP)')
+# Un texto que parece de daño: si DMG_HEAD no lo lee, main() corta (sin él, los perfiles de combate salen vacíos).
+DMG_PARECE = re.compile(r'Damage\W*#%\s*of\s*(?:Physical Attack|Energy Attack|HP)')
 DMG_FLAT = re.compile(r'Additional\s*#\s*[A-Za-z ]*?Damage\.?\s*$')
 
 ORDEN = ['Leader Skill', 'Passive', 'Tier-2 Passive', 'Uniform Passive',
@@ -256,6 +258,10 @@ def main():
     if sin_clasificar:
         print('AVISO: objetivos sin clasificar como grupo o no en scripts/dominio.py (la app no lista '
               f'quiénes los cumplen): {sin_clasificar}')
+    sin_leer = [f['en'] for f in T['desc'].filas if DMG_PARECE.search(f['en']) and 'src' not in f]
+    if sin_leer:
+        raise SystemExit('textos de daño que DMG_HEAD (scripts/skills_api.py) no lee; cambió la forma en que los escribe '
+                         'la API:\n  ' + '\n  '.join(sin_leer))
     tablas = {k: t.filas for k, t in T.items()}
     json.dump({'skills': salida, 'buffs': buffs, 'cancels': cancels, 'tablas': tablas},
               open('work/skills_parsed.json', 'w'), ensure_ascii=False)

@@ -51,14 +51,14 @@
    "fuente": "fichas de Beta Ray Bill y Hellstorm en las notas del foro («Mind, Poison, Lightning, Chill, Flame»)"
   },
   {
-   "patron": "Increases damage dealt to targets with # effect by #%",
+   "patron": "Increases Skill damage dealt to targets with # effect by #%",
    "codigo": 407,
    "en": "Debuff Removal (Instinct)",
    "es": "Eliminación de mermas (Instinto)",
    "fuente": "fichas de Thanos (Space Throne) y Kahhori en las notas del foro («Debuff Removal (Instinct)»); Leads & Supports llama así al 407"
   },
   {
-   "patron": "Increases damage dealt to targets with # effect by #%",
+   "patron": "Increases Skill damage dealt to targets with # effect by #%",
    "codigo": 577,
    "en": "Mark",
    "es": "Marca",

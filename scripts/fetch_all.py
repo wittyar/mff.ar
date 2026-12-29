@@ -41,6 +41,15 @@ def get(url, timeout=30):
 def get_json(url):
     return json.loads(get(url))
 
+def texto_limpio(x):
+    """La respuesta de la API de skills con sus textos sin espacios en las puntas ni antes de los dos puntos. thanosvibs
+    los pone y los saca de una actualización a otra («Physical Damage: » y «Physical Damage : »), y el catálogo, las
+    traducciones y fuentes/propio/ se buscan por el texto exacto."""
+    if isinstance(x, dict): return {k: texto_limpio(v) for k, v in x.items()}
+    if isinstance(x, list): return [texto_limpio(v) for v in x]
+    if isinstance(x, str): return re.sub(r'\s+:', ':', x.strip())
+    return x
+
 def bajar_imagen(n):
     """images/<n>.png, si no está, desde su origen (imagenes.py). False si thanosvibs no la publica (404); otra falla se
     avisa acá."""
@@ -138,7 +147,8 @@ if HACER_DATOS:
         fn = f'work/skills_api/{p}.json'
         for intento in range(3):
             try:
-                open(fn, 'wb').write(get(f'{TV}/api/characters/{urllib.parse.quote(p)}/skills'))
+                json.dump(texto_limpio(get_json(f'{TV}/api/characters/{urllib.parse.quote(p)}/skills')),
+                          open(fn, 'w', encoding='utf-8'), ensure_ascii=False)
                 return
             except Exception:
                 if intento == 2: fallos_sk.append(p)

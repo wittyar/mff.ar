@@ -85,7 +85,7 @@
       },
       {
        "abilityId": 206,
-       "ability": "Removes all Debuffs. ",
+       "ability": "Removes all Debuffs.",
        "description": "Removes all Debuffs.",
        "duration": 5
       }
@@ -149,7 +149,7 @@
       {
        "id": 1011636103,
        "abilityId": 259,
-       "ability": "REFLECT ALL ATTACKS ",
+       "ability": "REFLECT ALL ATTACKS",
        "duration": 5,
        "description": "Reflect <b>70%</b> of all damage received (Up to <b>70%</b> of Max Attack)."
       }
@@ -415,7 +415,7 @@
       {
        "abilityId": 601,
        "ability": "ENLARGE",
-       "description": "Increases character size <b>30%</b>, Basic Damage <b>50%</b>^, all Basic Defenses by <b>50%</b>",
+       "description": "Increases character size <b>30%</b>, Basic Damage <b>50%</b>^, all Basic Defenses <b>50%</b>",
        "duration": 7
       }
      ],
@@ -551,7 +551,7 @@
      ],
      [
       601,
-      "Increases character size 20%, Basic Damage 25%, all Basic Defenses by 25%",
+      "Increases character size 20%, Basic Damage 25%, all Basic Defenses 25%",
       7
      ]
     ]

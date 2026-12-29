@@ -25,6 +25,9 @@ La versión del juego sale de `/api/updates` de thanosvibs (la última con fecha
 ## Skills
 
 De `/api/characters/<retrato>/skills`. Cada retrato (el base y el de cada uniforme) tiene su propio set completo.
+`fetch_all.py` (`texto_limpio`) guarda los textos sin espacios en las puntas ni antes de los dos puntos, porque
+thanosvibs los pone y los saca; el catálogo, las traducciones y `fuentes/propio/` van en esa forma. Si un texto de daño
+no se puede leer, el build corta (`DMG_PARECE` en `skills_api.py`).
 
 - **Recarga 1** en la Definitiva de Tier-3 y la Striker: se cargan con su barra, y la app lo dice así. Donde Leads & Supports
   le da a un efecto otra recarga que la de la skill, la app dice las dos.

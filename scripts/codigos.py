@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Los números que la API publica en el texto de algunos efectos en lugar de un nombre: el id de una habilidad
-(«Increases damage dealt to targets with 206 effect»), un elemento («Increases 1 damage by...») o las ranuras de las
+(«Increases Skill damage dealt to targets with 206 effect»), un elemento («Increases 1 damage by...») o las ranuras de las
 activas («Sets the Cooldown time of 1234 skill»). CODIGOS dice, de cada patrón, en qué lugar de sus números va un código.
 
 nombres() da el nombre de cada código de un efecto, en inglés y en español, en este orden:
@@ -11,7 +11,7 @@ docs/COMPLETITUD.md lo lista («Código en lugar de un nombre»). Solo bibliotec
 import json, os
 
 CODIGOS = {
-    'Increases damage dealt to targets with # effect by #%': (0,),
+    'Increases Skill damage dealt to targets with # effect by #%': (0,),
     '#s increase to the duration of #.': (1,),
     'Increases # damage by #% of # Resistance (up to #%)': (0, 2),
     'Accumulates #% of pure # damage when attacking (Max #%)': (1,),
