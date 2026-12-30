@@ -256,7 +256,7 @@ table.dt tbody tr:last-child td{border-bottom:none}
 /* La cabecera responde quién es, dónde rinde, qué le da al equipo y qué necesita, sobre el color de su clase: rayos detrás del
    retrato y un corte diagonal. Se acomoda al ancho que le deja la mesa (container), no al de la ventana. */
 .fcab{container-type:inline-size;background:var(--campo)}
-.fcab-x{position:relative;overflow:hidden;isolation:isolate;min-height:390px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:0 46px;padding:18px 375px 26px var(--borde)}
+.fcab-x{position:relative;overflow:hidden;isolation:isolate;min-height:390px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:0 46px;padding:18px 432px 26px var(--borde)}
 .fcab-x::before{content:'';position:absolute;z-index:-2;inset:-60% -30%;background:repeating-conic-gradient(from 4deg at 76% 52%,transparent 0 6deg,rgba(255,255,255,.06) 6deg 9deg,transparent 9deg 15deg)}
 .fcab-x::after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,var(--hondo) 0 43%,transparent 43.12%)}
 .fcab-id{display:flex;flex-direction:column;min-width:0}
