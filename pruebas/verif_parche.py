@@ -99,7 +99,7 @@ def apagar(p, dat):
     if p.poll() is None: p.terminate(); p.wait()
 
 def avisos(pg): return pg.evaluate("(document.querySelector('#avisos') || {}).innerText || ''")
-def esperar(pg, texto, n=80):
+def aviso_con(pg, texto, n=80):
     for _ in range(n):
         if texto in avisos(pg): return True
         pg.wait_for_timeout(150)
@@ -119,11 +119,11 @@ with sync_playwright() as pw:
     P, D = programa(), datos()
     p, url = lanzar(P, D)
     pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard')
-    chequear('1 aviso de versión nueva con botón', esperar(pg, 'Versión 1.1.0 disponible') and pg.locator('[data-a="actualizarApp"]').count() == 1,
+    chequear('1 aviso de versión nueva con botón', aviso_con(pg, 'Versión 1.1.0 disponible') and pg.locator('[data-a="actualizarApp"]').count() == 1,
              avisos(pg)[:120])
     pid_viejo = p.pid
     pg.click('#avisosbtn'); pg.click('#avisos [data-a="actualizarApp"]')
-    visto_reinicio = esperar(pg, 'Reiniciando', 100)
+    visto_reinicio = aviso_con(pg, 'Reiniciando', 100)
     esperar(pg, "window.location && document.querySelector('.ccard')", timeout=30000)
     for _ in range(100):
         v = pg.evaluate("fetch('/api/estado', {headers: {'X-MFF': '1'}}).then(r => r.json()).then(e => e.version).catch(() => null)")
@@ -137,7 +137,7 @@ with sync_playwright() as pw:
              f'reinicio visto {visto_reinicio}, versión {v}, pid {pid_viejo}->{nueva_pid}, viejo terminó {p.poll()}')
     chequear('2 respaldo del programa anterior', os.path.exists(os.path.join(D, 'programa-anterior', 'app.js'))
              and not open(os.path.join(D, 'programa-anterior', 'app.js'), encoding='utf-8').read().rstrip().endswith('// parche 1.1.0'))
-    chequear('2 ya no ofrece la misma versión', esperar(pg, '', 1) and 'Versión 1.1.0 disponible' not in avisos(pg), avisos(pg)[:100])
+    chequear('2 ya no ofrece la misma versión', aviso_con(pg, '', 1) and 'Versión 1.1.0 disponible' not in avisos(pg), avisos(pg)[:100])
     pg.close(); apagar(p, D)
 
     # 3: sha que no coincide
@@ -145,9 +145,9 @@ with sync_playwright() as pw:
     P, D = programa(), datos()
     antes = open(os.path.join(P, 'app.js'), encoding='utf-8').read()
     p, url = lanzar(P, D)
-    pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard'); esperar(pg, 'Versión 1.2.0')
+    pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard'); aviso_con(pg, 'Versión 1.2.0')
     pg.click('#avisosbtn'); pg.click('#avisos [data-a="actualizarApp"]')
-    chequear('3 sha distinto: error y el programa no cambia', esperar(pg, 'No se pudo actualizar la app')
+    chequear('3 sha distinto: error y el programa no cambia', aviso_con(pg, 'No se pudo actualizar la app')
              and 'llegó distinto' in avisos(pg) and open(os.path.join(P, 'app.js'), encoding='utf-8').read() == antes
              and not [f for f in os.listdir(P) if f.endswith('.nuevo')], avisos(pg)[:140])
     pg.close(); apagar(p, D)
@@ -156,9 +156,9 @@ with sync_playwright() as pw:
     publicar_release('1.2.1', extra={'scripts/malo.py': 'print(1)'})
     P, D = programa(), datos()
     p, url = lanzar(P, D)
-    pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard'); esperar(pg, 'Versión 1.2.1')
+    pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard'); aviso_con(pg, 'Versión 1.2.1')
     pg.click('#avisosbtn'); pg.click('#avisos [data-a="actualizarApp"]')
-    chequear('4 archivo ajeno: error y no escribe', esperar(pg, 'No se pudo actualizar la app') and 'no son del programa' in avisos(pg)
+    chequear('4 archivo ajeno: error y no escribe', aviso_con(pg, 'No se pudo actualizar la app') and 'no son del programa' in avisos(pg)
              and not os.path.exists(os.path.join(P, 'scripts', 'malo.py')) and json.load(open(os.path.join(P, 'version.json')))['version'] == VERSION['version'],
              avisos(pg)[:140])
     pg.close(); apagar(p, D)
@@ -168,7 +168,7 @@ with sync_playwright() as pw:
     P, D = programa(), datos()
     p, url = lanzar(P, D)
     pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard')
-    ok = esperar(pg, 'Versión 2.0.0')
+    ok = aviso_con(pg, 'Versión 2.0.0')
     enlace = pg.evaluate("(document.querySelector('#avisos a.btn') || {}).href")
     chequear('5 otro Python: pide el instalador', ok and 'instalador completo' in avisos(pg) and enlace == BASE + 'instalador-2.0.0.exe'
              and pg.locator('[data-a="actualizarApp"]').count() == 0, (avisos(pg)[:120], enlace))
@@ -179,14 +179,14 @@ with sync_playwright() as pw:
     P, D = programa(con_git=True), datos()
     p, url = lanzar(P, D)
     pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard')
-    chequear('6 desde el repo: git pull, sin botón', esperar(pg, 'git pull') and pg.locator('[data-a="actualizarApp"]').count() == 0, avisos(pg)[:120])
+    chequear('6 desde el repo: git pull, sin botón', aviso_con(pg, 'git pull') and pg.locator('[data-a="actualizarApp"]').count() == 0, avisos(pg)[:120])
     pg.close(); apagar(p, D)
 
     # 7: sin release publicada
     P, D = programa(), datos()
     p, url = lanzar(P, D, origen_app=BASE + 'no-hay/latest.json')
     pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard')
-    chequear('7 sin release: error visible, la app anda', esperar(pg, 'No se pudo buscar actualizaciones') and '404' in avisos(pg)
+    chequear('7 sin release: error visible, la app anda', aviso_con(pg, 'No se pudo buscar actualizaciones') and '404' in avisos(pg)
              and pg.locator('.ccard').count() > 0, avisos(pg)[:140])
     pg.close(); apagar(p, D)
     chequear('sin errores de página', not errores, errores[:3])
