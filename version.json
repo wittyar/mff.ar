@@ -1,6 +1,6 @@
 {
- "version": "1.0.66",
+ "version": "1.0.67",
  "formato_datos": 22,
  "python": "3.14.7",
- "notas": "Modos: los cinco que faltaban (misión de envío, batalla legendaria, evento mundial, supervivencia en la línea temporal y torneo de alianza). Los modos, los objetos y los cromos se llaman como en el juego en español. Recargar la ventana te deja donde estabas, también en una ficha. Los avisos (descargas, versiones nuevas, errores) van en un botón de la barra y no empujan la pantalla. La ayuda explica también lo que dan los liderazgos y los soportes, el «Por qué» de los equipos y los enlaces al Glosario. En el celular y en ventanas angostas la pantalla ya no se desplaza de costado. J.A.R.V.I.S.: los modos en que rige desde el 21 de diciembre."
+ "notas": "Tu cuenta está más segura: si la app está abierta en dos ventanas, la que quedó atrás no pisa lo que guardaste en la otra y te avisa; importar un archivo dañado o que no es de la app ya no toca lo que tenías; y editar un personaje guarda solo lo que cambiaste, así que el resto sigue recibiendo los datos nuevos del juego. Un equipo o favorito con un personaje o uniforme que ya no está no rompe la pantalla. Las tipografías vienen con la app y no se piden a internet. Después de instalar sin conexión, la app usa los datos que trae el instalador. El panel de avisos ya no tapa las pestañas. Las descargas se comprueban mejor."
 }
