@@ -5,7 +5,7 @@ de página ni de consola. Datos de formato 11 (MFF_DATOS)."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
 import json, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import origen_local, carpeta_datos, levantar, Chequeo, uniforme, menu, ir_a_referencia
 from playwright.sync_api import sync_playwright
 SP = PRUEBAS
 ok = Chequeo()
@@ -27,7 +27,7 @@ def abrir(pg, nombre, uid=''):
     if not pg.locator('#q').count(): pg.locator('nav [data-a="back"], [data-a="back"]').first.click(); pg.wait_for_selector('#q')
     pg.fill('#q', nombre); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{nombre.lower()}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid: pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(200)
+    if uid: uniforme(pg, uid); pg.wait_for_timeout(200)
 
 
 srv, url = levantar(carpeta_datos(), origen_local())
@@ -45,7 +45,7 @@ try:
         ok('cada C.T.P. trae sus nombres en español', pg.evaluate('MFF_CTPS.every(c => c.es && c.es.base && c.es.poderoso && c.es.brillante)'))
 
         # ---- Glosario: términos y efectos ----
-        pg.click('[data-a="goGlosario"]'); pg.wait_for_selector('.glitem')
+        ir_a_referencia(pg, 'goGlosario'); pg.wait_for_selector('.glitem')
         gl = {i for (t, i) in por if t == 'glosario'}
         marcados = set(pg.evaluate("[...document.querySelectorAll('details.glitem')].filter(d => d.querySelector('summary .dudatag')).map(d => d.id.slice(3))"))
         ok('glosario: llevan la marca los términos con duda, y solo esos', marcados == gl, sorted(marcados ^ gl))
@@ -74,7 +74,7 @@ try:
         ok('el «≠» abre la nota y lo que dice cada idioma', 'Inglés:' in tx and 'Español del juego:' in tx, tx[:200])
         ok('la nota usa el vocabulario del juego', 'debuff' not in tx.split('Inglés:')[0].lower(), tx[:200])
         dd.locator('summary').click()
-        pg.select_option('select[data-a="uniformSel"]', 'base'); pg.wait_for_timeout(200)
+        uniforme(pg, 'base'); pg.wait_for_timeout(200)
         pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(300)
         ok('Gorr base: sin «≠» en las skills (las dudas son del uniforme)', pg.locator('#fcuerpo details.duda').count() == 0, pg.locator('#fcuerpo details.duda').count())
         # Armado: las stats con duda y los C.T.P. con su nombre en español
@@ -106,7 +106,7 @@ try:
         ok('llevan la marca los C.T.P. con duda, y solo esos', {n for n, d in vm.items() if d['m']} == con & set(vm), sorted({n for n, d in vm.items() if d['m']} ^ (con & set(vm))))
 
         # ---- Histórico: las notas con duda (Silk, 1.8.0) ----
-        pg.click('[data-a="goHistorico"]'); pg.wait_for_selector('.hiversion')
+        ir_a_referencia(pg, 'goHistorico'); pg.wait_for_selector('.hiversion')
         pg.select_option('select[data-a="hiPj"]', 'silk'); pg.wait_for_timeout(300)
         for _ in range(10):
             if pg.locator('a[href$="/173001"]').count() or not pg.locator('[data-a="hiMas"]').count(): break
@@ -121,16 +121,16 @@ try:
         ok('las otras notas de Silk sin «≠»', n_duda == 1, n_duda)
 
         # ---- en inglés ----
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ve = ctps_modos()
         j = ve.get('C.T.P. of Judgment')
         ok('inglés: C.T.P. of Judgment, con la marca en inglés', j and '≠ doubtful' in j['s'], list(ve)[:4])
         ok('inglés: la nota en inglés', j and 'The Spanish game says' in j['c'], j)
-        pg.click('[data-a="goGlosario"]'); pg.wait_for_selector('.glitem')
+        ir_a_referencia(pg, 'goGlosario'); pg.wait_for_selector('.glitem')
         pg.click('[data-a="glTab"][data-v="juego"]'); pg.wait_for_selector('#gl-wall')
         pg.locator('#gl-wall summary').click()
         ok('inglés: Muro con la nota en inglés', 'Korean (original):' in pg.locator('#gl-wall .dudacaja').inner_text())
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
 
         # ---- celular ----
         m = b.new_page(viewport={'width': 390, 'height': 800})

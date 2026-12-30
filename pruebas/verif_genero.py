@@ -2,7 +2,7 @@
 la base y un uniforme que no lo cambia, el de la base. También en inglés."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme, menu
 from playwright.sync_api import sync_playwright
 ok = Chequeo()
 D = datos_js('MFF_SEED_CHARACTERS', 'MFF_VOCAB_EN')
@@ -29,13 +29,13 @@ try:
             pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
             pg.fill('#q', c['name']); pg.wait_for_timeout(150)
             pg.click(f'.ccard[data-cid="{c["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-            if uid: pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(100)
+            if uid: uniforme(pg, uid); pg.wait_for_timeout(100)
             return pg.locator('.statgrid .stat', has=pg.locator('.k', has_text='Género' if not ingles else 'Gender')).locator('.v').text_content().strip()
         ingles = False
         malos = [(c['name'], uid, g, genero(c, uid)) for c, uid, g in casos]
         malos = [m for m in malos if m[2] != m[3]]
         ok('ficha: el género de cada uniforme (y de la base)', not malos, malos[:4])
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(250); ingles = True
+        menu(pg, 'lang'); pg.wait_for_timeout(250); ingles = True
         c, uid, g = casos[0]
         en = genero(c, uid)
         ok('inglés', en == D['MFF_VOCAB_EN'][g], (en, g))

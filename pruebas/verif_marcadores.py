@@ -14,7 +14,7 @@ wiki, la tabla del repo, AUDITORIA) y los avisos de resolver() son de la 1.0.16:
 en marcadores.py cambian, y hay que volver a fijarlas con work/ bajado."""
 import csv, json, os, re, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ, uniforme, menu
 os.chdir(RAIZ)
 sys.path.insert(0, f'{RAIZ}/scripts')
 import marcadores as M
@@ -148,7 +148,7 @@ def abrir(pg, p):
     pg.fill('#q', ''); pg.wait_for_timeout(50); pg.fill('#q', nombre); pg.wait_for_timeout(200)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
     if uid:
-        pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(120)
+        uniforme(pg, uid); pg.wait_for_timeout(120)
     pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(150)
 
 
@@ -192,10 +192,10 @@ def ficha_casos(url, casos, lang_en=True, extra=None):
         if extra:
             extra(pg)
         if lang_en:
-            pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+            menu(pg, 'lang'); pg.wait_for_timeout(300)
             for retrato, etq, pend in casos:
                 chequear(pg, retrato, 'en', etq, pend)
-            pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+            menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('C sin errores de página', not errores, errores[:3])
         b.close()
 

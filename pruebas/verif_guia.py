@@ -16,7 +16,7 @@ a las secciones que ya existen, en vez de un texto de un millón de caracteres»
      palabras tiene la Guía en español. Sin errores de página ni 404."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import re
-from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, datos_js, menu, ir_a_referencia
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -26,17 +26,17 @@ PJ = {c['id']: c['name'] for c in D['MFF_SEED_CHARACTERS']}
 EF = {'ef-' + e['id']: e for e in D['MFF_CATALOGO']['efectos']}
 CAPTURAS = os.environ.get('MFF_CAPTURAS', os.path.join(SALIDA, 'guia'))
 os.makedirs(CAPTURAS, exist_ok=True)
-MARCA = {'dato': 'DATO', 'mg': 'MFFGUIDE · SIN CONFIRMAR', 'dif': '≠ NO COINCIDEN', 'app': 'EN LA APP'}
+MARCA = {'dato': 'Dato', 'mg': 'mffguide · sin confirmar', 'dif': '≠ no coinciden', 'app': 'En la app'}
 OBJ = {'ctp': 'C.T.P.', 'iso': 'ISO-8', 'odin': 'Bendiciones de Odín', 'emblemas': 'Emblemas', 'jarvis': 'J.A.R.V.I.S.', 'cromos': 'Cromos'}
-CU = {'roster': 'Tu roster', 'plan': 'Planificador', 'cromos': 'Cromos', 'equipos': 'Equipos'}
+CU = {'roster': 'A quién tenés', 'plan': 'Qué jugar hoy', 'cromos': 'Cromos', 'equipos': 'Tus equipos'}
 AREA = {'comparativa': 'Comparativa', 'mesa': 'Mesa'}
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
 titulo = lambda it, lang='es': (MODOS[it['modo']]['nombre_es' if lang == 'es' else 'nombre'] if 'modo' in it else it[lang])
 
 
 def marca(p):
-    return 'CRITERIO DE THANOSVIBS' if p['k'] == 'criterio' and p['de'] == 'thanosvibs' else \
-           'CRITERIO DE LA APP' if p['k'] == 'criterio' else MARCA[p['k']]
+    return 'Criterio de thanosvibs' if p['k'] == 'criterio' and p['de'] == 'thanosvibs' else \
+           'Criterio de la app' if p['k'] == 'criterio' else MARCA[p['k']]
 
 
 def fuentes_de(p):
@@ -54,25 +54,23 @@ try:
         esperar(pg, "!document.querySelector('#avisos').innerText.includes('Bajando')", timeout=120000)
 
         # 1. la barra
-        juego = pg.locator('nav.topnav .navgrupo:not(.cuenta) .navlink').all_inner_texts()
-        ok('1 «Guía» al final del grupo del juego', juego[-1] == 'Guía' and len(juego) == 7, juego)
         for w in (1400, 1280):
             pg.set_viewport_size({'width': w, 'height': 900}); pg.wait_for_timeout(200)
             n = pg.evaluate("(() => { const n = document.querySelector('nav.topnav'); return [n.scrollWidth, n.clientWidth]; })()")
             ok(f'1 en {w} la barra no desborda', n[0] <= n[1], n)
         pg.set_viewport_size({'width': 1400, 'height': 900})
-        pg.click('nav.topnav [data-a="goGuia"]'); pg.wait_for_selector('.guia')
-        ok('1 «Guía» queda marcada', pg.locator('nav.topnav .navlink.on').all_inner_texts() == ['Guía'])
+        ir_a_referencia(pg, 'goGuia'); pg.wait_for_selector('.guia')
+        ok('1 «Guía» queda marcada', pg.locator('nav.topnav .navlink.on').all_inner_texts() == ['Referencia'] and pg.locator('.cutab.on').first.inner_text() == 'Guía')
 
         # 2 y 3. temas, bloques, puntos, partes y fuentes
-        tabs = pg.locator('.cucab.juego .cutab').all_inner_texts()
+        tabs = pg.locator('.cucab.juego + .cucab.juego .cutab').all_inner_texts()
         ok('2 la sub-barra: los tres temas en orden', [norm(x) for x in tabs] == [t['es'] for t in G['temas']], tabs)
         palabras = 0
         for tm in G['temas']:
             pg.click(f'.cutabs [data-a="guiaTab"][data-v="{tm["id"]}"]'); pg.wait_for_timeout(250)
             palabras += len(pg.locator('main').inner_text().split())
             ok(f'2 {tm["id"]}: el título y la pestaña marcada', pg.locator('main h1').inner_text() == tm['es']
-               and norm(pg.locator('.cutab.on').inner_text()) == tm['es'])
+               and norm(pg.locator('.cutab.on').last.inner_text()) == tm['es'])
             ok(f'2 {tm["id"]}: sus bloques en orden', pg.locator('main .guiabloque > h3').all_inner_texts() == [x['es'] for x in tm['bloques']]
                or [x.upper() for x in pg.locator('main .guiabloque > h3').all_inner_texts()] == [x['es'].upper() for x in tm['bloques']])
             items = [it for bl in tm['bloques'] for it in bl['items']]
@@ -87,7 +85,7 @@ try:
                 for i, pt in enumerate(it['partes']):
                     x = partes.nth(i)
                     tag = x.locator('.tag').first.inner_text()
-                    espera = 'CRITERIO DE THANOSVIBS' if pt['k'] == 'orden' else 'DATO' if pt['k'] == 'topes' else marca(pt)
+                    espera = 'Criterio de thanosvibs' if pt['k'] == 'orden' else 'Dato' if pt['k'] == 'topes' else marca(pt)
                     if tag != espera:
                         mal.append(f'{it["id"]}/{i}: marca {tag!r}, se espera {espera!r}')
                     fs = fuentes_de(pt)
@@ -115,13 +113,13 @@ try:
                 m = pg.locator(f'#modo-{d["id"]}')
                 top = m.evaluate('e => e.getBoundingClientRect().top')
                 nav = pg.evaluate("document.querySelector('nav.topnav').offsetHeight")
-                return pg.locator('nav.topnav .navlink.on').inner_text() == 'Modos' and 'on' in m.get_attribute('class') and nav <= top < 600, (nav, top)
+                return pg.locator('nav.topnav .navlink.on').inner_text() == 'Modos' and pg.locator(f'.lado button.on[data-id="{d["id"]}"]').count() == 1 and nav <= top < 600, (nav, top)
             if d['a'] == 'objetos':
-                return norm(pg.locator('.cucab.juego .cutab.on').inner_text()).startswith(OBJ[d['tab']]), pg.locator('.cutab.on').inner_text()
+                return norm(pg.locator('.cutab.on').last.inner_text()).startswith(OBJ[d['tab']]), pg.locator('.cutab.on').last.inner_text()
             if d['a'] == 'cuenta':
-                return norm(pg.locator('.cucab .cutab.on').inner_text()).startswith(CU[d['tab']]), pg.locator('.cutab.on').inner_text()
+                return norm(pg.locator('.cutab.on').last.inner_text()).startswith(CU[d['tab']]), pg.locator('.cutab.on').last.inner_text()
             if d['a'] == 'plan':
-                return (norm(pg.locator('.cucab .cutab.on').inner_text()).startswith('Planificador')
+                return (norm(pg.locator('.cutab.on').last.inner_text()).startswith('Qué jugar hoy')
                         and pg.locator(f'.plmodo [data-v="{d["modo"]}"]').get_attribute('class') == 'on'), d['modo']
             if d['a'] == 'ficha':
                 return PJ[d['pj']] in pg.locator('.fcab-id').inner_text() and pg.locator('.ftab.on').inner_text() == 'Armado', d['pj']
@@ -151,7 +149,7 @@ try:
                     if d['a'] == 'recorrido':
                         pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
                         ok(f'4 {it["id"]}: al salir del recorrido, de vuelta en la Guía', pg.locator('.guia').count() == 1
-                           and norm(pg.locator('.cutab.on').inner_text()) == tm['es'])
+                           and norm(pg.locator('.cutab.on').last.inner_text()) == tm['es'])
                     else:
                         if d['a'] == 'ficha' and vistos == 0:
                             atras = pg.locator('main [data-a="atras"]')
@@ -160,7 +158,7 @@ try:
                         pg.go_back(); pg.wait_for_timeout(450)
                         y2 = pg.evaluate('scrollY')
                         ok(f'4 {it["id"]}: «Atrás» vuelve a la Guía, al mismo tema y a la misma altura', pg.locator('.guia').count() == 1
-                           and norm(pg.locator('.cutab.on').inner_text()) == tm['es'] and abs(y2 - y) < 3, (y, y2))
+                           and norm(pg.locator('.cutab.on').last.inner_text()) == tm['es'] and abs(y2 - y) < 3, (y, y2))
         pg.screenshot(path=os.path.join(CAPTURAS, 'guia_1400_vuelta.png'))
         # un punto con su enlace y sus fuentes, con el nombre completo de una fuente al pasar el mouse
         pg.click('.cutabs [data-a="guiaTab"][data-v="rutina"]'); pg.wait_for_timeout(200)
@@ -168,8 +166,8 @@ try:
         el.screenshot(path=os.path.join(CAPTURAS, 'guia_1400_enlace_fuente.png'))
 
         # 5. inglés
-        pg.click('nav.topnav [data-a="lang"]'); pg.wait_for_timeout(300)
-        ok('5 en inglés: los temas', [norm(x) for x in pg.locator('.cucab.juego .cutab').all_inner_texts()] == [t['en'] for t in G['temas']])
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
+        ok('5 en inglés: los temas', [norm(x) for x in pg.locator('.cucab.juego + .cucab.juego .cutab').all_inner_texts()] == [t['en'] for t in G['temas']])
         mal = []
         for tm in G['temas']:
             pg.click(f'.cutabs [data-a="guiaTab"][data-v="{tm["id"]}"]'); pg.wait_for_timeout(200)
@@ -182,13 +180,13 @@ try:
                         mal.append(f'{it["id"]}/{i}')
         ok('5 en inglés: cada título y cada parte', not mal, mal)
         pg.screenshot(path=os.path.join(CAPTURAS, 'guia_1400_en.png'), full_page=True)
-        pg.click('nav.topnav [data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
 
         # 6. celular
         c = b.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
         c.on('pageerror', lambda e: errores.append(str(e)))
         c.goto(url); c.wait_for_selector('.ccard')
-        c.locator('nav.topnav [data-a="goGuia"]').scroll_into_view_if_needed(); c.tap('nav.topnav [data-a="goGuia"]'); c.wait_for_selector('.guia')
+        c.tap('nav.topnav [data-a="goReferencia"]'); c.tap('.puerta[data-a="goGuia"]'); c.wait_for_selector('.guia')
         c.screenshot(path=os.path.join(CAPTURAS, 'guia_390_indice.png'))
         for tm in G['temas']:
             c.tap(f'.cutabs [data-a="guiaTab"][data-v="{tm["id"]}"]'); c.wait_for_timeout(250)
@@ -198,7 +196,7 @@ try:
         c.tap('.cutabs [data-a="guiaTab"][data-v="rutina"]'); c.wait_for_timeout(200)
         el = c.locator('#gu-wb'); el.scroll_into_view_if_needed(); el.screenshot(path=os.path.join(CAPTURAS, 'guia_390_enlace_fuente.png'))
         el.locator('[data-a="guiaIr"]').nth(1).tap(); c.wait_for_timeout(400)
-        ok('6 celular: el enlace se toca y lleva al planificador', norm(c.locator('.cucab .cutab.on').inner_text()).startswith('Planificador'))
+        ok('6 celular: el enlace se toca y lleva al planificador', norm(c.locator('.cutab.on').last.inner_text()).startswith('Qué jugar hoy'))
         c.go_back(); c.wait_for_timeout(400)
         ok('6 celular: «Atrás» vuelve a la Guía', c.locator('.guia').count() == 1)
 

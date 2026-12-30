@@ -10,7 +10,7 @@ en un mismo personaje entre uniformes»): la tabla de arriba de la pestaña Skil
   4. El detalle: la etiqueta de cada efecto lleva el color de su destino.
   5. En inglés y en el celular (sin desborde). Sin errores de página ni de consola."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -157,7 +157,7 @@ try:
         ok(f'2 «Comparar con» la base, en {len(con_uniformes)} uniformes: nueva, suma, cambia, pierde y el daño, como el modelo', not malas, dict(list(malas.items())[:3]))
         abrir(pg, 'dormammu', PJ['dormammu']['uniforms'][-1]['id'])
         pg.select_option('#kit [data-a="kitCon"]', 'base'); pg.wait_for_timeout(150)
-        pg.select_option('select[data-a="uniformSel"]', PJ['dormammu']['uniforms'][0]['id']); pg.wait_for_timeout(250)
+        uniforme(pg, PJ['dormammu']['uniforms'][0]['id']); pg.wait_for_timeout(250)
         ok('2 la comparación sigue al cambiar de uniforme dentro del personaje, con su nota', pg.locator('#kit [data-a="kitCon"]').input_value() == 'base'
            and 'Contra Base' in pg.inner_text('#kit .kitdif') and pg.locator('#kit .kfx.nuevo, #kit .kfx.perdido, #kit .kitfila.nueva').count() > 0, pg.inner_text('#kit .kitdif'))
         antes = pg.locator('#kit .kfx.cambia .kantes').first.inner_text() if pg.locator('#kit .kfx.cambia').count() else 'antes'
@@ -192,11 +192,11 @@ try:
            and all('d-q' in x for x in lider) and colores.get('sin', 0) == 0, (colores, lider))
 
         # 5. inglés y celular
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         tx = pg.inner_text('#kit')
         ok('5 inglés: el kit en inglés', 'THE KIT AT A GLANCE' in tx.upper() and 'Total damage' in tx and 'Compare with' in tx
            and not [x for x in ('Daño total', 'Para él', 'Comparar con', 'barra de ult', 'constante') if x in tx], tx[:120])
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(300)
         fuera = pg.evaluate("""() => { const lim = document.getElementById('fcuerpo').getBoundingClientRect().right;
           return { doc: document.documentElement.scrollWidth, fuera: [...document.querySelectorAll('#kit *')].filter(e => e.getBoundingClientRect().width && e.getBoundingClientRect().right > lim + 0.5).map(e => e.className).slice(0, 4) }; }""")

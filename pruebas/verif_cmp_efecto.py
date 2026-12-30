@@ -6,7 +6,7 @@ destino; «Ver textos»; en inglés; el celular sin desborde; sin errores de pá
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import PRUEBAS  # noqa: E401
 import json, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS
+from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS, menu
 from playwright.sync_api import sync_playwright
 ok = Chequeo()
 SP = PRUEBAS
@@ -138,10 +138,10 @@ try:
         pg.click('[data-a="cmpDestino"][data-v="todo"]'); pg.wait_for_timeout(300)
 
         # ---- inglés ----
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(400)
+        menu(pg, 'lang'); pg.wait_for_timeout(400)
         ok('inglés: la vista y sus marcas', pg.locator('[data-a="cmpVista"][data-v="efecto"] b').inner_text() == 'Effect by effect'
            and pg.locator('.cpecel.mayor .cpemayor').first.inner_text() == 'TOP' and 'LDR' in celdas('q|ataques_todos')[0], celdas('q|ataques_todos'))
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
 
         # ---- celular ----
         pg.set_viewport_size({'width': 390, 'height': 800}); pg.wait_for_timeout(400)

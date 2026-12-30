@@ -6,7 +6,7 @@ catálogo lee solo en PvE, la lectura de la A2, en inglés, el celular sin desbo
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import PRUEBAS  # noqa: E401
 import json, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS
+from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS, menu, desplegar
 from playwright.sync_api import sync_playwright
 ok = Chequeo()
 SP = PRUEBAS
@@ -83,30 +83,30 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard')
         ok('datos de formato 14, con MFF_CATALOGO.pvp', pg.evaluate('MFF_VERSION.formato') >= 14 and pg.evaluate('!!MFF_CATALOGO.pvp'))
         pg.fill('#q', 'Abomination'); pg.wait_for_timeout(300)
-        pg.click('.ccard[data-cid="abomination"][data-uid="abomination-10100228"]'); pg.wait_for_selector('#analisis')
+        pg.click('.ccard[data-cid="abomination"][data-uid="abomination-10100228"]'); pg.wait_for_selector('#analisis'); desplegar(pg)
         chips = pg.evaluate("[...document.querySelectorAll('#analisis .qhdchip')].map(c => ({ m: c.querySelector('.qhmarca').textContent, n: c.querySelector('.annom').textContent }))")
-        esperado = [{'m': f"TANTO O MÁS QUE EL {r['pc']}%" if r['alto'] else f"LO TIENE EL {r['tienen']}%", 'n': nombre[r['e']]} for r in dist]
+        esperado = [{'m': f"Tanto o más que el {r['pc']}%" if r['alto'] else f"Lo tiene el {r['tienen']}%", 'n': nombre[r['e']]} for r in dist]
         ok('lo que lo distingue: lo raro y lo alto, en el orden del modelo', chips == esperado, (chips, esperado))
         for d in 'qre':
-            n = pg.locator(f'#analisis .qhpanel:has(.cpedot.{d}) .qhfila').count()
+            n = pg.locator(f'#det-analisis .qhpanel:has(.cpedot.{d}) .qhfila').count()
             m = sum(1 for r in filas.values() if r['d'] == d)
             ok(f'panel {d}: una fila por efecto (las de más de 6, plegadas)', n == m, (n, m))
-        txt = pg.locator('#analisis').inner_text()
+        txt = pg.locator('#det-analisis').inner_text()
         ok('superarmadura: 71% del tiempo (10 s cada 14 s)', '71% del tiempo (10 s cada 14 s)' in txt)
         ok('el liderazgo: siempre activo, a los aliados zombis', 'Siempre activo · Aliados zombis' in txt)
-        pvp = pg.evaluate("[...document.querySelectorAll('#analisis .qhfila')].filter(f => f.querySelector('.qhmarca.pvp')).map(f => f.querySelector('.annom').textContent)")
+        pvp = pg.evaluate("[...document.querySelectorAll('#det-analisis .qhfila')].filter(f => f.querySelector('.qhmarca.pvp')).map(f => f.querySelector('.annom').textContent)")
         ok('PvP: marcados los de la lista de Ezequiel, y solo esos', sorted(pvp) == sorted(nombre[r['e']] for r in filas.values() if r['pvp']), pvp)
-        dn = pg.evaluate("[...document.querySelectorAll('#analisis .qhdanof')].map(f => f.querySelector('.cpev').textContent)")
-        ok('daño por skill: A1 215% · 11%, DEF 455% · 23%', dn[0] == '215% · 11%' and dn[-1] == '455% · 23%', dn)
-        pve = pg.locator('#analisis .qhmodos').inner_text()
+        dn = pg.evaluate("[...document.querySelectorAll('#fcuerpo .qhdanof')].map(f => f.querySelector('.cpev').textContent)")
+        ok('daño por skill: A1 215% (11%), DEF 455% (23%)', dn[0] == '215% (11%)' and dn[-1] == '455% (23%)', dn)
+        pve = pg.locator('#det-analisis .qhmodos').inner_text()
         ok('solo en PvE: lo que no tiene lectura de PvP (quemadura, parálisis, silencio), sin la fractura', 'Quemadura' in pve and 'Silencio' in pve and 'Fractura' not in pve, pve[:300])
         pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(400)
         a2 = pg.locator('.skill', has=pg.locator('.slotbadge', has_text='Activa 2')).locator('.sklect').inner_text()
         ok('Skills, A2: daño 395% · 20% del total, la barrera alta y su tiempo activo', '395%' in a2 and '20% del total' in a2 and 'Barrera' in a2 and '44%' in a2, a2)
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         pg.click('[data-a="fichaTab"][data-v="resumen"]'); pg.wait_for_timeout(300)
-        ok('inglés: el título y las marcas', 'what its skills do' in pg.locator('#analisis').inner_text().lower() and 'AT LEAST' in pg.locator('#analisis').inner_text())
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        ok('inglés: el título y las marcas', 'what sets it apart' in pg.locator('#analisis').inner_text().lower() and 'At least' in pg.locator('#analisis').inner_text())
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         pg.set_viewport_size({'width': 390, 'height': 800}); pg.wait_for_timeout(400)
         r = pg.evaluate(FUERA, 390)
         ok('celular: sin desborde', r['doc'] <= 390 and not r['fuera'], r)

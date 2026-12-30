@@ -62,6 +62,7 @@ try:
         pg.click('[data-a="back"]'); pg.fill('#q', ''); pg.wait_for_timeout(200)
         if pg.locator('[data-a="clearFilters"]').count(): pg.locator('[data-a="clearFilters"]').first.click()
         if not pg.locator('.filterpanel').count(): pg.click('[data-a="toggleFilters"]')
+        if not pg.locator('.filterpanel').count(): pg.click('[data-a="toggleFilters"]')
         pg.click('[data-a="view"][data-v="table"]'); pg.wait_for_timeout(150)
         for cats in (['evasion'], ['evasion', 'atk'], ['mermas']):
             for c in cats:

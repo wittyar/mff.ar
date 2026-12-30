@@ -1,5 +1,6 @@
 """dist/programa (lo que instala el instalador) arranca solo, sin scripts/ ni el repo."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
+from harness import menu  # noqa: E402
 import os, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 PROG = f'{RAIZ}/dist/programa'
@@ -26,7 +27,7 @@ with sync_playwright() as pw:
     pg.goto(url); pg.wait_for_selector('.ccard')
     ico = pg.evaluate("fetch('/favicon.ico').then(r => [r.status, r.headers.get('content-type')])")
     chequear('sirve el ícono', ico[0] == 200, ico)
-    pg.click('[data-a="goSettings"]'); pg.wait_for_timeout(300)
+    menu(pg, 'goSettings'); pg.wait_for_timeout(300)
     sec = pg.evaluate("document.querySelector('#seccion-actualizaciones').innerText")
     V = __import__('json').load(open(os.path.join(PROG, 'version.json')))['version']
     chequear(f'Ajustes muestra la versión {V} y no dice "desde el repo"', V in sec and 'desde el repo' not in sec, sec.splitlines()[3:6])

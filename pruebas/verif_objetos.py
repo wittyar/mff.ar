@@ -17,7 +17,7 @@ de app.js:
   9. En inglés; en el celular, ninguna pestaña desborda el ancho (tampoco las colecciones de cromos). Sin errores de página ni 404."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import re
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, menu, ir_a_referencia
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -44,13 +44,14 @@ try:
         def abrir(id_): pg.click(f'#{id_} > summary'); pg.wait_for_timeout(200); return pg.locator(f'#{id_} .glcuerpo').inner_text()
 
         # 1. la barra y la sub-barra
-        juego = pg.locator('nav.topnav .navgrupo:not(.cuenta) .navlink').all_inner_texts()
-        ok('1 «Objetos» en el grupo del juego, en lugar de «Cromos»', 'Objetos' in juego and 'Cromos' not in juego, juego)
-        pg.click('[data-a="goObjetos"]'); pg.wait_for_selector('.cucab.juego')
-        tabs = pg.locator('.cucab.juego .cutab').all_inner_texts()
+        pg.click('nav.topnav [data-a="goReferencia"]'); pg.wait_for_selector('.puerta')
+        puertas = pg.locator('.puerta h2').all_inner_texts()
+        ok('1 Referencia lleva a Objetos, Guía, Glosario e Histórico', puertas == ['Objetos', 'Guía', 'Glosario', 'Histórico'], puertas)
+        ir_a_referencia(pg, 'goObjetos'); pg.wait_for_selector('.cucab.juego')
+        tabs = pg.locator('.cucab.juego + .cucab.juego .cutab').all_inner_texts()
         espera = [f'{n} {k}' for _, n, k in TABS] + [f"Cromos {len(datos_js('MFF_CROMOS')['MFF_CROMOS']['cromos'])}"]
         ok('1 la sub-barra: las seis pestañas en orden, con cuántos tiene cada una', [re.sub(r'\s+', ' ', x) for x in tabs] == espera, tabs)
-        ok('1 abre en C.T.P.', pg.locator('.cutab.on').inner_text().startswith('C.T.P.'))
+        ok('1 abre en C.T.P.', pg.locator('.cutab.on').last.inner_text().startswith('C.T.P.'))
 
         # 2. C.T.P.
         ok('2 están todos los C.T.P.', vistos() == sorted('ctp-' + c['id'] for c in CTPS), len(vistos()))
@@ -138,7 +139,7 @@ try:
         pg.click(f'#emblema-{mj["id"]} [data-a="verModo"]'); pg.wait_for_timeout(400)
         ok('5 el enlace lleva a Modos, con el modo abierto', pg.locator('nav .navlink.on').inner_text() == 'Modos')
         pg.go_back(); pg.wait_for_timeout(400)
-        ok('8 «Atrás» desde Modos vuelve a Objetos › Emblemas', pg.locator('.cutab.on').inner_text().startswith('Emblemas'))
+        ok('8 «Atrás» desde Modos vuelve a Objetos › Emblemas', pg.locator('.cutab.on').last.inner_text().startswith('Emblemas'))
 
         # 6. J.A.R.V.I.S.
         tab('jarvis')
@@ -153,33 +154,34 @@ try:
 
         # 7. enlaces desde la ficha y Modos
         pg.click('nav.topnav [data-a="back"]'); pg.wait_for_selector('.ccard')
-        pg.fill('.toolbar .search input', 'Thor'); pg.wait_for_timeout(400); pg.locator('.ccard').first.click(); pg.wait_for_selector('.fcab')
+        pg.fill('#q', 'Thor'); pg.wait_for_timeout(400); pg.locator('.ccard').first.click(); pg.wait_for_selector('.fcab')
         pg.click('[data-a="fichaTab"][data-v="armado"]'); pg.wait_for_timeout(400)
         quien = pg.locator('.fcab h1').inner_text()
         l = pg.locator('main [data-a="verObj"][data-tab="ctp"]').first; destino = l.get_attribute('data-id')
         l.click(); pg.wait_for_timeout(400)
-        ok('7 un C.T.P. de la ficha abre su detalle en Objetos', pg.locator('.cutab.on').inner_text().startswith('C.T.P.')
+        ok('7 un C.T.P. de la ficha abre su detalle en Objetos', pg.locator('.cutab.on').last.inner_text().startswith('C.T.P.')
            and pg.locator(f'#{destino}').get_attribute('open') is not None and 'resaltada' in pg.locator(f'#{destino}').get_attribute('class'), destino)
         pg.go_back(); pg.wait_for_timeout(400)
         ok('7 «Atrás» vuelve a la ficha, en Armado', pg.locator('.fcab h1').inner_text() == quien and pg.locator('.ftab.on').inner_text() == 'Armado')
         l = pg.locator('main [data-a="verObj"][data-tab="iso"]').first; destino = l.get_attribute('data-id')
         l.click(); pg.wait_for_timeout(400)
-        ok('7 un set de ISO-8 de la ficha abre su detalle', pg.locator('.cutab.on').inner_text().startswith('ISO-8')
+        ok('7 un set de ISO-8 de la ficha abre su detalle', pg.locator('.cutab.on').last.inner_text().startswith('ISO-8')
            and pg.locator(f'#{destino}').get_attribute('open') is not None, destino)
         pg.click('nav.topnav [data-a="goModos"]'); pg.wait_for_timeout(400)
+        pg.click('#armado > summary')
         l = pg.locator('main [data-a="verObj"][data-tab="iso"]').first; destino = l.get_attribute('data-id')
         l.click(); pg.wait_for_timeout(400)
         ok('7 desde Modos, un set de ISO-8', pg.locator(f'#{destino}').get_attribute('open') is not None, destino)
 
         # 8. el historial: la pestaña se recuerda
-        tab('odin'); pg.click('nav.topnav [data-a="goGlosario"]'); pg.wait_for_timeout(300); pg.go_back(); pg.wait_for_timeout(400)
-        ok('8 «Atrás» desde el Glosario vuelve a Objetos › Bendiciones de Odín', pg.locator('.cutab.on').inner_text().startswith('Bendiciones'))
+        tab('odin'); pg.click('.cutab[data-a="goGlosario"]'); pg.wait_for_timeout(300); pg.go_back(); pg.wait_for_timeout(400)
+        ok('8 «Atrás» desde el Glosario vuelve a Objetos › Bendiciones de Odín', pg.locator('.cutab.on').last.inner_text().startswith('Bendiciones'))
 
         # 9. inglés y celular
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
-        ok('9 en inglés', pg.locator('nav .navlink.on').inner_text() == 'Items' and pg.locator('main h1').inner_text().startswith("Odin's Blessings")
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
+        ok('9 en inglés', pg.locator('nav .navlink.on').inner_text() == 'Reference' and pg.locator('main h1').inner_text().startswith("Odin's Blessings")
            and "Odin's Blessing: Amplify" in pg.locator('main').inner_text())
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(300)
         for k, _, _ in TABS + [('cromos', '', 0)]:
             tab(k)

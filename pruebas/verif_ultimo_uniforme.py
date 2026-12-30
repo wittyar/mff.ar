@@ -22,7 +22,7 @@ agregar un filtro mas en el armado de equipos... El filtro seria. SOLO ultimo un
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -113,7 +113,7 @@ def abrir(pg, key):
     pg.evaluate("document.querySelector('nav.topnav button, nav.topnav a').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', NOMBRES[cid]); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid != 'base': pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(150)
+    if uid != 'base': uniforme(pg, uid); pg.wait_for_timeout(150)
     pg.click('[data-a="fichaTab"][data-v="equipos"]')
     esperar_lista(pg, key)
 def casilla(pg): return pg.locator('#combos input[data-a="eqUltimo"]')
@@ -203,7 +203,7 @@ try:
                and pg.locator('#combos .ultnota').count() == 1 and all(k in ULT for t in ts for k in t if not k.startswith('deadpool::')), len(ts))
         # 4. el personaje de la ficha, con el uniforme elegido
         for uid, key in (('deadpool-10700164', NICE), ('base', DPB)):
-            pg.select_option('select[data-a="uniformSel"]', uid); esperar_lista(pg, key)
+            uniforme(pg, uid); esperar_lista(pg, key)
             ts, _ = paginas(pg, cuenta(pg)[0][0])
             ok(f'4 con {key}: sigue marcada, él va con ese uniforme y los compañeros con su último',
                casilla(pg).is_checked() and ts and all(key in t for t in ts) and all(k in ULT for t in ts for k in t if not k.startswith('deadpool::')),
@@ -220,7 +220,7 @@ try:
 
         # 6. inglés
         abrir(pg, DP)
-        pg.click('[data-a="lang"]'); esperar_lista(pg, DP)
+        menu(pg, 'lang'); esperar_lista(pg, DP)
         fila = casilla(pg).locator('xpath=../..').inner_text().replace('\n', ' ')
         nota = pg.locator('#combos .ultnota').inner_text()
         n, tx = cuenta(pg)
@@ -229,7 +229,7 @@ try:
            and 'without «Latest uniform only»' in tx and casilla(pg).is_checked(), (fila, tx))
         resto = [w for w in ('Solo el último', 'Compañeros', 'entra solo', 'No se sabe', ' sin «') if w in pg.locator('#combos').inner_text()]
         ok('6 inglés: sin restos en castellano', not resto, resto)
-        pg.click('[data-a="lang"]'); esperar_lista(pg, DP)
+        menu(pg, 'lang'); esperar_lista(pg, DP)
         b.close()
 
         # celular

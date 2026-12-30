@@ -30,7 +30,7 @@ y modal_entra_1300_oscuro.png."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, ir_a_equipos
+from harness import origen_local, carpeta_datos, levantar, Chequeo, ir_a_equipos, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -41,7 +41,7 @@ WASP, DV = 'wasp::wasp-10300051', 'doctor-voodoo::doctor-voodoo-10200204'
 EQUIPO = {'id': 'eq-porque', 'name': 'Prueba del porqué', 'modeId': '', 'reason': '', 'members': [BC, DV, 'thor::base']}
 FAVORITO = {'id': 'fav-1', 'members': [ADAM, BC, JEFF], 'ctx': None}
 # Tokens claros (solo para la prueba y las capturas: la app es oscura).
-CLARO = """:root{--bg:#f4f5f9;--bg-2:#e9ecf3;--surface:#ffffff;--surface-2:#f1f3f8;--surface-3:#e3e7ef;--text:#141925;
+CLARO = """:root,[data-clase]{--bg:#f4f5f9;--bg-2:#e9ecf3;--surface:#ffffff;--surface-2:#f1f3f8;--surface-3:#e3e7ef;--text:#141925;
   --text-2:rgba(20,25,37,.72);--text-3:rgba(20,25,37,.5);--line:rgba(20,25,37,.1);--line-2:rgba(20,25,37,.2);--accent:#e0193f;
   --accent-2:#c8102e;--accent-soft:rgba(224,25,63,.1);--accent-glow:rgba(224,25,63,.3);--gold:#9a6400;--gold-soft:rgba(154,100,0,.12);
   --allies:#1d5fd0;--self:#15803d;--enemy:#c02626;--role-soporte:#15803d;color-scheme:light}"""
@@ -96,7 +96,7 @@ def ficha(pg, nombre, cid, uid=None, tab='equipos'):
     pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', nombre); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid: pg.select_option('select[data-a="uniformSel"]', uid)
+    if uid: uniforme(pg, uid)
     pg.click(f'[data-a="fichaTab"][data-v="{tab}"]')
     if tab == 'equipos': pg.wait_for_selector('#combos .combo', timeout=90000)
 
@@ -342,7 +342,7 @@ try:
            pg.locator('.grid .card details.ga-eq').count())
 
         # 8. Inglés.
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ficha(pg, 'Adam Warlock', 'adam-warlock', ADAM.split('::')[1])
         card = trio_card(pg, 'black-cat', 'jeff-the-land-shark')
         ok('8 inglés: el botón', card.locator('[data-a="pqAbrir"]').inner_text() == 'Why and C.T.P.', card.locator('[data-a="pqAbrir"]').inner_text())
@@ -359,7 +359,7 @@ try:
         ok('8 inglés: sin restos en castellano en la ventana', not restos, restos)
         ok('8 inglés: el ✕ dice «Close (Esc)»', pg.locator('#pqdlg [data-a="pqCerrar"]').get_attribute('aria-label') == 'Close (Esc)')
         pg.screenshot(path=f'{SH}/modal_1300_oscuro_en.png')
-        pg.keyboard.press('Escape'); pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        pg.keyboard.press('Escape'); menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('11 sin errores de página ni de consola (compu)', not errores, errores[:3])
         b.close()
 

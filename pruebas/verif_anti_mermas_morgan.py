@@ -7,7 +7,7 @@ juego: a los aliados Universales, todos los ataques y el daño a jefes, siempre;
 - Classic: la recarga de 18 s es del anti-mermas, no de los ataques (liderazgos.partes_soporte).
 - «Qué hace»: lo que se activa (al estar mermado, al morir) no es «Siempre activo»: dice cuándo y su recarga."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme, desplegar
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -23,13 +23,13 @@ try:
         pg.fill('#q', 'Morgan'); pg.wait_for_timeout(300)
         pg.click(f'.ccard[data-cid="{M["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
         for nombre in ('Fallen Soul', 'Classic'):
-            pg.select_option('select[data-a="uniformSel"]', UNI[nombre]); pg.wait_for_timeout(400)
+            uniforme(pg, UNI[nombre]); pg.wait_for_timeout(400)
             pg.click('[data-a="fichaTab"][data-v="resumen"]'); pg.wait_for_timeout(300)
-            main = pg.locator('main').inner_text()
+            desplegar(pg); main = pg.locator('main').inner_text()
             ok(f'{nombre}: «Qué le da al equipo» con el anti-mermas, al estar mermado, recarga 18 s, dura 10 s',
                'Elimina todas las mermas (al estar mermado, recarga 18 s, dura 10 s)' in main)
-            ok(f'{nombre}: los ataques que da siempre, sin recarga', '(recarga 18 s)' not in main.split('EFECTO DE UNIFORME')[1].split('EFECTO DE UNIFORME (SECUNDARIO)')[0],
-               main.split('EFECTO DE UNIFORME')[1][:160])
+            ok(f'{nombre}: los ataques que da siempre, sin recarga', '(recarga 18 s)' not in main.split('Efecto de uniforme')[1].split('Efecto de uniforme (secundario)')[0],
+               main.split('Efecto de uniforme')[1][:160])
             fila = pg.locator('.qhfila', has_text='Le saca todas las mermas').first
             txt = fila.inner_text() if fila.count() else ''
             ok(f'{nombre}: «Qué hace»: el anti-mermas se activa al estar mermado (no «Siempre activo»)',
@@ -38,7 +38,7 @@ try:
             uni = pg.locator('.skill', has_text='PASIVA DE UNIFORME').first.inner_text()
             ok(f'{nombre}: la skill de uniforme con el anti-mermas y sin «Obtiene el siguiente efecto»',
                'Elimina todas las mermas' in uni and 'Obtiene el siguiente efecto' not in uni, uni.replace('\n', ' ')[:300])
-        pg.select_option('select[data-a="uniformSel"]', UNI['Fallen Soul']); pg.wait_for_timeout(300)
+        uniforme(pg, UNI['Fallen Soul']); pg.wait_for_timeout(300)
         ok('Fallen Soul: la skill de uniforme dice «según el juego»',
            pg.locator('.skill', has_text='PASIVA DE UNIFORME').first.locator('.skjuego').count() == 1)
         pg.screenshot(path=f'{SALIDA}/anti_mermas_morgan.png')

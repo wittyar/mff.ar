@@ -112,7 +112,7 @@ function normalizarCapa (saved) {
   validarUniformes(u.uniforme);
   return u;
 }
-/** El uniforme con que usás a cada personaje (Mi cuenta › Tu roster) es {personaje: id de uniforme}: si no, la capa no se
+/** El uniforme con que usás a cada personaje (Mi cuenta › A quién tenés) es {personaje: id de uniforme}: si no, la capa no se
  *  carga. Uno que ya no está en los datos sí se carga: Tu roster y el planificador lo muestran con aviso. */
 function validarUniformes (x) {
   if (!x || typeof x !== 'object' || Array.isArray(x)) throw new Error('uniformes: tiene que ser {personaje: uniforme}');
@@ -432,10 +432,25 @@ function setFilas (listId, key, filas) {
 // slots, etiquetas) viaja en data.js, generado por el mismo pipeline que lo tradujo.
 const VOCAB_EN = window.MFF_VOCAB_EN || {};
 const T = {
-  nav_roster:        { es:'Roster',              en:'Roster' },
+  nav_roster:        { es:'Personajes', en:'Characters' },
   nav_tierlists:     { es:'Tier lists',          en:'Tier lists' },
   nav_teams:         { es:'Equipos',             en:'Teams' },
   nav_modes:         { es:'Modos',               en:'Modes' },
+  nav_referencia:    { es:'Referencia', en:'Reference' },
+  nav_secciones:     { es:'Secciones', en:'Sections' },
+  nav_menu_t:        { es:'Ajustes, ayuda, recorrido e idioma', en:'Settings, help, tour and language' },
+  ref_objetos:       { es:'C.T.P., ISO-8, bendiciones de Odín, emblemas, J.A.R.V.I.S. y cromos: qué hace cada uno y cómo se consigue.',
+                       en:'C.T.P., ISO-8, Odin\'s Blessings, emblems, J.A.R.V.I.S. and cards: what each one does and how to get it.' },
+  ref_guia:          { es:'Qué hacer primero, cómo se sube un personaje y en qué gastar.', en:'What to do first, how to grow a character and what to spend on.' },
+  ref_glosario:      { es:'Qué quiere decir cada efecto, con el término del juego en español y las dudas entre idiomas.',
+                       en:'What each effect means, with the game\'s own term and the doubts between languages.' },
+  ref_historico:     { es:'Qué cambió en cada versión del juego y a quién le tocó.', en:'What changed in each game version and who it affected.' },
+  f_versiones:       { es:'Versiones', en:'Versions' },
+  f_vista:           { es:'Cómo se ven', en:'How they look' },
+  md_todo:           { es:'Todo lo que dicen las guías', en:'Everything the guides say' },
+  md_cortan:         { es:'Al jefe lo cortan: {x}', en:'What interrupts the boss: {x}' },
+  tl_cuantos:        { es:'{n} en la fila', en:'{n} in the row' },
+  tl_cuantos_1:      { es:'1 en la fila', en:'1 in the row' },
   md_title:          { es:'Modos de juego',      en:'Game modes' },
   md_note:           { es:'Qué da cada modo, cómo armar el equipo y con quién. Todo sale de fuentes citadas: donde no hay fuente, no se afirma.',
                        en:'What each mode gives, how to build the team and with whom. Everything comes from cited sources: where there is none, nothing is claimed.' },
@@ -443,25 +458,20 @@ const T = {
   md_guide_old:      { es:'hay versión nueva:',  en:'new version out:' },
   md_guide_old_t:    { es:'El contenido curado se escribió sobre una versión anterior de la guía: puede haber recomendaciones desactualizadas.',
                        en:'The curated content was written on an earlier guide version: some recommendations may be outdated.' },
-  md_f_todos:        { es:'Todos',               en:'All' },
-  md_f_pve:          { es:'PvE',                 en:'PvE' },
-  md_f_pvp:          { es:'PvP',                 en:'PvP' },
   md_f_diario:       { es:'Diario',              en:'Daily' },
   md_f_semanal:      { es:'Semanal',             en:'Weekly' },
   md_f_siempre:      { es:'Siempre abierto',     en:'Always open' },
   md_f_evento:       { es:'Por evento',          en:'Event only' },
   md_team:           { es:'Equipo',              en:'Team' },
-  md_what:           { es:'Qué da y qué hacer',  en:'What it gives and what to do' },
   md_source:         { es:'Fuente',              en:'Source' },
   md_recs:           { es:'Personajes recomendados', en:'Recommended characters' },
   md_no_list:        { es:'Ninguna lista publicada cubre este modo.', en:'No published list covers this mode.' },
   md_see_list:       { es:'Ver lista',           en:'Open list' },
   md_guide_mentions: { es:'Mencionados en la guía', en:'Mentioned in the guide' },
   md_guide_mentions_note:{ es:'(derivado: la guía nombra el modo al hablar de ellos)', en:'(derived: the guide names the mode when talking about them)' },
-  md_abx:            { es:'Restricciones y equipos por día', en:'Restrictions and teams by day' },
   md_cancel_read:    { es:'En cada integrante, "Parálisis: 1/4" quiere decir que sus skills 1 y 4 aplican parálisis (6 = la definitiva).',
                        en:'On each member, "Paralyze: 1/4" means their skills 1 and 4 apply Paralyze (6 = the ultimate).' },
-  md_day:            { es:'Día del ciclo',       en:'Cycle day' },
+  md_day:            { es:'Día del ciclo', en:'Day of the cycle' },
   md_day_note:       { es:'Ciclo de {n} días. La fuente no dice qué día es hoy: elegilo mirando el juego.',
                        en:'{n}-day cycle. The source does not say which day is today: pick it from the game.' },
   md_no_restr:       { es:'sin restricción',     en:'no restriction' },
@@ -473,8 +483,6 @@ const T = {
   md_r_support:      { es:'Soporte',             en:'Support' },
   md_ctps:           { es:'C.T.P. recomendados', en:'Recommended C.T.P.s' },
   md_reforged:       { es:'Reforjado',           en:'Reforged' },
-  md_go_pve:         { es:'Ver armado de PvE (ISO, urus, equipo, opciones de uniforme) ↓', en:'See the PvE build (ISO, Uru, gear, uniform options) ↓' },
-  md_go_pvp:         { es:'Ver armado de PvP (ISO, urus, equipo, opciones de uniforme) ↓', en:'See the PvP build (ISO, Uru, gear, uniform options) ↓' },
   md_builds:         { es:'Armado según el tipo de modo', en:'Build by mode type' },
   md_builds_note:    { es:'Reglas generales de la guía, cruzadas con la wiki. La ficha de cada personaje las aplica a su tipo de ataque.',
                        en:"General rules from the guide, cross-checked with the wiki. Each character's sheet applies them to its attack type." },
@@ -851,10 +859,9 @@ const T = {
   cr_mazo_sacar:     { es:'Sacarlo del mazo {n}', en:'Remove it from deck {n}' },
   cr_mazo_lleno:     { es:'El mazo {n} ya tiene {k} cromos: sacá uno para poner {c}.', en:'Deck {n} already has {k} cards: remove one to put {c}.' },
   nav_history:       { es:'Histórico',           en:'History' },
-  nav_juego:         { es:'El juego',            en:'The game' },
   nav_cuenta:        { es:'Mi cuenta',           en:'My account' },
   nav_mesa_t:        { es:'Mostrar u ocultar la mesa de armado de equipos al lado de lo que estés viendo', en:'Show or hide the team-building desk next to whatever you are viewing' },
-  nav_mesa_fija:     { es:'En Mi cuenta › Equipos la mesa está siempre a la vista', en:'In My account › Teams the desk is always visible' },
+  nav_mesa_fija:     { es:'En Mi cuenta › Tus equipos la mesa está siempre a la vista', en:'In My account › Your teams the desk is always visible' },
   cu_note:           { es:'Lo tuyo: lo que armás y anotás. Se guarda en tu capa, aparte de los datos del juego, y ninguna actualización lo pisa.',
                        en:'Your own things: what you build and note down. Saved in your layer, apart from the game data; no update overwrites it.' },
   cu_tab_resumen:    { es:'Resumen',             en:'Overview' },
@@ -862,7 +869,7 @@ const T = {
   cu_tab_progreso:   { es:'Progreso',            en:'Progress' },
   cu_tab_propios:    { es:'Personajes propios',  en:'Own characters' },
   cu_tab_marcas:     { es:'Atributos marcados',  en:'Marked attributes' },
-  cu_tab_capa:       { es:'Mi capa',             en:'My layer' },
+  cu_tab_capa:       { es:'Copia de seguridad', en:'Backup' },
   cu_ir:             { es:'Abrir',               en:'Open' },
   cu_eq_t:           { es:'Equipos guardados',   en:'Saved teams' },
   cu_eq_d:           { es:'{f} favoritos · {d} descartados · {m} en la mesa', en:'{f} favourites · {d} discarded · {m} on the desk' },
@@ -875,9 +882,21 @@ const T = {
   cu_marcas_d:       { es:'Lo que los datos todavía no traen y marcaste a mano.', en:'What the data does not carry yet and you marked by hand.' },
   cu_capa_d:         { es:'Exportar, importar o borrar todo lo tuyo', en:'Export, import or delete everything of yours' },
   cu_tab_cromos:     { es:'Cromos',              en:'Cards' },
-  // Mi cuenta › Tu roster y Planificador
-  cu_tab_roster:     { es:'Tu roster',           en:'Your roster' },
-  cu_tab_plan:       { es:'Planificador',        en:'Planner' },
+  // Mi cuenta › A quién tenés y Planificador
+  cu_tab_roster:     { es:'A quién tenés', en:'Who you own' },
+  cu_tab_plan:       { es:'Qué jugar hoy', en:'What to play today' },
+  cu_l_personajes:   { es:'Tus personajes', en:'Your characters' },
+  cu_l_personajes_d: { es:'A quién tenés y hasta dónde llegaste con cada uno.', en:'Who you own and how far you got with each one.' },
+  cu_l_equipos:      { es:'Tus equipos', en:'Your teams' },
+  cu_l_equipos_d:    { es:'Los que guardaste, la mesa para armar otro y tus tier lists.', en:'The ones you saved, the desk to build another and your tier lists.' },
+  cu_l_hoy:          { es:'Qué jugar hoy', en:'What to play today' },
+  cu_l_hoy_d:        { es:'Quiénes de los tuyos cumplen lo que pide la fase o el día, en Jefe mundial y Batalla de alianza.',
+                       en:'Which of yours meet what the stage or the day asks for, in World Boss and Alliance Battle.' },
+  cu_l_mazos:        { es:'Mazos y copia de seguridad', en:'Decks and backup' },
+  cu_l_mazos_d:      { es:'Tus cromos por mazo, y exportar, importar o borrar todo lo tuyo.',
+                       en:'Your cards by deck, and exporting, importing or deleting everything of yours.' },
+  cu_plan_wb:        { es:'Jefe mundial', en:'World Boss' },
+  cu_plan_ab:        { es:'Batalla de alianza', en:'Alliance Battle' },
   cu_ros_t:          { es:'Personajes que tenés', en:'Characters you own' },
   cu_ros_d:          { es:'de {n}: a quién tenés y en qué categoría, un toque por personaje', en:'of {n}: who you own and at what tier, one tap per character' },
   cu_plan_d:         { es:'Jefe mundial y Batalla de alianza: quiénes de tu roster cumplen lo que pide la fase o el día', en:'World Boss and Alliance Battle: who in your roster meets what the stage or the day asks for' },
@@ -929,7 +948,7 @@ const T = {
   pl_ab_repite:      { es:'Según la guía del juego, el que hizo la mayor puntuación en un modo no puede jugar los otros modos.', en:'According to the in-game guide, whoever set the highest score in a mode cannot play the other modes.' },
   pl_cuenta_wb:      { es:'{s} pueden jugar · {a} solo como aliados · {f} la cumplen y les falta categoría · {o} la cumplirían con otro uniforme · {u} ya usados', en:'{s} can play · {a} only as allies · {f} meet it and lack tier · {o} would meet it with another uniform · {u} already used' },
   pl_cuenta_ab:      { es:'{s} pueden jugar · {o} la cumplirían con otro uniforme · {u} ya usados', en:'{s} can play · {o} would meet it with another uniform · {u} already used' },
-  pl_sin_roster:     { es:'Todavía no marcaste tu roster: en Mi cuenta › Tu roster marcás a quién tenés y en qué categoría, un toque por personaje. Mientras tanto, acá arriba ves qué pide.', en:'You have not marked your roster yet: in My account › Your roster you mark who you own and at what tier, one tap per character. Meanwhile, above you see what it asks for.' },
+  pl_sin_roster:     { es:'Todavía no marcaste tu roster: en Mi cuenta › A quién tenés marcás a quién tenés y en qué categoría, un toque por personaje. Mientras tanto, acá arriba ves qué pide.', en:'You have not marked your roster yet: in My account › Who you own you mark who you own and at what tier, one tap per character. Meanwhile, above you see what it asks for.' },
   pl_sin_roster_corto: { es:'Sin roster marcado, no hay a quién ordenar.', en:'With no roster marked, there is nobody to order.' },
   pl_ir_roster:      { es:'Marcar tu roster',    en:'Mark your roster' },
   pl_no_tenes:       { es:'Del juego, {n} personajes que no están en tu roster la cumplen con alguna versión.', en:'In the game, {n} characters not in your roster meet it with some version.' },
@@ -944,7 +963,7 @@ const T = {
   pl_falta_principal: { es:'para jugar pide {p}', en:'to play it needs {p}' },
   pl_no_llega:       { es:'pide {p} y no llega: su máximo es {m}', en:'needs {p} and cannot reach it: its maximum is {m}' },
   pl_g_otro:         { es:'La cumplirían con otro uniforme', en:'Would meet it with another uniform' },
-  pl_g_otro_x:       { es:'Con el uniforme que anotaste no la cumplen; con estos sí (si los tenés, anotalo en Tu roster).', en:'With the uniform you noted they do not meet it; with these they do (if you own them, note it in Your roster).' },
+  pl_g_otro_x:       { es:'Con el uniforme que anotaste no la cumplen; con estos sí (si los tenés, anotalo en Mi cuenta › A quién tenés).', en:'With the uniform you noted they do not meet it; with these they do (if you own them, note it in My account › Who you own).' },
   pl_con_otro:       { es:'la cumple con: {u}', en:'meets it with: {u}' },
   pl_g_usados:       { es:'Ya usados',           en:'Already used' },
   pl_usados_wb:      { es:'Los 3 que juegan no vuelven a entrar hasta el reinicio; en Leyenda, Leyenda+ y Mítico, tampoco los aliados. Se olvida al cerrar la app.', en:'The 3 who play cannot enter again until the reset; in Legend, Legend+ and Mythic, neither can the allies. It is forgotten when the app closes.' },
@@ -987,8 +1006,7 @@ const T = {
   pl_mesa_x:         { es:'El que pega y hasta dos que sumes, con este modo. Reemplaza lo que haya en la mesa.', en:'The damage dealer and up to two you add, with this mode. It replaces whatever is on the desk.' },
   pl_mesa_puesto:    { es:'Puesto en la mesa desde el planificador.', en:'Put on the desk from the planner.' },
   pl_mesa_reemplaza: { es:'Puesto en la mesa desde el planificador, en lugar de los {n} que había.', en:'Put on the desk from the planner, replacing the {n} that were there.' },
-  md_plan_t:         { es:'Con tu roster',       en:'With your roster' },
-  md_plan_x:         { es:'Quiénes de tu roster cumplen lo que pide la fase o el día, en pasos (Mi cuenta › Planificador).', en:'Who in your roster meets what the stage or the day asks for, step by step (My account › Planner).' },
+  md_plan_x:         { es:'Quiénes de tu roster cumplen lo que pide la fase o el día, en pasos (Mi cuenta › Qué jugar hoy).', en:'Who in your roster meets what the stage or the day asks for, step by step (My account › What to play today).' },
   md_plan_ir:        { es:'Planificar con tu roster', en:'Plan with your roster' },
   cu_cr_t:           { es:'Cromos en tus mazos', en:'Cards in your decks' },
   cu_cr_d:           { es:'Mazo 1: {a} de 5 · mazo 2: {b} de 5', en:'Deck 1: {a} of 5 · deck 2: {b} of 5' },
@@ -1131,6 +1149,8 @@ const T = {
   s_skills:          { es:'Cantidad de skills',  en:'Skill count' },
   s_lanz:            { es:'Lanzamiento',         en:'Release' },
   ay_toggle:         { es:'Ayuda',               en:'Help' },
+  ay_si:             { es:'Sí', en:'On' },
+  ay_no:             { es:'No', en:'Off' },
   ay_toggle_t:       { es:'Mostrar u ocultar la ayuda: los «?» y, al pasar el mouse, qué hace cada skill y cada efecto', en:'Show or hide help: the «?» and, on hover, what each skill and effect does' },
   ay_clic_ficha:     { es:'Clic: la skill en su ficha', en:'Click: the skill in its sheet' },
   ay_clic_gl:        { es:'Clic: en el Glosario', en:'Click: in the Glossary' },
@@ -1156,7 +1176,7 @@ const T = {
   rc_bienv_si:       { es:'Empezar el recorrido', en:'Start the tour' },
   rc_bienv_no:       { es:'Ahora no',            en:'Not now' },
   rc_area_barra:     { es:'La barra de arriba',  en:'The top bar' },
-  rc_area_roster:    { es:'Roster',              en:'Roster' },
+  rc_area_roster:    { es:'Personajes', en:'Characters' },
   rc_area_ficha:     { es:'Ficha de un personaje', en:'Character page' },
   rc_area_comparativa: { es:'Comparativa',       en:'Comparison' },
   rc_area_tierlist:  { es:'Tier lists',          en:'Tier lists' },
@@ -1168,47 +1188,53 @@ const T = {
   rc_area_cuenta:    { es:'Mi cuenta',           en:'My account' },
   rc_area_mesa:      { es:'Mesa',                en:'Desk' },
   // Los pasos (RECORRIDO): el título (_t) y qué mirar ahí y cómo llegar (_x).
-  rc_barra_juego_t:  { es:'Las secciones del juego', en:'The game sections' },
-  rc_barra_juego_x:  { es:'Todo lo que sale de los datos del juego: el Roster con todos los personajes, las Tier lists, los Modos, los Objetos (C.T.P., ISO-8, bendiciones de Odín, emblemas, J.A.R.V.I.S. y cromos), el Glosario, el Histórico y la Guía (cómo progresa un personaje y qué jugar cada día, con sus fuentes). Tocá una para ir; la que estás viendo queda marcada.',
-                       en:'Everything that comes from the game data: the Roster with every character, Tier lists, Modes, Items (C.T.P., ISO-8, Odin\'s Blessings, emblems, J.A.R.V.I.S. and cards), the Glossary, the History and the Guide (how a character grows and what to play each day, with its sources). Tap one to go there; the one you are on stays highlighted.' },
-  rc_barra_cuenta_t: { es:'Lo tuyo, aparte',     en:'Your things, apart' },
-  rc_barra_cuenta_x: { es:'«Mi cuenta» junta lo que anotás vos (tus equipos, tu progreso, tus mazos de cromos), con su propio color para no confundirlo con lo del juego. «Mesa» abre al costado la mesa donde se arma un equipo; el número dice cuántos tiene y cuántos entran.',
-                       en:'«My account» gathers what you note down yourself (your teams, your progress, your card decks), in its own color so it is not mixed up with the game. «Desk» opens, on the side, the desk where a team is built; the number says how many it has and how many fit.' },
+  rc_barra_juego_t:  { es:'Las cinco secciones', en:'The five sections' },
+  rc_barra_juego_x:  { es:'Personajes (todos, con su ficha y la comparativa), Modos (qué jugar y con quién), Tier lists, Referencia (Objetos, Guía, Glosario e Histórico) y Mi cuenta, que es lo tuyo. La que estás viendo queda marcada.',
+                       en:'Characters (all of them, with their page and the comparison), Modes (what to play and with whom), Tier lists, Reference (Items, Guide, Glossary and History) and My account, which is your own things. The one you are on stays highlighted.' },
+  rc_barra_buscar_t: { es:'Buscar', en:'Search' },
+  rc_barra_buscar_x: { es:'Escribí el nombre de un personaje o de un uniforme desde cualquier pantalla y elegilo: abre su ficha. Enter abre al primero.',
+                       en:'Type the name of a character or a uniform from any screen and pick it: its page opens. Enter opens the first one.' },
+  rc_barra_menu_t:   { es:'Lo que se toca de vez en cuando', en:'What you only touch now and then' },
+  rc_barra_menu_x:   { es:'Ajustes, la ayuda, este recorrido y el idioma. Al lado, «Mesa» abre al costado la mesa donde se arma un equipo; el número dice cuántos tiene y cuántos entran.',
+                       en:'Settings, help, this tour and the language. Next to it, «Desk» opens, on the side, the desk where a team is built; the number says how many it has and how many fit.' },
   rc_barra_ayuda_t:  { es:'Ayuda',               en:'Help' },
   rc_barra_ayuda_x:  { es:'Encendida, junto a los títulos aparece un «?»: tocalo y te dice cómo se lee eso. Con mouse, pasar por el nombre de una skill (una habilidad del personaje) o por un efecto dice qué hace. Cuando ya no la necesites, apagala acá.',
                        en:'When it is on, a «?» shows up next to titles: tap it and it tells you how to read that. With a mouse, hovering over the name of a skill (one of the character\'s abilities) or an effect tells you what it does. When you no longer need it, turn it off here.' },
   rc_barra_rec_t:    { es:'Este recorrido',      en:'This tour' },
-  rc_barra_rec_x:    { es:'Tocá «Recorrido» cuando quieras: arranca por la parte en la que estás y desde ahí podés elegir otra o verlo completo.',
-                       en:'Tap «Tour» whenever you want: it starts with the part you are on, and from there you can pick another one or see the whole tour.' },
+  rc_barra_rec_x:    { es:'Tocá «Recorrido» en este menú cuando quieras: arranca por la parte en la que estás y desde ahí podés elegir otra o verlo completo.',
+                       en:'Tap «Tour» in this menu whenever you want: it starts with the part you are on, and from there you can pick another one or see the whole tour.' },
   rc_barra_idioma_t: { es:'Idioma',              en:'Language' },
   rc_barra_idioma_x: { es:'Cambia la app entre español e inglés.', en:'Switches the app between Spanish and English.' },
   rc_barra_ajustes_t: { es:'Ajustes',            en:'Settings' },
   rc_barra_ajustes_x: { es:'Si hay datos nuevos del juego o una versión nueva de la app, la planilla con todo el roster (CSV) y tus modos de juego propios.',
                        en:'Whether there is new game data or a new version of the app, the spreadsheet with the whole roster (CSV) and your own game modes.' },
   rc_roster_buscar_t: { es:'Buscar',             en:'Search' },
-  rc_roster_buscar_x: { es:'El Roster tiene a todos los personajes y sus uniformes. Escribí acá un nombre (de personaje o de uniforme) y la lista se achica mientras escribís.',
-                       en:'The Roster has every character and its uniforms. Type a name here (of a character or a uniform) and the list narrows down as you type.' },
+  rc_roster_buscar_x:{ es:'Acá están todos los personajes y sus uniformes. Escribí un nombre (de personaje o de uniforme) y la lista se achica mientras escribís.',
+                       en:'Here are all the characters and their uniforms. Type a name (of a character or a uniform) and the list narrows down as you type.' },
   rc_roster_filtros_t: { es:'Filtros',           en:'Filters' },
-  rc_roster_filtros_x: { es:'Tocá «Filtros» para elegir por clase, rol, Tier, bando, habilidades o lo que le da a su equipo. Al lado se ve cuántos filtros tenés puestos; «Limpiar» los saca.',
-                       en:'Tap «Filters» to pick by class, role, Tier, side, abilities or what it gives its team. Next to it you see how many filters are on; «Clear» removes them.' },
-  rc_roster_orden_t: { es:'Orden y vista',       en:'Order and view' },
-  rc_roster_orden_x: { es:'El desplegable elige el orden (de entrada, lo más nuevo primero) y la flecha de al lado lo invierte. A la izquierda, «Tarjetas», «Compacto» y «Tabla» cambian cómo se ve la lista.',
-                       en:'The dropdown picks the order (by default, the newest first) and the arrow next to it reverses it. To the left, «Cards», «Compact» and «Table» change how the list looks.' },
+  rc_roster_filtros_x:{ es:'Las cuatro clases están a la vista. Tocá «Filtros» para elegir también por rol, Tier, bando, habilidades o lo que le da a su equipo, y para cambiar cómo se ven (tarjetas, compacto o tabla). Al lado se ve cuántos filtros tenés puestos; «Limpiar» los saca.',
+                       en:'The four classes are in view. Tap «Filters» to also pick by role, Tier, side, abilities or what it gives its team, and to change how they look (cards, compact or table). Next to it you see how many filters are on; «Clear» removes them.' },
+  rc_roster_orden_t: { es:'Orden', en:'Order' },
+  rc_roster_orden_x: { es:'El desplegable elige el orden (de entrada, lo más nuevo primero) y la flecha de al lado lo invierte.',
+                       en:'The dropdown picks the order (by default, the newest first) and the arrow next to it reverses it.' },
   rc_roster_pj_t:    { es:'Un personaje',        en:'A character' },
-  rc_roster_pj_x:    { es:'Cada tarjeta es un personaje o uno de sus uniformes, con su clase, su Tier y sus roles. Tocala para abrir su ficha, donde está todo lo suyo.',
-                       en:'Each card is a character or one of its uniforms, with its class, Tier and roles. Tap it to open its page, where everything about it is.' },
+  rc_roster_pj_x:    { es:'Cada tarjeta es un personaje o uno de sus uniformes: el color y el ícono son los de su clase, y la placa, su puesto en la lista de referencia (la dorada es el primero). Tocala para abrir su ficha.',
+                       en:'Each card is a character or one of its uniforms: the color and the icon are those of its class, and the plate is its place in the reference list (the golden one is the first). Tap it to open its page.' },
   rc_roster_cmp_t:   { es:'Elegir para comparar', en:'Pick to compare' },
   rc_roster_cmp_x:   { es:'Tocá «Comparar» y después las tarjetas de hasta 4: se juntan a la derecha y, con dos o más, el botón de ahí te los muestra lado a lado. Volvé a tocar «Comparar» para dejar de elegir.',
                        en:'Tap «Compare» and then the cards of up to 4: they gather on the right and, with two or more, the button there shows them side by side. Tap «Compare» again to stop picking.' },
   rc_ficha_cab_t:    { es:'La ficha',            en:'The character page' },
-  rc_ficha_cab_x:    { es:'Arriba, quién es y qué uniforme estás viendo: cambialo en el desplegable y todo lo de abajo pasa a ser de ese uniforme. Las flechas (o ← y → del teclado) pasan al anterior y al siguiente del Roster.',
-                       en:'At the top, who it is and which uniform you are viewing: change it in the dropdown and everything below switches to that uniform. The arrows (or ← and → on the keyboard) go to the previous and next one in the Roster.' },
+  rc_ficha_cab_x:    { es:'Quién es, qué uniforme estás viendo y su clase, que le da el color a la pantalla. Las flechas de arriba (o ← y → del teclado) pasan al anterior y al siguiente de Personajes.',
+                       en:'Who it is, which uniform you are viewing and its class, which gives the screen its color. The arrows above (or ← and → on the keyboard) go to the previous and next one in Characters.' },
   rc_ficha_tabs_t:   { es:'Las pestañas',        en:'The tabs' },
   rc_ficha_tabs_x:   { es:'La ficha va en pestañas: Resumen, Skills, Armado, Equipos y Fuentes son del juego; «Mi cuenta», a la derecha y con otro color, es lo tuyo con este personaje.',
                        en:'The page is split in tabs: Overview, Skills, Build, Teams and Sources come from the game; «My account», on the right and in another color, is your own things with this character.' },
-  rc_ficha_resumen_t: { es:'Resumen',            en:'Overview' },
-  rc_ficha_resumen_x: { es:'Lo primero que conviene saber, en tres bloques: dónde rinde según las tier lists (este), qué le da a su equipo y qué necesita que le den. Más abajo, quién es y lo que dicen las fuentes, plegado.',
-                       en:'The first things worth knowing, in three blocks: where it does well according to the tier lists (this one), what it gives its team and what it needs from others. Further down, who it is and what the sources say, folded.' },
+  rc_ficha_resumen_t:{ es:'Dónde rinde', en:'Where it performs' },
+  rc_ficha_resumen_x:{ es:'Su puesto en las listas principales; tocá uno para ver la lista. Si ese puesto es con otro uniforme, dice con cuál. Al lado, qué le da al equipo y qué necesita que le den.',
+                       en:'Its place in the main lists; tap one to see the list. If that place is with another uniform, it says which. Next to it, what it gives the team and what it needs from others.' },
+  rc_ficha_unis_t:   { es:'Los uniformes', en:'The uniforms' },
+  rc_ficha_unis_x:   { es:'Elegí el uniforme por su retrato, con su puesto en la lista de referencia: todo lo demás pasa a ser de ese uniforme.',
+                       en:'Pick the uniform by its portrait, with its place in the reference list: everything else switches to that uniform.' },
   rc_ficha_kit_t:    { es:'Skills: el kit de un vistazo', en:'Skills: the kit at a glance' },
   rc_ficha_kit_x:    { es:'El kit son todas sus skills juntas, una fila por skill como esta: cuánto pega, cada cuánto se usa y qué hace, separado por a quién le llega (a él, a sus aliados o al rival). Arriba, «Comparar con» marca lo que cambia contra otro uniforme suyo.',
                        en:'The kit is all its skills together, one row per skill like this one: how hard it hits, how often it is used and what it does, split by who gets it (itself, its allies or the enemy). Above, «Compare with» marks what changes against another of its uniforms.' },
@@ -1228,8 +1254,8 @@ const T = {
   rc_ficha_cuenta_x: { es:'Lo tuyo con este personaje: en qué equipos tuyos está y cómo entraría en los demás, hasta dónde lo subiste, los atributos que les marcaste a sus skills y tus cambios a sus datos. Queda guardado en tu computadora y ninguna actualización lo pisa.',
                        en:'Your things with this character: which of your teams it is in and how it would fit in the others, how far you have upgraded it, the attributes you marked on its skills and your changes to its data. It is saved on your computer and no update overwrites it.' },
   rc_cmp_elegir_t:   { es:'Cómo se llega',       en:'How to get here' },
-  rc_cmp_elegir_x:   { es:'A la comparativa se llega desde el Roster («Comparar» y tocá hasta 4) o desde una ficha («+ Comparar esta versión» o «Comparar sus versiones»). Acá, de ejemplo, dos personajes del roster.',
-                       en:'You get to the comparison from the Roster («Compare» and tap up to 4) or from a character page («+ Compare this version» or «Compare its versions»). Here, as an example, two characters from the roster.' },
+  rc_cmp_elegir_x:   { es:'A la comparativa se llega desde Personajes («Comparar» y tocá hasta 4) o desde una ficha («Comparar esta versión» o «Comparar sus versiones»). Acá, de ejemplo, dos personajes del roster.',
+                       en:'You get to the comparison from Characters («Compare» and tap up to 4) or from a character page («Compare this version» or «Compare its versions»). Here, as an example, two characters from the roster.' },
   rc_cmp_metodos_t:  { es:'Cómo compararlos',    en:'How to compare them' },
   rc_cmp_metodos_x: { es:'Hay varias formas de comparar: skill por skill, efecto por efecto, lo que le dan al equipo, para PvP, en las listas o la ficha completa. La app marca la sugerida para los que elegiste y te dice por qué; tocá otra para cambiar.',
                        en:'There are several ways to compare: skill by skill, effect by effect, what they give the team, for PvP, in the lists or the full sheet. The app marks the suggested one for the ones you picked and tells you why; tap another to switch.' },
@@ -1246,11 +1272,11 @@ const T = {
   rc_tl_editar_x:    { es:'Con «Editar listas» podés crear las tuyas, copiar una de las publicadas y mover a cada uno de fila, arrastrándolo o tocándolo.',
                        en:'With «Edit lists» you can create your own, copy one of the published ones and move each one to another row, by dragging or tapping it.' },
   rc_modos_filtro_t: { es:'Qué modos ver',       en:'Which modes to see' },
-  rc_modos_filtro_x: { es:'Los modos de juego, con lo que da cada uno. Elegí PvE, PvP, diarios o semanales para ver solo esos.',
-                       en:'The game modes, with what each one gives. Pick PvE, PvP, daily or weekly to see only those.' },
+  rc_modos_filtro_x: { es:'Todos los modos de juego, por cada cuánto se juegan: todos los días, cada semana, siempre abiertos o por evento. Tocá uno para verlo.',
+                       en:'Every game mode, by how often it is played: every day, every week, always open or by event. Tap one to see it.' },
   rc_modos_modo_t:   { es:'Cada modo',           en:'Each mode' },
-  rc_modos_modo_x:   { es:'Tocá un modo para abrirlo: qué da, cómo armar el equipo para ese modo y con quién, según fuentes citadas (donde no hay fuente, no se afirma).',
-                       en:'Tap a mode to open it: what it gives, how to build the team for that mode and with whom, according to cited sources (where there is no source, nothing is claimed).' },
+  rc_modos_modo_x:   { es:'Primero, qué es, qué pide y con quién jugarlo. Más abajo, plegado, todo lo que dicen las guías, con sus fuentes (donde no hay fuente, no se afirma).',
+                       en:'First, what it is, what it asks for and who to play it with. Further down, folded, everything the guides say, with its sources (where there is none, nothing is claimed).' },
   rc_modos_armado_t: { es:'Armado general',      en:'General build' },
   rc_modos_armado_x: { es:'Al final de la página, el armado de PvE y de PvP para todos: C.T.P., ISO-8 y artefactos.',
                        en:'At the end of the page, the PvE and PvP build for everyone: C.T.P., ISO-8 and artifacts.' },
@@ -1312,16 +1338,17 @@ const T = {
   rc_guia_ir_x:      { es:'Los botones de cada punto llevan a donde la app lo tiene: el modo, el objeto, tu roster o el planificador. «Atrás» (Alt+← o el botón de volver del mouse) vuelve a la Guía.',
                        en:'Each point\'s buttons take you to where the app has it: the mode, the item, your roster or the planner. «Back» (Alt+← or the mouse back button) returns to the Guide.' },
   rc_cu_tabs_t:      { es:'Mi cuenta',           en:'My account' },
-  rc_cu_tabs_x:      { es:'Todo lo que anotás vos, separado de los datos del juego. Se guarda en tu computadora y ninguna actualización lo pisa. Cada pestaña es una parte; el número dice cuánto tenés.',
-                       en:'Everything you note down yourself, apart from the game data. It is saved on your computer and no update overwrites it. Each tab is one part; the number says how much you have.' },
+  rc_cu_tabs_x:      { es:'Todo lo que anotás vos, separado de los datos del juego, en cuatro lugares. Se guarda en tu computadora y ninguna actualización lo pisa.',
+                       en:'Everything you note down yourself, apart from the game data, in four places. It is saved on your computer and no update overwrites it.' },
   rc_cu_resumen_t:   { es:'Resumen',             en:'Overview' },
-  rc_cu_roster_t:    { es:'Tu roster',           en:'Your roster' },
+  rc_cu_roster_t:    { es:'A quién tenés',       en:'Who you own' },
   rc_cu_roster_x:    { es:'A quién tenés y en qué categoría, un toque por personaje: «No», T1, 6★, T2, T3 (o TP) y T4. Si lo usás con un uniforme, elegilo al lado. Arriba están la búsqueda y los filtros del roster.',
                        en:'Who you own and at what tier, one tap per character: «No», T1, 6★, T2, T3 (or TP) and T4. If you use them with a uniform, pick it next to it. At the top are the roster search and filters.' },
-  rc_cu_plan_t:      { es:'Planificador',        en:'Planner' },
+  rc_cu_plan_t:      { es:'Qué jugar hoy',       en:'What to play today' },
   rc_cu_plan_x:      { es:'Elegí Jefe mundial (dificultad, jefe y fases) o Batalla de alianza (día y modo) y seguí los pasos: qué pide, quiénes de tu roster lo cumplen, en qué orden los pone la lista de la comunidad y quién le da algo al que pega. Lo armado se pone en la mesa.',
                        en:'Pick World Boss (difficulty, boss and stages) or Alliance Battle (day and mode) and follow the steps: what it asks for, who in your roster meets it, how the community list orders them and who gives something to the damage dealer. What you put together goes on the desk.' },
-  rc_cu_resumen_x:   { es:'Cuánto tenés de cada cosa, en una tarjeta por parte como esta. Tocala para ir a esa parte.', en:'How much you have of each thing, in one card per part like this one. Tap it to go to that part.' },
+  rc_cu_resumen_x:   { es:'Cada lugar, con sus partes y cuánto tenés en cada una. Tocá una para ir.',
+                       en:'Each place, with its parts and how much you have in each. Tap one to go there.' },
   rc_cu_equipos_t:   { es:'Tus equipos',         en:'Your teams' },
   rc_cu_equipos_x:   { es:'Los equipos que guardaste, con su líder y la sinergia que estima la app. Se arman en la mesa, a la derecha (en el celular, en la pestaña de abajo).',
                        en:'The teams you saved, with their leader and the synergy the app estimates. They are built on the desk, on the right (on a phone, in the tab at the bottom).' },
@@ -1340,8 +1367,8 @@ const T = {
   rc_cu_capa_x:     { es:'Todo lo tuyo vive en un archivo, tu capa. «Exportar» baja una copia; «Importar» carga una (por ejemplo, en otra computadora) y reemplaza la que tenés; «Borrar todo lo mío» la deja vacía.',
                        en:'All your things live in one file, your layer. «Export» downloads a copy; «Import» loads one (for example, on another computer) and replaces the one you have; «Delete everything of mine» empties it.' },
   rc_mesa_boton_t:   { es:'La mesa',             en:'The desk' },
-  rc_mesa_boton_x:   { es:'Donde se arma un equipo. El botón «Mesa» de arriba la abre al costado de cualquier sección; en Mi cuenta › Equipos está siempre a la vista.',
-                       en:'Where a team is built. The «Desk» button at the top opens it beside any section; in My account › Teams it is always visible.' },
+  rc_mesa_boton_x:   { es:'Donde se arma un equipo. El botón «Mesa» de arriba la abre al costado de cualquier sección; en Mi cuenta › Tus equipos está siempre a la vista.',
+                       en:'Where a team is built. The «Desk» button at the top opens it beside any section; in My account › Your teams it is always visible.' },
   rc_mesa_lugares_t: { es:'Los lugares',         en:'The slots' },
   rc_mesa_lugares_x: { es:'Los integrantes en orden: el primero es el líder, como en el juego. Arriba se elige el modo. Para sumar a alguien: «Poner en la mesa» en su ficha o «+» en la lista de la izquierda.',
                        en:'The members in order: the first one is the leader, as in the game. The mode is picked at the top. To add someone: «Put on the desk» on their page or «+» in the list on the left.' },
@@ -1378,12 +1405,12 @@ const T = {
   c_skills:          { es:'Skills',              en:'Skills' },
   c_list:            { es:'Lista',               en:'List' },
   base:              { es:'Base',                en:'Base' },
-  transcended_tag:   { es:'TRASCENDIDO',         en:'TRANSCENDED' },
-  new_tag:           { es:'NUEVO',               en:'NEW' },
+  transcended_tag:   { es:'Trascendido', en:'Transcended' },
+  new_tag:           { es:'Nuevo', en:'New' },
 
-  back_roster:       { es:'← Roster',            en:'← Roster' },
+  back_roster:       { es:'Volver a Personajes', en:'Back to Characters' },
   back_to:           { es:'Volver a {x}',        en:'Back to {x}' },
-  compare_this:      { es:'+ Comparar esta versión', en:'+ Compare this version' },
+  compare_this:      { es:'Comparar esta versión', en:'Compare this version' },
   pick_primero:      { es:'Primero, las versiones de {x}', en:'First, the versions of {x}' },
   edit:              { es:'Editar',              en:'Edit' },
   d_uniform:         { es:'Uniforme',            en:'Uniform' },
@@ -1397,12 +1424,12 @@ const T = {
   an_q:              { es:'Para el equipo',      en:'For the team' },
   an_r:              { es:'Contra el rival',     en:'Against the foe' },
   an_i:              { es:'Para sus invocaciones', en:'For its summons' },
-  an_titulo:         { es:'Qué hace con sus skills', en:'What its skills do' },
+  an_titulo:         { es:'Lo que lo distingue', en:'What sets it apart' },
   an_nota:           { es:'Cada efecto de sus skills con su mayor número, de qué skills sale, cuánto dura y cada cuánto; lo que lo distingue del resto del roster; el daño de cada skill; y lo que el catálogo lee distinto en PvE y en PvP.',
                        en:'Each effect of its skills with its highest number, which skills it comes from, how long it lasts and how often; what sets it apart from the rest of the roster; each skill\'s damage; and what the catalog reads differently in PvE and PvP.' },
-  an_alto:           { es:'TANTO O MÁS QUE EL {n}%', en:'AT LEAST {n}%' },
+  an_alto:           { es:'Tanto o más que el {n}%', en:'At least {n}%' },
   an_alto_t:         { es:'Su número es tanto o más que el de ese % de las variantes que tienen el efecto.', en:'Its number is as high as or higher than that % of the variants with the effect.' },
-  an_raro:           { es:'LO TIENE EL {n}%',    en:'{n}% HAVE IT' },
+  an_raro:           { es:'Lo tiene el {n}%', en:'{n}% have it' },
   an_raro_t:         { es:'Ese % de las variantes del roster tiene este efecto.', en:'That % of the roster\'s variants has this effect.' },
   an_tienen:         { es:'lo tiene el {n}%',    en:'{n}% have it' },
   an_nada_distingue: { es:'Nada de lo que hace es raro ni tiene un número alto contra el roster.', en:'Nothing it does is rare or has a high number against the roster.' },
@@ -1512,13 +1539,24 @@ const T = {
                        en:'Against {x}: “+” what this version adds, “≠” what changes (with the previous value) and, struck through, what {x} has and this one lacks.' },
   st_dano:           { es:'Daño',                en:'Damage' },
   ay_label:          { es:'Cómo se lee',         en:'How to read it' },
-  rs_donde:          { es:'Dónde rinde',         en:'Where it performs' },
-  rs_da:             { es:'Qué le da al equipo', en:'What it gives the team' },
-  rs_necesita:       { es:'Qué necesita',        en:'What it needs' },
+  rs_da:             { es:'Le da al equipo', en:'Gives the team' },
+  rs_necesita:       { es:'Necesita', en:'Needs' },
+  fi_sin_puestos:    { es:'No está en ninguna de las listas principales.', en:'It is not in any of the main lists.' },
+  fi_con:            { es:'con {u}', en:'with {u}' },
+  fi_la_base:        { es:'la base', en:'the base' },
+  fi_sin_uni:        { es:'Sin uniforme', en:'No uniform' },
+  fi_trans:          { es:'trascendido', en:'transcended' },
+  fi_mas_fx:         { es:'y {n} más', en:'and {n} more' },
+  fi_mas_sop:        { es:'Y {n} más, con su detalle', en:'And {n} more, in detail' },
+  fi_mas_sop_1:      { es:'Y 1 más, con su detalle', en:'And 1 more, in detail' },
+  fi_ver_sop:        { es:'Ver el detalle', en:'See the details' },
+  fi_pesa_pvp:       { es:'Pesa en PvP', en:'Matters in PvP' },
+  an_todo:           { es:'Todo lo que hacen sus skills, por a quién le llega', en:'Everything its skills do, by who gets it' },
+  us_listas:         { es:'Todas las listas donde aparece', en:'Every list it appears in' },
   rs_quien:          { es:'Quién es',            en:'Who it is' },
-  rs_pega:           { es:'Pega con',            en:'Hits with' },
-  rs_ver_armado:     { es:'Ver el armado completo →', en:'See the full build →' },
-  rs_det_sop:        { es:'Detalle de lo que da: activación, recarga, condiciones y categorías', en:'What it gives in detail: activation, cooldown, conditions and categories' },
+  rs_ver_armado:     { es:'Armado para PvE y PvP', en:'Build for PvE and PvP' },
+  rs_det_sop:        { es:'Lo que le da al equipo, completo: activación, recarga, condiciones y categorías',
+                       en:'What it gives the team, in full: activation, cooldown, conditions and categories' },
   rs_mas_fuentes:    { es:'Lo demás que dicen las fuentes', en:'What else the sources say' },
   rs_ctp_armado:     { es:'guía de armado',      en:'building guide' },
   rs_ctp_ideal:      { es:'Ideal CTP List',      en:'Ideal CTP List' },
@@ -1847,7 +1885,7 @@ const T = {
   tl_editando:       { es:'Editando: tocá una entrada para elegir sus filas, o arrastrala. Lo que cambies queda en tu capa.',
                        en:'Editing: click an entry to choose its rows, or drag it. Your changes are saved in your layer.' },
   tl_cambios:        { es:'{n} cambios tuyos',   en:'{n} changes of yours' },
-  tl_vacia:          { es:'—',                   en:'—' },
+  tl_vacia:          { es:'Nadie en esta fila', en:'Nobody in this row' },
   tl_source:         { es:'Fuente:',             en:'Source:' },
   tl_author:         { es:'autor:',              en:'author:' },
   tl_game:           { es:'juego',               en:'game' },
@@ -1894,8 +1932,8 @@ const T = {
   tp_r_support:      { es:'Soporte',             en:'Support' },
   tp_r_striker:      { es:'Striker',             en:'Striker' },
   tl_g_main:         { es:'Principales',         en:'Main' },
-  tl_g_community:    { es:'Comunidad',           en:'Community' },
-  tl_g_own:          { es:'Mías',                en:'Mine' },
+  tl_g_community:    { es:'De la comunidad', en:'From the community' },
+  tl_g_own:          { es:'Tuyas', en:'Yours' },
   tl_published:      { es:'publicada',           en:'published' },
   tl_votes:          { es:'votos',               en:'votes' },
   tl_rating_title:   { es:'Puntaje promedio que le dan los usuarios de thanosvibs', en:'Average score given by thanosvibs users' },
@@ -2153,7 +2191,7 @@ const T = {
   av_c_conflicto:    { es:'Recargá: otra ventana guardó', en:'Reload: another window saved' },
   av_c_guardar:      { es:'Sin guardar', en:'Not saved' },
   av_c_dir:          { es:'Dirección desconocida', en:'Unknown address' },
-  av_dir:            { es:'Esa dirección no lleva a nada de la app; quedaste en el Roster:', en:'That address leads nowhere in the app; you are in the Roster:' },
+  av_dir:            { es:'Esa dirección no lleva a nada de la app; quedaste en Personajes:', en:'That address leads nowhere in the app; you are in Characters:' },
   av_c_datos:        { es:'Bajando datos {p}%', en:'Downloading data {p}%' },
   av_c_datos_err:    { es:'No se bajaron los datos', en:'Data not downloaded' },
   av_c_datos_ok:     { es:'Datos listos', en:'Data ready' },
@@ -2442,8 +2480,8 @@ let ui = {
   tip: null,                         // «Cómo funciona» abierto: { key de la variante, si: skill, ti y fi: el efecto tocado o null }
   fichaTab: 'resumen',               // pestaña de la ficha; se conserva al pasar de un personaje a otro
   cuentaTab: 'resumen',              // apartado de Mi cuenta (CUENTA_TABS); Equipos y el editor son vistas propias
-  rosTen: 'todos',                   // Mi cuenta › Tu roster: todos, los que tenés ('si') o los que no ('no')
-  // Mi cuenta › Planificador (casoPlan): el modo ('wb' Jefe mundial, 'ab' Batalla de alianza); en Jefe mundial, dificultad, jefe
+  rosTen: 'todos',                   // Mi cuenta › A quién tenés: todos, los que tenés ('si') o los que no ('no')
+  // Mi cuenta › Qué jugar hoy (casoPlan): el modo ('wb' Jefe mundial, 'ab' Batalla de alianza); en Jefe mundial, dificultad, jefe
   // (null: el primero) y rango de fases (su índice); en Batalla de alianza, día y modo ('' : el primero del día); el orden de
   // la lista (ORDENES_PLAN); el que pega (su clave) y los que se suman (claves); y los que ya usaste en esta sesión, por modo
   // (no se guardan: el juego los devuelve al reiniciar).
@@ -2451,7 +2489,8 @@ let ui = {
   kitCon: null,                      // pestaña Skills: la otra versión del personaje contra la que se marca lo que cambia (su uid o 'base')
   cmpRef: null,                      // comparativa skill por skill de un mismo personaje: la clave de la versión de referencia (sin ella, la primera)
   cmpCambios: true,                  // ...y si se ve solo lo que cambia
-  modoFiltro: 'todos', modoAbierto: null, abxDia: 1,
+  menu: false,                       // el menú de la barra (ajustes, ayuda, recorrido, idioma) abierto
+  modoAbierto: null, abxDia: 1,
   glBusca: '',                       // búsqueda del glosario
   glTab: 'juego',                    // pestaña del glosario: 'juego' (sus términos) o 'app' (el catálogo de efectos)
   guiaTab: null,                     // el tema de la Guía que se lee (MFF_GUIA_CORTA; el primero lo pone iniciarDatos)
@@ -2495,22 +2534,40 @@ function h (v) {
   return d.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function classColor (c) { return ({'Combate':'var(--class-combate)','Detonación':'var(--class-detonacion)','Velocidad':'var(--class-velocidad)','Universal':'var(--class-universal)'})[c] || 'var(--text-3)'; }
+/** El atributo que tiñe un elemento (y lo que contiene) con los colores de una clase (styles.css, [data-clase]). */
+function clase (v) { return v ? ` data-clase="${h(v.c)}"` : ''; }
 function tierColor (t) { return ({'T2':'var(--tier-t2)','T3':'var(--tier-t3)','T4':'var(--tier-t4)'})[t] || 'var(--text-3)'; }
 function roleColor (r) { return ({'Daño':'var(--role-dano)','Soporte':'var(--role-soporte)','Control':'var(--role-control)','Tanque':'var(--role-tanque)'})[r] || 'var(--line-2)'; }
-function rowColor (i, n) {
-  const scale = ['#ff6a5c','#ff6b3d','#ffb020','#7ed957','#4dd0e1','#7aa8ff','#a78bfa','#8a8f9c','#6b7080'];
-  return scale[Math.min(i, scale.length - 1)] || '#6b7080';
+/** El nivel de una fila de una lista, para su color: 3 el primer puesto (el único dorado), 2 el segundo, 1 el resto y 0 la
+ *  que deja afuera («Not for wbl», «Poo»). En las listas con roles curados (MFF_ROLES_LISTAS) sale de ahí; en Soportes, del
+ *  rango que dice su rótulo (tiene uno de PvE y otro de PvP); las de C.T.P. no ordenan de mejor a peor. */
+function nivelFila (list, i) {
+  const fila = rowsOf(list)[i];
+  for (const ctx of Object.keys(ROLES_LISTAS)) { const x = ROLES_LISTAS[ctx][list.id]; if (x && x[fila.id]) return x[fila.id][1]; }
+  if (list.id === 'tv-soportes') return /\bs tier/i.test(fila.label) ? 3 : /\ba tier/i.test(fila.label) ? 2 : 1;
+  if (/ctp/i.test(list.name)) return 1;
+  return /\bpoo\b|not for|not worth|skip/i.test(fila.label) ? 0 : i === 0 ? 3 : i === 1 ? 2 : 1;
 }
+/** El rótulo de una fila como se muestra: con mayúscula inicial y sin el asterisco suelto del final. */
+function rotuloFila (label) { const s = label.replace(/ \*$/, '').trim(); return s && s[0].toUpperCase() + s.slice(1); }
+/** La placa de un puesto. extra: lo que va después del rótulo; titulo: el tooltip. */
+function placaHtml (label, nivel, extra, titulo) {
+  return `<span class="pu n${nivel}"${titulo ? ` title="${h(titulo)}"` : ''}>${h(rotuloFila(label))}${extra || ''}</span>`;
+}
+/** La placa de una fila de una lista. */
+function placaFila (list, i) { const x = rowsOf(list)[i]; return placaHtml(x.label, nivelFila(list, i), '', x.label); }
 function tagSolid (label, color) { return `<span class="tag solid" style="background:${color}">${h(label)}</span>`; }
 function tagGhost (label, color) { return `<span class="tag ghost" style="color:${color}">${h(label)}</span>`; }
-function icon (value) { const u = imgUrl('icon-' + value); return u ? `<img src="${u}" alt="" style="width:15px;height:15px;border-radius:3px;vertical-align:-3px">` : ''; }
+function icon (value) { const u = imgUrl('icon-' + value); return u ? `<img class="ico" src="${u}" alt="">` : ''; }
+/** El ícono de la clase, en su círculo. */
+function iconoClase (c) { return `<span class="classdot" title="${h(dom(c))}">${icon(c) || h(c[0])}</span>`; }
 function shot (id, cls) { const u = imgUrl('portrait-' + id); return u ? `<img class="${cls||''}" src="${u}" alt="" loading="lazy">` : `<span class="ph">SIN RETRATO</span>`; }
 function pluralUni (n) { return LANG === 'es' ? n + (n === 1 ? ' uniforme' : ' uniformes')
                                                 : n + (n === 1 ? ' uniform' : ' uniforms'); }
 /** Un personaje creado con «+ Personaje» puede no tener instinto: mostrar "Desconocido" es ruido, se omite. */
 function insTag (v) { return v && v !== 'Desconocido' ? `<span class="tag dim">${h(dom(v))}</span>` : ''; }
 /** Marca de trascendido: glifo aparte porque no todas las fuentes de texto traen ✦. */
-function transTag (on) { return on ? `<span class="tag solid" style="background:var(--gold)" title="${h(t('transcended_tag'))}">TR</span>` : ''; }
+function transTag (on) { return on ? `<span class="tag solid" style="background:var(--aviso)" title="${h(t('transcended_tag'))}">TR</span>` : ''; }
 
 function findUniform (ch, uid) { return ch && ch.uniforms.find(u => u.id === uid); }
 /** Vista efectiva de "personaje base" o "personaje con uniforme X": el uniforme pisa lo que redefine. */
@@ -3563,16 +3620,18 @@ function rankIndex (key) {
   const idx = indicesFila(list, key);
   return idx.length ? idx[0] : 999;
 }
-/** Las filas de una entrada en una lista: la mejor (su rótulo y su color) y los rótulos de todas; null si
+/** Las filas de una entrada en una lista: la mejor (su rótulo y su nivel) y los rótulos de todas; null si
  *  no está ubicada. */
 function filaEn (list, key) {
   const idx = indicesFila(list, key); if (!idx.length) return null;
   const rows = rowsOf(list);
-  return { label: rows[idx[0]].label, color: rowColor(idx[0], rows.length), todas: idx.map(i => rows[i].label) };
+  return { label: rows[idx[0]].label, nivel: nivelFila(list, idx[0]), todas: idx.map(i => rows[i].label) };
 }
 /** Sus filas en la lista de referencia (filaEn), o null. */
 function rankLabel (key) { const list = listById(U.prefs.refList); return list ? filaEn(list, key) : null; }
 /** Rótulo de la mejor fila, con "+N" si la entrada está en más filas. */
+/** Lo mismo, como placa. */
+function rankHtml (rank, titulo) { return placaHtml(rank.label, rank.nivel, rank.todas.length > 1 ? ' +' + (rank.todas.length - 1) : '', titulo); }
 function rankTexto (rank) { return rank.label + (rank.todas.length > 1 ? ' +' + (rank.todas.length - 1) : ''); }
 
 /** Las categorías del índice que da la pasiva del artefacto exclusivo de v (los stats de su `fx`, que saca el build de
@@ -3658,7 +3717,7 @@ function filtrosIndice () {
     <div class="filtergroup"><div class="lbl">${h(t('f_para'))}</div>
       ${P.para ? `<button class="tag dim eqfuera" data-a="paraQuitar" title="${h(t('f_para_rm'))}">${
         h(FI.falta ? t('f_para_gone') : fullLabel(FI.para))} ✕</button>`
-               : `<div class="muted" style="font-size:12px">${h(t('f_para_how'))}</div>`}</div>
+               : `<div class="muted">${h(t('f_para_how'))}</div>`}</div>
     <div class="filtergroup"><div class="lbl">${h(t('f_restr'))}</div>
       <select data-a="restr" style="width:100%">
         <option value="">${h(t('f_any_target'))}</option>
@@ -3687,8 +3746,9 @@ function filtrosActivos () {
   return Object.values(P.filters).reduce((n, a) => n + a.length, 0) + Object.values(P.flags).filter(Boolean).length
        + (P.objetivo !== '' ? 1 : 0) + (P.atributo !== '' ? 1 : 0) + (P.para ? 1 : 0) + (P.restr ? 1 : 0);
 }
-/** El panel de filtros del roster: el mismo en el roster y en la lista de la izquierda (una sola regla, rosterData). */
-function filtrosHtml () {
+/** El panel de filtros: el mismo en Personajes y en las listas (una sola regla, rosterData). En Personajes la clase está arriba,
+ *  a la vista (toolbar), y no se repite. */
+function filtrosHtml (conClase) {
   const P = U.prefs, F = P.filters, G = P.flags;
   // El valor que viaja en data-v es siempre el del snapshot (español): el idioma solo
   // cambia lo que se ve, nunca la clave con la que se filtra ni la del ícono.
@@ -3696,7 +3756,7 @@ function filtrosHtml () {
     values.map(v => `<button class="chip ${F[cat].includes(v) ? 'on' : ''}" data-a="filter" data-cat="${cat}" data-v="${h(v)}">${icon(v)}${h(dom(v))}</button>`).join('')
   }</div></div>`;
   return `
-      ${group('f_class','c',SEED.CLASSES)}
+      ${conClase ? group('f_class','c',SEED.CLASSES) : ''}
       ${group('f_role','r',SEED.ROLES)}
       ${group('f_tier','t',SEED.TIERS)}
       ${group('f_side','f',SEED.FACTIONS)}
@@ -3734,60 +3794,41 @@ function filtrosHtml () {
       </div>
 `;
 }
+/** La cabecera de Personajes, en un renglón: cuántos hay, las cuatro clases, los filtros, el orden y comparar. La búsqueda es la
+ *  de la barra. Lo que se toca de vez en cuando (bases o uniformes, tarjetas o tabla) va con los filtros. */
 function toolbar (total, shown) {
-  const P = U.prefs;
-  const active = filtrosActivos();
-  // Con el panel de filtros abierto la barra no queda fija: el panel es más alto que la
-  // pantalla y, fijo arriba, sus últimos grupos solo se veían al llegar al final de la página.
-  return `<div class="toolbar ${P.filtersOpen ? 'conpanel' : ''}">
+  const P = U.prefs, active = filtrosActivos();
+  const seg = (accion, actual, ops) => `<div class="seg">${ops.map(([k, c]) =>
+    `<button class="${actual === k ? 'on' : ''}" aria-pressed="${actual === k}" data-a="${accion}" data-v="${k}">${h(t(c))}</button>`).join('')}</div>`;
+  return `<div class="toolbar">
     <div class="line">
-      <div class="search"><input id="q" placeholder="${h(t('search_ph'))}" value="${h(ui.search)}" data-a="search"></div>
-      <button class="btn ${U.prefs.filtersOpen ? 'primary' : ''}" data-a="toggleFilters">${h(t('filters'))}${active ? ' · ' + active : ''}</button>
-      ${active || ui.search ? `<button class="btn sm" data-a="clearFilters">${h(t('clear'))}</button>` : ''}
-      <div class="seg">
-        <button class="${P.kind === 'todo' ? 'on' : ''}" data-a="kind" data-v="todo">${h(t('all'))}</button>
-        <button class="${P.kind === 'base' ? 'on' : ''}" data-a="kind" data-v="base">${h(t('bases'))}</button>
-        <button class="${P.kind === 'uni' ? 'on' : ''}" data-a="kind" data-v="uni">${h(t('uniforms'))}</button>
-      </div>
-      <div class="seg">
-        <button class="${U.prefs.view === 'grid' ? 'on' : ''}" data-a="view" data-v="grid">${h(t('cards'))}</button>
-        <button class="${U.prefs.view === 'dense' ? 'on' : ''}" data-a="view" data-v="dense">${h(t('compact'))}</button>
-        <button class="${U.prefs.view === 'table' ? 'on' : ''}" data-a="view" data-v="table">${h(t('table'))}</button>
-      </div>
-      <select data-a="sort" title="${h(t('sort'))}">${Object.entries(SORTS).map(([k, o]) => `<option value="${k}" ${k === U.prefs.sort ? 'selected' : ''}>${h(t(o.k))}</option>`).join('')}</select>
-      <button class="btn icon" data-a="dir" title="${h(t('invert'))}">${U.prefs.dir === 1 ? '↑' : '↓'}</button>
+      <h1>${h(t('nav_roster'))} <small class="count"><b>${shown}</b> ${h(t('of'))} ${total}</small></h1>
+      <div class="clases" role="group" aria-label="${h(t('f_class'))}">${SEED.CLASSES.map(c => `<button class="${P.filters.c.includes(c) ? 'on' : ''}" aria-pressed="${P.filters.c.includes(c)}"
+        data-a="filter" data-cat="c" data-v="${h(c)}" aria-label="${h(dom(c))}">${iconoClase(c)}<span>${h(dom(c))}</span></button>`).join('')}</div>
+      <button class="btn ${P.filtersOpen ? 'primary' : ''}" data-a="toggleFilters" aria-expanded="${P.filtersOpen}">${h(t('filters'))}${active ? ' (' + active + ')' : ''}</button>
+      ${active || ui.search ? `<button class="btn" data-a="clearFilters">${h(t('clear'))}</button>` : ''}
+      <div class="orden"><select data-a="sort" aria-label="${h(t('sort'))}">${Object.entries(SORTS).map(([k, o]) => `<option value="${k}" ${k === P.sort ? 'selected' : ''}>${h(t(o.k))}</option>`).join('')}</select><button
+        class="btn icon" data-a="dir" title="${h(t('invert'))}" aria-label="${h(t('invert'))}">${P.dir === 1 ? '↑' : '↓'}</button></div>
       <button class="btn ${ui.pickMode ? 'primary' : ''}" data-a="pickMode">${ui.pickMode ? `${h(t('comparing'))} (${ui.picks.length}/${MAX_COMPARAR})` : h(t('compare'))}</button>
-      <span class="count"><b>${shown}</b> ${h(t('of'))} ${total}</span>
     </div>
-    ${U.prefs.filtersOpen ? `<div class="filterpanel">${filtrosHtml()}    </div>` : ''}
+    ${P.filtersOpen ? `<div class="filterpanel">
+      <div class="filtergroup"><div class="lbl">${h(t('f_versiones'))}</div>${seg('kind', P.kind, [['todo', 'all'], ['base', 'bases'], ['uni', 'uniforms']])}</div>
+      <div class="filtergroup"><div class="lbl">${h(t('f_vista'))}</div>${seg('view', P.view, [['grid', 'cards'], ['dense', 'compact'], ['table', 'table']])}</div>
+      ${filtrosHtml(false)}    </div>` : ''}
   </div>`;
 }
 
+/** Una tarjeta del roster: el nombre primero, su uniforme abajo, su clase (el color y el ícono) y su puesto en la lista de
+ *  referencia. El Tier solo si no es T4: es lo que lo aparta de los demás. */
 function cardHtml (v) {
-  const picked = ui.picks.some(p => p.key === v.key);
-  const rank = rankLabel(v.key);
-  return `<div class="ccard ${v.uid ? 'uni' : ''} ${picked ? 'sel' : ''}" style="--acc:${classColor(v.c)}" data-a="open" data-cid="${v.cid}" data-uid="${v.uid || ''}">
+  const picked = ui.picks.some(p => p.key === v.key), rank = rankLabel(v.key);
+  return `<div class="ccard ${v.uid ? 'uni' : ''} ${picked ? 'sel' : ''}"${clase(v)} data-a="open" data-cid="${v.cid}" data-uid="${v.uid || ''}">
     ${ui.pickMode ? `<div class="pick ${picked ? 'on' : ''}" data-a="pick" data-cid="${v.cid}" data-uid="${v.uid || ''}">✓</div>` : ''}
-    <div class="shot">
-      ${shot(v.id)}
-      <div class="tl"><span class="classdot" title="${h(v.c)}">${icon(v.c) || '<b style="font-size:10px">' + h(v.c[0]) + '</b>'}</span></div>
-      ${!ui.pickMode && rank ? `<div class="tr"><span class="tag solid rank" style="background:${rank.color}"
-          title="${h(listName(listById(U.prefs.refList)) + ': ' + rank.todas.join(' · '))}">${h(rankTexto(rank))}</span></div>` : ''}
-      <div class="bl">
-        <div class="nm">${h(v.uid ? v.sub : v.name)}</div>
-        ${v.uid ? `<div class="of">${h(v.name)}</div>` : ''}
-      </div>
-    </div>
-    <div class="cbody">
-      <div class="row" style="gap:5px">
-        ${tagSolid(v.t, tierColor(v.t))}${transTag(v.trans)}
-        ${v.nuevo ? tagSolid('NUEVO', 'var(--gold)') : ''}
-        ${insTag(v.ins)}
-      </div>
-      <div class="rolebar" title="${h(v.r.map(dom).join(' · '))}">${SEED.ROLES.map(r => `<span style="background:${v.r.includes(r) ? roleColor(r) : 'var(--line)'}"></span>`).join('')}</div>
-      <div class="muted" style="font-size:11.5px">${h(dom(v.f))} · ${v.skills.length} skills</div>
-      ${indiceLinea(v)}
-    </div>
+    <div class="shot">${shot(v.id)}</div>
+    <div class="ccmarcas">${iconoClase(v.c)}${v.t !== 'T4' ? `<span class="cctier">${h(v.t)}</span>` : ''}${v.nuevo ? `<span class="cctier">${h(t('new_tag'))}</span>` : ''}</div>
+    ${!ui.pickMode && rank ? rankHtml(rank, listName(listById(U.prefs.refList)) + ': ' + rank.todas.join(' · ')) : ''}
+    <div class="ccpie"><div class="nm">${h(v.name)}</div>
+      <div class="of" title="${h(v.uid ? v.sub : t('base_word'))}">${h(v.uid ? v.sub : t('base_word'))}</div>${indiceLinea(v)}</div>
   </div>`;
 }
 
@@ -3795,20 +3836,19 @@ function tableHtml (rows) {
   const cols = ['c_character','f_class','f_tier','f_side','c_instinct','c_roles','c_striker','c_worldboss','c_skills','c_list'];
   return `<div class="tablewrap"><table class="dt"><thead><tr>${cols.map(k => `<th>${h(t(k))}</th>`).join('')}</tr></thead><tbody>
     ${rows.map(v => {
-      const rank = rankLabel(v.key);
-      const u = imgUrl('portrait-' + v.id);
+      const rank = rankLabel(v.key), u = imgUrl('portrait-' + v.id);
       return `<tr data-a="open" data-cid="${v.cid}" data-uid="${v.uid || ''}">
-        <td><div class="cellname">${u ? `<img class="thumb" src="${u}" alt="" loading="lazy">` : '<span class="thumb"></span>'}
-          <div><div style="font-weight:600">${h(v.uid ? v.sub : v.name)}</div>${v.uid ? `<div class="muted" style="font-size:11.5px">${h(v.name)}</div>` : `<div class="muted" style="font-size:11.5px">${h(t('base'))}</div>`}${indiceLinea(v)}</div></div></td>
-        <td>${tagGhost(dom(v.c), classColor(v.c))}</td>
-        <td style="white-space:nowrap">${tagSolid(v.t, tierColor(v.t))}${transTag(v.trans)}</td>
+        <td><div class="cellname"${clase(v)}>${u ? `<img class="thumb" src="${u}" alt="" loading="lazy">` : '<span class="thumb"></span>'}
+          <div><b>${h(v.name)}</b><div class="muted">${h(v.uid ? v.sub : t('base'))}</div>${indiceLinea(v)}</div></div></td>
+        <td><span class="conclase">${iconoClase(v.c)}${h(dom(v.c))}</span></td>
+        <td style="white-space:nowrap">${h(v.t)}${transTag(v.trans)}</td>
         <td class="muted">${h(dom(v.f))}</td>
         <td class="muted">${h(v.ins === 'Desconocido' ? '—' : dom(v.ins))}</td>
-        <td>${v.r.map(r => `<span class="tag ghost" style="color:${roleColor(r)}">${h(dom(r))}</span>`).join(' ')}</td>
+        <td>${h(v.r.map(dom).join(', '))}</td>
         <td class="mono">${v.striker != null ? h(v.striker) : '—'}</td>
         <td class="muted">${h(dom(v.wba) || '—')}</td>
         <td class="mono">${v.skills.length}</td>
-        <td>${rank ? `<span class="tag solid" style="background:${rank.color}" title="${h(rank.todas.join(' · '))}">${h(rankTexto(rank))}</span>` : '<span class="muted">—</span>'}</td>
+        <td>${rank ? rankHtml(rank, rank.todas.join(' · ')) : '<span class="muted">—</span>'}</td>
       </tr>`;
     }).join('')}
   </tbody></table></div>`;
@@ -3852,9 +3892,9 @@ function pager (pages, cur, accion) {
 const STAT_ES = { recovery_rate:'Recuperación', fire_resist:'Res. fuego', cold_resist:'Res. frío',
                   lightning_resist:'Res. rayo', poison_resist:'Res. veneno', mind_resist:'Res. mental' };
 function statLabel (k) { return LANG === 'es' ? (STAT_ES[k] || k) : dom(k); }
-// La ficha va en pestañas, con una cabecera fija arriba (foto, nombre y uniforme): el
-// uniforme cambia casi todo lo de abajo, así que su selector tiene que estar siempre a la
-// vista. Cada pestaña responde una pregunta: qué es y para qué sirve, qué hace (las skills
+// La ficha abre con la respuesta: quién es, dónde rinde, qué le da al equipo y qué necesita (fichaCabecera), sobre el color
+// de su clase; después, los uniformes por su retrato (cambian casi todo lo de abajo) y las pestañas, que quedan fijas arriba.
+// Cada pestaña responde una pregunta: qué es y para qué sirve, qué hace (las skills
 // tal como las publica la fuente, y su análisis según el modelo), cómo se arma, cuánto
 // avanzaste con él, y el resto.
 // Las pestañas de la ficha: las cinco del juego y, aparte, «Mi cuenta» (lo tuyo con el personaje).
@@ -3865,19 +3905,9 @@ function renderDetail () {
   const v = variant(ch.id, ui.uniformId);
   const cuerpo = { resumen: fichaResumen, skills: fichaSkills, armado: fichaArmado, equipos: fichaEquipos, fuentes: fichaFuentes, cuenta: fichaCuenta }[ui.fichaTab];
   if (!cuerpo) throw new Error('pestaña de la ficha desconocida: ' + ui.fichaTab);
-  const ant = lugarAnterior();
-  return `
-  <div class="row" style="margin-bottom:14px">
-    ${ant && ant.view !== 'roster' ? `<button class="btn sm primary" data-a="atras" title="${h(t('back_to').replace('{x}', nombreLugar(ant, true)))}">← ${h(nombreLugar(ant))}</button>` : ''}
-    <button class="btn sm" data-a="back">${h(t('back_roster'))}</button>
-    <button class="btn sm" data-a="pickThis" data-cid="${ch.id}" data-uid="${v.uid || ''}" ${ui.picks.some(p => p.key === v.key) ? 'disabled' : ''}>${h(t('compare_this'))}</button>
-    ${ch.uniforms.length ? `<button class="btn sm" data-a="cmpVersiones" data-cid="${ch.id}" data-uid="${v.uid || ''}" title="${h(t('cmp_versiones_t').replace('{n}', MAX_COMPARAR))}">${h(t('cmp_versiones'))}</button>` : ''}
-    ${mesaVisible() ? botonPoner(v) : ''}
-  </div>
-  ${fichaCabecera(ch, v)}
+  return `${fichaCabecera(ch, v)}
   <div class="fcuerpo" id="fcuerpo">${cuerpo(ch, v)}</div>`;
 }
-/** Cabecera fija: quién es, con qué uniforme y qué parte de la ficha se está viendo. */
 /** Una regla o una explicación, a un «?» junto al título, en vez de un párrafo arriba de lo que explica (#24). */
 function ayudaHtml (texto) {
   return `<details class="ayuda"><summary title="${h(t('ay_label'))}" aria-label="${h(t('ay_label'))}">?</summary><div class="ayudatx">${h(texto)}</div></details>`;
@@ -3969,7 +3999,7 @@ function abrirFicha (cid, uid) {
   if (cid !== ui.charId) ui.kitCon = null;      // «Comparar con» otra versión vale mientras se sigue en el mismo personaje
   ui.view = 'detail'; ui.charId = cid; ui.uniformId = uid || 'base'; ui.movil = 'centro';
   ui.eqPagina = 0; ui.eqCon = ''; ui.eqVerDescartados = false;
-  render(); window.scrollTo(0, 0);
+  render(); window.scrollTo({ top: 0, behavior: 'instant' });
 }
 /** Anterior y siguiente en el listado del roster tal como está filtrado y ordenado: la misma
  *  entrada (personaje y uniforme) o, si esa no está, la primera de ese personaje. */
@@ -3982,50 +4012,81 @@ function vecinosEnListado (v) {
 function navFicha (v) {
   const nav = vecinosEnListado(v);
   const flecha = (x, txt, k) => x
-    ? `<button class="btn icon fnavb" data-a="fichaVecina" data-cid="${x.cid}" data-uid="${x.uid || ''}" title="${h(t(k) + ': ' + fullLabel(x))}">${txt}</button>`
-    : `<button class="btn icon fnavb" disabled title="${h(t(k))}">${txt}</button>`;
+    ? `<button class="btn icon fnavb" data-a="fichaVecina" data-cid="${x.cid}" data-uid="${x.uid || ''}" title="${h(t(k) + ': ' + fullLabel(x))}" aria-label="${h(t(k) + ': ' + fullLabel(x))}">${txt}</button>`
+    : `<button class="btn icon fnavb" disabled title="${h(t(k))}" aria-label="${h(t(k))}">${txt}</button>`;
   return `<div class="fnav">${flecha(nav.prev, '‹', 'nav_prev')}
     <span class="muted" title="${h(t('nav_title'))}">${h(nav.i > -1 ? t('nav_pos').replace('{i}', nav.i + 1).replace('{n}', nav.n) : t('nav_out'))}</span>
     ${flecha(nav.next, '›', 'nav_next')}</div>`;
 }
-function fichaCabecera (ch, v) {
-  const actual = v.uid || 'base';
-  const opcion = (uid, nombre, tier) => `<option value="${uid}" ${actual === uid ? 'selected' : ''}>${h(nombre)} · ${h(tier)}</option>`;
-  return `<div class="fcab">
-    <div class="fcab-id">
-      <div class="fcab-face shot">${shot(v.id)}</div>
-      <div class="fcab-nom"><h1>${h(ch.name)}</h1>
-        <div class="row">${tagGhost(dom(v.c), classColor(v.c))}${tagSolid(v.t, tierColor(v.t))}${v.trans ? tagSolid(t('transcended_tag'), 'var(--gold)') : ''}${
-          v.nuevo ? tagSolid(t('new_tag'), 'var(--gold)') : ''}${v.pr ? propioTag(v.pr) : ''}</div></div>
-      ${navFicha(v)}
-      <label class="fcab-uni"><span>${h(t('d_uniform'))}</span>
-        <select data-a="uniformSel">${opcion('base', t('base'), ch.t)}${ch.uniforms.map(u => opcion(u.id, u.name, u.tier)).join('')}</select></label>
-    </div>
-    <div class="ftabs" role="tablist">${FICHA_TABS.map(k => `<button class="ftab ${ui.fichaTab === k ? 'on' : ''}${k === 'cuenta' ? ' mia' : ''}" role="tab"
-      aria-selected="${ui.fichaTab === k}" data-a="fichaTab" data-v="${k}">${h(t('ft_' + k))}</button>`).join('')}</div>
-  </div>`;
+/** Las listas principales, en las que se mira dónde rinde. */
+function listasPrincipales () { return LISTS.filter(l => l.group === 'principal'); }
+/** El mejor puesto del personaje en una lista: el de esta versión o, si no está, el mejor de las otras; null si no está con
+ *  ninguna. { i: la fila, vv: la versión } */
+function mejorPuesto (ch, v, l) {
+  const mio = indicesFila(l, v.key);
+  if (mio.length) return { i: mio[0], vv: v };
+  let m = null;
+  for (const vv of variantesDe(ch)) for (const i of indicesFila(l, vv.key)) if (!m || i < m.i) m = { i, vv };
+  return m;
 }
-/** Resumen: qué es (datos del uniforme puesto) y para qué se usa según las fuentes. */
+/** Dónde rinde: su puesto en cada lista principal, que es también el enlace a la lista; si es con otro uniforme, cuál. */
+function puestosHtml (ch, v) {
+  const xs = listasPrincipales().map(l => ({ l, m: mejorPuesto(ch, v, l) })).filter(x => x.m);
+  if (!xs.length) return `<p class="muted">${h(t('fi_sin_puestos'))}</p>`;
+  return `<div class="puestos">${xs.map(({ l, m }) => `<button class="puesto" data-a="verLista" data-id="${l.id}" title="${h(t('md_see_list'))}">
+    <span class="puli">${h(listName(l))}</span>${placaFila(l, m.i)}${m.vv.key !== v.key ? `<small>${h(t('fi_con').replace('{u}', m.vv.uid ? m.vv.sub : t('fi_la_base')))}</small>` : ''}</button>`).join('')}</div>`;
+}
+/** Los uniformes por su retrato, con su puesto en la lista de referencia. */
+function uniformesHtml (ch, v) {
+  if (!ch.uniforms.length) return '';
+  return `<div class="funis"><div class="funisx" role="group" aria-label="${h(t('d_uniform'))}">${variantesDe(ch).map(x => { const rank = rankLabel(x.key), on = x.key === v.key;
+    return `<button class="funi${on ? ' on' : ''}" data-a="uniform" data-uid="${x.uid || 'base'}" aria-pressed="${on}"${clase(x)}><span class="shot">${shot(x.id)}</span>
+      <span class="funom">${h(x.uid ? x.sub : t('base'))}</span>${rank ? `<b>${h(rotuloFila(rank.label))}</b>` : ''}${x.t !== ch.t ? ` <small>${h(x.t)}</small>` : ''}</button>`; }).join('')}</div></div>`;
+}
+function fichaCabecera (ch, v) {
+  const ant = lugarAnterior();
+  const datos = [`<span class="conclase">${iconoClase(v.c)}${h(dom(v.c))}</span>`, `<span>${h(v.t)}${v.trans ? ', ' + h(t('fi_trans')) : ''}</span>`, `<span>${h(dom(v.f))}</span>`,
+    `<span>${h(v.r.map(dom).join(', '))}</span>`, v.nuevo ? `<span class="tag dim">${h(t('new_tag'))}</span>` : '', v.pr ? propioTag(v.pr) : ''].filter(Boolean);
+  const largo = Math.max(...ch.name.split(/[\s-]+/).map(x => x.length)) > 9 || ch.name.length > 13;
+  return `<header class="fcab"><div class="fcab-x">
+      <div class="fcab-id">
+        <div class="migas">
+          ${ant && ant.view !== 'roster' ? `<button class="btn" data-a="atras" title="${h(t('back_to').replace('{x}', nombreLugar(ant, true)))}">← ${h(nombreLugar(ant))}</button>` : ''}
+          <button class="btn" data-a="back">${h(t('back_roster'))}</button>
+          <button class="btn" data-a="pickThis" data-cid="${ch.id}" data-uid="${v.uid || ''}" ${ui.picks.some(p => p.key === v.key) ? 'disabled' : ''}>${h(t('compare_this'))}</button>
+          ${ch.uniforms.length ? `<button class="btn" data-a="cmpVersiones" data-cid="${ch.id}" data-uid="${v.uid || ''}" title="${h(t('cmp_versiones_t').replace('{n}', MAX_COMPARAR))}">${h(t('cmp_versiones'))}</button>` : ''}
+          ${mesaVisible() ? botonPoner(v) : ''}
+          ${navFicha(v)}
+        </div>
+        <div class="fcab-nom"><h1${largo ? ' class="largo"' : ''}>${h(ch.name)}</h1>
+          <div class="fcab-uni">${h(v.uid ? v.sub : t('fi_sin_uni'))}</div>
+          <div class="fcab-dat">${datos.join('')}</div></div>
+        ${puestosHtml(ch, v)}
+      </div>
+      <div class="resumen3">
+        <section class="bloque" data-rec="da"><h2>${h(t('rs_da'))}</h2>${queDaHtml(v)}</section>
+        <section class="bloque" data-rec="necesita"><h2>${h(t('rs_necesita'))}</h2>${queNecesitaHtml(ch, v)}</section>
+      </div>
+      <div class="fcab-face shot">${shot(v.id)}</div>
+    </div></header>
+    ${uniformesHtml(ch, v)}
+    <div class="fpest"><div class="ftabs" role="tablist">${FICHA_TABS.map(k => `<button class="ftab ${ui.fichaTab === k ? 'on' : ''}${k === 'cuenta' ? ' mia' : ''}" role="tab"
+      aria-selected="${ui.fichaTab === k}" data-a="fichaTab" data-v="${k}">${h(t('ft_' + k))}</button>`).join('')}</div></div>`;
+}
+/** Resumen: lo que lo distingue, cuánto pega cada skill, quién es y, plegado, lo demás que dicen las fuentes. Dónde rinde, qué
+ *  da y qué necesita están arriba, en la cabecera. */
 function fichaResumen (ch, v) {
-  // Primero la respuesta (#24: priorizar la información): dónde rinde, qué le da al
-  // equipo y qué necesita. Después quién es, y plegado lo demás que dicen las fuentes.
   const vf = verifDe(ch, v);
   const stats = Object.entries(ch.stats || {}).filter(([, val]) => parseFloat(val) !== 0);
   const box = (k, val) => `<div class="stat"><div class="k">${h(k)}</div><div class="v">${val}</div></div>`;
-  return `<div class="resumen3">
-      <section class="bloque"><h4>${h(t('rs_donde'))}</h4>${usoListas(ch, v)}</section>
-      <section class="bloque"><h4>${h(t('rs_da'))}</h4>${queDaHtml(v)}</section>
-      <section class="bloque"><h4>${h(t('rs_necesita'))}</h4>${queNecesitaHtml(ch, v)}</section>
-    </div>
-    ${analisisResumenHtml(v)}
-    <div class="section fid"><h3>${h(t('rs_quien'))}</h3>
-    <div class="row">
-      <span class="tag dim">${h(dom(v.f))}</span>${insTag(v.ins)}
-      ${v.r.map(r => `<span class="tag ghost" style="color:${roleColor(r)}" title="${h(t('an_roles_t'))}">${h(dom(r))}</span>`).join('')}
-      ${vf.dif.length ? `<a href="#verif" class="tag ghost" style="color:var(--gold)" data-a="irVerif" title="${h(t('vf_title'))}">⚠ ${h(verifCuenta(vf))}</a>` : ''}
-    </div>
-    <div class="row"><span class="muted">${h(t('rs_pega'))}</span> ${pegaAn(v)}</div>
+  return `${distingueHtml(v)}
+    <div class="dos">
+    ${danoResumenHtml(v)}
+    <div class="section fid"><h2>${h(t('rs_quien'))}</h2>
     <div class="statgrid">
+      ${box(t('f_side'), h(dom(v.f)))}
+      ${v.ins && v.ins !== 'Desconocido' ? box(t('c_instinct'), h(dom(v.ins))) : ''}
+      ${box(t('c_roles'), `<span title="${h(t('an_roles_t'))}">${h(v.r.map(dom).join(', '))}</span>`)}
       ${box(t('d_race'), icon(v.race) + h(dom(v.race) || '—'))}
       ${box(t('d_gender'), icon(v.gender) + h(dom(v.gender) || '—'))}
       ${box(t('d_origin'), h(dom(ch.origin) || '—'))}
@@ -4034,15 +4095,19 @@ function fichaResumen (ch, v) {
       ${v.cost ? box(t('d_cost'), h(v.cost)) : ''}
       ${stats.map(([k, val]) => box(statLabel(k), h(val))).join('')}
     </div>
+    <p>${pegaAn(v)}</p>
     <div class="row">
       <span class="muted">${h(t('d_abilities'))}</span>
       ${(v.ab || []).map(a => `<span class="tag dim">${icon(a)}${h(dom(a))}</span>`).join('') || '<span class="muted">—</span>'}
     </div>
     ${(ch.tuc || []).length ? `<div class="row"><span class="muted">${h(t('d_tuc'))}</span>${ch.tuc.map(x => `<span class="tag dim">${h(x)}</span>`).join('')}</div>` : ''}
     ${leSirveHtml(v)}
-    </div>
-    <div class="section"><h3>${h(t('rs_mas_fuentes'))}</h3>
-      <details class="usgrupo usodet"><summary>${h(t('rs_det_sop'))}</summary>${usoSoportes(v)}</details>
+    ${vf.dif.length ? `<div class="row"><a href="#verif" class="tag ghost" style="color:var(--aviso)" data-a="irVerif" title="${h(t('vf_title'))}">⚠ ${h(verifCuenta(vf))}</a></div>` : ''}
+    </div></div>
+    <div class="section plegados"><h2>${h(t('rs_mas_fuentes'))}</h2>
+      <details class="usgrupo usodet" id="det-soportes"><summary>${h(t('rs_det_sop'))}</summary>${usoSoportes(v)}</details>
+      <details class="usgrupo" id="det-analisis"><summary>${h(t('an_todo'))}</summary>${analisisResumenHtml(v)}</details>
+      <details class="usgrupo" id="det-listas"><summary>${h(t('us_listas'))}</summary>${usoListas(ch, v)}</details>
       <details class="usgrupo"><summary>Alliance Battle</summary>${usoABX(ch, v)}</details>
       <details class="usgrupo"><summary>${h(t('us_guide'))}</summary>${usoGuia(ch, v)}</details>
       <details class="usgrupo"><summary>${h(t('ga_title'))}</summary>${usoArmado(ch, v)}</details>
@@ -4052,21 +4117,22 @@ function fichaResumen (ch, v) {
  *  condiciones, categorías) va plegado más abajo (usoSoportes). */
 function queDaHtml (v) {
   const s = SOPORTES[v.p], tipos = s ? TIPOS_SOPORTE.filter(([k]) => s[k]) : [];
-  const otorga = otorgaSinPublicar(v) ? `<p class="usotorga" style="color:var(--gold)">⚠ ${h(t('us_otorga'))}</p>` : '';
+  const otorga = otorgaSinPublicar(v) ? `<p class="usotorga">⚠ ${h(t('us_otorga'))}</p>` : '';
   if (!tipos.length) return `${otorga}<p class="muted">${h(t('us_sup_none'))}</p>`;
-  return `${otorga}${tipos.map(([k, clave]) => { const x = s[k];
+  const resto = tipos.length - DA_N;
+  return `${otorga}${tipos.slice(0, DA_N).map(([k, clave]) => { const x = s[k];
     return `<div class="rsda">
-      <div class="row" style="gap:5px"><span class="slotbadge ${k.startsWith('leader') ? 'lead' : 'pass'}">${h(t(clave))}</span>
-        ${x.sig ? `<span class="tag solid" style="background:var(--gold)" title="${h(t('sp_notable_t'))}">${h(t('sp_notable'))}</span>` : ''}
-        ${x.est ? `<span class="tag dim">${h(t('sp_est').replace('{n}', x.est))}</span>` : ''}${srcHtml(x)}</div>
-      <div class="rsfx">${x.fx.map(f => h(efectoSoporteTxt(x, f))).join(' · ')}</div>
-      <div>${restrHtml(x)}</div></div>`; }).join('')}
-    <div class="fuentes">${fuentesHtml(fuentesSop(tipos.map(([k]) => s[k])))}</div>`;
+      <div class="rsfx">${x.fx.slice(0, DA_FX).map(f => `<span>${h(efectoSoporteTxt(x, f))}</span>`).join('')}${x.fx.length > DA_FX ? `<span class="rsmas">${h(t('fi_mas_fx').replace('{n}', x.fx.length - DA_FX))}</span>` : ''}</div>
+      <div class="rsquien"><b>${h(t(clave))}</b>${x.sig ? ` <span class="tag ghost" title="${h(t('sp_notable_t'))}">${h(t('sp_notable'))}</span>` : ''}${
+        x.est ? ` <span class="tag dim">${h(t('sp_est').replace('{n}', x.est))}</span>` : ''}${srcHtml(x)} ${restrHtml(x)}</div></div>`; }).join('')}
+    <button class="enlace" data-a="verDetalle" data-id="det-soportes">${h(resto > 0 ? t(resto === 1 ? 'fi_mas_sop_1' : 'fi_mas_sop').replace('{n}', resto) : t('fi_ver_sop'))}</button>`;
 }
+/** Cuántos liderazgos y soportes, y cuántos efectos de cada uno, entran en la cabecera; el resto, en su detalle. */
+const DA_N = 2, DA_FX = 3;
 /** Lo que necesita, corto: C.T.P. (las dos fuentes), artefacto, ISO-8 y obelisco. El detalle, en la pestaña Armado. */
 function queNecesitaHtml (ch, v) {
   const r = ctpRecomendado(v, null), a = armadoDe(ch), art = ARTES.find(x => x.p === ch.p);
-  const fila = (k, val) => `<div class="rsfila"><span class="muted">${h(k)}</span><span>${val}</span></div>`;
+  const fila = (k, val) => `<div class="rsfila"><span class="muted">${h(k)}</span><div>${val}</div></div>`;
   const ctps = [r.armado ? `${r.armado.cols.filter(([, c]) => c).map(([, c]) => ctpCorto(c)).join(' ')} <span class="muted">${h(t('rs_ctp_armado'))}</span>${otraVar(r.armado.vv, v)}` : '',
                 r.ideal ? `${r.ideal.filas.map(ctpFilaIdeal).join(' ')} <span class="muted">${h(t('rs_ctp_ideal'))}</span>${otraVar(r.ideal.vv, v)}` : '']
     .filter(Boolean).map(x => `<div class="row" style="gap:5px">${x}</div>`).join('');
@@ -4074,7 +4140,7 @@ function queNecesitaHtml (ch, v) {
     ${fila(t('ar_art'), art ? `${h(art.name)}${a && a.e.art ? ` <span class="muted">· ${trHtml(a.e.art.t)}</span>` : ''}` : '<span class="muted">—</span>')}
     ${fila('ISO-8', a && (a.e.iso || a.e.iso_x) ? `${(a.e.iso || []).map(trHtml).join(', ')}${a.e.iso_x ? sinInterpretar(a.e.iso_x) : ''}` : '<span class="muted">—</span>')}
     ${fila(t('ga_obelisk'), a && (a.e.ob || a.e.ob_x) ? `${(a.e.ob || []).map(trHtml).join(', ')}${(a.e.ob_x || []).map(sinInterpretar).join('')}` : '<span class="muted">—</span>')}
-    <button class="btn sm" data-a="fichaTab" data-v="armado">${h(t('rs_ver_armado'))}</button>`;
+    <button class="enlace" data-a="fichaTab" data-v="armado">${h(t('rs_ver_armado'))}</button>`;
 }
 /** Skills del uniforme puesto: cargas, buffs clave, rotaciones y cada skill. */
 // ---------------------------------------------------------------------------
@@ -5882,7 +5948,7 @@ function fichaFuentes (ch, v) {
 /** Al cambiar de pestaña, el contenido arranca desde arriba (un poco debajo de la cabecera
  *  fija) si la página ya estaba más abajo. Sin animación: el contenido ya cambió. */
 function irA (id) {
-  const cab = document.querySelector('.fcab'), cuerpo = document.getElementById(id);
+  const cab = document.querySelector('.fpest'), cuerpo = document.getElementById(id);
   if (!cab || !cuerpo) return;
   const destino = cuerpo.getBoundingClientRect().top + scrollY - document.querySelector('nav.topnav').offsetHeight - cab.offsetHeight - 14;
   if (scrollY > destino) window.scrollTo({ top: destino, behavior: 'instant' });
@@ -5978,7 +6044,7 @@ function renderHistorico () {
 const HI_MODO_N = 5;
 function historialModo (m) {
   const grupos = gruposHistorico(x => x[0] === MODO_HI + m.id);
-  return `<div class="bloque"><h4>${h(t('hi_ficha'))}</h4>
+  return `<div class="bloque">
     ${grupos.length ? `<p class="muted">${h(t('hi_modo_mas').replace('{n}', Math.min(HI_MODO_N, grupos.length)).replace('{t}', grupos.length))}</p>`
       + grupos.slice(0, HI_MODO_N).map((g, i) => grupoHistoricoHtml(g, false, i === 0)).join('') : `<p class="muted">${h(t('hi_vacio'))}</p>`}
     <p><button class="btn sm" data-a="goHistorico" data-cid="${MODO_HI + m.id}">${h(t('hi_modo_ver'))}</button></p></div>`;
@@ -6196,14 +6262,17 @@ function guiaEnlaceHtml (d) {
   return `<button class="objlink" data-a="guiaIr" data-ir="${h(JSON.stringify(d))}">→ ${h(guiaDestino(d))}</button>`;
 }
 /** Sigue un enlace de la Guía. Lo que abre es otro lugar (anotarLugar lo anota): «Atrás» vuelve a la Guía. */
+/** Abre un plegado de la página y lo lleva a la vista. */
+function abrirDetalle (id) { const x = document.getElementById(id); x.open = true; irAlTope(x); }
+/** Lleva un elemento a la vista, debajo de lo que queda fijo arriba (scrollIntoView lo deja tapado por la barra). */
+function irAlTope (el) {
+  const pest = document.querySelector('.fpest');
+  window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - document.querySelector('nav.topnav').offsetHeight - (pest ? pest.offsetHeight : 0) - 14, behavior: 'instant' });
+}
 function irDesdeGuia (d) {
   Object.assign(ui, { focusSearch: false, movil: 'centro' });
   switch (d.a) {
-    case 'modo': { modoDeGuia(d.id); Object.assign(ui, { view: 'modos', modoFiltro: 'todos', modoAbierto: d.id }); render();
-      // Debajo de la barra de arriba, que queda fija (scrollIntoView lo dejaba tapado por ella).
-      const el = document.getElementById('modo-' + d.id);
-      window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - document.querySelector('nav.topnav').offsetHeight - 14, behavior: 'instant' });
-      return; }
+    case 'modo': modoDeGuia(d.id); Object.assign(ui, { view: 'modos', modoAbierto: d.id }); break;
     case 'objetos': if (!OBJ_TABS.includes(d.tab)) throw new Error('Objetos no tiene la pestaña ' + d.tab);
       Object.assign(ui, { view: 'objetos', objTab: d.tab, objVer: null, crAviso: null }); break;
     case 'cuenta': if (!CUENTA_TABS.includes(d.tab)) throw new Error('Mi cuenta no tiene la pestaña ' + d.tab);
@@ -6731,7 +6800,7 @@ function renderCompare () {
   <div class="cmp"><table class="cmpt">
     <thead><tr><th></th>${vs.map(v => `<th><div class="cmphead">
       ${imgUrl('portrait-' + v.id) ? `<img src="${imgUrl('portrait-' + v.id)}" alt="">` : ''}
-      <div><div style="font-weight:700;font-size:14px">${h(v.uid ? v.sub : v.name)}</div>
+      <div><div style="font-weight:700">${h(v.uid ? v.sub : v.name)}</div>
       <div class="muted">${h(v.uid ? v.name : t('base'))}</div></div>
       <button class="btn sm danger" data-a="unpick" data-cid="${v.cid}" data-uid="${v.uid || ''}">${h(t('cmp_remove'))}</button>
     </div></th>`).join('')}</tr></thead>
@@ -6799,7 +6868,7 @@ function renderCompare () {
     <div class="row" style="justify-content:space-between;margin-bottom:8px">
       <h3 style="margin:0">${h(t('cmp_synergy'))}</h3><span class="muted">${syn.score}${artPts(syn.art)} ${h(t('cmp_pts'))}</span></div>
     <div style="height:5px;background:var(--surface-3);border-radius:3px;overflow:hidden;margin-bottom:10px">
-      <div style="height:100%;width:${Math.min(100, syn.score * 12)}%;background:linear-gradient(90deg,var(--accent),var(--gold))"></div></div>
+      <div style="height:100%;width:${Math.min(100, syn.score * 12)}%;background:linear-gradient(90deg,var(--accent),var(--aviso))"></div></div>
     ${razones.length ? `<ul style="margin:0;padding-left:18px">${razones.map(r => `<li>${h(r)}</li>`).join('')}</ul>`
       : `<p class="muted">${h(t('cmp_no_synergy'))}</p>`}
     <p class="muted" style="margin-top:10px">${h(t('cmp_heuristic'))}</p>
@@ -7022,7 +7091,7 @@ function cmpPorKit (vs) {
 /** Las filas de una lista en las que está una variante, como etiquetas con su color; nada si no está. */
 function filasListaHtml (l, v) {
   const rows = rowsOf(l);
-  return indicesFila(l, v.key).map(i => `<span class="tag solid" style="background:${rowColor(i, rows.length)}">${h(rows[i].label)}</span>`).join(' ');
+  return indicesFila(l, v.key).map(i => placaFila(l, i)).join(' ');
 }
 /** El rol de una variante en un contexto según las listas (rolEn), en palabras. */
 function rolTxt (v, ctx) {
@@ -7375,12 +7444,28 @@ function soloModoAn (filas, modo, otro) {
   return [...g.entries()].map(([texto, rs]) => `<div class="qhlee"><span>${h(texto)}</span><div class="qhfu">${rs.map(r =>
     `<span class="annom">${h(nombreAnTxt(r.e))}</span>${slotsAn(r.fuentes)}`).join('<span class="muted">·</span>')}</div></div>`).join('');
 }
-/** El bloque del Resumen: lo que lo distingue, un panel por destino y el daño de cada skill, lo que vale en un solo modo y
- *  cómo se calcula. */
-function analisisResumenHtml (v) {
-  const filas = filasAn(v), dn = danoSkillsAn(v);
-  const distingue = filas.filter(r => r.dist.alto || r.dist.raro).sort((a, b) =>
+/** Lo que lo distingue: lo raro en el roster y lo que tiene más alto que casi todos, con su número grande. */
+function distingueHtml (v) {
+  const distingue = filasAn(v).filter(r => r.dist.alto || r.dist.raro).sort((a, b) =>
     (b.dist.alto ? b.dist.percentil : 0) - (a.dist.alto ? a.dist.percentil : 0) || a.dist.tienen - b.dist.tienen);
+  return `<div class="section qhres" id="analisis"><h2>${h(t('an_titulo'))} ${ayudaHtml(t('an_nota'))}</h2>
+    ${distingue.length ? `<div class="qhdist">${distingue.slice(0, AN_N).map(r => `<div class="qhdchip">${r.val ? `<b class="cpev">${h(numCmp(r.val))}</b>` : ''}
+      <span class="annom">${h(nombreAnTxt(r.e))}</span><span class="muted">${h(t('an_' + r.d))}${r.pvp ? '. ' + h(t('fi_pesa_pvp')) : ''}</span>
+      <div class="qhfu">${slotsAn(r.fuentes)}</div>${marcaAn(r.dist)}${r.dist.alto ? `<span class="muted">${h(t('an_tienen').replace('{n}', r.dist.tienen))}</span>` : ''}</div>`).join('')}</div>`
+      : `<p class="muted">${h(t('an_nada_distingue'))}</p>`}
+  </div>`;
+}
+/** Cuánto pega cada skill, de un vistazo: la que más pega, en marfil. */
+function danoResumenHtml (v) {
+  const dn = danoSkillsAn(v), max = Math.max(...dn.xs.map(x => x.n));
+  return `<div class="section"><h2>${h(t('an_dano_skill'))}</h2>${dn.xs.length ? `<div class="qhdano">${dn.xs.map(x =>
+    `<div class="qhdanof${x.n === max ? ' max' : ''}">${slotsAn([x])}<div class="qhbarra dano"><i style="width:${Math.max(2, Math.round(100 * x.n / max))}%"></i></div><span class="cpev">${
+      h(numTxt(x.n))}% <small>(${h(x.parte)}%)</small></span></div>`).join('')}</div><p class="muted qhpie">${h(t('an_dano_nota').replace('{n}', numTxt(dn.total)))}</p>`
+    : `<p class="muted">${h(t('us_atk_none'))}</p>`}</div>`;
+}
+/** Todo lo que hace con sus skills: un panel por destino, lo que vale en un solo modo y cómo se calcula. */
+function analisisResumenHtml (v) {
+  const filas = filasAn(v);
   const panel = (d) => {
     const rs = filas.filter(r => r.d === d).sort(ordenAn);
     if (!rs.length) return '';
@@ -7388,21 +7473,10 @@ function analisisResumenHtml (v) {
       rs.length > AN_N ? `<details class="qhmas"><summary>${h(t(rs.length - AN_N === 1 ? 'cmp_mas_1' : 'cmp_mas').replace('{n}', rs.length - AN_N))}</summary>${
         rs.slice(AN_N).map(filaAnHtml).join('')}</details>` : ''}</div>`;
   };
-  const max = Math.max(...dn.xs.map(x => x.n));
   const pve = soloModoAn(filas, 'pve', 'pvp'), pvp = soloModoAn(filas, 'pvp', 'pve');
-  return `<div class="section qhres" id="analisis"><h3>${h(t('an_titulo'))} ${ayudaHtml(t('an_nota'))}</h3>
-    ${distingue.length ? `<div class="qhdist">${distingue.slice(0, AN_N).map(r => `<div class="qhdchip">${marcaAn(r.dist)}<div class="qhfu"><span class="annom">${
-      h(nombreAnTxt(r.e))}</span>${r.val ? `<span class="cpev">${h(numCmp(r.val))}</span>` : ''}${slotsAn(r.fuentes)}</div><span class="muted">${
-      h(t('an_' + r.d))} · ${h(t('an_tienen').replace('{n}', r.dist.tienen))}</span></div>`).join('')}</div>`
-      : `<p class="muted">${h(t('an_nada_distingue'))}</p>`}
-    <div class="qhpaneles">${CMP_DESTINOS.map(panel).join('')}
-      ${dn.xs.length ? `<div class="qhpanel"><h4><i class="cpedot dano"></i>${h(t('an_dano_skill'))}</h4><div class="qhdano">${dn.xs.map(x =>
-        `<div class="qhdanof">${slotsAn([x])}<div class="qhbarra dano"><i style="width:${Math.round(100 * x.n / max)}%"></i></div><span class="cpev">${
-          h(numTxt(x.n))}% · ${h(x.parte)}%</span></div>`).join('')}</div><span class="muted qhpie">${h(t('an_dano_nota').replace('{n}', numTxt(dn.total)))}</span></div>` : ''}
-    </div>
+  return `<div class="qhpaneles">${CMP_DESTINOS.map(panel).join('')}</div>
     ${pve || pvp ? `<div class="qhmodos">${pve ? `<div><h4>${h(t('an_solo_pve'))}</h4>${pve}</div>` : ''}${pvp ? `<div><h4>${h(t('an_solo_pvp'))}</h4>${pvp}</div>` : ''}</div>` : ''}
-    <p class="muted qhpie">${h(t('an_pie').replace('{r}', AN_RARO).replace('{a}', AN_ALTO))}</p>
-  </div>`;
+    <p class="muted qhpie">${h(t('an_pie').replace('{r}', AN_RARO).replace('{a}', AN_ALTO))}</p>`;
 }
 /** La lectura de una skill (pestaña Skills): su daño y su parte del total, lo que la distingue, lo que vale en PvP, el
  *  tiempo activo de lo que dura y lo que el catálogo lee solo en PvE o en PvP. '' si no tiene nada que decir. */
@@ -7448,20 +7522,20 @@ function renderTierList () {
   const editando = ui.tlEditar;
   const chip = (it, fila) => {
     const cuerpo = `${it.img ? `<img src="${it.img}" alt="" loading="lazy">` : ''}
-      <span class="who">${h(it.nom)}</span>${it.sub ? `<span class="what">${h(it.sub)}</span>` : ''}
+      <span class="chtx"><span class="who">${h(it.nom)}</span>${it.sub || it.v ? `<span class="what">${h(it.sub || t('base_word'))}</span>` : ''}</span>
       ${(a[it.key] || []).length > 1 ? `<span class="multi" title="${h(t('tl_multi'))}">×${a[it.key].length}</span>` : ''}`;
     const titulo = h(it.sub ? it.nom + ' — ' + it.sub : it.nom);
-    if (editando) return `<span class="tlchip" draggable="true" data-a="tlAbrir" data-key="${h(it.key)}" data-from="${h(fila)}" title="${titulo}">${cuerpo}
+    if (editando) return `<span class="ch tlchip"${clase(it.v)} draggable="true" data-a="tlAbrir" data-key="${h(it.key)}" data-from="${h(fila)}" title="${titulo}">${cuerpo}
       ${fila ? `<span class="x" data-a="unassign" data-key="${h(it.key)}" data-row="${h(fila)}" title="${h(t('tl_remove_row'))}">✕</span>` : ''}</span>`;
     const cid = it.v ? it.v.cid : it.cid;
-    return cid ? `<button class="tlchip" data-a="open" data-cid="${h(cid)}" data-uid="${h(it.v && it.v.uid || '')}" data-key="${h(it.key)}" title="${titulo}">${cuerpo}</button>`
-               : `<span class="tlchip fija" data-key="${h(it.key)}" title="${titulo}">${cuerpo}</span>`;
+    return cid ? `<button class="ch tlchip"${clase(it.v)} data-a="open" data-cid="${h(cid)}" data-uid="${h(it.v && it.v.uid || '')}" data-key="${h(it.key)}" title="${titulo}">${cuerpo}</button>`
+               : `<span class="ch tlchip fija" data-key="${h(it.key)}" title="${titulo}">${cuerpo}</span>`;
   };
   const conteo = `<span class="tag dim">${ubicados} ${h(t('tl_placed'))}${ubicaciones > ubicados ? ` · ${ubicaciones} ${h(t('tl_spots'))}` : ''}</span>`;
 
   return `
   <div class="page-head"><div><h1>${h(t('tl_title'))}</h1>
-    <div class="sub">${h(t('tl_note'))}</div></div>
+    ${editando ? `<div class="sub">${h(t('tl_note'))}</div>` : ''}</div>
     <button class="btn ${editando ? 'primary' : ''}" data-a="tlEditar" aria-pressed="${editando}" title="${h(t('tl_editar_t'))}">${h(t(editando ? 'tl_rows_done' : 'tl_editar'))}</button>
   </div>
   ${editando ? `<div class="tledit"><span class="muted">${h(t('tl_editando'))}</span>
@@ -7473,9 +7547,10 @@ function renderTierList () {
         `<option value="${p.id}" ${p.id === ui.newListTpl ? 'selected' : ''}>${h(t(p.k))}</option>`).join('')}</select>
       <button class="btn" data-a="addList">${h(t('tl_create'))}</button>
     </div></div>` : ''}
-  <div class="tlbar">${listasAgrupadas().map(gr => `<div class="tlgroup"><span class="tlglabel">${h(t(gr.k))}</span>
-    ${gr.ls.map(l => `<button class="chip ${l.id === list.id ? 'on' : ''}" data-a="pickList" data-id="${l.id}"
-      title="${h(l.author ? l.author + (l.gameVersion ? ' · ' + l.gameVersion : '') : '')}">${h(listName(l))}</button>`).join('')}</div>`).join('')}</div>
+  <div class="tlbar">${listasAgrupadas().map(gr => gr.g === 'principal'
+    ? `<div class="tlgroup" role="group" aria-label="${h(t(gr.k))}">${gr.ls.map(l => `<button class="btn ${l.id === list.id ? 'primary' : ''}" aria-pressed="${l.id === list.id}" data-a="pickList" data-id="${l.id}">${h(listName(l))}</button>`).join('')}</div>`
+    : `<select data-a="listaSel" aria-label="${h(t(gr.k))}" class="${gr.ls.includes(list) ? 'on' : ''}"><option value="">${h(t(gr.k))} (${gr.ls.length})</option>${
+        gr.ls.map(l => `<option value="${h(l.id)}" ${l.id === list.id ? 'selected' : ''}>${h(listName(l))}</option>`).join('')}</select>`).join('')}</div>
   <div class="tlsource">
     ${imported
       ? `<span>${h(t('tl_source'))} <a href="https://thanosvibs.money/tierlist" target="_blank" rel="noopener">THANO$VIB$</a> · «${h(list.source)}»</span>
@@ -7483,7 +7558,7 @@ function renderTierList () {
          ${list.gameVersion ? `<span class="tag dim">${h(t('tl_game'))} ${h(list.gameVersion)}</span>` : ''}
          ${list.published ? `<span class="tag dim">${h(t('tl_published'))} ${h(list.published)}</span>` : ''}
          ${list.ratings ? `<span class="tag dim" title="${h(t('tl_rating_title'))}">★ ${h(list.rating)} · ${h(list.ratings)} ${h(t('tl_votes'))}</span>` : ''}
-         ${(list.tags || []).map(x => `<span class="tag ghost" style="color:var(--text-3)">${h(x)}</span>`).join('')}
+         ${(list.tags || []).map(x => `<span class="tag dim">${h(x)}</span>`).join('')}
          ${conteo}`
       : `<span>${h(t('tl_own'))}</span>
          ${editando ? `<input value="${h(list.name)}" data-a="listName" data-id="${list.id}" title="${h(t('tl_rename'))}" style="width:220px;padding:5px 9px">` : ''}
@@ -7502,7 +7577,7 @@ function renderTierList () {
   </div>` : ''}
   ${esPropia(list) && editando && ui.editRows ? `<div class="card roweditor">
     ${rows.map((r, i) => `<div class="row">
-      <span class="tag solid" style="background:${rowColor(i, rows.length)};min-width:26px;justify-content:center">${i + 1}</span>
+      <span class="pu n${nivelFila(list, i)}">${i + 1}</span>
       <input value="${h(r.label)}" data-a="rowLabel" data-row="${h(r.id)}" style="flex:1;min-width:140px">
       <button class="btn sm icon" data-a="rowMove" data-row="${h(r.id)}" data-dir="-1" ${i === 0 ? 'disabled' : ''} title="${h(t('tl_row_up'))}">↑</button>
       <button class="btn sm icon" data-a="rowMove" data-row="${h(r.id)}" data-dir="1" ${i === rows.length - 1 ? 'disabled' : ''} title="${h(t('tl_row_down'))}">↓</button>
@@ -7511,9 +7586,9 @@ function renderTierList () {
     <div class="row"><button class="btn sm" data-a="rowAdd">${h(t('tl_row_add'))}</button>
       <span class="muted">${h(t('tl_rows_note2'))}</span></div>
   </div>` : ''}
-  ${rows.map((r, i) => `<div class="tierrow" ${editando ? 'data-a="drop" ' : ''}data-row="${h(r.id)}">
-    <div class="tierlabel" style="background:${rowColor(i, rows.length)}">${h(r.label)}</div>
-    <div class="tieritems">${byRow[r.id].map(v => chip(v, r.id)).join('') || `<span class="muted" style="align-self:center">${h(t(editando ? 'tl_drop_here' : 'tl_vacia'))}</span>`}</div>
+  ${rows.map((r, i) => `<div class="tierrow n${nivelFila(list, i)}" ${editando ? 'data-a="drop" ' : ''}data-row="${h(r.id)}">
+    <div class="tierlabel"><h2 title="${h(r.label)}">${h(rotuloFila(r.label))}</h2><small>${h(t(byRow[r.id].length === 1 ? 'tl_cuantos_1' : 'tl_cuantos').replace('{n}', byRow[r.id].length))}</small></div>
+    <div class="tieritems">${byRow[r.id].map(v => chip(v, r.id)).join('') || `<span class="muted nada">${h(t(editando ? 'tl_drop_here' : 'tl_vacia'))}</span>`}</div>
   </div>`).join('')}
   ${!editando ? '' : `<div style="margin-top:18px">
     <div class="row">
@@ -7523,8 +7598,7 @@ function renderTierList () {
     ${ui.poolOpen ? (() => {
       const q2 = ui.poolSearch.trim().toLowerCase();
       const pool = (q2 ? unset.filter(it => (it.nom + ' ' + it.sub).toLowerCase().includes(q2)) : unset);
-      return `<div class="tieritems" data-a="drop" data-row="" style="margin-top:10px;max-height:360px;overflow-y:auto;
-        border:1px dashed var(--line-2);border-radius:var(--r-md)">
+      return `<div class="tieritems sueltos" data-a="drop" data-row="">
         ${pool.slice(0, 150).map(it => chip(it, '')).join('') || `<span class="muted">${h(t('tl_nothing'))}</span>`}
         ${pool.length > 150 ? `<span class="muted" style="align-self:center">…${pool.length - 150} ${h(t('tl_more'))}</span>` : ''}
       </div>`;
@@ -7550,7 +7624,7 @@ function selectorFilas (list, rows, a, items) {
     <p class="muted" style="margin-bottom:10px">${h(t('tl_rows_note'))}</p>
     <div class="filasel">${rows.map((r, i) => `<label class="chk">
       <input type="checkbox" data-a="tlFila" data-row="${h(r.id)}" ${mias.includes(r.id) ? 'checked' : ''}>
-      <span class="tag solid" style="background:${rowColor(i, rows.length)}">${h(r.label)}</span></label>`).join('')}</div>
+      ${placaFila(list, i)}</label>`).join('')}</div>
     ${ficha ? `<div class="row" style="margin-top:14px">
       <button class="btn sm" data-a="open" data-cid="${ficha.cid}" data-uid="${ficha.uid}">${h(t('tl_open_sheet'))}</button>
     </div>` : ''}
@@ -7610,8 +7684,14 @@ function varDeRetrato (p) {
 function miniPj (v, extra, nota) {
   if (!v) return '';
   const u = imgUrl('portrait-' + v.id);
-  return `<span class="minipj" data-a="open" data-cid="${v.cid}" data-uid="${v.uid || ''}" title="${h((nota ? nota + ' — ' : '') + fullLabel(v))}">
+  return `<span class="minipj"${clase(v)} data-a="open" data-cid="${v.cid}" data-uid="${v.uid || ''}" title="${h((nota ? nota + ' — ' : '') + fullLabel(v))}">
     ${u ? `<img src="${u}" alt="" loading="lazy">` : ''}<span class="who">${h(v.name)}</span>${v.uid ? `<span class="what">${h(v.sub)}</span>` : ''}${extra || ''}</span>`;
+}
+/** Tarjeta chica de un personaje, con su retrato grande: en las filas de una lista y en los equipos de un modo. rol: su lugar en
+ *  el equipo; extra: lo que va debajo. */
+function chicoPj (v, rol, extra) {
+  return `<button class="ch"${clase(v)} data-a="open" data-cid="${v.cid}" data-uid="${v.uid || ''}" title="${h(fullLabel(v))}">${rol ? `<span class="chrol">${h(rol)}</span>` : ''}${shot(v.id)}
+    <span class="chtx"><span class="who">${h(v.name)}</span><span class="what">${h(v.uid ? v.sub : t('base_word'))}</span>${extra || ''}</span></button>`;
 }
 /** El nombre del C.T.P.: en español, el del juego (el del base: el juego llama distinto a algunos reforjados, #43). */
 /** El nombre de un C.T.P.: en español, el del juego; uno propio que todavía no se vio en el juego en español (es: null) va
@@ -7673,7 +7753,7 @@ function usoListas (ch, v) {
     if (!fs.length && !siempre) return '';
     fs.sort((a, b) => a.i - b.i);
     return `<div class="uslista"><span class="usl" title="${h(listName(l))}">${h(listName(l))}</span>
-      <span class="usf">${fs.length ? fs.map(f => `<span class="tag solid" style="background:${rowColor(f.i, rows.length)}" title="${h(f.r.label)}">${h(f.r.label)}</span>${otraVar(f.vv, v)}`).join(' ')
+      <span class="usf">${fs.length ? fs.map(f => placaFila(l, f.i) + otraVar(f.vv, v)).join(' ')
                                    : '<span class="muted">—</span>'}</span>
       <button class="btn sm" data-a="verLista" data-id="${l.id}">${h(t('md_see_list'))}</button></div>`;
   };
@@ -7710,7 +7790,7 @@ function soporteHtml (tipo, clave, x) {
   return `<div class="sop">
     <div class="soph"><span class="slotbadge ${tipo.startsWith('leader') ? 'lead' : 'pass'}">${h(t(clave))}</span>
       ${x.n ? nombreTabla(x.n) : ''}
-      ${x.sig ? `<span class="tag solid" style="background:var(--gold)" title="${h(t('sp_notable_t'))}">${h(t('sp_notable'))}</span>` : ''}
+      ${x.sig ? `<span class="tag solid" style="background:var(--aviso)" title="${h(t('sp_notable_t'))}">${h(t('sp_notable'))}</span>` : ''}
       ${x.est ? `<span class="tag dim">${h(t('sp_est').replace('{n}', x.est))}</span>` : ''}${srcHtml(x)}</div>
     <div class="sopr">${restrHtml(x)}</div>
     ${categoriasDe(x).length ? `<div class="row sopcats" title="${h(t('ct_title'))}">${categoriasDe(x).map(k =>
@@ -7748,7 +7828,7 @@ function otorgaSinPublicar (v) {
 function usoSoportes (v) {
   const s = SOPORTES[v.p];
   const tipos = s ? TIPOS_SOPORTE.filter(([k]) => s[k]) : [];
-  const otorga = otorgaSinPublicar(v) ? `<p class="usotorga" style="color:var(--gold)">⚠ ${h(t('us_otorga'))}</p>` : '';
+  const otorga = otorgaSinPublicar(v) ? `<p class="usotorga" style="color:var(--aviso)">⚠ ${h(t('us_otorga'))}</p>` : '';
   if (!tipos.length) return `${otorga}<p class="muted">${h(t('us_sup_none'))}</p>`;
   return `${s.np ? `<p><span class="tag solid" style="background:var(--role-soporte)">${h(t('sp_np'))}</span></p>` : ''}
     ${otorga}<div class="sops">${tipos.map(([k, clave]) => soporteHtml(k, clave, s[k])).join('')}</div>
@@ -7888,7 +7968,7 @@ function ctpsArmado (ch, v) {
     ${fuenteArmado()}`;
 }
 /** La etiqueta de un C.T.P. que la guía de armado pide reforjado. */
-function reforjadoTag () { return `<span class="tag solid" style="background:var(--gold)">${h(t('md_reforged'))}</span>`; }
+function reforjadoTag () { return `<span class="tag solid" style="background:var(--aviso)">${h(t('md_reforged'))}</span>`; }
 /** Las notas de la guía de armado sobre C.T.P. (su leyenda), plegadas. */
 function notasCtpArmado () {
   return `<details class="usgrupo"><summary>${h(t('ga_ctp_notes'))}</summary>
@@ -8141,7 +8221,7 @@ function estadoTope (cid, k, tope) {
   const total = (x.v || 0) + (x.b || 0), dif = Math.round((total - tope) * 10) / 10;
   return dif < 0 ? `<span style="color:var(--allies)">${h(t('cap_short').replace('{n}', -dif))}</span>`
        : dif === 0 ? `<span style="color:var(--self)">${h(t('cap_ok'))}</span>`
-       : `<span style="color:var(--gold)">${h(t('cap_over').replace('{n}', dif))}</span>`;
+       : `<span style="color:var(--aviso)">${h(t('cap_over').replace('{n}', dif))}</span>`;
 }
 /** Calculadora de topes: el usuario pone lo que muestra la pantalla de stats (y los
  *  buffs con duración, que esa pantalla no suma) y ve cuánto le falta o le sobra. */
@@ -8233,55 +8313,54 @@ function usoVerificacion (ch, v) {
 // ============================================================================
 // MODOS DE JUEGO
 // ============================================================================
+/** El modo que se ve: el elegido o, al entrar sin elegir, el que pide un equipo distinto cada día. */
+const MODO_DE_ENTRADA = 'alliance-battle';
+function modoActual () {
+  const id = ui.modoAbierto || MODO_DE_ENTRADA, m = MODOS.find(x => x.id === id);
+  if (!m) throw new Error('modo desconocido: ' + id);
+  return m;
+}
+/** Modos: a la izquierda, todos, por cada cuánto se juegan; al lado, el elegido. */
 function renderModos () {
-  const F = ui.modoFiltro;
-  const lista = MODOS.filter(m => (F === 'todos') || m.tipo === F || m.frecuencia === F);
-  const desact = GUIA.version_fuente && GUIA.version_fuente !== GUIA.version_guia;
-  return `<div class="page-head"><div><h1>${h(t('md_title'))}</h1>
-      <div class="sub">${h(t('md_note'))}</div></div>
-      <div class="row"><span class="tag dim">${h(t('md_guide'))} ${h(GUIA.version_guia)}</span>
-        ${desact ? `<span class="tag solid" style="background:var(--gold)" title="${h(t('md_guide_old_t'))}">${h(t('md_guide_old'))} ${h(GUIA.version_fuente)}</span>` : ''}</div></div>
-    <div class="seg" style="margin-bottom:14px" data-rec="modos-filtro">${['todos', 'pve', 'pvp', 'diario', 'semanal', 'siempre', 'evento'].map(k =>
-      `<button class="${F === k ? 'on' : ''}" data-a="modoFiltro" data-v="${k}">${h(t('md_f_' + k))}</button>`).join('')}</div>
-    <div class="modos">${lista.map(modoCard).join('')}</div>
-    <div class="section" id="armado" style="margin-top:28px"><h3>${h(t('md_builds'))}</h3>
-      <p class="muted" style="margin-bottom:12px">${h(t('md_builds_note'))}</p>
-      <div class="armados">${armadoHtml('pve')}${armadoHtml('pvp')}</div>
-    </div>`;
+  const m = modoActual();
+  const grupos = ['diario', 'semanal', 'siempre', 'evento'].map(f => ({ f, ms: MODOS.filter(x => x.frecuencia === f) })).filter(g => g.ms.length);
+  return `<div class="modos">
+    <aside class="lado"><nav aria-label="${h(t('md_title'))}">${grupos.map((g, i) => `<div${i ? '' : ' data-rec="modos-lista"'}>${
+      i ? '' : `<select data-a="modoSel" aria-label="${h(t('md_title'))}">${grupos.map(x => `<optgroup label="${h(t('md_f_' + x.f))}">${x.ms.map(y =>
+        `<option value="${y.id}" ${y === m ? 'selected' : ''}>${h(nombreModo(y))}</option>`).join('')}</optgroup>`).join('')}</select>`}<h3>${h(t('md_f_' + g.f))}</h3>${g.ms.map(x =>
+      `<button class="${x === m ? 'on' : ''}" ${x === m ? 'aria-current="true"' : ''} data-a="modoAbrir" data-id="${x.id}">${h(nombreModo(x))}<small>${x.tipo === 'pvp' ? 'PvP' : 'PvE'}</small></button>`).join('')}</div>`).join('')}</nav></aside>
+    ${modoDetalle(m)}
+  </div>`;
 }
 
 /** Los modos que tienen planificador en Mi cuenta (cuentaPlan). */
 const PLAN_DE_MODO = { 'world-boss': 'wb', 'alliance-battle': 'ab' };
 /** El nombre del modo: en español, el del glosario de contenidos del juego (#45). */
 function nombreModo (m) { return LANG === 'es' ? m.nombre_es : m.nombre; }
-function modoCard (m) {
-  const abierto = ui.modoAbierto === m.id;
-  const eq = m.equipo;
-  return `<div class="modo ${abierto ? 'on' : ''}" id="modo-${m.id}">
-    <div class="modohead" data-a="modoAbrir" data-id="${m.id}">
-      <span class="tag solid" style="background:${m.tipo === 'pvp' ? 'var(--role-control)' : 'var(--role-soporte)'}">${m.tipo === 'pvp' ? 'PvP' : 'PvE'}</span>
-      <span class="modonom">${h(nombreModo(m))}</span>
-      <span class="tag dim">${h(t('md_f_' + m.frecuencia))}</span>
-      ${eq ? `<span class="tag dim">${h(t('md_team'))} ${eq.tam}${eq.escuadras ? ' × ' + eq.escuadras : ''}</span>` : ''}
-      <span class="flecha">${abierto ? '▾' : '▸'}</span>
-    </div>
-    ${abierto ? `<div class="modobody">
-      <div class="bloque"><h4>${h(t('md_what'))}</h4>
-        <ul>${(m.que || []).map(x => `<li>${h(bi(x))}</li>`).join('')}</ul>
+/** Un modo: qué es, en una frase; con quién se juega (lo que pide y los recomendados), y plegado, todo lo que dicen las guías. */
+function modoDetalle (m) {
+  const eq = m.equipo, que = m.que || [], desact = GUIA.version_fuente && GUIA.version_fuente !== GUIA.version_guia;
+  return `<article class="mod" id="modo-${m.id}">
+    <h1>${h(nombreModo(m))}</h1>
+    <div class="moddat"><span>${m.tipo === 'pvp' ? 'PvP' : 'PvE'}</span><span>${h(t('md_f_' + m.frecuencia))}</span>${eq ? `<span>${h(t('md_team'))} ${eq.tam}${eq.escuadras ? ' × ' + eq.escuadras : ''}</span>` : ''}</div>
+    ${que.length ? `<p class="modque">${h(bi(que[0]))}</p>` : ''}
+    ${PLAN_DE_MODO[m.id] ? `<p class="plenlace"><button class="btn primary" data-a="irPlan" data-v="${PLAN_DE_MODO[m.id]}">${h(t('md_plan_ir'))}</button> <span class="muted">${h(t('md_plan_x'))}</span></p>` : ''}
+    ${m.abx ? panelABX(m) : ''}
+    ${eq ? `<div class="bloque"><h2>${h(t('md_team'))}</h2><p>${h(bi(eq))}</p><div class="fuentes">${fuentesHtml(eq.fuente)}</div></div>` : ''}
+    ${panelRecomendados(m)}
+    ${m.ctp ? panelCTPs(m.ctp) : ''}
+    <details class="modmas" id="modo-guias"${que.length > 1 || (m.avisos || []).length ? '' : ' open'}><summary>${h(t('md_todo'))}</summary>
+      ${(m.avisos || []).length ? `<div class="bloque aviso">${m.avisos.map(x => `<p>${h(bi(x))}</p>`).join('')}<div class="fuentes">${fuentesHtml(m.avisos_fuente)}</div></div>` : ''}
+      <div class="bloque"><ul>${que.map(x => `<li>${h(bi(x))}</li>`).join('')}</ul>
         <div class="fuentes">${fuentesHtml(m.fuente)}</div>
         ${m.corrobora ? `<p class="muted">${h(bi(m.corrobora))}</p><div class="fuentes">${fuentesHtml(m.corrobora_fuente)}</div>` : ''}
-      </div>
-      ${eq ? `<div class="bloque"><h4>${h(t('md_team'))}</h4><p>${h(bi(eq))}</p><div class="fuentes">${fuentesHtml(eq.fuente)}</div></div>` : ''}
-      ${PLAN_DE_MODO[m.id] ? `<div class="bloque plenlace"><h4>${h(t('md_plan_t'))}</h4><p class="muted">${h(t('md_plan_x'))}</p>
-        <button class="btn primary" data-a="irPlan" data-v="${PLAN_DE_MODO[m.id]}">${h(t('md_plan_ir'))}</button></div>` : ''}
-      ${(m.avisos || []).length ? `<div class="bloque aviso">${m.avisos.map(x => `<p>${h(bi(x))}</p>`).join('')}<div class="fuentes">${fuentesHtml(m.avisos_fuente)}</div></div>` : ''}
-      ${m.abx ? panelABX(m) : ''}
-      ${panelRecomendados(m)}
-      ${m.ctp ? panelCTPs(m.ctp) : ''}
-      ${m.ctp ? `<p class="muted"><a href="#armado" data-a="irArmado" data-v="${m.tipo}">${h(t(m.tipo === 'pvp' ? 'md_go_pvp' : 'md_go_pve'))}</a></p>` : ''}
-      ${historialModo(m)}
-    </div>` : ''}
-  </div>`;
+        <p class="muted">${h(t('md_note'))} ${h(t('md_guide'))} ${h(GUIA.version_guia)}${desact ? ` <span class="tag ghost" style="color:var(--aviso)" title="${h(t('md_guide_old_t'))}">${h(t('md_guide_old'))} ${h(GUIA.version_fuente)}</span>` : ''}</p></div>
+    </details>
+    <details class="modmas" id="armado"><summary>${h(t('md_builds'))}</summary>
+      <p class="muted">${h(t('md_builds_note'))}</p>
+      <div class="armados">${(m.tipo === 'pvp' ? ['pvp', 'pve'] : ['pve', 'pvp']).map(armadoHtml).join('')}</div></details>
+    <details class="modmas" id="modo-historial"><summary>${h(t('hi_ficha'))}</summary>${historialModo(m)}</details>
+  </article>`;
 }
 
 /** Personajes recomendados para un modo: las primeras filas de sus listas, las filas de
@@ -8292,7 +8371,7 @@ function panelRecomendados (m) {
   if (m.pvp_filas) LISTS.filter(l => l.group && l.rows.some(r => /pvp/i.test(r.label)))
     .forEach(l => bloques.push(bloqueLista(l, r => /pvp/i.test(r.label))));
   const guia = Object.entries(GUIA_PJ).filter(([, es]) => es.some(e => e.modos.includes(m.id)));
-  return `<div class="bloque"><h4>${h(t('md_recs'))}</h4>
+  return `<div class="bloque"><h2>${h(t('md_recs'))}</h2>
     ${bloques.join('') || `<p class="muted">${h(t('md_no_list'))}</p>`}
     ${guia.length ? `<div class="reclista"><div class="reclh">${h(t('md_guide_mentions'))}
         <span class="muted">${h(t('md_guide_mentions_note'))}</span></div>
@@ -8304,16 +8383,16 @@ function panelRecomendados (m) {
 }
 /** Filas elegidas de una lista importada, con sus personajes. */
 function bloqueLista (l, elegir) {
-  const rows = rowsOf(l), a = assignOf(l.id);
-  const filas = rows.map((r, i) => ({ r, i })).filter(x => elegir(x.r, x.i));
+  const a = assignOf(l.id);
+  const filas = rowsOf(l).map((r, i) => ({ r, i })).filter(x => elegir(x.r, x.i));
   if (!filas.length) return '';
   const vs = allVariants();
-  return `<div class="reclista"><div class="reclh"><b>${h(listName(l))}</b>
+  return `<div class="reclista"><div class="reclh"><h3>${h(listName(l))}</h3>
       <span class="muted">${h(l.author || '')}${l.gameVersion ? ' · ' + h(t('tl_game')) + ' ' + h(l.gameVersion) : ''}</span>
       <button class="btn sm" data-a="verLista" data-id="${l.id}">${h(t('md_see_list'))}</button></div>
     ${filas.map(({ r, i }) => { const en = vs.filter(v => (a[v.key] || []).includes(r.id));
-      return en.length ? `<div class="recfila"><span class="tag solid" style="background:${rowColor(i, rows.length)}" title="${h(r.label)}">${h(r.label)}</span>
-        <div class="minis">${en.map(v => miniPj(v)).join('')}</div></div>` : ''; }).join('')}
+      return en.length ? `<div class="recfila">${placaFila(l, i)}
+        <div class="fila n${nivelFila(l, i)}">${en.map(v => chicoPj(v)).join('')}</div></div>` : ''; }).join('')}
   </div>`;
 }
 
@@ -8324,34 +8403,28 @@ function panelABX (m) {
   const rs = ABX.restricciones.filter(r => r.d === dia);
   const eqs = ABX.equipos.filter(e => e.d === dia);
 
-  const restr = (r) => r.length ? r.map(x => `<span class="tag dim">${icon(x)}${h(dom(x))}</span>`).join(' ') : `<span class="muted">${h(t('md_no_restr'))}</span>`;
-  const cortes = (p, modo) => cortesHtml(p, (m.cancels || {})[modo] || []);
-  return `<div class="bloque"><h4>${h(t('md_abx'))}</h4>
-    <div class="row" style="margin-bottom:8px"><span class="muted">${h(t('md_day'))}</span>
-      <select data-a="abxDia">${dias.map(d => `<option value="${d}" ${d === dia ? 'selected' : ''}>${d}</option>`).join('')}</select>
-      <span class="muted">${h(t('md_day_note').replace('{n}', dias.length))}</span></div>
-    <table class="abx"><tbody>${rs.map(r => `<tr><th>${h(r.m)}</th><td>${restr(r.r)}</td></tr>`).join('')}</tbody></table>
-    ${m.cancels ? `<p class="muted" style="margin:8px 0">${h(bi(m.cancels_nota))} ${Object.entries(m.cancels).map(([modo, tipos]) =>
-      `<b>${h(modo)}</b>: ${h(tipos.map(trTxt).join(', '))}`).join(' · ')}.
-      ${h(t('md_cancel_read'))}</p>` : ''}
-    <p class="row ctpabx" style="gap:6px;margin:8px 0"><span class="muted">${h(t('md_abx_ctp'))}</span>${ctpCorto({ c: GUIA_ARMADO.leyenda.abx.c })}<span class="muted">${h(t('ctp_abx_alt'))}</span>${ctpCorto(GUIA_ARMADO.leyenda.abx.alt)}</p>
-    ${eqs.length ? `<div class="abxeqs">${eqs.map(e => `<div class="abxeq">
-        <div class="row" style="gap:6px;margin-bottom:6px"><span class="tag dim">${h(e.m)}</span>
-          ${e.titulo ? `<span class="tag ghost" style="color:var(--gold)">${trHtml(e.titulo)}</span>` : ''}
-          <span class="muted">${h(t('md_added'))} ${h(e.v || '?')}</span></div>
-        ${e.pj.map(p => { const v = varDeRetrato(p);
-          const rol = p === e.lider && e.dps.includes(p) ? t('md_r_leaddps') : p === e.lider ? t('md_r_lead') : e.dps.includes(p) ? t('md_r_dps') : t('md_r_support');
-          return `<div class="abxpj">${miniPj(v)}<span class="tag dim">${h(rol)}</span>${cortes(p, e.m)}</div>`; }).join('')}
-      </div>`).join('')}</div>` : `<p class="muted">${h(t('md_no_teams'))}</p>`}
+  const restr = (r) => r.length ? r.map(x => `<span>${icon(x)}${h(dom(x))}</span>`).join('') : `<span>${h(t('md_no_restr'))}</span>`;
+  const rolDe = (e, p) => p === e.lider && e.dps.includes(p) ? t('md_r_leaddps') : p === e.lider ? t('md_r_lead') : e.dps.includes(p) ? t('md_r_dps') : t('md_r_support');
+  return `<div class="bloque abxbloque"><h2>${h(t('md_day'))}</h2>
+    <p class="muted">${h(t('md_day_note').replace('{n}', dias.length))}</p>
+    <div class="dias" role="group" aria-label="${h(t('md_day'))}">${dias.map(d => `<button class="${d === dia ? 'on' : ''}" aria-pressed="${d === dia}" data-a="abxDia" data-v="${d}">${d}</button>`).join('')}</div>
+    ${rs.map(r => { const es = eqs.filter(e => e.m === r.m), tipos = (m.cancels || {})[r.m];
+      return `<section class="dif" data-modo="${h(r.m)}"><div class="difpide"><h3>${h(r.m)}</h3><div class="pide">${restr(r.r)}</div>
+          ${tipos ? `<p class="muted">${h(t('md_cortan').replace('{x}', tipos.map(trTxt).join(', ')))}</p>` : ''}</div>
+        <div class="trios">${es.map(e => `<div class="trio"><p class="muted">${e.titulo ? `<b>${trHtml(e.titulo)}</b>. ` : ''}${h(t('md_added'))} ${h(e.v || '?')}</p>
+          <div class="triox">${e.pj.map(p => chicoPj(varDeRetrato(p), rolDe(e, p), cortesHtml(p, tipos || []))).join('')}</div></div>`).join('')
+          || `<p class="muted">${h(t('md_no_teams'))}</p>`}</div></section>`; }).join('')}
+    ${m.cancels ? `<p class="muted">${h(bi(m.cancels_nota))} ${h(t('md_cancel_read'))}</p>` : ''}
+    <p class="row ctpabx"><span class="muted">${h(t('md_abx_ctp'))}</span>${ctpCorto({ c: GUIA_ARMADO.leyenda.abx.c })}<span class="muted">${h(t('ctp_abx_alt'))}</span>${ctpCorto(GUIA_ARMADO.leyenda.abx.alt)}</p>
     <div class="fuentes">${fuentesHtml(['tv-abxl'])}</div>
   </div>`;
 }
 
 /** C.T.P.s recomendados para un tipo de modo, con la descripción de thanosvibs. */
 function panelCTPs (tipo) {
-  if (tipo === 'abx') return `<div class="bloque"><h4>${h(t('ctp_eq_title_abx'))}</h4>${ctpsAbxHtml()}</div>`;
+  if (tipo === 'abx') return `<div class="bloque"><h2>${h(t('ctp_eq_title_abx'))}</h2>${ctpsAbxHtml()}</div>`;
   const grupos = (GUIA.ctp_ranking || { grupos: [] }).grupos.filter(g => g.id === tipo || (g.id === 'otros'));
-  return `<div class="bloque"><h4>${h(t('md_ctps'))}</h4>
+  return `<div class="bloque"><h2>${h(t('md_ctps'))}</h2>
     ${grupos.map(g => `<p class="muted">${h(bi(g))}</p><div class="ctps">${g.ctps.map(id => {
       const c = CTPS.find(x => x.id === id); return c ? ctpDetalle(c) : ''; }).join('')}</div>`).join('')}
     <div class="fuentes">${fuentesHtml(GUIA.ctp_ranking && GUIA.ctp_ranking.fuente)}</div>
@@ -8470,7 +8543,7 @@ function renderTeams () {
 // En una ventana angosta los paneles se ven de a uno, con pestañas abajo (ui.movil).
 // ============================================================================
 function mesaVs () { return integrantes(U.mesa.members).vs; }
-/** La mesa es de tu cuenta (armar un equipo): se ve en Mi cuenta › Equipos y, en las demás pantallas, solo si está abierta
+/** La mesa es de tu cuenta (armar un equipo): se ve en Mi cuenta › Tus equipos y, en las demás pantallas, solo si está abierta
  *  (U.prefs.mesa: el botón «Mesa» de la barra; poner a alguien en la mesa la abre). Con la mesa cerrada, las pantallas del
  *  juego no muestran nada del armado. */
 function mesaVisible () { return U.prefs.mesa || ui.view === 'teams'; }
@@ -8509,12 +8582,10 @@ function botonPoner (v) {
   const ya = U.mesa.members.includes(v.key);
   return `<button class="btn sm ${ya ? '' : 'primary'}" data-a="mesaPoner" data-key="${v.key}" ${ya ? 'disabled' : ''}>${h(t(ya ? 'ms_en_mesa' : 'ms_poner'))}</button>`;
 }
-/** La lista de la izquierda (en la ficha y en Equipos): el roster con sus filtros, su búsqueda y su orden (los mismos
+/** La lista de la izquierda (en Equipos): el roster con sus filtros, su búsqueda y su orden (los mismos
  *  del roster: una sola regla, rosterData), para pasar de uno a otro y poner en la mesa. */
 function panelListaHtml () {
   const lista = rosterData(), P = U.prefs, activos = filtrosActivos(), total = allVariants().length;
-  const v = ui.view === 'detail' ? variant(ui.charId, ui.uniformId) : null;
-  const conMesa = mesaVisible();
   return `<div class="panelcab"><span>${h(t('ms_lista_n').replace('{n}', lista.length).replace('{t}', total))}</span></div>
     <div class="plfiltros">
       <div class="search"><input id="q" placeholder="${h(t('search_ph'))}" value="${h(ui.search)}" data-a="search"></div>
@@ -8524,14 +8595,14 @@ function panelListaHtml () {
         <div class="seg">${[['todo', 'all'], ['base', 'bases'], ['uni', 'uniforms']].map(([k, c]) =>
           `<button class="${P.kind === k ? 'on' : ''}" data-a="kind" data-v="${k}">${h(t(c))}</button>`).join('')}</div>
       </div>
-      ${ui.plFiltros ? `<div class="filterpanel plpanel">${filtrosHtml()}</div>` : ''}
+      ${ui.plFiltros ? `<div class="filterpanel plpanel">${filtrosHtml(true)}</div>` : ''}
     </div>
-    <div class="plitems">${lista.length ? lista.map(x => `<div class="plit${v && x.key === v.key ? ' on' : ''}${conMesa ? '' : ' sola'}">
-      <button class="plabrir" data-a="fichaVecina" data-cid="${x.cid}" data-uid="${x.uid || ''}" ${v && x.key === v.key ? 'aria-current="true"' : ''}>
+    <div class="plitems">${lista.length ? lista.map(x => `<div class="plit">
+      <button class="plabrir" data-a="fichaVecina" data-cid="${x.cid}" data-uid="${x.uid || ''}">
         <span class="plfoto" style="--cc:${classColor(x.c)}">${shot(x.id)}</span>
         <span class="pltx"><b>${h(x.name)}</b><small>${h(x.uid ? x.sub : t('base_word'))}</small></span>
         <span class="tag dim">${h(x.t)}</span></button>
-      ${!conMesa ? '' : U.mesa.members.includes(x.key) ? `<span class="plmas en" title="${h(t('ms_en_mesa'))}" aria-label="${h(t('ms_en_mesa'))}">✓</span>`
+      ${U.mesa.members.includes(x.key) ? `<span class="plmas en" title="${h(t('ms_en_mesa'))}" aria-label="${h(t('ms_en_mesa'))}">✓</span>`
         : `<button class="plmas" data-a="mesaPoner" data-key="${x.key}" title="${h(t('ms_poner') + ': ' + fullLabel(x))}" aria-label="${h(t('ms_poner') + ': ' + fullLabel(x))}">+</button>`}
     </div>`).join('') : `<p class="muted plvacio">${h(t('no_match'))}</p>`}</div>`;
 }
@@ -8612,6 +8683,7 @@ function bandejaHtml () {
 function movilTabsHtml (conLista, conMesa, derecha) {
   const tabs = (conLista ? [['lista', t('ms_lista_tab')]] : []).concat([['centro', t('ms_ver_tab')]])
     .concat(derecha ? [['mesa', conMesa ? t('ms_title') + ' · ' + U.mesa.members.length : t('ms_cmp') + ' · ' + ui.picks.length]] : []);
+  if (tabs.length < 2) return '';
   return `<nav class="movtabs" aria-label="${h(t('ms_title'))}">${tabs.map(([k, n]) => `<button data-a="movil" data-v="${k}" aria-pressed="${ui.movil === k}">${h(n)}</button>`).join('')}</nav>`;
 }
 
@@ -8623,6 +8695,8 @@ function movilTabsHtml (conLista, conMesa, derecha) {
 // Tus tier lists quedan en Tier lists, junto a las públicas (decisión de la arquitectura: un solo lugar para cada cosa).
 // ============================================================================
 const CUENTA_TABS = ['resumen', 'roster', 'plan', 'equipos', 'progreso', 'propios', 'marcas', 'cromos', 'capa'];
+/** Los cuatro lugares de Mi cuenta, con sus apartados: tus personajes, tus equipos, qué jugar hoy, y los mazos y la copia. */
+const CUENTA_LUGARES = [['personajes', ['roster', 'progreso', 'propios', 'marcas']], ['equipos', ['equipos']], ['hoy', ['plan']], ['mazos', ['cromos', 'capa']]];
 /** El apartado de Mi cuenta en el que se está: Equipos y el editor de personajes son vistas propias. */
 function cuentaTabActual () { return ui.view === 'teams' ? 'equipos' : ui.view === 'editor' ? 'propios' : ui.cuentaTab; }
 /** Cuánto hay en cada apartado, para la sub-barra y el resumen. */
@@ -8638,15 +8712,17 @@ function cuentaCuentas () {
  *  acción (attrs: los data-a de su botón), su texto y cuántos tiene (n, si no es 0). juego: con el color de las secciones
  *  del juego (la de Mi cuenta lleva el suyo). */
 function subBarraHtml (rotulo, tabs, actual, juego) {
-  return `<div class="cucab${juego ? ' juego' : ''}"><span class="curot">${h(rotulo)}</span>
+  return `<div class="cucab${juego ? ' juego' : ''}">${rotulo ? `<span class="curot">${h(rotulo)}</span>` : ''}
     <div class="cutabs" role="tablist">${tabs.map(x => `<button class="cutab ${actual === x.k ? 'on' : ''}" role="tab" aria-selected="${actual === x.k}"
       ${x.attrs}>${h(x.txt)}${x.n ? ` <span class="cun">${x.n}</span>` : ''}</button>`).join('')}</div></div>`;
 }
-/** La sub-barra de Mi cuenta, arriba de cada uno de sus apartados. */
+/** La acción que abre un apartado de Mi cuenta (Equipos es una vista propia). */
+function irACuenta (k) { return k === 'equipos' ? 'data-a="goTeams"' : `data-a="cuentaTab" data-v="${k}"`; }
+/** La sub-barra de Mi cuenta: los cuatro lugares y, si el que se ve tiene varios apartados, los suyos abajo. */
 function cuentaCabHtml () {
-  const n = cuentaCuentas();
-  return subBarraHtml(t('nav_cuenta'), CUENTA_TABS.map(k => ({ k, txt: t('cu_tab_' + k), n: n[k],
-    attrs: k === 'equipos' ? 'data-a="goTeams"' : `data-a="cuentaTab" data-v="${k}"` })), cuentaTabActual(), false);
+  const n = cuentaCuentas(), tab = cuentaTabActual(), aqui = CUENTA_LUGARES.find(([, ks]) => ks.includes(tab));
+  return subBarraHtml('', CUENTA_LUGARES.map(([k, ks]) => ({ k, txt: t('cu_l_' + k), attrs: irACuenta(ks[0]) })), aqui && aqui[0], false)
+    + (aqui && aqui[1].length > 1 ? `<div class="cusub">${subBarraHtml('', aqui[1].map(k => ({ k, txt: t('cu_tab_' + k), n: n[k], attrs: irACuenta(k) })), tab, false)}</div>` : '');
 }
 function renderCuenta () {
   const cuerpo = { resumen: cuentaResumen, roster: cuentaRoster, plan: cuentaPlan, progreso: cuentaProgreso, propios: cuentaPropios, marcas: cuentaMarcas, cromos: cuentaCromos,
@@ -8654,22 +8730,26 @@ function renderCuenta () {
   if (!cuerpo) throw new Error('apartado de Mi cuenta desconocido: ' + ui.cuentaTab);
   return cuerpo();
 }
-/** El resumen: una tarjeta por apartado, con lo que hay y adónde lleva. */
+/** El resumen: los cuatro lugares, cada uno con sus apartados y cuánto hay en cada uno. */
 function cuentaResumen () {
   const n = cuentaCuentas();
-  const tarjeta = (attrs, titulo, valor, detalle) => `<button class="cutile" ${attrs}><span class="k">${h(titulo)}</span>
-    ${valor != null ? `<span class="v">${valor}</span>` : ''}<span class="d">${h(detalle)}</span></button>`;
+  const mios = CHARS.filter(ch => U.ruta[ch.id]).slice(0, 8), eq = U.teams[0];
+  const linea = (attrs, titulo, valor, detalle) => `<button class="cutile" ${attrs}><span class="v">${valor}</span><span class="k">${h(titulo)}</span><span class="d">${h(detalle)}</span></button>`;
+  const lugar = (k, cuerpo) => `<section class="puerta" data-lugar="${k}"><h2>${h(t('cu_l_' + k))}</h2><p>${h(t('cu_l_' + k + '_d'))}</p>${cuerpo}</section>`;
   return `<div class="page-head"><div><h1>${h(t('nav_cuenta'))}</h1><div class="sub">${h(t('cu_note'))}</div></div></div>
     <div class="cuhub">
-      ${tarjeta('data-a="cuentaTab" data-v="roster"', t('cu_ros_t'), n.roster, t('cu_ros_d').replace('{n}', CHARS.length))}
-      ${tarjeta('data-a="cuentaTab" data-v="plan"', t('cu_tab_plan'), null, t('cu_plan_d'))}
-      ${tarjeta('data-a="goTeams"', t('cu_eq_t'), n.equipos, t('cu_eq_d').replace('{f}', U.favoritos.length).replace('{d}', U.descartados.length).replace('{m}', U.mesa.members.length))}
-      ${tarjeta('data-a="cuentaTab" data-v="progreso"', t('cu_prog_t'), n.progreso, t('cu_prog_d').replace('{r}', n.ruta).replace('{c}', n.topes))}
-      ${tarjeta('data-a="cuentaTab" data-v="propios"', t('cu_tab_propios'), n.propios, t('cu_prop_d').replace('{n}', n.creados).replace('{e}', n.editados))}
-      ${tarjeta('data-a="cuentaTab" data-v="marcas"', t('cu_marcas_t'), n.marcas, t('cu_marcas_d'))}
-      ${tarjeta('data-a="cuentaListas"', t('cu_listas_t'), n.listas, t('cu_listas_d').replace('{c}', n.cambios))}
-      ${tarjeta('data-a="cuentaTab" data-v="cromos"', t('cu_cr_t'), n.cromos, t('cu_cr_d').replace('{a}', U.cromos.mazos[0].length).replace('{b}', U.cromos.mazos[1].length))}
-      ${tarjeta('data-a="cuentaTab" data-v="capa"', t('cu_tab_capa'), null, t('cu_capa_d'))}
+      ${lugar('personajes', `${mios.length ? `<div class="chicos">${mios.map(ch => { const v = varUsada(ch).v;
+          return `<button${clase(v)} data-a="abrirEn" data-cid="${v.cid}" data-uid="${v.uid || ''}" data-tab="cuenta" title="${h(fullLabel(v))}">${shot(v.id)}</button>`; }).join('')}</div>` : ''}
+        ${linea(irACuenta('roster'), t('cu_ros_t'), n.roster, t('cu_ros_d').replace('{n}', CHARS.length))}
+        ${linea(irACuenta('progreso'), t('cu_prog_t'), n.progreso, t('cu_prog_d').replace('{r}', n.ruta).replace('{c}', n.topes))}
+        ${linea(irACuenta('propios'), t('cu_tab_propios'), n.propios, t('cu_prop_d').replace('{n}', n.creados).replace('{e}', n.editados))}
+        ${linea(irACuenta('marcas'), t('cu_marcas_t'), n.marcas, t('cu_marcas_d'))}`)}
+      ${lugar('equipos', `${eq ? `<div class="trio"><p class="muted">${h(eq.name)}</p><div class="triox">${eq.members.map(k => variant(...k.split('::'))).filter(Boolean).map(v => chicoPj(v, v.key === eq.lider ? t('ms_lider') : '')).join('')}</div></div>` : ''}
+        ${linea(irACuenta('equipos'), t('cu_eq_t'), n.equipos, t('cu_eq_d').replace('{f}', U.favoritos.length).replace('{d}', U.descartados.length).replace('{m}', U.mesa.members.length))}
+        ${linea('data-a="cuentaListas"', t('cu_listas_t'), n.listas, t('cu_listas_d').replace('{c}', n.cambios))}`)}
+      ${lugar('hoy', `<div class="row"><button class="btn primary" data-a="irPlan" data-v="wb">${h(t('cu_plan_wb'))}</button><button class="btn primary" data-a="irPlan" data-v="ab">${h(t('cu_plan_ab'))}</button></div>`)}
+      ${lugar('mazos', `${linea(irACuenta('cromos'), t('cu_cr_t'), n.cromos, t('cu_cr_d').replace('{a}', U.cromos.mazos[0].length).replace('{b}', U.cromos.mazos[1].length))}
+        <button class="btn" ${irACuenta('capa')}>${h(t('cu_capa_d'))}</button>`)}
     </div>`;
 }
 /** Tu progreso con cada personaje: el paso de la hoja de ruta al que llegó y los topes que cargaste. Se edita en su ficha. */
@@ -8730,7 +8810,7 @@ function varUsada (ch) {
   return { v: variant(ch.id, u ? uid : null), perdido: !!uid && !u };
 }
 
-/** Mi cuenta › Tu roster: a quién tenés y en qué categoría, un toque por personaje, con la búsqueda y los filtros del roster
+/** Mi cuenta › A quién tenés: a quién tenés y en qué categoría, un toque por personaje, con la búsqueda y los filtros del roster
  *  (rosterData: un personaje está si alguna de sus versiones pasa los filtros), por nombre. */
 function cuentaRoster () {
   const vistos = new Set();
@@ -8765,7 +8845,7 @@ function cuentaRoster () {
       <div class="seg">${['todos', 'si', 'no'].map(k => `<button class="${ten === k ? 'on' : ''}" data-a="rosTen" data-v="${k}">${h(t('ro_ten_' + k))}</button>`).join('')}</div>
       <span class="muted">${h(t('ro_cuenta').replace('{n}', tenes).replace('{t}', CHARS.length).replace('{l}', lista.length))}</span>
     </div>
-    ${ui.plFiltros ? `<div class="filterpanel plpanel">${filtrosHtml()}</div>` : ''}
+    ${ui.plFiltros ? `<div class="filterpanel plpanel">${filtrosHtml(true)}</div>` : ''}
     ${lista.length ? `<div class="roslista">${lista.map(fila).join('')}</div>` : `<div class="empty"><div>${h(t('no_match'))}</div></div>`}
     <div class="fuentes">${fuentesHtml(GUIA.progresion.fuente)}</div>`;
 }
@@ -8857,7 +8937,7 @@ function lesDanAlQuePega (p, si) {
   return out.sort((a, b) => fullLabel(a.f.v).localeCompare(fullLabel(b.f.v)));
 }
 
-/** Mi cuenta › Planificador. */
+/** Mi cuenta › Qué jugar hoy. */
 function cuentaPlan () {
   const P = ui.plan, c = casoPlan(), l = listById(c.lista);
   if (!l) throw new Error('falta la tier list ' + c.lista);
@@ -9121,7 +9201,7 @@ function renderEditor () {
     const on = multi ? d[field].includes(v) : d[field] === v;
     return `<button class="chip ${on ? 'on' : ''}" data-a="edPick" data-f="${field}" data-v="${h(v)}" data-multi="${multi ? 1 : 0}">${icon(v)}${h(dom(v))}</button>`;
   }).join('');
-  const field = (label, inner) => `<div style="margin-bottom:12px"><div class="lbl" style="font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-3);margin-bottom:6px;font-weight:700">${h(label)}</div>${inner}</div>`;
+  const field = (label, inner) => `<div style="margin-bottom:12px"><div class="lbl" style="margin-bottom:6px;font-weight:700">${h(label)}</div>${inner}</div>`;
   let body = '';
   if (ui.edStep === 0) {
     body = field(t('ed_name'), `<input style="width:100%;max-width:420px" data-a="edField" data-f="name" value="${h(d.name)}">`)
@@ -9179,7 +9259,7 @@ function renderSettings () {
   ${seccionGuiaArmado()}
 
   <div class="section"><h3>${h(t('st_brand'))}</h3>
-    <div style="width:200px;height:52px;border-radius:var(--r-sm);overflow:hidden;background:var(--surface-2);display:flex;align-items:center;justify-content:center">
+    <div style="width:200px;height:52px;overflow:hidden;background:var(--surface-2);display:flex;align-items:center;justify-content:center">
       ${imgUrl('brand-logo') ? `<img src="${imgUrl('brand-logo')}" style="max-width:100%;max-height:100%">` : `<span class="muted">${h(t('st_no_logo'))}</span>`}
     </div>
     <div class="row" style="margin-top:10px">
@@ -9222,9 +9302,9 @@ function seccionGuiaArmado () {
     <p class="muted" style="margin-bottom:12px">${h(t('ga_st_note'))}</p>
     <div class="statgrid" style="margin-bottom:12px">
       <div class="stat"><div class="k">${h(t('ga_st_version'))}</div><div class="v">${h(G.version)}</div>
-        <div class="muted" style="font-size:11px">${h(t('ga_st_taken').replace('{f}', E.tomada))}</div></div>
+        <div class="muted">${h(t('ga_st_taken').replace('{f}', E.tomada))}</div></div>
       <div class="stat"><div class="k">${h(t('ga_st_checked'))}</div><div class="v">${h(E.comprobada)}</div>
-        <div class="muted" style="font-size:11px">${h(t(rx ? 'ga_st_bad' : 'ga_st_ok'))}</div></div>
+        <div class="muted">${h(t(rx ? 'ga_st_bad' : 'ga_st_ok'))}</div></div>
       <div class="stat"><div class="k">${h(t('ga_st_chars'))}</div><div class="v">${Object.keys(G.pj).length}</div></div>
     </div>
     ${rx ? `<div class="bloque aviso ga-rechazo" style="margin-bottom:12px"><p><b>⚠ ${h(t('ga_st_rejected').replace('{f}', E.comprobada)
@@ -9247,18 +9327,18 @@ function seccionActualizaciones () {
   if (NOV.buscando) estado = `<span class="muted">${h(t('ac_checking'))}</span>`;
   else if (n.error || (NOV.app && NOV.app.error)) estado = `<span class="tag solid" style="background:var(--danger)">${h(t('av_check_err'))}</span> <span class="muted">${h([n.error, NOV.app && NOV.app.error].filter(Boolean).join(' · '))}</span>`;
   else if (p && p.corriendo) estado = `<span class="muted">${h(t('av_dl'))}…</span>`;
-  else if (n.hay || (NOV.app && NOV.app.hay)) estado = `<span class="tag solid" style="background:var(--gold)">${h(t(n.hay ? 'ac_new' : 'ac_new_app'))}</span>`;
+  else if (n.hay || (NOV.app && NOV.app.hay)) estado = `<span class="tag solid" style="background:var(--aviso)">${h(t(n.hay ? 'ac_new' : 'ac_new_app'))}</span>`;
   else if (NOV.hora) estado = `<span class="tag dim">${h(t('ac_uptodate'))}</span>`;
   else estado = '';
   return `<div class="section" id="seccion-actualizaciones"><h3>${h(t('ac_title'))}</h3>
     <p class="muted" style="margin-bottom:12px">${h(t('ac_note'))}</p>
     <div class="statgrid" style="margin-bottom:12px">
       <div class="stat"><div class="k">${h(t('ac_app'))}</div><div class="v">${h(ESCRITORIO.version)}</div>
-        <div class="muted" style="font-size:11px">${NOV.app && NOV.app.hay ? h(t('ap_new').replace('{v}', NOV.app.version)) : ''}</div></div>
+        <div class="muted">${NOV.app && NOV.app.hay ? h(t('ap_new').replace('{v}', NOV.app.version)) : ''}</div></div>
       <div class="stat"><div class="k">${h(t('ac_local'))}</div><div class="v">${h(loc.juego || '?')}</div>
-        <div class="muted" style="font-size:11px">${h(t('ac_built'))} ${h(loc.generado || '?')}</div></div>
+        <div class="muted">${h(t('ac_built'))} ${h(loc.generado || '?')}</div></div>
       <div class="stat"><div class="k">${h(t('ac_remote'))}</div><div class="v">${h(rem.juego || '—')}</div>
-        <div class="muted" style="font-size:11px">${rem.generado ? h(t('ac_built') + ' ' + rem.generado) : ''}
+        <div class="muted">${rem.generado ? h(t('ac_built') + ' ' + rem.generado) : ''}
           ${NOV.hora ? ' · ' + h(t('ac_checked')) + ' ' + h(NOV.hora.toLocaleTimeString(LANG === 'es' ? 'es-AR' : 'en-US', { hour: '2-digit', minute: '2-digit', hour12: LANG !== 'es' })) : ''}</div></div>
     </div>
     <div class="row" style="margin-bottom:12px">${estado}
@@ -9279,44 +9359,69 @@ function pintarActualizaciones () {
 }
 
 // ============================================================================
+// REFERENCIA: lo que se consulta de vez en cuando (Objetos, Guía, Glosario e Histórico), en una sola sección de la barra
+// ============================================================================
+const REFERENCIA = [['objetos', 'goObjetos', 'nav_objetos'], ['guia', 'goGuia', 'nav_guia'], ['glosario', 'goGlosario', 'nav_glossary'], ['historico', 'goHistorico', 'nav_history']];
+function refCabHtml () {
+  return subBarraHtml('', REFERENCIA.map(([k, a, n]) => ({ k, txt: t(n), attrs: `data-a="${a}"` })), ui.view, true);
+}
+function renderReferencia () {
+  return `<div class="page-head"><div><h1>${h(t('nav_referencia'))}</h1></div></div>
+    <div class="cuhub ref">${REFERENCIA.map(([k, a, n]) => `<button class="puerta" data-a="${a}"><h2>${h(t(n))}</h2><p>${h(t('ref_' + k))}</p>${
+      k === 'objetos' ? `<span class="refico">${CTPS.map(c => ctpIcono(c.id)).join('')}</span>` : ''}</button>`).join('')}</div>`;
+}
+
+// ============================================================================
 // NAV + DISPATCH
 // ============================================================================
 /** Vistas del juego que cuelgan del roster (la ficha y la comparativa) y vistas de Mi cuenta. */
 const VISTAS_ROSTER = ['roster', 'detail', 'compare'], VISTAS_CUENTA = ['cuenta', 'teams', 'editor'];
-/** La barra separa lo del juego de lo tuyo: a la izquierda las secciones del juego; a la derecha, Mi cuenta y la mesa de armado, que se
- *  muestra u oculta con su botón. La sección en la que se está queda marcada también dentro de una ficha o comparando. */
+/** La barra: las cinco secciones, la búsqueda, la mesa, los avisos y un botón con lo que se toca de vez en cuando (ajustes,
+ *  idioma, ayuda y recorrido). La sección en la que se está queda marcada también dentro de una ficha o comparando. En el
+ *  celular, las secciones van abajo (styles.css). La búsqueda achica Personajes mientras se escribe; en las demás pantallas
+ *  ofrece a quién abrir (sugerenciasHtml). */
 function renderNav () {
-  const link = (vistas, clave, act) => `<button class="navlink ${vistas.includes(ui.view) ? 'on' : ''}" data-a="${act}">${h(t(clave))}</button>`;
-  const fija = ui.view === 'teams', max = tamModo(U.mesa.modeId);
+  const link = (vistas, clave, act, extra) => { const on = vistas.includes(ui.view);
+    return `<button class="navlink ${on ? 'on' : ''}${extra || ''}" ${on ? 'aria-current="true"' : ''} data-a="${act}">${h(t(clave))}</button>`; };
+  const fija = ui.view === 'teams', max = tamModo(U.mesa.modeId), enRoster = ui.view === 'roster';
   return `<nav class="topnav">
     <span class="brand" data-a="back">${imgUrl('brand-logo')
       ? `<img src="${imgUrl('brand-logo')}" style="height:26px">`
-      : `<span class="dot"></span><span class="brandtx">TA GUIANAEL</span> <span style="color:var(--accent)">MFF</span>`}</span>
-    <div class="navgrupo" role="group" aria-label="${h(t('nav_juego'))}" data-rec="nav-juego">
+      : `<span class="brandtx">TA GUIANAEL</span> <i>MFF</i>`}</span>
+    <div class="navgrupo" role="group" aria-label="${h(t('nav_secciones'))}" data-rec="nav-secciones">
       ${link(VISTAS_ROSTER, 'nav_roster', 'back')}
-      ${link(['tierlist'], 'nav_tierlists', 'goTier')}
       ${link(['modos'], 'nav_modes', 'goModos')}
-      ${link(['objetos'], 'nav_objetos', 'goObjetos')}
-      ${link(['glosario'], 'nav_glossary', 'goGlosario')}
-      ${link(['historico'], 'nav_history', 'goHistorico')}
-      ${link(['guia'], 'nav_guia', 'goGuia')}
+      ${link(['tierlist'], 'nav_tierlists', 'goTier')}
+      ${link(['referencia', ...REFERENCIA.map(([k]) => k)], 'nav_referencia', 'goReferencia')}
+      ${link(VISTAS_CUENTA, 'nav_cuenta', 'goCuenta', ' mia')}
     </div>
-    <span class="navspace"></span>
-    <div class="navgrupo cuenta" role="group" aria-label="${h(t('nav_cuenta'))}" data-rec="nav-cuenta">
-      ${link(VISTAS_CUENTA, 'nav_cuenta', 'goCuenta')}
+    <div class="busca"><input type="search" id="${enRoster ? 'q' : 'qg'}" data-a="${enRoster ? 'search' : 'buscar'}" value="${h(enRoster ? ui.search : '')}" autocomplete="off"
+      placeholder="${h(t('search_ph'))}" aria-label="${h(t('search_ph'))}"><div class="busug" id="sug"></div></div>
+    <div class="navtools">
       <button class="mesabtn${mesaVisible() ? ' on' : ''}" data-a="mesaToggle" aria-pressed="${mesaVisible()}" ${fija ? 'disabled' : ''}
         title="${h(t(fija ? 'nav_mesa_fija' : 'nav_mesa_t'))}">${h(t('ms_title'))} <b>${U.mesa.members.length}/${max}</b></button>
+      <button id="avisosbtn" class="avisosbtn" data-a="avisosToggle" aria-controls="avisos" title="${h(t('av_btn_t'))}" hidden></button>
+      <button class="menubtn${ui.view === 'settings' ? ' on' : ''}" data-a="menuToggle" aria-expanded="${ui.menu}" aria-controls="navmenu" title="${h(t('nav_menu_t'))}" aria-label="${h(t('nav_menu_t'))}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
     </div>
-    <div class="navtools">
-      <button class="ayudabtn${U.prefs.ayuda ? ' on' : ''}" data-a="ayudaToggle" aria-pressed="${!!U.prefs.ayuda}" title="${h(t('ay_toggle_t'))}">${h(t('ay_toggle'))}</button>
-      <button class="ayudabtn" data-a="recorrido" title="${h(t('rc_btn_t'))}">${h(t('rc_btn'))}</button>
-      <button class="langbtn" data-a="lang" title="${h(t('lang_title'))}">
-        <span class="${LANG === 'es' ? 'on' : ''}">ES</span><span class="${LANG === 'en' ? 'on' : ''}">EN</span>
-      </button>
-      ${link(['settings'], 'nav_settings', 'goSettings')}
+    <div class="navmenu" id="navmenu" ${ui.menu ? '' : 'hidden'}>
+      <button data-a="goSettings">${h(t('nav_settings'))}</button>
+      <button class="ayudabtn${U.prefs.ayuda ? ' on' : ''}" data-a="ayudaToggle" aria-pressed="${!!U.prefs.ayuda}" title="${h(t('ay_toggle_t'))}">${h(t('ay_toggle'))}<b>${h(t(U.prefs.ayuda ? 'ay_si' : 'ay_no'))}</b></button>
+      <button data-a="recorrido" title="${h(t('rc_btn_t'))}">${h(t('rc_btn'))}</button>
+      <button class="langbtn" data-a="lang" title="${h(t('lang_title'))}">${h(t('rc_barra_idioma_t'))}<b><span class="${LANG === 'es' ? 'on' : ''}">ES</span> <span class="${LANG === 'en' ? 'on' : ''}">EN</span></b></button>
     </div>
-    <button id="avisosbtn" class="avisosbtn" data-a="avisosToggle" aria-controls="avisos" title="${h(t('av_btn_t'))}" hidden></button>
   </nav>`;
+}
+/** A quién abrir con lo que se escribió en la búsqueda de la barra: primero los que empiezan con eso. */
+const SUG_N = 9;
+function sugerenciasHtml (texto) {
+  const q = texto.trim().toLowerCase();
+  if (q.length < 2) return '';
+  const peso = (v) => { const n = v.name.toLowerCase(); return n.startsWith(q) ? 0 : n.includes(q) ? 1 : 2; };
+  const vs = allVariants().filter(v => v.name.toLowerCase().includes(q) || v.sub.toLowerCase().includes(q)).sort((a, b) => peso(a) - peso(b));
+  if (!vs.length) return `<p>${h(t('no_match'))}</p>`;
+  return vs.slice(0, SUG_N).map(v => `<button${clase(v)} data-a="fichaVecina" data-cid="${v.cid}" data-uid="${v.uid || ''}"><span class="shot">${shot(v.id)}</span>
+    <span><b>${h(v.name)}</b><small>${h(v.uid ? v.sub : t('base_word'))}</small></span></button>`).join('');
 }
 function render () {
   anotarLugar();
@@ -9334,10 +9439,11 @@ function render () {
     case 'tierlist': body = renderTierList(); break;
     case 'modos':    body = renderModos(); break;
     case 'teams':    body = renderTeams(); break;
-    case 'glosario': body = renderGlosario(); break;
-    case 'objetos':  body = objetosCabHtml() + renderObjetos(); break;
-    case 'guia':     body = guiaCabHtml() + renderGuia(); break;
-    case 'historico': body = renderHistorico(); break;
+    case 'referencia': body = renderReferencia(); break;
+    case 'glosario': body = refCabHtml() + renderGlosario(); break;
+    case 'objetos':  body = refCabHtml() + objetosCabHtml() + renderObjetos(); break;
+    case 'guia':     body = refCabHtml() + guiaCabHtml() + renderGuia(); break;
+    case 'historico': body = refCabHtml() + renderHistorico(); break;
     case 'editor':   body = renderEditor(); break;
     case 'cuenta':   body = renderCuenta(); break;
     case 'settings': body = renderSettings(); break;
@@ -9349,26 +9455,27 @@ function render () {
   if (ui.movil === 'mesa' && !derecha) ui.movil = 'centro';
   // El panel de los avisos va fuera de la barra, que en el celular se desplaza y lo recortaría.
   // Tres paneles (ver MESA DE TRABAJO): la lista y la mesa conservan su desplazamiento al repintar.
-  const conLista = (ui.view === 'detail' && ui.charId != null) || ui.view === 'teams', previo = {};
+  const conLista = ui.view === 'teams', previo = {};
   for (const sel of ['.plista', '.mesa']) { const x = $(sel); if (x) previo[sel] = x.scrollTop; }
   // En Objetos, lo que estaba abierto sigue abierto al repintar (cambiar el grado o un filtro no lo cierra).
   const abiertosObj = [...document.querySelectorAll('main details.objitem[open]')].map(x => x.id);
   $('#app').innerHTML = renderNav() + '<div id="avisos" class="avisos" role="status" hidden></div>'
     + `<div class="trabajo${conLista ? ' con-lista' : ''}${derecha ? '' : ' sin-mesa'}" data-movil="${ui.movil}">`
     + (conLista ? `<aside class="plista" aria-label="${h(t('ms_lista_tab'))}">${panelListaHtml()}</aside>` : '')
-    + '<main>' + body + '</main>'
+    + `<main class="v-${ui.view}">` + body + '</main>'
     + (derecha ? `<aside class="mesa" aria-label="${h(t(conMesa ? 'ms_title' : 'ms_cmp'))}">${(conMesa ? mesaHtml() : '') + (conBandeja ? bandejaHtml() : '')}</aside>` : '')
     + '</div>' + movilTabsHtml(conLista, conMesa, derecha)
     + (ui.aliados != null ? aliadosModal() : '') + tipHtml();
   for (const sel in previo) { const x = $(sel); if (x) x.scrollTop = previo[sel]; }
   for (const id of abiertosObj) { const x = document.getElementById(id); if (x && x.matches('main details.objitem')) x.open = true; }
-  const actual = $('.plista .plit.on'), pl = $('.plista');
-  if (actual && pl && (actual.offsetTop < pl.scrollTop || actual.offsetTop + actual.offsetHeight > pl.scrollTop + pl.clientHeight))
-    pl.scrollTop = actual.offsetTop - pl.clientHeight / 2;
   const q = $('#q');
   if (q && ui.focusSearch) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   pintarAvisos();
   sincronizarLugar();
+  // La ficha toma el color de la clase de lo que muestra (styles.css, [data-clase]).
+  if (ui.view === 'detail') document.body.dataset.clase = variant(ui.charId, ui.uniformId).c; else delete document.body.dataset.clase;
+  const uni = $('.funi.on');
+  if (uni) uni.parentNode.scrollLeft = uni.offsetLeft - uni.parentNode.clientWidth / 2 + uni.offsetWidth / 2;
   document.body.classList.toggle('sin-ayuda', !U.prefs.ayuda);
   ocultarFlotante();
   pintarRecorrido();
@@ -9402,6 +9509,7 @@ const DIRECCIONES = {
               abrir: ([id]) => id === undefined || (LISTS.some(x => x.id === id) && (ui.tierList = id, true)) },
   modos: { palabra: 'modos', partes: () => ui.modoAbierto ? [ui.modoAbierto] : [],
            abrir: ([id]) => { if (id !== undefined && !MODOS.some(m => m.id === id)) return false; ui.modoAbierto = id || null; return true; } },
+  referencia: { palabra: 'referencia', partes: () => [], abrir: () => true },
   objetos: { palabra: 'objetos', partes: () => [ui.objTab], abrir: ([k = 'ctp']) => OBJ_TABS.includes(k) && (ui.objTab = k, true) },
   glosario: { palabra: 'glosario', partes: () => [ui.glTab], abrir: ([k = 'juego']) => ['juego', 'app'].includes(k) && (ui.glTab = k, true) },
   historico: { palabra: 'historico', partes: () => ui.hiPj ? [ui.hiTipo, ui.hiPj] : [ui.hiTipo],
@@ -9465,7 +9573,7 @@ function nombreLugar (d, largo) {
     if (!v) return t('nav_roster');
     return largo ? fullLabel(v) + ' · ' + t('ft_' + d.fichaTab) : v.name;
   }
-  return t({ tierlist: 'nav_tierlists', modos: 'nav_modes', teams: 'nav_teams', cuenta: 'nav_cuenta', glosario: 'nav_glossary', historico: 'nav_history', objetos: 'nav_objetos', guia: 'nav_guia',
+  return t({ tierlist: 'nav_tierlists', modos: 'nav_modes', teams: 'nav_teams', cuenta: 'nav_cuenta', referencia: 'nav_referencia', glosario: 'nav_glossary', historico: 'nav_history', objetos: 'nav_objetos', guia: 'nav_guia',
              settings: 'nav_settings', editor: 'nav_new_char', compare: 'cmp_title' }[d.view] || 'nav_roster');
 }
 window.addEventListener('popstate', (e) => {
@@ -9474,7 +9582,7 @@ window.addEventListener('popstate', (e) => {
   if (!s || !s.lugar) {
     if (ui.rec) cerrarRecorrido();
     if (ui.pq) cerrarPq(false);
-    abrirDireccion(); Object.assign(ui, { aliados: null, tip: null, tlPick: null, focusSearch: false }); render(); window.scrollTo(0, 0);
+    abrirDireccion(); Object.assign(ui, { aliados: null, tip: null, tlPick: null, focusSearch: false }); render(); window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   }
   // «Atrás» con el recorrido abierto lo cierra (la pantalla vuelve a como estaba) y va al lugar anterior, como siempre.
@@ -9507,7 +9615,7 @@ function volverAPosicion () {
 function resaltar (id) {
   const el = document.getElementById(id);
   if (!el) throw new Error('la ficha no tiene el ancla ' + id);
-  const arriba = document.querySelector('nav.topnav').offsetHeight + document.querySelector('.fcab').offsetHeight + 14;
+  const arriba = document.querySelector('nav.topnav').offsetHeight + document.querySelector('.fpest').offsetHeight + 14;
   window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - arriba, behavior: 'instant' });
   el.classList.add('resaltada');
 }
@@ -9530,22 +9638,24 @@ function ejemploRec (cid) {
 }
 const RECORRIDO = [
   { k: 'barra', ir: () => ({}), pasos: [
-    { an: '[data-rec="nav-juego"]', k: 'rc_barra_juego' },
-    { an: '[data-rec="nav-cuenta"]', k: 'rc_barra_cuenta' },
-    { an: 'nav.topnav [data-a="ayudaToggle"]', k: 'rc_barra_ayuda' },
-    { an: 'nav.topnav [data-a="recorrido"]', k: 'rc_barra_rec' },
-    { an: 'nav.topnav [data-a="lang"]', k: 'rc_barra_idioma' },
-    { an: 'nav.topnav [data-a="goSettings"]', k: 'rc_barra_ajustes' }] },
+    { an: '[data-rec="nav-secciones"]', k: 'rc_barra_juego' },
+    { an: 'nav.topnav .busca', k: 'rc_barra_buscar' },
+    { an: 'nav.topnav [data-a="menuToggle"]', k: 'rc_barra_menu' },
+    { an: 'nav.topnav [data-a="ayudaToggle"]', k: 'rc_barra_ayuda', ui: { menu: true } },
+    { an: 'nav.topnav [data-a="recorrido"]', k: 'rc_barra_rec', ui: { menu: true } },
+    { an: 'nav.topnav [data-a="lang"]', k: 'rc_barra_idioma', ui: { menu: true } },
+    { an: 'nav.topnav [data-a="goSettings"]', k: 'rc_barra_ajustes', ui: { menu: true } }] },
   { k: 'roster', ir: () => ({ view: 'roster' }), pasos: [
-    { an: '.toolbar .search', k: 'rc_roster_buscar' },
+    { an: 'nav.topnav .busca', k: 'rc_roster_buscar' },
     { an: '.toolbar [data-a="toggleFilters"]', k: 'rc_roster_filtros' },
     { an: '.toolbar [data-a="sort"]', k: 'rc_roster_orden' },
     { an: 'main [data-a="open"]', k: 'rc_roster_pj' },
     { an: '.toolbar [data-a="pickMode"]', k: 'rc_roster_cmp' }] },
   { k: 'ficha', ir: (aqui) => aqui ? {} : { view: 'detail', charId: ejemploRec(RECORRIDO_EJEMPLO.ficha), uniformId: 'base' }, pasos: [
-    { an: '.fcab-id', k: 'rc_ficha_cab', ui: { fichaTab: 'resumen' } },
+    { an: '.fcab-nom', k: 'rc_ficha_cab', ui: { fichaTab: 'resumen' } },
+    { an: '.puestos', k: 'rc_ficha_resumen', ui: { fichaTab: 'resumen' } },
+    { an: '.funis', k: 'rc_ficha_unis', ui: { fichaTab: 'resumen' } },
     { an: '.ftabs', k: 'rc_ficha_tabs', ui: { fichaTab: 'resumen' } },
-    { an: '.resumen3 > .bloque', k: 'rc_ficha_resumen', ui: { fichaTab: 'resumen' } },
     { an: '#kit .kitfila:not(.cab)', k: 'rc_ficha_kit', ui: { fichaTab: 'skills' } },
     { an: '.skill .top', k: 'rc_ficha_skill', ui: { fichaTab: 'skills' } },
     { an: '#fcuerpo > .section > h3', k: 'rc_ficha_armado', ui: { fichaTab: 'armado' } },
@@ -9562,9 +9672,9 @@ const RECORRIDO = [
     { an: '.tierrow .tlchip', k: 'rc_tl_fila' },
     { an: 'main [data-a="tlEditar"]', k: 'rc_tl_editar' }] },
   { k: 'modos', ir: () => ({ view: 'modos' }), pasos: [
-    { an: '[data-rec="modos-filtro"]', k: 'rc_modos_filtro' },
-    { an: '.modos .modo', k: 'rc_modos_modo' },
-    { an: '#armado > h3', k: 'rc_modos_armado' }] },
+    { an: '[data-rec="modos-lista"]', k: 'rc_modos_filtro' },
+    { an: '.mod h1', k: 'rc_modos_modo' },
+    { an: '#armado > summary', k: 'rc_modos_armado' }] },
   { k: 'objetos', ir: (aqui) => aqui ? {} : { view: 'objetos' }, pasos: [
     { an: '.cucab.juego .cutabs', k: 'rc_obj_tabs', ui: { objTab: 'ctp' } },
     { an: '.objitem', k: 'rc_obj_ctp', ui: { objTab: 'ctp' } },
@@ -9590,7 +9700,7 @@ const RECORRIDO = [
     { an: '.guiair', k: 'rc_guia_ir' }] },
   { k: 'cuenta', ir: () => ({ view: 'cuenta' }), pasos: [
     { an: '.cutabs', k: 'rc_cu_tabs', ui: { cuentaTab: 'resumen' } },
-    { an: '.cuhub .cutile', k: 'rc_cu_resumen', ui: { cuentaTab: 'resumen' } },
+    { an: '.cuhub .puerta', k: 'rc_cu_resumen', ui: { cuentaTab: 'resumen' } },
     { an: '.roslista .rosfila', k: 'rc_cu_roster', ui: { cuentaTab: 'roster' } },
     { an: '.plpasos > .plpaso', k: 'rc_cu_plan', ui: { cuentaTab: 'plan' } },
     { an: 'main .page-head', k: 'rc_cu_equipos', ui: { view: 'teams' } },
@@ -9606,7 +9716,7 @@ const RECORRIDO = [
 ];
 /** El tramo del recorrido de una vista. */
 function areaDe (view) {
-  const k = { roster: 'roster', detail: 'ficha', compare: 'comparativa', tierlist: 'tierlist', modos: 'modos', objetos: 'objetos',
+  const k = { roster: 'roster', detail: 'ficha', compare: 'comparativa', tierlist: 'tierlist', modos: 'modos', referencia: 'barra', objetos: 'objetos',
               glosario: 'glosario', historico: 'historico', guia: 'guia', cuenta: 'cuenta', teams: 'cuenta', editor: 'cuenta', settings: 'barra' }[view];
   if (!k) throw new Error('vista sin tramo en el recorrido: ' + view);
   return k;
@@ -9645,12 +9755,12 @@ function cerrarRecorrido () {
   restaurarUi(r.antes);
   return r;
 }
-/** Lo cierra: la app vuelve adonde estaba, a la misma altura, y el foco al botón «Recorrido». */
+/** Lo cierra: la app vuelve adonde estaba, a la misma altura, y el foco al botón del menú. */
 function terminarRecorrido () {
   const r = cerrarRecorrido();
   render();
   window.scrollTo({ top: r.y, behavior: 'instant' });
-  document.querySelector('nav.topnav [data-a="recorrido"]').focus({ preventScroll: true });
+  document.querySelector('nav.topnav [data-a="menuToggle"]').focus({ preventScroll: true });
 }
 /** La bienvenida se contesta una vez: empezar u omitir guardan la capa (la marca de que ya no es el primer uso). */
 function contestarBienvenida (empezar) {
@@ -9707,14 +9817,15 @@ function enfocarAncla (el) {
   const nav = document.querySelector('nav.topnav');
   if (nav.contains(el)) return;
   let arriba = nav.offsetHeight;
-  for (const s of document.querySelectorAll('main .toolbar, main .fcab')) if (!s.contains(el) && getComputedStyle(s).position === 'sticky') arriba += s.offsetHeight;
+  for (const s of document.querySelectorAll('main .fpest')) if (!s.contains(el) && getComputedStyle(s).position === 'sticky') arriba += s.offsetHeight;
   window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - arriba - 16, behavior: 'instant' });
 }
-/** El resaltado sobre el elemento y la tarjeta junto a él (ubicarFlotante); en el celular la ubica styles.css. */
+/** El resaltado sobre el elemento y la tarjeta junto a él (ubicarFlotante); en el celular la ubica styles.css: abajo, o arriba si
+ *  el elemento está en la mitad de abajo (la barra de secciones). */
 function ubicarRecorrido () {
   const luz = document.getElementById('rc-luz'), tarjeta = document.getElementById('rc-tarjeta'), r = REC_ANCLA.getBoundingClientRect(), m = 4;
   Object.assign(luz.style, { top: r.top - m + 'px', left: r.left - m + 'px', width: r.width + 2 * m + 'px', height: r.height + 2 * m + 'px' });
-  if (matchMedia(AYUDA_CELULAR).matches) { tarjeta.removeAttribute('style'); return; }
+  if (matchMedia(AYUDA_CELULAR).matches) { tarjeta.removeAttribute('style'); tarjeta.classList.toggle('arriba', r.top > innerHeight / 2); return; }
   ubicarFlotante(tarjeta, luz.getBoundingClientRect());
 }
 /** Las teclas mientras está abierto: ← y → pasan de paso, Esc sale (en la bienvenida, es «Ahora no») y Tab no sale de la
@@ -9771,12 +9882,14 @@ document.addEventListener('click', (e) => {
     const st = e.target.closest('[data-ay="stat"]');
     if (st && st !== FLOTA_DE) mostrarFlotante(st); else ocultarFlotante();
   }
+  if (!e.target.closest('.busca')) { const sug = $('#sug'); if (sug) sug.innerHTML = ''; }
   const el = e.target.closest('[data-a]'); if (!el) return;
   // Un «?» o un «≠» (ayudaHtml, dudaHtml) se abre solo: no hace lo de lo que lo contiene (la cabecera de una skill abre
   // su «Cómo funciona»).
   const ay = e.target.closest('details.ayuda'); if (ay && !ay.contains(el)) return;
   const a = el.getAttribute('data-a'), d = el.dataset;
   const P = U.prefs;
+  if (ui.menu && !e.target.closest('#navmenu, [data-a="menuToggle"]')) { ui.menu = false; $('#navmenu').hidden = true; }
   if (/^go/.test(a) || a === 'back') ui.movil = 'centro';   // ir a otra sección muestra la sección (ventana angosta)
   switch (a) {
     case 'back': {
@@ -9787,7 +9900,8 @@ document.addEventListener('click', (e) => {
     case 'lang': LANG = U.prefs.lang = (LANG === 'es' ? 'en' : 'es'); commit(); break;
     case 'ayudaToggle': U.prefs.ayuda = !U.prefs.ayuda; ocultarFlotante(); commit(); break;
     // El recorrido (RECORRIDO): el botón arranca el tramo del área en la que se está.
-    case 'recorrido': empezarRecorrido([areaDe(ui.view)]); break;
+    case 'menuToggle': ui.menu = !ui.menu; $('#navmenu').hidden = !ui.menu; el.setAttribute('aria-expanded', ui.menu); break;
+    case 'recorrido': ui.menu = false; empezarRecorrido([areaDe(ui.view)]); break;
     case 'recSig': if (ui.rec.i === ui.rec.pasos.length - 1) terminarRecorrido(); else irAPaso(ui.rec.i + 1); break;
     case 'recAnt': irAPaso(ui.rec.i - 1); break;
     case 'recSalir': terminarRecorrido(); break;
@@ -9810,7 +9924,7 @@ document.addEventListener('click', (e) => {
       P.filters.lid = d.tipo === 'lid' ? cats : []; P.filters.sop = d.tipo === 'sop' ? cats : [];
       // La búsqueda se vacía: casi siempre es la que se usó para llegar a este personaje.
       P.para = v.key; P.restr = ''; P.filtersOpen = true; ui.search = '';
-      ui.view = 'roster'; ui.charId = null; ui.page = 0; commit(); window.scrollTo(0, 0); break; }
+      ui.view = 'roster'; ui.charId = null; ui.page = 0; commit(); window.scrollTo({ top: 0, behavior: 'instant' }); break; }
     case 'view': P.view = d.v; ui.page = 0; commit(); break;
     case 'kind': P.kind = d.v; ui.page = 0; commit(); break;
     case 'dir': P.dir = -P.dir; commit(); break;
@@ -9826,7 +9940,7 @@ document.addEventListener('click', (e) => {
       ui.picks = ui.picks.filter(p => p.key !== key); ui.avisoPick = null;
       if (ui.picks.length < 2 && ui.view === 'compare') ui.view = 'roster';
       render(); break; }
-    case 'goCompare': ui.cmpVista = null; ui.cmpRef = null; ui.view = 'compare'; ui.avisoPick = null; render(); window.scrollTo(0, 0); break;
+    case 'goCompare': ui.cmpVista = null; ui.cmpRef = null; ui.view = 'compare'; ui.avisoPick = null; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'open': {
       ui.tlPick = null; ui.aliados = null;
       if (ui.pickMode) { togglePick(d.cid, d.uid || null); render(); break; }
@@ -9853,16 +9967,16 @@ document.addEventListener('click', (e) => {
 
     case 'goTier': ui.view = 'tierlist'; render(); break;
     // «Mi cuenta» de la barra abre siempre su resumen; a cada apartado se va desde ahí o desde la sub-barra.
-    case 'goCuenta': ui.view = 'cuenta'; ui.cuentaTab = 'resumen'; render(); window.scrollTo(0, 0); break;
-    case 'cuentaTab': ui.view = 'cuenta'; ui.cuentaTab = d.v; render(); window.scrollTo(0, 0); break;
-    // Mi cuenta › Tu roster: un toque marca la categoría (el paso de la hoja de ruta); el de la que ya tiene no cambia un paso
+    case 'goCuenta': ui.view = 'cuenta'; ui.cuentaTab = 'resumen'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
+    case 'cuentaTab': ui.view = 'cuenta'; ui.cuentaTab = d.v; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
+    // Mi cuenta › A quién tenés: un toque marca la categoría (el paso de la hoja de ruta); el de la que ya tiene no cambia un paso
     // intermedio (Nv. 70) que se marcó en la ficha; «No» lo saca de tu roster, con su uniforme.
     case 'rosPaso': if (!d.v) { delete U.ruta[d.cid]; delete U.uniforme[d.cid]; }
       else if (TOQUE_DE[U.ruta[d.cid]] !== d.v) U.ruta[d.cid] = d.v;
       ui.focusSearch = false; saveUser(); render(); break;
     case 'rosTen': ui.rosTen = d.v; ui.focusSearch = false; render(); break;
     // El planificador: lo que cambia el caso (modo, dificultad, jefe, fases, día) suelta al que pega y a los que se suman.
-    case 'irPlan': ui.view = 'cuenta'; ui.cuentaTab = 'plan'; if (ui.plan.modo !== d.v) planCambia({ modo: d.v }); render(); window.scrollTo(0, 0); break;
+    case 'irPlan': ui.view = 'cuenta'; ui.cuentaTab = 'plan'; if (ui.plan.modo !== d.v) planCambia({ modo: d.v }); render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'planModoJuego': planCambia({ modo: d.v }); render(); break;
     case 'planOrden': ui.plan.orden = d.v; render(); break;
     case 'planPega': ui.plan.pega = ui.plan.pega === d.key ? null : d.key; ui.plan.con = []; render(); break;
@@ -9876,22 +9990,22 @@ document.addEventListener('click', (e) => {
     case 'abrirEn': ui.fichaTab = d.tab; abrirFicha(d.cid, d.uid || null); break;
     case 'goModos': ui.view = 'modos'; render(); break;
     // Desde el Histórico: Modos con ese modo abierto, a la vista.
-    case 'verModo': ui.view = 'modos'; ui.modoAbierto = d.id; ui.movil = 'centro'; render();
-      document.getElementById('modo-' + d.id).scrollIntoView({ block: 'start' }); break;
+    case 'verModo': ui.view = 'modos'; ui.modoAbierto = d.id; ui.movil = 'centro'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
+    case 'goReferencia': ui.view = 'referencia'; ui.focusSearch = false; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'goGlosario': ui.view = 'glosario'; ui.focusSearch = false; render(); break;
-    case 'goObjetos': ui.view = 'objetos'; ui.objVer = null; ui.focusSearch = false; ui.crAviso = null; render(); window.scrollTo(0, 0); break;
-    case 'objTab': ui.objTab = d.v; ui.objVer = null; ui.focusSearch = false; ui.crAviso = null; render(); window.scrollTo(0, 0); break;
+    case 'goObjetos': ui.view = 'objetos'; ui.objVer = null; ui.focusSearch = false; ui.crAviso = null; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
+    case 'objTab': ui.objTab = d.v; ui.objVer = null; ui.focusSearch = false; ui.crAviso = null; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'obFiltro': if (!OB_FILTROS.includes(d.k)) throw new Error('filtro de Objetos desconocido: ' + d.k);
       if (el.tagName !== 'SELECT') { ui[d.k] = d.v; ui.focusSearch = false; render(); } break;
     case 'verObj': verObjeto(d.tab, d.id); break;
     case 'crTipo': ui.crTipo = d.v; render(); break;
     case 'crPrem': ui.crPrem = d.v; render(); break;
     case 'crCal': ui.crCal = +d.v; render(); break;
-    case 'crVista': ui.crVista = d.v; ui.objVer = null; ui.focusSearch = false; render(); window.scrollTo(0, 0); break;
+    case 'crVista': ui.crVista = d.v; ui.objVer = null; ui.focusSearch = false; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'crVerCol': Object.assign(ui, { crVista: 'col', objVer: d.id, focusSearch: false }); render(); irAObjeto(d.id); break;
     // Desde Mi cuenta › Cromos: la pestaña Cromos de Objetos.
     case 'goCromos': Object.assign(ui, { view: 'objetos', objTab: 'cromos', objVer: null, crVista: 'cromos', crAviso: null, focusSearch: false });
-      render(); window.scrollTo(0, 0); break;
+      render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'crAct': ui.crAct = d.v; render(); break;
     case 'crModo': ui.crModo = d.v; render(); break;
     case 'crMazo': cromoEnMazo(d.id, +d.m); saveUser(); render(); break;
@@ -9899,19 +10013,19 @@ document.addEventListener('click', (e) => {
     case 'crVer': e.preventDefault(); Object.assign(ui, { view: 'objetos', objTab: 'cromos', objVer: null, crVista: 'cromos', crBusca: '', crTipo: '',
       crPrem: '', crCol: '', crStat: '', crAct: '', crAviso: null, focusSearch: false });
       render(); irACromo(d.id); break;
-    case 'goGuia': ui.view = 'guia'; render(); window.scrollTo(0, 0); break;
-    case 'guiaTab': ui.guiaTab = d.v; render(); window.scrollTo(0, 0); break;
+    case 'goGuia': ui.view = 'guia'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
+    case 'guiaTab': ui.guiaTab = d.v; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'guiaIr': irDesdeGuia(JSON.parse(d.ir)); break;
-    case 'goHistorico': ui.view = 'historico'; ui.hiPj = d.cid || ''; ui.hiN = 20; render(); window.scrollTo(0, 0); break;
+    case 'goHistorico': ui.view = 'historico'; ui.hiPj = d.cid || ''; ui.hiN = 20; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'hiTipo': ui.hiTipo = d.v; ui.hiN = 20; render(); break;
     case 'hiMas': ui.hiN += 20; render(); break;
     case 'irGlos': e.preventDefault(); irAGlosario(d.v); break;
-    case 'modoFiltro': ui.modoFiltro = d.v; render(); break;
-    case 'modoAbrir': ui.modoAbierto = ui.modoAbierto === d.id ? null : d.id; render(); break;
-    case 'verLista': ui.view = 'tierlist'; ui.tierList = d.id; render(); window.scrollTo(0, 0); break;
-    case 'irArmado': e.preventDefault(); document.getElementById('armado')?.scrollIntoView({ behavior: 'smooth' }); break;
-    case 'irArmadoModos': e.preventDefault(); ui.view = 'modos'; render();
-      document.getElementById('armado')?.scrollIntoView({ behavior: 'smooth' }); break;
+    case 'modoAbrir': ui.modoAbierto = d.id; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
+    case 'abxDia': ui.abxDia = parseInt(d.v, 10); render(); break;
+    case 'verLista': ui.view = 'tierlist'; ui.tierList = d.id; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
+    case 'irArmadoModos': e.preventDefault(); ui.view = 'modos'; render(); abrirDetalle('armado'); break;
+    // De la cabecera de la ficha al detalle, plegado en el Resumen.
+    case 'verDetalle': ui.fichaTab = 'resumen'; render(); abrirDetalle(d.id); break;
     case 'artEst': ui.artEst = d.v; render(); break;
     case 'irVerif': e.preventDefault(); ui.fichaTab = 'fuentes'; render(); irA('fcuerpo'); break;
     case 'ruta': if (d.v) U.ruta[d.cid] = d.v; else delete U.ruta[d.cid]; commit(); break;
@@ -9929,7 +10043,7 @@ document.addEventListener('click', (e) => {
     case 'editRows': ui.editRows = !ui.editRows; render(); break;
     case 'tlEditar': ui.tlEditar = !ui.tlEditar; ui.tlPick = null; ui.editRows = false; render(); break;
     // Desde Mi cuenta: las tier lists, listas para editar, en la primera propia si hay.
-    case 'cuentaListas': ui.view = 'tierlist'; ui.tlEditar = true; if (U.lists.length) ui.tierList = U.lists[0].id; render(); window.scrollTo(0, 0); break;
+    case 'cuentaListas': ui.view = 'tierlist'; ui.tlEditar = true; if (U.lists.length) ui.tierList = U.lists[0].id; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'rowAdd': { const l = U.lists.find(x => x.id === ui.tierList); if (!l) break;
       l.rows.push({ id: 'f-' + Date.now(), label: t('tp_new_row') }); commit(); break; }
     case 'rowMove': { const l = U.lists.find(x => x.id === ui.tierList); if (!l) break;
@@ -10002,11 +10116,11 @@ document.addEventListener('click', (e) => {
       const otras = otrasVersiones(v).sort((a, b) => SORTS.lanz.get(a) - SORTS.lanz.get(b));
       ui.picks = [v].concat(otras.slice(0, MAX_COMPARAR - 1)).map(x => ({ cid: x.cid, uid: x.uid, key: x.key }));
       ui.cmpRef = v.key; ui.cmpVista = 'kit'; ui.pickMode = false; ui.pickDe = null; ui.avisoPick = null;
-      ui.view = 'compare'; render(); window.scrollTo(0, 0); break; }
+      ui.view = 'compare'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break; }
     case 'cmpDestino': ui.cmpDestino = d.v; render(); break;
     case 'cmpTextos': ui.cmpTextos = ui.cmpTextos.includes(d.v) ? ui.cmpTextos.filter(x => x !== d.v) : ui.cmpTextos.concat(d.v); render(); break;
     case 'plFiltros': ui.plFiltros = !ui.plFiltros; render(); break;
-    case 'movil': ui.movil = d.v; render(); window.scrollTo(0, 0); break;
+    case 'movil': ui.movil = d.v; render(); window.scrollTo({ top: 0, behavior: 'instant' }); break;
     case 'teamRemove': U.teams = U.teams.filter(x => x.id !== d.id); commit(); break;
 
     case 'goEditor': ui.view = 'editor'; ui.edId = null; ui.edStep = 0; ui.edDraft = blankDraft(); render(); break;
@@ -10033,7 +10147,7 @@ document.addEventListener('click', (e) => {
       ui.view = 'detail'; ui.charId = id; ui.uniformId = 'base'; ui.edId = null; commit(); break; }
 
     case 'marcarModo': ui.marcando = !ui.marcando; if (ui.marcando) ui.fichaTab = 'skills'; render(); break;
-    case 'goSettings': ui.view = 'settings'; render(); break;
+    case 'goSettings': ui.menu = false; ui.view = 'settings'; render(); break;
     case 'buscarNovedades': buscarNovedades(); break;
     case 'reintentarDatos': arrancarTarea('datos', '/api/datos/actualizar'); break;
     case 'reintentarImagenes': arrancarTarea('imagenes', '/api/imagenes/bajar'); break;
@@ -10064,6 +10178,7 @@ document.addEventListener('input', (e) => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.getAttribute('data-a'), d = el.dataset;
   if (a === 'search') { ui.search = el.value; ui.page = 0; ui.focusSearch = true; render(); return; }
+  if (a === 'buscar') { $('#sug').innerHTML = sugerenciasHtml(el.value); return; }
   if (a === 'glBusca') { ui.glBusca = el.value; ui.focusSearch = true; render(); return; }
   if (a === 'crBusca') { ui.crBusca = el.value; ui.focusSearch = true; render(); return; }
   if (OB_BUSCAS.includes(a)) { ui[a] = el.value; ui.focusSearch = true; render(); return; }
@@ -10096,8 +10211,8 @@ document.addEventListener('change', (e) => {
   if (a === 'sort') { U.prefs.sort = el.value; commit(); return; }
   if (a === 'newListTpl') { ui.newListTpl = el.value; return; }
   if (a === 'newListKind') { ui.newListKind = el.value; return; }
-  if (a === 'abxDia') { ui.abxDia = parseInt(el.value, 10); render(); return; }
-  if (a === 'uniformSel') { ui.uniformId = el.value; ui.eqPagina = 0; render(); return; }
+  if (a === 'modoSel') { ui.modoAbierto = el.value; render(); return; }
+  if (a === 'listaSel') { if (el.value) { ui.tierList = el.value; render(); } return; }
   if (a === 'kitCon') { ui.kitCon = el.value || null; render(); return; }
   if (a === 'eqOrden') { ui.eqOrden = el.value; ui.eqPagina = 0; render(); return; }
   if (a === 'eqCon') { ui.eqCon = el.value; ui.eqPagina = 0; render(); return; }
@@ -10201,6 +10316,12 @@ document.addEventListener('keydown', (e) => {
   if (ui.tip && e.key === 'Escape') { e.preventDefault(); cerrarTip(true); return; }
   if (ui.tip && e.key === 'Tab') { atraparFoco(e, document.getElementById('skpop')); return; }
   if (e.key === 'Escape' && PANEL_AVISOS.abierto) { PANEL_AVISOS.abierto = false; pintarAvisos(); return; }
+  // En la búsqueda de la barra, Enter abre al primero (el de la lista o el de lo que ofrece) y Esc la cierra.
+  if (e.target.closest('.busca')) {
+    if (e.key === 'Enter') { const x = ui.view === 'roster' ? (ui.search.trim() ? $('.ccard, table.dt tbody tr') : null) : $('#sug button'); if (x) x.click(); return; }
+    if (e.key === 'Escape') { $('#sug').innerHTML = ''; return; }
+  }
+  if (e.key === 'Escape' && ui.menu) { ui.menu = false; $('#navmenu').hidden = true; $('[data-a="menuToggle"]').focus(); return; }
   if (e.key === 'Escape' && ui.tlPick) { ui.tlPick = null; render(); }
   if (e.key === 'Escape' && ui.aliados != null) { ui.aliados = null; render(); }
   // En la ficha, ← y → pasan al anterior y al siguiente del listado (no mientras se escribe ni con algo abierto).

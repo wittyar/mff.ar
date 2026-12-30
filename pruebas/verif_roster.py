@@ -14,7 +14,7 @@ guardada (/api/capa), no de app.js:
   6. En el celular, sin desbordar. Sin errores de página ni de consola."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, re, tempfile
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_cuenta
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -44,8 +44,7 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard')
         capa = lambda: (pg.wait_for_timeout(300), pg.evaluate("fetch('/api/capa', { headers: { 'X-MFF': '1' } }).then(r => r.json())")['capa'])[1]
         def ir():
-            pg.click('nav.topnav [data-a="goCuenta"]'); pg.wait_for_selector('.cuhub')
-            pg.click('.cutabs [data-a="cuentaTab"][data-v="roster"]'); pg.wait_for_selector('.roslista')
+            ir_a_cuenta(pg, 'roster'); pg.wait_for_selector('.roslista')
         def fila(c):
             pg.fill('#q', c['name']); pg.wait_for_timeout(250)
             return pg.locator('.rosfila').filter(has=pg.locator('.who', has_text=re.compile('^' + re.escape(c['name']) + '$'))).first
@@ -91,10 +90,10 @@ try:
         ok('2 tocar la categoría que ya tiene no pisa el Nv. 70', capa()['ruta']['hulk'] == 'n70', capa()['ruta'])
         tocar(PJ['hulk'], 't3')
         ok('2 otro toque lo cambia', capa()['ruta']['hulk'] == 't3', capa()['ruta'])
-        pg.click('.cutabs [data-a="cuentaTab"][data-v="resumen"]'); pg.wait_for_timeout(200)
+        pg.click('nav.topnav [data-a="goCuenta"]'); pg.wait_for_timeout(200)
         n = len(capa()['ruta'])
-        ok('2 la sub-barra y el resumen lo cuentan', pg.locator('.cutab', has_text='Tu roster').locator('.cun').inner_text() == str(n)
-           and pg.locator('.cutile', has_text='Personajes que tenés').locator('.v').inner_text() == str(n))
+        puerta = pg.locator('.cuhub .puerta').first.inner_text()
+        ok('2 la portada de Mi cuenta los cuenta', str(n) in puerta.replace('.', ' ').split(), puerta)
         pg.evaluate("(c) => { const el = document.createElement('button'); el.dataset.a = 'abrirEn'; el.dataset.cid = c; el.dataset.tab = 'cuenta'; document.body.appendChild(el); el.click(); el.remove(); }", 'thor')
         pg.wait_for_selector('ol.ruta')
         ok('2 la ficha (pestaña «Mi cuenta») muestra la misma hoja de ruta', pg.locator('ol.ruta li.hecho').count() == PASOS.index('t3') + 1,
@@ -124,7 +123,7 @@ try:
            and fila(CON_UNI).locator('select[data-a="rosUni"]').input_value() == uni['id'] and capa()['ruta'] == antes['ruta'])
 
         # 5. exportar e importar
-        pg.click('.cutabs [data-a="cuentaTab"][data-v="capa"]'); pg.wait_for_timeout(300)
+        ir_a_cuenta(pg, 'capa'); pg.wait_for_timeout(300)
         with pg.expect_download() as dl:
             pg.click('[data-a="exportUser"]')
         exp = json.load(open(dl.value.path(), encoding='utf-8'))
@@ -144,7 +143,7 @@ try:
         importar(dict(exp, uniforme={CON_UNI['id']: 'no-existe'}))
         ir(); pg.fill('#q', CON_UNI['name']); pg.wait_for_timeout(250)
         ok('5 un uniforme que ya no está en los datos queda con aviso', 'ya no está en los datos' in fila(CON_UNI).inner_text(), fila(CON_UNI).inner_text())
-        pg.click('.cutabs [data-a="cuentaTab"][data-v="capa"]'); pg.wait_for_timeout(300); importar(exp)
+        ir_a_cuenta(pg, 'capa'); pg.wait_for_timeout(300); importar(exp)
         ir(); pg.fill('#q', ''); pg.wait_for_timeout(200)
         pg.screenshot(path=f'{SALIDA}/roster_1400.png', full_page=False)
 

@@ -12,7 +12,7 @@ escritas acá con los datos de data.js):
 import json, os, sys
 from rutas import SALIDA
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import origen_local, carpeta_datos, levantar, Chequeo, uniforme, menu
 from analisis_haz import VAR, TODAS, SOP, aplica, C
 from auditoria_equipos import PERFIL, sirve_fx, NOLIDER, LIDER, ANTI_STATS, anti_propio
 from playwright.sync_api import sync_playwright
@@ -120,7 +120,7 @@ def abrir(pg, v, tab='resumen'):
     pg.fill('#q', ''); pg.wait_for_timeout(40); pg.fill('#q', v['name']); pg.wait_for_timeout(150)
     pg.click(f'.ccard[data-cid="{v["cid"]}"][data-uid=""], tr[data-cid="{v["cid"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
     if v['uid']:
-        pg.select_option('select[data-a="uniformSel"]', v['uid']); pg.wait_for_timeout(100)
+        uniforme(pg, v['uid']); pg.wait_for_timeout(100)
     pg.click(f'[data-a="fichaTab"][data-v="{tab}"]'); pg.wait_for_timeout(120)
 def resultados(pg):
     """Todas las entradas del roster filtrado (vista tabla, todas las páginas) con su línea."""
@@ -137,7 +137,7 @@ def linea_esperada(x, L):
     if not x: return ''
     partes = []
     if x['lid']: partes.append(('Liderazgo' if L is ES else 'Leadership') + ': ' + ' · '.join(L[c] for c in x['lid'])
-                               + ((' SEGÚN LA SKILL DEL JUEGO' if L is ES else ' PER THE GAME SKILL') if x['api'] else ''))
+                               + ((' según la skill del juego' if L is ES else ' per the game skill') if x['api'] else ''))
     if x['sop']: partes.append(('Soporte' if L is ES else 'Support') + ': ' + ' · '.join(L[c] for c in x['sop']))
     return '\n'.join(partes)
 def limpiar_filtros(pg):
@@ -185,6 +185,7 @@ def principal(url):
 
         # 3 roster
         limpiar_filtros(pg)
+        if not pg.locator('.filterpanel').count(): pg.click('[data-a="toggleFilters"]')
         pg.click('[data-a="view"][data-v="table"]'); pg.wait_for_timeout(80)
         pg.click('[data-a="filter"][data-cat="lid"][data-v="fis"]'); pg.wait_for_timeout(80)
         comparar_roster(pg, 'liderazgo: ataque físico', lid=['fis'])
@@ -242,7 +243,7 @@ def principal(url):
                 if got != esp: malos.append((ks, lt, esp, got))
         ok(f'4 cobertura de {n} combinaciones (3 personajes, primera página)', not malos, malos[:2])
         # 5 inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(250)
+        menu(pg, 'lang'); pg.wait_for_timeout(250)
         abrir(pg, abom)
         s = SOP.get(abom['p']) or {}
         esperado = [[EN[c] for c in cats_slot(s[k])] for k in SLOTS if s.get(k)]
@@ -260,7 +261,7 @@ def principal(url):
         limpiar_filtros(pg)
         pg.click('[data-a="filter"][data-cat="lid"][data-v="evasion"]'); pg.wait_for_timeout(80)
         comparar_roster(pg, 'inglés: liderazgo ignorar evasión', lid=['evasion'], L=EN)
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(250)
+        menu(pg, 'lang'); pg.wait_for_timeout(250)
         ok('sin errores de página (4 y 5)', not errores, errores[:3])
         b.close()
 
@@ -268,6 +269,7 @@ def principal(url):
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True)
         pg.on('pageerror', lambda e: errores.append(str(e)))
         pg.goto(url); pg.wait_for_selector('#q')       # la capa quedó en vista tabla
+        if not pg.locator(".filterpanel").count(): pg.click("[data-a=\"toggleFilters\"]")
         pg.click('[data-a="view"][data-v="grid"]'); pg.wait_for_timeout(80)
         limpiar_filtros(pg)
         pg.click('[data-a="filter"][data-cat="lid"][data-v="fis"]'); pg.wait_for_timeout(80)

@@ -11,7 +11,7 @@ formulario de crear lista estaban siempre a la vista, sobre listas que casi siem
   6. En inglés. Sin errores de página ni de consola."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: E401
 import json
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme_actual, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -41,8 +41,7 @@ try:
         chip = pg.locator('.tierrow button.tlchip').nth(3)
         key = chip.get_attribute('data-key'); cid, uid = key.split('::')
         chip.click(); pg.wait_for_selector('.fcab')
-        ok('1 tocar una entrada abre su ficha, en ese uniforme', pg.locator('select[data-a="uniformSel"]').input_value() == uid
-           and pg.locator('.plista .plit.on [data-a="fichaVecina"]').get_attribute('data-cid') == cid, (key, pg.locator('select[data-a="uniformSel"]').input_value()))
+        ok('1 tocar una entrada abre su ficha, en ese uniforme', pg.evaluate("location.hash").split('/')[2:4] == [cid, uid], (key, pg.evaluate("location.hash")))
         ok('1 y la ficha tiene cómo volver a la lista', pg.locator('[data-a="atras"]').count() == 1 and 'Tier lists' in pg.locator('[data-a="atras"]').inner_text())
         pg.click('[data-a="atras"]'); pg.wait_for_selector('.tlchip')
 
@@ -70,7 +69,7 @@ try:
         # 4. una lista propia
         pg.click('[data-a="tlEditar"]'); pg.wait_for_timeout(200)
         pg.fill('[data-a="newListName"]', 'Lista de prueba'); pg.click('[data-a="addList"]'); pg.wait_for_timeout(500)
-        ok('4 crear una lista: queda elegida y se sigue editando, con renombrar, editar filas y eliminar', pg.locator('.tlbar .chip.on').inner_text() == 'Lista de prueba'
+        ok('4 crear una lista: queda elegida y se sigue editando, con renombrar, editar filas y eliminar', pg.locator('.tlbar select.on option:checked').inner_text() == 'Lista de prueba'
            and cuenta('.tledit') == 1 and cuenta('[data-a="listName"]') == 1 and cuenta('[data-a="editRows"]') == 1 and cuenta('[data-a="removeList"]') == 1
            and [l['name'] for l in capa()['lists']] == ['Lista de prueba'])
         pg.click('[data-a="tlEditar"]'); pg.wait_for_timeout(250)
@@ -78,23 +77,23 @@ try:
            and 'lista propia' in pg.inner_text('.tlsource').lower())
 
         # 5. eligiendo para comparar
-        pg.locator('.tlbar .chip').first.click(); pg.wait_for_timeout(250)
+        pg.locator('.tlbar [data-a="pickList"]').first.click(); pg.wait_for_timeout(250)
         pg.evaluate("document.querySelector('nav.topnav .navlink').click()"); pg.wait_for_selector('.ccard')
         pg.click('[data-a="pickMode"]'); pg.wait_for_timeout(150)
         pg.click('nav.topnav [data-a="goTier"]'); pg.wait_for_selector('.tlchip')
         chip = pg.locator('.tierrow button.tlchip').nth(5); key = chip.get_attribute('data-key')
         chip.click(); pg.wait_for_timeout(250)
         ok('5 se venía eligiendo para comparar: en Tier lists ya no, y tocar una entrada abre su ficha sin sumarla',
-           cuenta('.fcab') == 1 and pg.locator('select[data-a="uniformSel"]').input_value() == key.split('::')[1] and cuenta('aside.mesa .mscmp') == 0)
+           cuenta('.fcab') == 1 and uniforme_actual(pg) == key.split('::')[1] and cuenta('aside.mesa .mscmp') == 0)
         pg.evaluate("document.querySelector('nav.topnav .navlink').click()"); pg.wait_for_selector('.ccard')
         ok('5 y en el roster, «Comparar» quedó apagado', 'primary' not in pg.get_attribute('[data-a="pickMode"]', 'class'))
 
         # 6. inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         pg.click('nav.topnav [data-a="goTier"]'); pg.wait_for_selector('.tlchip')
         ok('6 inglés: «Edit lists» y la marca de tus cambios', pg.locator('[data-a="tlEditar"]').inner_text() == 'Edit lists' and '1 changes of yours' in pg.inner_text('.tlsource').lower(),
            pg.inner_text('.tlsource'))
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
 
         ok('sin errores de página ni de consola', not errores, errores[:4])
         b.close()

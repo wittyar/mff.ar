@@ -4,7 +4,7 @@ Mythic, y el stat de cada rango de la guía de principiantes. Base: lo dice. Cel
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ, uniforme_actual, uniforme
 from playwright.sync_api import sync_playwright
 ok = Chequeo()
 U = json.load(open(f'{RAIZ}/work/uniforms.json'))
@@ -29,7 +29,7 @@ try:
             pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
             pg.fill('#q', c['name']); pg.wait_for_timeout(200)
             pg.click(f'.ccard[data-cid="{c["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-            pg.select_option('select[data-a="uniformSel"]', u['id']); pg.wait_for_timeout(100)
+            uniforme(pg, u['id']); pg.wait_for_timeout(100)
             pg.click('[data-a="fichaTab"][data-v="armado"]'); pg.wait_for_timeout(150)
             filas = pg.locator('.opuni .opfila').all()
             vista = [(texto(f.locator('b').first), (f.locator('.minipj').get_attribute('data-cid'), f.locator('.minipj').get_attribute('data-uid') or ''),
@@ -37,13 +37,13 @@ try:
             esperado = [(RANGOS[i], var_de[pp], ' › '.join(MEJOR[i])) for i, pp in enumerate(U[u['p']]['options'])]
             ok(f"{c['name']} / {u['name']}", vista == esperado, vista if vista != esperado else '')
         # base
-        pg.select_option('select[data-a="uniformSel"]', 'base'); pg.wait_for_timeout(150)
+        uniforme(pg, 'base'); pg.wait_for_timeout(150)
         ok('base: dice que no tiene opciones', 'El uniforme base no tiene opciones' in texto(pg.locator('#fcuerpo')) and pg.locator('.opuni').count() == 0)
         # tocar un uniforme de la tabla abre su ficha
-        pg.select_option('select[data-a="uniformSel"]', muestra[-1][1]['id']); pg.wait_for_timeout(150)
+        uniforme(pg, muestra[-1][1]['id']); pg.wait_for_timeout(150)
         destino = var_de[U[muestra[-1][1]['p']]['options'][0]]
         pg.locator('.opuni .opfila').first.locator('.minipj').click(); pg.wait_for_timeout(250)
-        ok('tocar el uniforme de una opción abre su ficha, en Armado', pg.locator('select[data-a="uniformSel"]').input_value() == (destino[1] or 'base')
+        ok('tocar el uniforme de una opción abre su ficha, en Armado', uniforme_actual(pg) == (destino[1] or 'base')
            and pg.locator('.ftab.on').get_attribute('data-v') == 'armado', destino)
         ok('sin errores de página', not errores, errores[:3])
         b.close()
@@ -52,7 +52,7 @@ try:
         c, u = muestra[0]
         pg.fill('#q', c['name']); pg.wait_for_timeout(200)
         pg.click(f'.ccard[data-cid="{c["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-        pg.select_option('select[data-a="uniformSel"]', u['id']); pg.wait_for_timeout(100)
+        uniforme(pg, u['id']); pg.wait_for_timeout(100)
         pg.click('[data-a="fichaTab"][data-v="armado"]'); pg.wait_for_timeout(200)
         fuera = pg.evaluate("""() => [...document.querySelectorAll('.fcuerpo *')].filter(e => { const r = e.getBoundingClientRect();
           return r.width && r.right > innerWidth + 0.5 && !e.closest('details:not([open])'); }).map(e => e.className || e.tagName).slice(0, 4)""")

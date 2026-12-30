@@ -23,7 +23,7 @@ con MFF_GUIA_ARMADO, la Ideal CTP List, MFF_CTPS y MFF_MODOS:
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos, abrir_mesa
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos, abrir_mesa, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -242,7 +242,7 @@ def ficha(pg, nombre, cid, uid=None):
     pg.evaluate("document.querySelector('nav.topnav button, nav.topnav a').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', nombre); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid: pg.select_option('select[data-a="uniformSel"]', uid)
+    if uid: uniforme(pg, uid)
     pg.click('[data-a="fichaTab"][data-v="equipos"]')
     pg.wait_for_selector('#combos .combo, #combos .cxnota', timeout=60000)
 
@@ -464,7 +464,7 @@ try:
         ok('sin errores de página ni de consola (castellano)', not errores, errores[:3])
 
         # 9. En inglés.
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ir_a_equipos(pg); pg.wait_for_timeout(300)
         sec = pg.locator('.section', has=pg.locator('h3', has_text="Your account's teams"))
         bien = {}
@@ -488,7 +488,7 @@ try:
         pg.on('pageerror', lambda e: errores.append(str(e)))
         pg.on('console', lambda m: m.type == 'error' and errores.append('consola: ' + m.text))
         pg.goto(url); pg.wait_for_selector('.ccard')
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)    # la capa quedó en inglés: de vuelta al castellano
+        menu(pg, 'lang'); pg.wait_for_timeout(300)    # la capa quedó en inglés: de vuelta al castellano
         ir_a_equipos(pg); pg.wait_for_timeout(300)
         for s in pg.locator('details.ga-eq > summary').all(): s.click()
         pg.wait_for_timeout(200)

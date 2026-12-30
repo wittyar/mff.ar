@@ -2,7 +2,7 @@
 el paso previo al Tier-4 pide skills en Nv. 10 y el aviso dice por qué."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import origen_local, carpeta_datos, levantar, Chequeo, menu
 from playwright.sync_api import sync_playwright
 ok = Chequeo()
 srv, url = levantar(carpeta_datos(), origen_local())
@@ -12,7 +12,7 @@ try:
         pg.on('pageerror', lambda e: errores.append(str(e)))
         pg.goto(url); pg.wait_for_selector('.ccard')
         for lang, paso, aviso in (('es', 'skills en Nv. 10', 'Las skills llegan hasta el Nv. 10'), ('en', 'Skill Lv.10', 'Skills go up to Lv.10')):
-            if lang == 'en': pg.click('[data-a="lang"]'); pg.wait_for_timeout(200)
+            if lang == 'en': menu(pg, 'lang'); pg.wait_for_timeout(200)
             pg.evaluate("""() => { const el = document.createElement('button'); el.dataset.a = 'open';
                 el.dataset.cid = 'gorr'; el.dataset.uid = ''; document.body.appendChild(el); el.click(); el.remove(); }""")
             pg.wait_for_selector('.fcab')

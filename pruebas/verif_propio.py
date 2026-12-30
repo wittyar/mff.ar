@@ -12,7 +12,7 @@ de la ficha sobre las etapas de thanosvibs, la fecha de las versiones) está dec
 diferencia decidida. Lo que se espera sale de fuentes/propio/ y de lo bajado de thanosvibs (work/ de la carpeta de los
 datos), no de app.js."""
 import datetime, glob, json, os, re, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, DATOS
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, DATOS, uniforme
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -70,12 +70,12 @@ try:
         pg.click('[data-a="back"]'); pg.fill('#q', 'Wiccan'); pg.wait_for_timeout(300)
         pg.click(f'.ccard[data-cid="{wi["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
         uid = next(u['id'] for u in wi['uniforms'] if u['p'] == 'wiccan1')
-        pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(300)
+        uniforme(pg, uid); pg.wait_for_timeout(300)
         pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
         nombres = pg.evaluate("[...document.querySelectorAll('.skill .nm')].map(x => x.textContent)")
         ok('3 Young Avengers: las skills de la nota y el striker de Tier-4', any('Staff Smash' in n for n in nombres)
            and any("Demiurge's Potential" in n for n in nombres), nombres)
-        pg.select_option('select[data-a="uniformSel"]', 'base'); pg.wait_for_timeout(300)
+        uniforme(pg, 'base'); pg.wait_for_timeout(300)
         nombres = pg.evaluate("[...document.querySelectorAll('.skill .nm')].map(x => x.textContent)")
         ok('3 la base también trae el striker de Tier-4', any("Demiurge's Potential" in n for n in nombres), nombres)
 
@@ -85,7 +85,7 @@ try:
         pg.click('[data-a="back"]'); pg.fill('#q', 'Dormammu'); pg.wait_for_timeout(300)
         pg.click(f'.ccard[data-cid="{do["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
         uid = next(u['id'] for u in do['uniforms'] if u['p'] == 'dormammu2')
-        pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(300)
+        uniforme(pg, uid); pg.wait_for_timeout(300)
         pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
         nombres = pg.evaluate("[...document.querySelectorAll('.skill .nm')].map(x => x.textContent)")
         ok('3b The Living Dark Planet: las skills de la nota y el striker de Tier-4', any('Dark Star Crush' in n for n in nombres)
@@ -176,7 +176,7 @@ try:
         ok('3d Karnak (base): el striker de Tier-4, con el daño contra los marcados (120%) y la marca', '120' in txt
            and 'Marca' in txt, txt[:400])
         uid = next(u['id'] for u in ka['uniforms'] if u['p'] == 'karnak1')
-        pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(300)
+        uniforme(pg, uid); pg.wait_for_timeout(300)
         nombres = pg.evaluate("[...document.querySelectorAll('.skill .nm')].map(x => x.textContent)")
         ok('3d Karnak — All-New, All-Different: también el striker', any('Flaw Detection' in n for n in nombres), nombres)
         # Black Bolt: el cambio de la definitiva (ignorar objetivo) entra al histórico con la nota; las skills no cambian.

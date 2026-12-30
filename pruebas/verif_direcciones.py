@@ -3,13 +3,13 @@ lleva al mismo lugar; «Atrás» la acompaña; una que no existe lo dice. Los av
 panel, sin empujar la pantalla; un error lo abre solo. Y ninguna pantalla se desplaza de costado, de 360 a 1300 px."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import origen_local, carpeta_datos, levantar, Chequeo, ir_a_referencia
 from playwright.sync_api import sync_playwright
 ok = Chequeo()
 # (dirección, texto que tiene que estar en <main>)
 LUGARES = [('tier-lists/tv-general', 'Tier lists'), ('modos/world-boss', 'Jefe mundial'), ('objetos/jarvis', 'J.A.R.V.I.S.'),
            ('glosario/app', 'Atravesar protecciones'), ('historico/balance/thor', 'Thor'), ('guia', 'Guía'), ('equipos', 'Equipos'),
-           ('mi-cuenta/plan', 'Planificador'), ('ajustes', 'Ajustes'), ('personaje/thor/base/armado', 'Thor'),
+           ('mi-cuenta/plan', 'Qué jugar hoy'), ('ajustes', 'Ajustes'), ('personaje/thor/base/armado', 'Thor'),
            ('comparar/thor::base/hulk::base', 'Comparativa')]
 MALAS = ['nada', 'personaje/no-existe', 'personaje/thor/no-existe', 'personaje/thor/base/nada', 'modos/no-existe', 'objetos/nada',
          'comparar/thor::base/no-existe::base', 'historico/nada', '%zz']
@@ -24,13 +24,13 @@ try:
         ok('1 sin dirección abre el roster, y la pone', est()['hash'] == '#/roster', est()['hash'])
 
         # 1. la dirección sigue lo que se toca, y «Atrás» la acompaña
-        pg.click('nav [data-a="goObjetos"]'); pg.click('[data-a="objTab"][data-v="iso"]')
+        ir_a_referencia(pg, 'goObjetos'); pg.click('[data-a="objTab"][data-v="iso"]')
         ok('1 Objetos › ISO-8', est()['hash'] == '#/objetos/iso', est()['hash'])
-        pg.click('nav [data-a="goGlosario"]'); pg.click('[data-a="glTab"][data-v="app"]')
+        ir_a_referencia(pg, 'goGlosario'); pg.click('[data-a="glTab"][data-v="app"]')
         ok('1 Glosario › Efectos de la app', est()['hash'] == '#/glosario/app', est()['hash'])
-        pg.go_back(); pg.wait_for_timeout(300)
+        pg.go_back(); pg.go_back(); pg.wait_for_timeout(300)      # la portada de Referencia está en el medio
         ok('1 «Atrás» vuelve a Objetos › ISO-8 con su dirección', est()['hash'] == '#/objetos/iso' and est()['view'] == 'objetos', est()['hash'])
-        pg.go_forward(); pg.wait_for_timeout(300)
+        pg.go_forward(); pg.go_forward(); pg.wait_for_timeout(300)
         ok('1 y adelante, a la pestaña del Glosario en que se estaba', est()['hash'] == '#/glosario/app' and 'atravesar protecciones' in est()['main'], est()['hash'])
 
         # 2. abrir una dirección y recargar

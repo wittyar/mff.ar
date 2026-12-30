@@ -113,9 +113,50 @@ def datos_js(*globales):
     return json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
 
 
+# Los apartados de Mi cuenta, por lugar (CUENTA_LUGARES de app.js): la segunda sub-barra es la del lugar abierto.
+LUGARES = {'roster': 'roster', 'progreso': 'roster', 'propios': 'roster', 'marcas': 'roster', 'plan': 'plan', 'cromos': 'cromos', 'capa': 'cromos'}
+
+
+def ir_a_cuenta(pg, tab):
+    """Mi cuenta › el lugar › el apartado (cuentaTab)."""
+    pg.click('nav.topnav [data-a="goCuenta"]')
+    pg.locator(f'.cutabs [data-a="cuentaTab"][data-v="{LUGARES[tab]}"]').first.click()
+    if tab != LUGARES[tab]:
+        pg.click(f'.cusub [data-a="cuentaTab"][data-v="{tab}"]')
+
+
 def ir_a_equipos(pg):
-    """Mi cuenta › Equipos. Desde la 1.0.52 «Equipos» no está en la barra: es un apartado de Mi cuenta."""
+    """Mi cuenta › Tus equipos."""
     pg.click('nav.topnav [data-a="goCuenta"]'); pg.click('.cutabs [data-a="goTeams"]')
+
+
+def ir_a_referencia(pg, accion):
+    """Referencia › Objetos, Guía, Glosario o Histórico (accion: goObjetos, goGuia, goGlosario, goHistorico)."""
+    pg.click('nav.topnav [data-a="goReferencia"]'); pg.click(f'.puerta[data-a="{accion}"]')
+
+
+def menu(pg, accion):
+    """Una acción del menú de la barra (goSettings, ayudaToggle, recorrido, lang), y lo deja cerrado."""
+    if not pg.is_visible('#navmenu'):
+        pg.click('nav.topnav [data-a="menuToggle"]')
+    pg.click(f'#navmenu [data-a="{accion}"]')
+    if pg.is_visible('#navmenu'):
+        pg.click('nav.topnav [data-a="menuToggle"]')
+
+
+def uniforme(pg, uid):
+    """Elige en la ficha un uniforme por su retrato ('base', sin uniforme)."""
+    pg.click(f'.funi[data-uid="{uid}"]')
+
+
+def uniforme_actual(pg):
+    """El uniforme de la ficha abierta ('base', sin uniforme)."""
+    return pg.evaluate("location.hash").split('/')[3]
+
+
+def desplegar(pg):
+    """Abre lo que el Resumen de la ficha trae plegado (soportes, análisis, listas, guía)."""
+    pg.evaluate("document.querySelectorAll('.plegados > details').forEach(d => { d.open = true; })")
 
 
 def abrir_mesa(pg):

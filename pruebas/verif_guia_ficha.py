@@ -4,7 +4,7 @@ calcula lo que tiene que mostrarse. Se eligen filas hasta cubrir todos los valor
 distintos de cada columna que se muestra. También: inglés, celular y datos sin la guía."""
 import csv, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ, uniforme_actual, uniforme, menu, desplegar
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -89,7 +89,10 @@ for pk in ('HULKCHO', 'AGENTVEN', 'ABOM'):       # renombrado por uniforme, base
 print('filas elegidas:', len(elegidas))
 
 def texto(loc): return loc.evaluate('e => e.textContent.replace(/\\s+/g, " ").trim()')
-def bloque_resumen(pg): return pg.locator('.usogrid .bloque', has=pg.locator('h4', has_text=re.compile('Cynicalex')))
+def bloque_resumen(pg):
+    desplegar(pg)
+    return pg.locator('.plegados > details', has=pg.locator('summary', has_text=re.compile('Cynicalex')))
+
 
 def abrir(pg, cid, uid=''):
     pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
@@ -97,7 +100,7 @@ def abrir(pg, cid, uid=''):
     nombre = next(c['name'] for c in D['MFF_SEED_CHARACTERS'] if c['id'] == cid)
     pg.fill('#q', nombre); pg.wait_for_timeout(200)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid: pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(100)
+    if uid: uniforme(pg, uid); pg.wait_for_timeout(100)
 
 def leer_ficha(pg):
     out = {}
@@ -158,14 +161,14 @@ try:
         # tocar el mejor uniforme lo abre, en la misma pestaña
         pg.click('[data-a="fichaTab"][data-v="resumen"]'); pg.wait_for_timeout(100)
         bloque_resumen(pg).locator('.ga-mejor .minipj').click(); pg.wait_for_timeout(200)
-        ok('tocar el mejor uniforme abre la ficha con ese uniforme', pg.locator('select[data-a="uniformSel"]').input_value() == e['uid'])
+        ok('tocar el mejor uniforme abre la ficha con ese uniforme', uniforme_actual(pg) == e['uid'])
         # inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         con_nota = next(x for x in elegidas if v_(col(x, 'Notes')) and col(x, 'Notes') in TR and TR[col(x, 'Notes')] != col(x, 'Notes'))
         e = esperado(con_nota, 'en'); abrir(pg, e['cid'])
         got = leer_ficha(pg)
         comparar('inglés: ' + e['nombre'], e, got)
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('sin errores de página', not errores, errores[:3])
         b.close()
 

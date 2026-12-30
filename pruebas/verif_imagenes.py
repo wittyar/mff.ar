@@ -53,6 +53,7 @@ BASE = f'http://127.0.0.1:{srv.server_port}'
 # datos.json con las URLs de las imágenes apuntando al origen falso
 ORIGEN_DATOS = tempfile.mkdtemp(prefix='mff-od-')
 m = json.load(open(os.path.join(RAIZ, 'datos.json'), encoding='utf-8'))
+from harness import menu  # noqa: E402
 sys.path.insert(0, os.path.join(RAIZ, 'scripts')); import imagenes  # noqa: E402
 m['imagenes'] = [[r, u.replace(imagenes.TV, BASE).replace(imagenes.REPO, BASE)] for r, u in m['imagenes']]
 json.dump(m, open(os.path.join(ORIGEN_DATOS, 'datos.json'), 'w', encoding='utf-8'))
@@ -109,7 +110,7 @@ with sync_playwright() as pw:
              f'{en_disco} en disco, {en_repo} publicadas, {esperados} en la lista')
     rotas_visibles = page.evaluate("[...document.querySelectorAll('.ccard img')].filter(i => i.getBoundingClientRect().top < innerHeight && i.complete && i.naturalWidth === 0).length")
     chequear('3 los retratos visibles aparecen sin redibujar', rotas_visibles == 0, rotas_visibles)
-    page.click('[data-a="goSettings"]'); page.wait_for_timeout(300)
+    menu(page, 'goSettings'); page.wait_for_timeout(300)
     sec = page.evaluate("document.querySelector('#seccion-actualizaciones').innerText")
     chequear('2 Ajustes cuenta las no publicadas', f'faltan {esperados - en_repo} de {esperados}' in sec and 'no están publicados' in sec,
              [l for l in sec.splitlines() if 'Retratos' in l or 'RETRATOS' in l])

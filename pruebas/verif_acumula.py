@@ -21,7 +21,7 @@ topes de la guía).
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS
+from harness import origen_local, carpeta_datos, levantar, Chequeo, DATOS, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -211,7 +211,7 @@ try:
         fuera, avisos = ventana('topes_390.png', 390)
         ok('6 celular: la ventana con el tope y el aviso, sin desborde', not fuera and len(avisos) == 3, fuera)
         pg.set_viewport_size({'width': 1300, 'height': 900})
-        pg.click('[data-a="lang"]'); pg.wait_for_selector('.ccard, .fcab, .glbusca')
+        menu(pg, 'lang'); pg.wait_for_selector('.ccard, .fcab, .glbusca')
         t = ev(TABLA, [prueba, [WO, ST, CA], CA, None])
         F = {f['ef']: f for f in t['filas']}
         en = F.get(ev("() => trTxt('Critical Rate')"))
@@ -221,7 +221,7 @@ try:
         gl_en = pg.evaluate("() => [...document.querySelectorAll('#ef-quita_debuffs .annota, #ef-critico .annota')].map(x => x.textContent.replace(/\\s+/g, ' ').trim())")
         ok('6 inglés, Glosario: «it counts once, the highest value» y «Cap, in a leadership, support or team bonus: 75%»',
            any(x.endswith('it counts once, the highest value') for x in gl_en) and any(x.startswith('Cap, in a leadership, support or team bonus: 75%') for x in gl_en), gl_en)
-        pg.click('[data-a="lang"]')
+        menu(pg, 'lang')
         b.close()
 
         # 5. lo que iniciarDatos confirma: cada caso, en una página con el data.js cambiado; el arranque corta con su mensaje

@@ -3,7 +3,7 @@ uniforme; «Ver descartados» las muestra para restaurarlas; en Equipos, la list
 Cantidades y páginas contra la consulta escrita aparte (la de verif_combos.py)."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos, uniforme, menu
 from playwright.sync_api import sync_playwright
 import auditoria_equipos as A
 import modelo_foco as F
@@ -55,7 +55,7 @@ def abrir(pg, nombre, uni=''):
     pg.evaluate("document.querySelector('nav.topnav button, nav.topnav a').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', nombre); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{cid(nombre)}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uni: pg.select_option('select[data-a="uniformSel"]', uni)
+    if uni: uniforme(pg, uni)
     pg.click('[data-a="fichaTab"][data-v="equipos"]'); pg.wait_for_selector('#combos .combo', timeout=60000)
 
 D = carpeta_datos()
@@ -126,10 +126,10 @@ try:
         ok('4 en Annihilus queda oculto solo el que sigue descartado', claves_pagina(pg) == esperadas(va, vista(va, pool, filas, [t2])) and '· 1 descartado' in cuenta(pg), cuenta(pg))
 
         # 5. inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         tx = pg.locator('#combos').inner_text()
         ok('5 inglés', 'Discard' in tx and 'Show discarded (1)' in tx and '1 discarded' in tx, tx[600:900].replace('\n', ' | '))
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('sin errores de página', not errores, errores[:3])
         b.close()
 finally:

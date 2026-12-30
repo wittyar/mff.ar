@@ -23,7 +23,7 @@ primero, los demás por clave); la otra fuente no suma y se ve atenuada, con de 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, uniforme, menu
 from playwright.sync_api import sync_playwright
 import auditoria_equipos as A, modelo_foco as F, modelo_ctx as M
 from analisis_haz import VAR
@@ -87,7 +87,7 @@ def abrir_ficha_trio(pg, foco, otros, ctx):
     pg.evaluate("document.querySelector('nav.topnav button, nav.topnav a').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', 'Deadpool'); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid != 'base': pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(150)
+    if uid != 'base': uniforme(pg, uid); pg.wait_for_timeout(150)
     pg.click('[data-a="fichaTab"][data-v="equipos"]')
     esperar(pg, "k => window.__ev('CONSULTA && CONSULTA.clave') === k && !window.__ev('ui.eqCalculando')", arg=foco, timeout=120000)
     pg.select_option('#combos select[data-a="eqOrden"]', ctx); pg.wait_for_timeout(300)
@@ -224,7 +224,7 @@ try:
            'líder sin contexto y PvP y PvE, iguales que los modelos aparte', not any(mal.values()), {k: v[:2] for k, v in mal.items() if v})
 
         # 8. inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         v = ven('pvp', [DP, AP, WO])
         sop = parte(v, 'Supports and team bonuses') or []
         rad = [x for f in v['tabs'][DP]['recibe'] for x in f['de'] if x[1]]
@@ -234,7 +234,7 @@ try:
         v = ven('pvp', [THANOS, SLEEPER, CARNAGE])
         linea = next((l for l in parte(v, 'Supports and team bonuses') or [] if l.startswith('Sleeper: ') and l.endswith('adds nothing')), '')
         ok('8 inglés: «adds nothing»', linea.endswith('adds nothing') and 'Carnage already has it from Thanos\'s leadership' in linea, linea)
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         b.close()
 
         # celular

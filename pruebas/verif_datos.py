@@ -15,7 +15,7 @@ Los datos salen de harness.DATOS (el repo, o MFF_DATOS: ver LEEME.md); el format
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import RAIZ, DATOS
+from harness import RAIZ, DATOS, menu
 from playwright.sync_api import sync_playwright
 
 fallas = []
@@ -116,7 +116,7 @@ with sync_playwright() as pw:
     publicar_igual()
     D = carpeta_datos(); p, url = lanzar(D)
     page = pagina(); page.goto(url); page.wait_for_selector('.ccard'); page.wait_for_timeout(1500)
-    page.click('[data-a="goSettings"]'); page.wait_for_timeout(300)
+    menu(page, 'goSettings'); page.wait_for_timeout(300)
     sec = page.evaluate("document.querySelector('#seccion-actualizaciones').innerText")
     chequear('1 al día: sin avisos y Ajustes lo dice', texto_avisos(page).strip() == '' and 'estás al día' in sec.lower(), sec[-200:].replace('\n', ' | '))
     page.close(); p.terminate(); p.wait()
@@ -134,7 +134,7 @@ with sync_playwright() as pw:
     a = texto_avisos(page)
     chequear('2 baja solo y avisa que terminó', 'Datos del juego actualizados 12.2.6' in a, (visto_bajando, a[:120]))
     chequear('2 archivos reemplazados', juego_local(D) == '12.2.6' and '"juego": "12.2.6"' in open(os.path.join(D, 'data.js'), encoding='utf-8').read(3000))
-    page.click('[data-a="goSettings"]'); page.wait_for_timeout(200)
+    menu(page, 'goSettings'); page.wait_for_timeout(200)
     page.click('#avisosbtn'); page.click('#avisos [data-a="usarDatos"]'); page.wait_for_selector('#seccion-actualizaciones'); page.wait_for_timeout(1500)
     sec = page.evaluate("document.querySelector('#seccion-actualizaciones').innerText")
     chequear('2 "Usar ahora" recarga, vuelve a Ajustes y está al día', '12.2.6' in sec and 'estás al día' in sec.lower(), sec[-220:].replace('\n', ' | '))
@@ -174,7 +174,7 @@ with sync_playwright() as pw:
     p, url = lanzar(D)
     page = pagina(); page.goto(url); page.wait_for_selector('.ccard'); page.wait_for_timeout(1500)
     a = texto_avisos(page)
-    page.click('[data-a="goSettings"]'); page.wait_for_timeout(300)
+    menu(page, 'goSettings'); page.wait_for_timeout(300)
     sec = page.evaluate("document.querySelector('#seccion-actualizaciones').innerText")
     chequear('4 formato nuevo publicado: sigue con los de su formato, al día y sin aviso', a.strip() == '' and juego_local(D) == '12.2.6'
              and 'estás al día' in sec.lower(), (a[:140], sec[-160:].replace('\n', ' | ')))

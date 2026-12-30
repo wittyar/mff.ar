@@ -44,12 +44,12 @@ with sync_playwright() as p:
              and page.locator('#rc-tarjeta [data-a="recOmitir"]').count() > 0)
     page.click('#rc-tarjeta [data-a="recOmitir"]'); page.wait_for_timeout(500)
     chequear('1 contestar la bienvenida crea capa.json', os.path.exists(os.path.join(D, 'capa.json')))
-    page.click('[data-a="lang"]'); page.wait_for_timeout(500)
+    harness.menu(page, 'lang'); page.wait_for_timeout(500)
     chequear('1 un cambio queda en capa.json', os.path.exists(os.path.join(D, 'capa.json')) and capa(D)['prefs']['lang'] == 'en',
              capa(D)['prefs']['lang'] if os.path.exists(os.path.join(D, 'capa.json')) else 'sin archivo')
     # un equipo
     harness.abrir_mesa(page)
-    page.locator('.ccard').first.click(); page.wait_for_selector('.plista')
+    harness.ir_a_equipos(page); page.wait_for_selector('.plista .plit')
     dos = page.evaluate("(() => { const ks = [...document.querySelectorAll('.plista [data-a=\"mesaPoner\"]')].map(x => x.dataset.key), out = [];"
                         " for (const k of ks) if (!out.some(o => o.split('::')[0] === k.split('::')[0])) out.push(k); return out.slice(0, 2); })()")
     for k in dos:
@@ -69,7 +69,7 @@ with sync_playwright() as p:
 
     # 6: el servidor no puede escribir la capa (capa.json.tmp ocupado por una carpeta)
     os.mkdir(os.path.join(D, 'capa.json.tmp'))
-    page.click('[data-a="lang"]'); page.wait_for_timeout(800)
+    harness.menu(page, 'lang'); page.wait_for_timeout(800)
     avisos = page.evaluate("document.querySelector('#avisos').innerText")
     chequear('6 un guardado fallido avisa con el motivo', ('No se guardó' in avisos or 'not saved' in avisos) and 'capa' in avisos, avisos[:200])
     chequear('6 el archivo conserva lo anterior', capa(D)['prefs']['lang'] == 'en', capa(D)['prefs']['lang'])
@@ -81,7 +81,7 @@ with sync_playwright() as p:
     # 7: importar una capa vieja
     vieja = {'lists': [], 'assign': {'tv-general': {'thanos::base': 'tier-a'}}, 'teams': [], 'prefs': {'lang': 'es'}}
     ruta_vieja = os.path.join(D, 'vieja.json'); json.dump(vieja, open(ruta_vieja, 'w'))
-    page.click('nav.topnav [data-a="goCuenta"]'); page.click('.cutabs [data-a="cuentaTab"][data-v="capa"]'); page.wait_for_timeout(300)
+    harness.ir_a_cuenta(page, 'capa'); page.wait_for_timeout(300)
     page.set_input_files('[data-a="importUser"]', ruta_vieja); page.wait_for_timeout(800)
     chequear('7 importar normaliza (texto -> lista) y guarda', capa(D)['assign'] == {'tv-general': {'thanos::base': ['tier-a']}}, capa(D)['assign'])
     chequear('sin errores de página', not errores, errores)

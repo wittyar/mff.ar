@@ -19,7 +19,7 @@ Casos (contra un modelo armado acá desde data.js, sin app.js):
      el «Por qué» de un equipo (dentro de la ventana modal) y los enlaces al Glosario.
 Sin errores de página ni de consola."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: E401
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -43,7 +43,7 @@ def abrir_ficha(pg, cid, uid):
     pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', PJ[cid]['name']); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(150)
+    uniforme(pg, uid); pg.wait_for_timeout(150)
     pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
 
 def flotante(pg):
@@ -106,7 +106,7 @@ try:
         pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
 
         # desactivada
-        pg.click('[data-a="ayudaToggle"]'); pg.wait_for_timeout(250)
+        menu(pg, 'ayudaToggle'); pg.wait_for_timeout(250)
         ok('desactivada: el botón dice que no', pg.get_attribute('[data-a="ayudaToggle"]', 'aria-pressed') == 'false')
         pasar(pg, sel, 300)
         ok('desactivada: sin tooltip', flotante(pg) is None)
@@ -115,7 +115,7 @@ try:
         pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
         pg.reload(); pg.wait_for_selector('#app'); pg.wait_for_timeout(400)
         ok('desactivada: queda guardada al recargar', pg.get_attribute('[data-a="ayudaToggle"]', 'aria-pressed') == 'false')
-        pg.click('[data-a="ayudaToggle"]'); pg.wait_for_timeout(250)
+        menu(pg, 'ayudaToggle'); pg.wait_for_timeout(250)
 
         # ---- 3. comparativa en «Ficha» ----
         pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
@@ -162,10 +162,10 @@ try:
             if r[0] < 0 or r[1] > 768 + 1 or r[2] < 0 or r[3] > 1366: fuera.append((i, r))
             d.locator('summary').click(); pg.wait_for_timeout(50)
         ok(f'«Por potenciador»: los {n} «?» abiertos cerca del borde de abajo quedan dentro de la ventana', n > 0 and not fuera, fuera[:3])
-        pg.click('[data-a="ayudaToggle"]'); pg.wait_for_timeout(250)
+        menu(pg, 'ayudaToggle'); pg.wait_for_timeout(250)
         vis = pg.evaluate("[...document.querySelectorAll('details.ayuda')].filter(x => x.checkVisibility()).length")
         ok('desactivada: sin «?» a la vista', pg.locator('details.ayuda').count() > 0 and vis == 0, vis)
-        pg.click('[data-a="ayudaToggle"]'); pg.wait_for_timeout(250)
+        menu(pg, 'ayudaToggle'); pg.wait_for_timeout(250)
         ok('compu: sin errores de página ni de consola', not errores, errores[:3])
         b.close()
 

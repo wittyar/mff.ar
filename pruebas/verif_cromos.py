@@ -16,7 +16,7 @@ cromos con sus caractaristicas»). Lo que se espera sale de MFF_CROMOS (data.js)
   5. En qué mazo tuyo está: ponerlo y sacarlo, con el color de Mi cuenta; un mazo lleno no toma un sexto y lo dice.
   6. «Atrás» vuelve a Objetos › Cromos; en inglés; en el celular, sin desbordar. Sin errores de página."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, menu, ir_a_referencia
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -39,8 +39,7 @@ try:
         vistos = lambda: sorted(pg.evaluate(VISTOS))
 
         # 1. la sección, con todos
-        ok('1 la barra: «Objetos» en el grupo del juego', pg.locator('nav.topnav .navgrupo:not(.cuenta) [data-a="goObjetos"]').count() == 1)
-        pg.click('[data-a="goObjetos"]'); pg.click('.cutabs [data-a="objTab"][data-v="cromos"]'); pg.wait_for_selector('.crcard')
+        ir_a_referencia(pg, 'goObjetos'); pg.click('.cutabs [data-a="objTab"][data-v="cromos"]'); pg.wait_for_selector('.crcard')
         ok('1 están todos los cromos', vistos() == ids(lambda c: True), (len(vistos()), len(CR)))
         filas = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.crcard')].map(x => [x.id.slice(6), [...x.querySelectorAll('.crfila')].map(f => f.querySelectorAll('.crop').length)]))")
         espera = {c['id']: [len(c['fijas'])] + [5] * len(grados(c)) for c in CR}
@@ -145,8 +144,8 @@ try:
         pg.click(f'#cromo-{primeros[0]} [data-a="crMazo"][data-m="1"]'); pg.wait_for_timeout(200)
         b2 = pg.locator(f'#cromo-{primeros[0]} [data-a="crMazo"][data-m="1"]')
         color = b2.evaluate("e => getComputedStyle(e).color"); cuenta = pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--cuenta')")
-        ok('5 ponerlo en el mazo 2: marcado, con el color de Mi cuenta', b2.get_attribute('aria-pressed') == 'true' and color == 'rgb(95, 212, 196)'
-           and cuenta.strip() == '#5fd4c4', (color, cuenta))
+        ok('5 ponerlo en el mazo 2: marcado, con el color de Mi cuenta', b2.get_attribute('aria-pressed') == 'true' and color == 'rgb(127, 227, 213)'
+           and cuenta.strip() == '#7fe3d5', (color, cuenta))
         pg.click(f'#cromo-{primeros[0]} [data-a="crMazo"][data-m="1"]'); pg.wait_for_timeout(200)
         ok('5 sacarlo', pg.locator(f'#cromo-{primeros[0]} [data-a="crMazo"][data-m="1"]').get_attribute('aria-pressed') == 'false')
         for i in primeros[:5]:
@@ -172,13 +171,13 @@ try:
         pg.click('[data-a="crVista"][data-v="cromos"]'); pg.wait_for_timeout(300)
 
         # 6. Atrás, inglés, celular
-        pg.click('[data-a="goGlosario"]'); pg.wait_for_timeout(300); pg.go_back(); pg.wait_for_timeout(400)
+        pg.click('.cutab[data-a="goGlosario"]'); pg.wait_for_timeout(300); pg.go_back(); pg.wait_for_timeout(400)
         ok('6 «Atrás» desde el Glosario vuelve a Objetos › Cromos', pg.locator('.crcard').count() > 0
-           and pg.locator('nav.topnav .navlink.on').inner_text() == 'Objetos' and pg.locator('.cutab.on').inner_text().startswith('Cromos'))
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+           and pg.locator('nav.topnav .navlink.on').inner_text() == 'Referencia' and pg.locator('.cutab.on').last.inner_text().startswith('Cromos'))
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('6 en inglés', pg.locator('main h1').inner_text().startswith('Comic cards')
            and 'Deck 1' in pg.locator('.crcard').first.inner_text(), pg.locator('main h1').inner_text())
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(400)
         anchos = pg.evaluate("""[document.querySelector('main').scrollWidth, document.querySelector('main').clientWidth,
           Math.max(...[...document.querySelectorAll('.crcard')].map(x => x.getBoundingClientRect().right))]""")

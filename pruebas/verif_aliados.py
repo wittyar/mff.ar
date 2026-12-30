@@ -4,7 +4,7 @@ uniforme puesto. Se contrasta contra una cuenta hecha acá, aparte de la app."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 SHOTS = SALIDA
@@ -43,7 +43,7 @@ def ir_a(pg, nombre, uid=''):
     pg.fill('#q', nombre); pg.wait_for_timeout(300)
     pg.click(f'.ccard[data-cid="{por_nombre[nombre]["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
     if uid:
-        pg.select_option('select[data-a="uniformSel"]', uid)
+        uniforme(pg, uid)
     pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(150)
 
 
@@ -142,11 +142,11 @@ try:
         pg.keyboard.press('Escape')
 
         # G. en inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         pg.locator('button.tag.objetivo[data-a="verAliados"]', has_text='Magic Allies').first.click(); v = ventana(pg)
         ok('G inglés: título, criterio y cuenta', v and v['titulo'] == 'Magic Allies' and 'Applies to: ability' in v['cabecera']
            and 'Magic' in v['cabecera'] and 'characters' in v['cabecera'], v and v['cabecera'])
-        pg.keyboard.press('Escape'); pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        pg.keyboard.press('Escape'); menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('sin errores de página', not errores, errores[:3])
         b.close()
 

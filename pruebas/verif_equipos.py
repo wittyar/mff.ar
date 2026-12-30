@@ -10,7 +10,7 @@ regla que synergy() de app.js, escrita aparte, con los efectos aplicados: audito
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -100,7 +100,7 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard')
         pg.fill('#q', 'Wong'); pg.wait_for_timeout(250)
         pg.click(f'.ccard[data-cid="{v["cid"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-        pg.select_option('select[data-a="uniformSel"]', v['uid'])
+        uniforme(pg, v['uid'])
         t0 = time.time(); pg.click('[data-a="fichaTab"][data-v="cuenta"]'); pg.wait_for_selector('.eqsug'); dt = time.time() - t0
         ok('pestaña «Mi cuenta» de la ficha (1.0.52: tus equipos y cómo entraría pasaron ahí): aparece y calcula',
            pg.locator('.ftab.mia.on').count() == 1, f'{dt * 1000:.0f} ms desde el clic')
@@ -153,7 +153,7 @@ try:
         pg.evaluate("document.querySelector('nav.topnav button, nav.topnav a').click()"); pg.wait_for_selector('#q')
         pg.fill('#q', 'Wong'); pg.wait_for_timeout(250)
         pg.click(f'.ccard[data-cid="{v["cid"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-        pg.select_option('select[data-a="uniformSel"]', v['uid'])
+        uniforme(pg, v['uid'])
         pg.click('[data-a="fichaTab"][data-v="cuenta"]'); pg.wait_for_selector('.eqsug')
         otra = pg.locator('#fcuerpo > .section').nth(1).locator('.eqsug').first
         ok('la misma tarjeta de antes', sorted(f"{x.get_attribute('data-cid')}::{x.get_attribute('data-uid') or 'base'}" for x in otra.locator('.eqfoto').all())
@@ -179,7 +179,7 @@ try:
             pg.evaluate("document.querySelector('nav.topnav button, nav.topnav a').click()"); pg.wait_for_selector('#q')
             pg.fill('#q', nombre); pg.wait_for_timeout(250)
             pg.click(f'.ccard[data-cid="{c["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-            pg.select_option('select[data-a="uniformSel"]', u)
+            uniforme(pg, u)
             pg.click('[data-a="fichaTab"][data-v="cuenta"]'); pg.wait_for_selector('.eqsug')
             fuera[nombre] = pg.evaluate(FUERA)
         ok('celular con equipos: nada se sale de la columna', not any(fuera.values()), fuera)

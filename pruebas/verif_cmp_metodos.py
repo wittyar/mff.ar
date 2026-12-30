@@ -13,7 +13,7 @@ Contra un modelo armado acá desde data.js (sin app.js).
   5. «En las listas»: una fila por lista en la que está alguno, con la fila de cada uno, y el rol en PvE y en PvP.
   6. En inglés. Sin errores de página ni de consola."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -195,24 +195,24 @@ try:
         esperado = [[l['name']] + [sorted(rotulo[l['id']][f] for f in ASIG.get(l['id'], {}).get(k, [])) for k in par]
                     for l in LISTAS if any(ASIG.get(l['id'], {}).get(k) for k in par)]
         visto = pg.evaluate("""[...document.querySelectorAll('.cli .cpefila')].filter(f => f.querySelector('.cplista')).map(f =>
-          [f.querySelector('.cplista').textContent].concat([...f.querySelectorAll(':scope > .cpecel')].map(c => [...c.querySelectorAll('.tag')].map(x => x.textContent).sort())))""")
-        ok('5 «En las listas»: una fila por lista en la que está alguno, con la fila de cada uno', sorted(visto) == sorted(esperado) and len(visto) > 0, (len(visto), len(esperado)))
+          [f.querySelector('.cplista').textContent].concat([...f.querySelectorAll(':scope > .cpecel')].map(c => [...c.querySelectorAll('.pu')].map(x => x.title).sort())))""")
+        ok('5 «En las listas»: una fila por lista en la que está alguno, con la fila de cada uno', sorted(visto) == sorted(esperado) and len(visto) > 0, [p for p in zip(sorted(visto), sorted(esperado)) if p[0] != p[1]][:3])
         roles = pg.evaluate("[...document.querySelectorAll('.cli .cpesec')][0].innerText")
         ok('5 el rol según las listas, en PvE y en PvP', 'PvE' in roles and 'PvP' in roles and 'pega (nivel' in roles, roles.replace('\n', ' | ')[:160])
         lista0 = pg.locator('.cli .cplista').first.inner_text()
         pg.locator('.cli .cplista').first.click(); pg.wait_for_timeout(250)
-        ok('5 el nombre de una lista la abre en Tier lists', pg.locator('.tlbar .chip.on').inner_text() == lista0, lista0)
+        ok('5 el nombre de una lista la abre en Tier lists', pg.evaluate("(document.querySelector('.tlbar .btn.primary') || document.querySelector('.tlbar select.on').selectedOptions[0]).textContent") == lista0, lista0)
 
         # 6. inglés
         comparar(pg, par)
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         tx = pg.inner_text('.cmet')
         ok('6 inglés: los métodos y el porqué', 'HOW TO COMPARE THEM' in tx.upper() and 'Effect by effect' in tx and 'For PvP' in tx and 'In the lists' in tx
            and not [x for x in ('Sugerida', 'Efecto por efecto', 'Las listas') if x in tx], tx[:160].replace('\n', ' | '))
         pg.click('[data-a="cmpVista"][data-v="kit"]'); pg.wait_for_timeout(250)
         tx = pg.inner_text('.ck')
         ok('6 inglés: skill por skill', 'Total damage' in tx and not [x for x in ('Daño total', 'Efectos', 'Para él') if x in tx], tx[:120].replace('\n', ' | '))
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         pg.screenshot(path=f'{SALIDA}/cmp_metodos_1440.png')
 
         ok('sin errores de página ni de consola', not errores, errores[:4])

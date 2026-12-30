@@ -33,7 +33,7 @@ Necesita las imágenes (sin ellas la consola da 404): en esta sesión, MFF_DATOS
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -166,7 +166,7 @@ def abrir(pg, key):
     pg.evaluate("document.querySelector('nav.topnav button, nav.topnav a').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', nombre_de(key)); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid != 'base': pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(150)
+    if uid != 'base': uniforme(pg, uid); pg.wait_for_timeout(150)
     pg.click('[data-a="fichaTab"][data-v="equipos"]')
     esperar_lista(pg, key)
 def casilla(pg, g): return pg.locator(f'#combos input[data-a="eqCobertura"][data-g="{g}"]')
@@ -333,7 +333,7 @@ try:
             ts = pg.evaluate(TARJETAS)
             ok(f'6 cambiar el orden a {o}: «Vida» sigue marcada, cuenta de la referencia y ✓ en la primera página',
                marcadas(pg) == ['vida'] and c == r['n'] and ts and all(t['cob'][3][1].startswith('✓') for t in ts), (tx, r['n']))
-        pg.select_option('select[data-a="uniformSel"]', 'base'); esperar_lista(pg, ADAM0)
+        uniforme(pg, 'base'); esperar_lista(pg, ADAM0)
         orden(pg, 'pvp')
         ok('6 Adam Warlock base en PvP (sin función): el aviso y sin casillas', pg.locator('#combos .cxnota').count() == 1
            and casilla(pg, 'vida').count() == 0 and pg.locator('#combos .combo').count() == 0)
@@ -355,7 +355,7 @@ try:
         ok('6 Knull: la lista con «Vida», como la referencia', c == r['n'] and not malos, (tx, r['n'], malos[:2]))
 
         # 7. inglés
-        pg.click('[data-a="lang"]'); esperar_lista(pg, KNULL)
+        menu(pg, 'lang'); esperar_lista(pg, KNULL)
         rotulos = pg.evaluate("[...document.querySelectorAll('#combos input[data-a=\"eqCobertura\"]')].map(x => x.parentElement.textContent.trim())")
         fila = pg.locator('#combos input[data-a="eqCobertura"]').first.locator('xpath=../..')
         c, tx = cuenta(pg)
@@ -372,7 +372,7 @@ try:
         txc = pg.locator('#combos').inner_text()
         resto = [w for w in ('Solo si recibe', 'Quita todos', 'Ignorar esquiva', 'Ordenar', 'combinaciones', 'Líder', 'para él') if w in txc]
         ok('7 inglés: sin restos en castellano en la lista', not resto, resto)
-        pg.click('[data-a="lang"]'); esperar_lista(pg, KNULL)
+        menu(pg, 'lang'); esperar_lista(pg, KNULL)
         ok('7 de vuelta en castellano: las dos siguen marcadas', marcadas(pg) == ['vida', 'mermas'])
         b.close()
 

@@ -21,7 +21,7 @@ sumar una, se le pone `js` (una función que se evalúa en la página con el gan
 {casos, mal, ejemplos}) y queda en la lista de las que corren."""
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import origen_local, carpeta_datos, levantar, Chequeo, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -856,7 +856,7 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard'); pg.set_default_timeout(0)
         for lang in ('es', 'en'):
             if lang == 'en':
-                pg.click('[data-a="lang"]'); pg.wait_for_selector('.ccard')
+                menu(pg, 'lang'); pg.wait_for_selector('.ccard')
             t0 = time.time(); c = pg.evaluate('(js) => window.__ev(js)()', COMUNES)
             print(f'[{lang}] comunes: {c} ({time.time() - t0:.1f} s)')
             for q in PREGUNTAS:
@@ -864,7 +864,7 @@ try:
                 extra = {k: v for k, v in r.items() if k not in ('casos', 'mal', 'ejemplos')}
                 ok(f"[{lang}] {q['id']}: {q['desc']} ({r['casos']} casos{', ' + json.dumps(extra, ensure_ascii=False) if extra else ''})",
                    r['casos'] > 0 and r['mal'] == 0, f"{r['mal']} distintas: {json.dumps(r['ejemplos'], ensure_ascii=False)[:900]}" if r['mal'] else f'{time.time() - t0:.1f} s')
-        pg.click('[data-a="lang"]')
+        menu(pg, 'lang')
         b.close()
 finally:
     srv.terminate(); srv.wait()

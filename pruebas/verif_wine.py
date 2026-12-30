@@ -5,7 +5,7 @@ el Python embebido sin la carpeta del script en el path, y el apagado por falta 
 """
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import datetime, http.server, json, os, shutil, subprocess, threading, time
-from harness import abrir_mesa
+from harness import abrir_mesa, ir_a_equipos, menu
 from playwright.sync_api import sync_playwright
 
 PFX = '/tmp/wine64pfx'
@@ -73,8 +73,8 @@ with sync_playwright() as pw:
     pg.goto(url); pg.wait_for_selector('.ccard', timeout=60000)
     chequear('la página carga servida desde Windows', pg.locator('.ccard').count() > 0)
     # un cambio con caracteres fuera de cp1252 en la capa
-    # (desde la 1.0.25 los equipos se arman en la mesa: dos personajes de la lista de la ficha y guardar)
-    abrir_mesa(pg); pg.locator('main [data-a="open"]').first.click(); pg.wait_for_selector('.plista')
+    # (desde la 1.0.25 los equipos se arman en la mesa: dos personajes de la lista de «Tus equipos» y guardar)
+    ir_a_equipos(pg); abrir_mesa(pg); pg.wait_for_selector('.plista')
     dos = pg.evaluate("""() => { const ks = [...document.querySelectorAll('.plista [data-a="mesaPoner"]')].map(x => x.dataset.key);
         return [ks[0], ks.find(k => k.split('::')[0] !== ks[0].split('::')[0])]; }""")
     for k in dos: pg.click(f'.plista [data-a="mesaPoner"][data-key="{k}"]'); pg.wait_for_timeout(200)
@@ -82,7 +82,7 @@ with sync_playwright() as pw:
     pg.click('[data-a="mesaGuardar"]'); pg.wait_for_timeout(1500)
     capa = json.load(open(os.path.join(DATOS, 'capa.json'), encoding='utf-8'))
     chequear('capa.json en UTF-8 con ★ y ↑', [t['name'] for t in capa['teams']] == ['Equipo ★ ↑ ñandú'], capa['teams'][:1])
-    pg.click('[data-a="goSettings"]'); pg.wait_for_timeout(1500)
+    menu(pg, 'goSettings'); pg.wait_for_timeout(1500)
     sec = pg.evaluate("document.querySelector('#seccion-actualizaciones').innerText")
     chequear('Ajustes: versión, al día y carpeta de datos de Windows', v['version'] in sec and 'estás al día' in sec.lower()
              and 'AppData\\Local\\TA GUIANAEL MFF' in sec, [l for l in sec.splitlines() if 'Carpeta' in l or 'AL DÍA' in l])

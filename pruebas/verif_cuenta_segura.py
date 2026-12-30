@@ -11,7 +11,7 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import glob, json, subprocess, re
 from playwright.sync_api import sync_playwright
-from harness import esperar
+from harness import esperar, menu, ir_a_cuenta
 import harness
 
 ok = harness.Chequeo()
@@ -57,13 +57,13 @@ with sync_playwright() as p:
     v1.wait_for_selector('.ccard'); v2.wait_for_selector('.ccard')
     v1.click('nav.topnav [data-a="mesaToggle"]'); v1.wait_for_timeout(500)
     ok('1 la primera ventana guarda', leer(d)['prefs']['mesa'] is True)
-    v2.click('[data-a="lang"]'); v2.wait_for_timeout(500)
+    menu(v2, 'lang'); v2.wait_for_timeout(500)
     ok('1 la segunda no pisa lo de la primera', leer(d)['prefs']['mesa'] is True and leer(d)['prefs']['lang'] == 'es', leer(d)['prefs']['lang'])
     aviso = v2.inner_text('#avisos')
     ok('1 y lo dice, con el botón para recargar', 'Another window' in aviso and v2.locator('#avisos [data-a="usarDatos"]').count() == 1, aviso[:120])
     v2.click('#avisos [data-a="usarDatos"]'); v2.wait_for_selector('.ccard'); v2.wait_for_timeout(300)
     ok('1 recargada ve lo de la primera', v2.get_attribute('nav.topnav [data-a="mesaToggle"]', 'aria-pressed') == 'true')
-    v2.click('[data-a="lang"]'); v2.wait_for_timeout(500)
+    menu(v2, 'lang'); v2.wait_for_timeout(500)
     ok('1 y vuelve a guardar', leer(d)['prefs']['lang'] == 'en' and leer(d)['prefs']['mesa'] is True)
     ok('1 sin errores', not errores, errores)
     ctx.close(); srv.terminate()
@@ -73,7 +73,7 @@ with sync_playwright() as p:
     propia = {'teams': [{'id': 'eq-1', 'name': 'Mi equipo', 'members': [A, B], 'lider': A, 'reason': '', 'modeId': ''}], 'ruta': {'hulk': 't2'}}
     d, srv, url, ctx = abrir(b, propia)
     pg = pagina(ctx, url, errores, dialogos)
-    pg.click('nav.topnav [data-a="goCuenta"]'); pg.click('.cutabs [data-a="cuentaTab"][data-v="capa"]')
+    ir_a_cuenta(pg, 'capa')
     def importar(contenido):
         ruta = os.path.join(d, 'importar.json'); open(ruta, 'w').write(contenido if isinstance(contenido, str) else json.dumps(contenido))
         dialogos.clear(); antes = open(os.path.join(d, 'capa.json')).read()
@@ -91,7 +91,7 @@ with sync_playwright() as p:
         cambio, ds = importar(x)
         ok(f'2 importar {nombre}: lo rechaza y no toca el disco', not cambio and [t for t, _ in ds] == ['alert'], ds)
     ok('2 y la app sigue con la cuenta de antes', pg.evaluate("location.hash") != '' and 'Mi equipo' in (pg.click('.cutabs [data-a="goTeams"]') or pg.inner_text('main')))
-    pg.click('.cutabs [data-a="cuentaTab"][data-v="capa"]')
+    ir_a_cuenta(pg, 'capa')
     n = len(copias(d, 'antes-*.json'))
     cambio, ds = importar({'teams': [], 'prefs': {'lang': 'es'}})
     ok('2 uno sano pide confirmación con lo que se reemplaza', len(ds) == 1 and ds[0][0] == 'confirm' and '1 equipos' in ds[0][1] and '0 equipos' in ds[0][1], ds)
@@ -156,14 +156,14 @@ with sync_playwright() as p:
     pg = pagina(ctx, url, errores); pg.wait_for_selector('.ccard'); pg.wait_for_timeout(400)
     esp = {'campos': {'name': 'Motoquero'}, 'uniformes': {'editados': {U1['id']: {'cost': 'gratis'}}, 'nuevos': [], 'quitados': []}}
     ok('5 la edición entera de antes queda en lo que cambia', leer(d)['ediciones'] == {'ghost-rider': esp} and not leer(d).get('charEdits'), leer(d)['ediciones'])
-    pg.click('nav.topnav [data-a="goCuenta"]'); pg.click('.cutabs [data-a="cuentaTab"][data-v="propios"]')
+    ir_a_cuenta(pg, 'propios')
     main = pg.inner_text('main')
     ok('5 Tus personajes avisa y dice qué cambia', 'congelados' in main and 'Uniformes (1)' in main, main[:300])
     pg.goto(url + '#/personaje/ghost-rider/base/resumen'); pg.wait_for_timeout(800)
-    op = pg.locator('[data-a="uniformSel"] option').count() or pg.locator(f'[data-uid^="ghost-rider-"]').count()
+    op = pg.locator('.funi').count() or pg.locator(f'[data-uid^="ghost-rider-"]').count()
     ok('5 los uniformes que la copia vieja no tenía se ven, con el nombre editado', op >= len(GR['uniforms']) and 'motoquero' in pg.inner_text('main').lower(), (op, len(GR['uniforms'])))
     # editar un campo desde el editor
-    pg.click('nav.topnav [data-a="goCuenta"]'); pg.click('.cutabs [data-a="cuentaTab"][data-v="propios"]')
+    ir_a_cuenta(pg, 'propios')
     pg.click('[data-a="edit"][data-cid="ghost-rider"]')
     pg.fill('[data-a="edField"][data-f="name"]', GR['name']); pg.fill('[data-a="edField"][data-f="striker"]', '2')
     pg.click('[data-a="edNext"]'); pg.click('[data-a="edNext"]'); pg.click('[data-a="edSave"]'); pg.wait_for_timeout(500)

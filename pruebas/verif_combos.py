@@ -11,7 +11,7 @@ misma consulta escrita aparte en Python (modelo_foco.py / auditoria_equipos.py):
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos, uniforme
 from playwright.sync_api import sync_playwright
 import auditoria_equipos as A
 import modelo_foco as F
@@ -106,7 +106,7 @@ def abrir(pg, nombre, u=None):
     pg.evaluate("document.querySelector('nav.topnav button, nav.topnav a').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', nombre); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{cid(nombre)}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if u: pg.select_option('select[data-a="uniformSel"]', u)
+    if u: uniforme(pg, u)
     # lo que va mostrando la lista, en orden (la página se traba mientras calcula: no se puede mirar en el medio)
     pg.evaluate("""() => { window.__combos = []; new MutationObserver(() => { const c = document.getElementById('combos');
       const tx = c ? (c.querySelector('.combo') ? 'lista' : c.innerText) : ''; if (tx && window.__combos[window.__combos.length - 1] !== tx) window.__combos.push(tx); })

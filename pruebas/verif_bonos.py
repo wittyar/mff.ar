@@ -14,7 +14,7 @@ Carril de consistencia: los bonos y la comparativa escriben los números como el
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos, menu
 from playwright.sync_api import sync_playwright
 import auditoria_equipos as A
 import modelo_foco as F
@@ -171,10 +171,10 @@ try:
            'Bono de equipo «Afflicted Lovers» (Cyclops + Jean Grey) → Cyclops, Jean Grey: Todos los ataques básicos +5,2% · PG +5%' in lineas
            and pts == esperado, (pts, esperado, lineas))
         ok('la nota de la sinergia nombra los bonos', 'Cada bono de equipo con todos sus integrantes' in card.inner_text())
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(200)
+        menu(pg, 'lang'); pg.wait_for_timeout(200)
         lineas_en = pg.locator('.card', has=pg.locator('h3', has_text='Estimated synergy')).locator('li').all_inner_texts()
         ok('en inglés', any(l.startswith('Team bonus «Afflicted Lovers» (Cyclops + Jean Grey) →') for l in lineas_en), lineas_en)
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(200)
+        menu(pg, 'lang'); pg.wait_for_timeout(200)
         inicio(); pg.click('[data-a="pickMode"]'); pg.wait_for_timeout(150)
 
         # 6. un equipo de la capa

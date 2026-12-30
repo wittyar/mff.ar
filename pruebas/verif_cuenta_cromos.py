@@ -15,7 +15,7 @@ espera sale de MFF_CROMOS (data.js) y de la capa guardada (/api/capa), no de app
   6. En el celular, sin desbordar. Sin errores de página."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, tempfile
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_referencia, ir_a_cuenta
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -63,8 +63,7 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard')
         capa = lambda: (pg.wait_for_timeout(300), pg.evaluate("fetch('/api/capa', { headers: { 'X-MFF': '1' } }).then(r => r.json())")['capa'])[1]
         def ir():
-            pg.click('nav.topnav [data-a="goCuenta"]'); pg.wait_for_selector('.cuhub')
-            pg.click('.cutabs [data-a="cuentaTab"][data-v="cromos"]'); pg.wait_for_timeout(300)
+            ir_a_cuenta(pg, 'cromos'); pg.wait_for_timeout(300)
 
         # 1. vacío
         ir()
@@ -77,7 +76,7 @@ try:
         pg.select_option('select[data-a="crPoner"][data-m="0"]', OTRO['id']); pg.wait_for_timeout(300)
         pg.select_option('select[data-a="crPoner"][data-m="0"]', TERCERO['id']); pg.wait_for_timeout(300)
         ok('2 el mismo cromo no se ofrece dos veces en un mazo', pg.locator(f'select[data-a="crPoner"][data-m="0"] option[value="{WK3["id"]}"]').count() == 0)
-        pg.click('[data-a="goObjetos"]'); pg.click('.cutabs [data-a="objTab"][data-v="cromos"]'); pg.wait_for_selector('.crcard')
+        ir_a_referencia(pg, 'goObjetos'); pg.click('.cutabs [data-a="objTab"][data-v="cromos"]'); pg.wait_for_selector('.crcard')
         pg.click(f'#cromo-{WK3["id"]} [data-a="crMazo"][data-m="1"]'); pg.wait_for_timeout(250)
         ok('2 desde Cromos, el mismo cromo también en el mazo 2', [pg.locator(f'#cromo-{WK3["id"]} [data-a="crMazo"][data-m="{m}"]').get_attribute('aria-pressed') for m in (0, 1)] == ['true', 'true'])
         ir()
@@ -116,7 +115,7 @@ try:
         tile = pg.locator('.cuhub .cutile', has_text='Cromos en tus mazos')
         ok('1 el resumen de Mi cuenta cuenta los cromos y los mazos', tile.locator('.v').inner_text() == '3'
            and 'Mazo 1: 2 de 5' in tile.inner_text() and 'mazo 2: 1 de 5' in tile.inner_text(), tile.inner_text())
-        sub = pg.locator('.cutabs [data-v="cromos"] .cun').inner_text()
+        ir_a_cuenta(pg, 'cromos'); sub = pg.locator('.cusub [data-v="cromos"] .cun').inner_text()
         ok('1 la sub-barra también', sub == '3', sub)
 
         # 4. la capa y al recargar
@@ -129,7 +128,7 @@ try:
            and pg.locator(cal(0, 1)).input_value() == '7')
 
         # 5. exportar e importar
-        pg.click('.cutabs [data-a="cuentaTab"][data-v="capa"]'); pg.wait_for_timeout(300)
+        ir_a_cuenta(pg, 'capa'); pg.wait_for_timeout(300)
         ok('5 Mi capa cuenta los cromos', '3' in pg.locator('.stat', has_text='Cromos en los mazos').inner_text())
         with pg.expect_download() as dl:
             pg.click('[data-a="exportUser"]')
@@ -158,7 +157,7 @@ try:
         ok('5 una con un cromo dos veces en un mazo no entra y lo dice', alertas and 'dos veces' in alertas[-1] and capa()['cromos'] == de58['cromos'], alertas)
         perdido = dict(exp); perdido['cromos'] = {'mazos': [[{'id': 'no-existe', 'op': {}}, {'id': WK3['id'], 'op': {'5': 'no-esta'}}], []]}
         importar(perdido)
-        pg.click('.cutabs [data-a="cuentaTab"][data-v="cromos"]'); pg.wait_for_timeout(300)
+        ir_a_cuenta(pg, 'cromos'); pg.wait_for_timeout(300)
         avisos = pg.locator('main .aviso').all_inner_texts()
         ok('5 un cromo y una opción que ya no están en los datos, con aviso', any('no-existe' in a for a in avisos) and any('5★' in a for a in avisos), avisos)
         pg.click('[data-a="crQuitar"][data-m="0"][data-l="0"]'); pg.wait_for_timeout(300)
@@ -166,12 +165,12 @@ try:
         pg.screenshot(path=f'{SALIDA}/cuenta_cromos_1400.png', full_page=True)
         pg.click('[data-a="goCromos"]'); pg.wait_for_timeout(400)
         ok('7 «Cromos de cómic» lleva a Objetos › Cromos', pg.locator('.crcard').count() == len(C['cromos'])
-           and pg.locator('nav.topnav .navlink.on').inner_text() == 'Objetos' and pg.locator('.cutab.on').inner_text().startswith('Cromos'))
+           and pg.locator('nav.topnav .navlink.on').inner_text() == 'Referencia' and pg.locator('.cutab.on').last.inner_text().startswith('Cromos'))
         ir()
 
         # 6. celular
-        pg.click('.cutabs [data-a="cuentaTab"][data-v="capa"]'); pg.wait_for_timeout(300)
-        importar(exp); pg.click('.cutabs [data-a="cuentaTab"][data-v="cromos"]'); pg.wait_for_timeout(300)
+        ir_a_cuenta(pg, 'capa'); pg.wait_for_timeout(300)
+        importar(exp); ir_a_cuenta(pg, 'cromos'); pg.wait_for_timeout(300)
         pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(400)
         anchos = pg.evaluate("[document.querySelector('main').scrollWidth, document.querySelector('main').clientWidth]")
         ok('6 celular: los mazos no se salen del ancho', anchos[0] <= anchos[1], anchos)

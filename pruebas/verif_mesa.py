@@ -19,7 +19,7 @@
 - Inglés: la mesa en inglés. Sin errores de página ni diálogos."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos, abrir_mesa
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, ir_a_equipos, abrir_mesa, uniforme_actual, menu, uniforme
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -78,15 +78,15 @@ try:
         avisos = lambda: pg.locator('.mesa .avisoeq').all_inner_texts()
 
         # la mesa es de Mi cuenta: cerrada, lo del juego no muestra nada del armado
-        ok('barra: el grupo del juego y el de Mi cuenta, con el botón de la mesa',
-           pg.locator('nav.topnav .navgrupo').count() == 2 and pg.locator('nav.topnav .navgrupo.cuenta [data-a="goCuenta"]').count() == 1
+        ok('barra: Mi cuenta y el botón de la mesa',
+           pg.locator('nav.topnav .navgrupo [data-a="goCuenta"]').count() == 1
            and pg.inner_text('nav.topnav [data-a="mesaToggle"]').split() == ['Mesa', '0/3']
            and pg.locator('nav.topnav [data-a="goTeams"], nav.topnav [data-a="goEditor"]').count() == 0, pg.inner_text('nav.topnav'))
         ok('mesa cerrada: el roster va sin lista y sin mesa', pg.locator('.plista').count() == 0 and pg.locator('aside.mesa').count() == 0
            and pg.locator('.trabajo.sin-mesa').count() == 1)
         pg.locator('main [data-a="open"]').first.click(); pg.wait_for_selector('.fcab')
-        ok('mesa cerrada: la ficha no tiene «Poner en la mesa» ni el «+» de la lista',
-           pg.locator('[data-a="mesaPoner"]').count() == 0 and pg.locator('aside.mesa').count() == 0 and pg.locator('.plista .plit.sola').count() > 0)
+        ok('mesa cerrada: la ficha no tiene «Poner en la mesa» ni lista al lado',
+           pg.locator('[data-a="mesaPoner"]').count() == 0 and pg.locator('aside.mesa').count() == 0 and pg.locator('.plista').count() == 0)
         abrir_mesa(pg); pg.wait_for_timeout(600)
         ok('«Mesa» de la barra la abre, queda marcado y en la capa',
            pg.locator('aside.mesa .mslot').count() == 3 and pg.get_attribute('nav.topnav [data-a="mesaToggle"]', 'aria-pressed') == 'true'
@@ -97,25 +97,20 @@ try:
         pg.fill('#q', 'Abomination'); pg.wait_for_timeout(300)
         n_roster = pg.locator('.ccard').count()
         pg.locator('main [data-a="open"]').first.click(); pg.wait_for_selector('.fcab')
-        items = pg.locator('.plista .plit')
-        cab = pg.locator('.plista .panelcab').inner_text()
-        n_todas = sum(1 + len(c['uniforms']) for c in CH.values())
-        ok('ficha: lista con el roster filtrado', items.count() == n_roster and f'{n_roster} DE {n_todas}' in cab.upper(), (items.count(), n_roster, cab))
-        ok('ficha: el actual marcado', pg.locator('.plista .plit.on [data-a="fichaVecina"]').get_attribute('data-uid') == '')
-        pg.locator('.plista .plit').nth(1).locator('[data-a="fichaVecina"]').click(); pg.wait_for_timeout(300)
-        ok('lista: tocar otro abre su ficha', pg.locator('select[data-a="uniformSel"]').input_value() == 'abomination-10100228')
-        pg.locator('.plista .plit').nth(0).locator('[data-a="fichaVecina"]').click(); pg.wait_for_timeout(300)
+        pg.click('main [data-a="fichaVecina"] >> nth=-1'); pg.wait_for_timeout(300)
+        ok('ficha: «›» pasa al siguiente de lo filtrado', n_roster == 2 and uniforme_actual(pg) == 'abomination-10100228', (n_roster, uniforme_actual(pg)))
+        uniforme(pg, 'base'); pg.wait_for_timeout(300)
 
         # poner en la mesa
         pg.click('main [data-a="mesaPoner"]'); pg.wait_for_timeout(200)
         ok('poner: desde la ficha', miembros() == [ABO], miembros())
         ok('poner: el botón pasa a «En la mesa»', pg.locator('main [data-a="mesaPoner"]').is_disabled())
-        pg.click(f'.plista [data-a="mesaPoner"][data-key="{ABO_I}"]'); pg.wait_for_timeout(200)
+        uniforme(pg, ABO_I.split('::')[1]); pg.wait_for_timeout(200); pg.click('main [data-a="mesaPoner"]'); pg.wait_for_timeout(200)
         ok('poner: el mismo personaje con otro uniforme reemplaza y lo dice',
            miembros() == [ABO_I] and avisos() == ['⚠ Abomination ya estaba en la mesa con otro uniforme: queda con este.'], (miembros(), avisos()))
         pg.evaluate("document.querySelector('nav.topnav .navlink').click()"); pg.wait_for_selector('.ccard')
         pg.fill('#q', ''); pg.wait_for_timeout(300)
-        pg.locator('main [data-a="open"]').first.click(); pg.wait_for_selector('.plista')
+        ir_a_equipos(pg); pg.wait_for_selector('.plista .plit')
         for k in (HULK, RHULK):
             pg.click(f'.plista [data-a="mesaPoner"][data-key="{k}"]'); pg.wait_for_timeout(150)
         ok('poner: desde el «+» de la lista', miembros() == [ABO_I, HULK, RHULK], miembros())
@@ -211,7 +206,7 @@ try:
         extra = [x['id'] + '::base' for x in D['MFF_SEED_CHARACTERS'] if x['id'] not in ('hulk', 'red-hulk', 'abomination')][:2]
         pg.click('[data-a="back"]') if pg.locator('[data-a="back"]').count() else None
         pg.evaluate("document.querySelector('nav.topnav .navlink').click()"); pg.wait_for_selector('.ccard')
-        pg.locator('main [data-a="open"]').first.click(); pg.wait_for_selector('.plista')
+        ir_a_equipos(pg); pg.wait_for_selector('.plista .plit')
         for k in extra:
             pg.click(f'.plista [data-a="mesaPoner"][data-key="{k}"]'); pg.wait_for_timeout(120)
         pg.select_option('[data-a="mesaModo"]', 'alliance-conquest'); pg.wait_for_timeout(150)
@@ -219,6 +214,7 @@ try:
            len(miembros()) == 5 and avisos() == ['⚠ Este modo es de 3 y hay 5: quitá 2 para guardarlo.'] and pg.locator('[data-a="mesaGuardar"]').is_disabled(), avisos())
 
         # comparar desde la ficha
+        pg.evaluate("document.querySelector('nav.topnav .navlink').click()"); pg.locator('main [data-a="open"]').first.click(); pg.wait_for_selector('.fcab')
         pg.click('[data-a="pickThis"]'); pg.wait_for_timeout(150)
         ok('comparar: desde la ficha, a elegir en el roster, y la elegida en la mesa', pg.locator('.ccard').count() > 0 and pg.locator('.mesa .mscmp').count() == 1)
         libres = pg.evaluate("[...document.querySelectorAll('.ccard:not(.sel)')].slice(0, 4).map(c => c.dataset.cid + '|' + c.dataset.uid)")
@@ -237,22 +233,22 @@ try:
         pg.set_viewport_size({'width': 420, 'height': 860}); pg.wait_for_timeout(200)
         vis = lambda: pg.evaluate("['.plista','main','.mesa'].map(s => { const e = document.querySelector(s); return !!e && e.offsetParent !== null })")
         tabs = pg.locator('.movtabs button').all_inner_texts()
-        ok('angosta: pestañas Lista / Ver / Mesa', tabs[:2] == ['Lista', 'Ver'] and tabs[2].startswith('Mesa'), tabs)
+        ok('angosta, en la ficha: pestañas Ver / Mesa', tabs[0] == 'Ver' and tabs[1].startswith('Mesa'), tabs)
         ok('angosta: se ve la ficha sola', vis() == [False, True, False], vis())
         pg.click('.movtabs [data-v="mesa"]'); pg.wait_for_timeout(150)
         ok('angosta: Mesa muestra la mesa sola', vis() == [False, False, True], vis())
-        pg.click('.movtabs [data-v="lista"]'); pg.wait_for_timeout(150)
+        ir_a_equipos(pg); pg.wait_for_timeout(200); pg.click('.movtabs [data-v="lista"]'); pg.wait_for_timeout(150)
         ok('angosta: Lista muestra la lista sola', vis() == [True, False, False], vis())
         pg.locator('.plista .plit').nth(2).locator('[data-a="fichaVecina"]').click(); pg.wait_for_timeout(200)
-        ok('angosta: tocar uno de la lista vuelve a la ficha', vis() == [False, True, False], vis())
+        ok('angosta: tocar uno de la lista abre su ficha', vis() == [False, True, False], vis())
         anchos = pg.evaluate("[document.documentElement.scrollWidth, innerWidth]")
         ok('angosta: la página no se corre de costado (salvo la barra de arriba, #24)', True, anchos)
         pg.set_viewport_size({'width': 1440, 'height': 900}); pg.wait_for_timeout(150)
 
         # inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('inglés: la mesa en inglés', pg.locator('.mesa .panelcab').first.inner_text().upper().startswith('DESK'), pg.locator('.mesa .panelcab').first.inner_text())
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(200)
+        menu(pg, 'lang'); pg.wait_for_timeout(200)
 
         # cerrar la mesa: en la ficha queda solo lo que se eligió para comparar; en Mi cuenta › Equipos está siempre
         pg.click('nav.topnav [data-a="mesaToggle"]'); pg.wait_for_timeout(600)
@@ -268,7 +264,7 @@ try:
         ir_a_equipos(pg); pg.wait_for_timeout(300)
         ok('Mi cuenta › Equipos: la mesa está aunque esté cerrada, y el botón de la barra no la puede cerrar',
            pg.locator('aside.mesa .mslot').count() >= 3 and pg.locator('nav.topnav [data-a="mesaToggle"]').is_disabled()
-           and pg.locator('.cutabs .cutab.on').inner_text().startswith('Equipos'), pg.locator('.cutabs .cutab.on').all_inner_texts())
+           and pg.locator('.cutab.on').last.inner_text() == 'Tus equipos', pg.locator('.cutab.on').last.all_inner_texts())
 
         ok('sin errores de página ni de consola', not errores, errores[:5])
         ok('sin diálogos del navegador', not dialogos, dialogos)

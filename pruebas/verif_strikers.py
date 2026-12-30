@@ -6,7 +6,7 @@ marcada como dato imposible de la fuente; las demás, sin marca."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import PRUEBAS  # noqa: E401
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, menu
 from playwright.sync_api import sync_playwright
 ok = Chequeo()
 SP = PRUEBAS
@@ -66,9 +66,9 @@ try:
         abrir(pg, 'galactus', 'Galactus')
         tx = pg.locator('#strikers').text_content()
         ok('Galactus: la wiki no tiene sus strikers y no es striker de nadie', 'La wiki no tiene sus strikers.' in tx and 'No es striker de nadie en la wiki.' in tx, tx[:200])
-        pg.click('[data-a="lang"]'); pg.wait_for_selector('#strikers')
+        menu(pg, 'lang'); pg.wait_for_selector('#strikers')
         ok('inglés', 'The wiki does not list its strikers.' in pg.locator('#strikers').text_content())
-        pg.click('[data-a="lang"]')
+        menu(pg, 'lang')
         pg.close()
         pg = b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
         pg.on('pageerror', lambda e: errores.append(str(e)))

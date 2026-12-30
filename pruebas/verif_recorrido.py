@@ -10,20 +10,20 @@ te aparece un tutorial de cada area de la aplicacion explicando que cosas ver y 
      comienzo). Escritorio (con la mesa abierta, una búsqueda y lo elegido para comparar) y celular.
   5. Al salir, la app vuelve adonde estaba: la misma sección y altura, la búsqueda, la bandeja de comparar con lo mismo y la
      capa (con la mesa) sin cambios; el historial no guarda los lugares del recorrido.
-  6. Siguiente, Anterior (apagado en el primer paso), ← y →, Esc (el foco vuelve al botón) y tocar afuera.
+  6. Siguiente, Anterior (apagado en el primer paso), ← y →, Esc (el foco vuelve al botón del menú) y tocar afuera.
   7. Un paso cuyo elemento no está en la pantalla (el roster sin resultados) lo dice, sin resaltar nada, y se sigue.
   8. «Atrás» del navegador con el recorrido abierto lo cierra y vuelve al lugar anterior.
   9. Convivencia: el tooltip de la ayuda no se abre debajo del recorrido; con el «Cómo funciona» abierto, tocar afuera lo
      cierra sin arrancar nada.
  10. En inglés, todos los pasos con su texto, distinto del español. Sin errores de página ni de consola."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
-from harness import origen_local, carpeta_datos, levantar, Chequeo, abrir_mesa
+from harness import origen_local, carpeta_datos, levantar, Chequeo, abrir_mesa, menu, ir_a_referencia, ir_a_equipos
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
 # El modelo, escrito aparte de app.js: las áreas en el orden del recorrido completo, cuántos pasos tiene cada una y su
 # nombre en la tarjeta.
-AREAS = [('barra', 6, 'La barra de arriba'), ('roster', 5, 'Roster'), ('ficha', 9, 'Ficha de un personaje'),
+AREAS = [('barra', 7, 'La barra de arriba'), ('roster', 5, 'Personajes'), ('ficha', 10, 'Ficha de un personaje'),
          ('comparativa', 3, 'Comparativa'), ('tierlist', 3, 'Tier lists'), ('modos', 3, 'Modos'), ('objetos', 10, 'Objetos'),
          ('glosario', 3, 'Glosario'), ('historico', 3, 'Histórico'), ('guia', 3, 'Guía'), ('cuenta', 10, 'Mi cuenta'),
          ('mesa', 3, 'Mesa')]
@@ -73,7 +73,7 @@ def recorrer(pg, celular, etiqueta):
         if c['top'] < -1 or c['bottom'] > m['H'] + 1 or c['left'] < -1 or c['right'] > m['W'] + 1:
             malos.append((i + 1, m['tit'], 'tarjeta fuera', c))
         if celular:
-            if l['top'] + min(60, l['h']) > c['top']:
+            if l['top'] + min(60, l['h']) > c['top'] and c['bottom'] > l['top']:
                 malos.append((i + 1, m['tit'], 'la hoja tapa el comienzo', l, c))
         elif not (c['bottom'] <= l['top'] or c['top'] >= l['bottom'] or c['right'] <= l['left'] or c['left'] >= l['right']):
             malos.append((i + 1, m['tit'], 'la tarjeta tapa el elemento', l, c))
@@ -155,7 +155,7 @@ with sync_playwright() as p:
 
         # 3. El botón, en cada área
         def boton(area, n_esperado=None):
-            pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(400)
+            menu(pg, 'recorrido'); pg.wait_for_timeout(400)
             m = pg.evaluate(TARJETA)
             n = dict((k, c) for k, c, _ in AREAS)[area]
             ok(f'3 «Recorrido» en {area}: arranca su tramo', m and m['area'] == NOMBRE[area] and m['n'] == f'Paso 1 de {n}'
@@ -177,9 +177,10 @@ with sync_playwright() as p:
         pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
         for accion, area in (('goTier', 'tierlist'), ('goModos', 'modos'), ('goObjetos', 'objetos'), ('goGlosario', 'glosario'),
                              ('goHistorico', 'historico'), ('goGuia', 'guia'), ('goCuenta', 'cuenta'), ('goSettings', 'barra')):
-            pg.click(f'nav.topnav [data-a="{accion}"]'); pg.wait_for_timeout(400)
+            menu(pg, accion) if accion == 'goSettings' else ir_a_referencia(pg, accion) if area in ('objetos', 'glosario', 'historico', 'guia') else pg.click(f'nav.topnav [data-a="{accion}"]')
+            pg.wait_for_timeout(400)
             boton(area); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-        pg.click('nav.topnav [data-a="goCuenta"]'); pg.click('.cutabs [data-a="goTeams"]'); pg.wait_for_timeout(300)
+        ir_a_equipos(pg); pg.wait_for_timeout(300)
         boton('cuenta')
         pg.click('#rc-tarjeta [data-a="recOtras"]'); pg.wait_for_timeout(200)
         ok('3 «Otras áreas»: una por área (la actual marcada) y el completo',
@@ -192,7 +193,7 @@ with sync_playwright() as p:
 
         # 6. Siguiente, Anterior, flechas, Esc y tocar afuera (en el roster)
         pg.click('nav.topnav [data-a="back"]'); pg.wait_for_selector('.ccard')
-        pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(300)
+        menu(pg, 'recorrido'); pg.wait_for_timeout(300)
         ok('6 en el primer paso «Anterior» está apagado', pg.evaluate(TARJETA)['antOff'] is True)
         pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(200)
         ok('6 → pasa al siguiente', pg.evaluate(TARJETA)['n'] == 'Paso 2 de 5')
@@ -203,14 +204,14 @@ with sync_playwright() as p:
         pg.click('#rc-tarjeta [data-a="recAnt"]'); pg.wait_for_timeout(200)
         ok('6 «Siguiente», «Siguiente», «Anterior»', pg.evaluate(TARJETA)['n'] == 'Paso 2 de 5')
         pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-        ok('6 Esc lo cierra y el foco vuelve a «Recorrido»', not abierto(pg) and pg.evaluate("document.activeElement.dataset.a") == 'recorrido')
-        pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(300)
+        ok('6 Esc lo cierra y el foco vuelve al botón del menú', not abierto(pg) and pg.evaluate("document.activeElement.dataset.a") == 'menuToggle')
+        menu(pg, 'recorrido'); pg.wait_for_timeout(300)
         pg.mouse.click(1390, 890); pg.wait_for_timeout(300)
         ok('6 tocar afuera lo cierra', not abierto(pg))
 
         # 7. Un paso sin su elemento: el roster sin resultados
         pg.fill('#q', 'zzzzqqq'); pg.wait_for_timeout(300)
-        pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(300)
+        menu(pg, 'recorrido'); pg.wait_for_timeout(300)
         for _ in range(3):
             pg.click('#rc-tarjeta [data-a="recSig"]'); pg.wait_for_timeout(200)
         m = pg.evaluate(TARJETA)
@@ -225,14 +226,14 @@ with sync_playwright() as p:
 
         # 8. «Atrás» del navegador
         pg.click('nav.topnav [data-a="goTier"]'); pg.wait_for_timeout(300)
-        pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(300)
+        menu(pg, 'recorrido'); pg.wait_for_timeout(300)
         pg.click('#rc-tarjeta [data-a="recSig"]'); pg.wait_for_timeout(200)
         pg.go_back(); pg.wait_for_timeout(500)
         ok('8 «Atrás» con el recorrido abierto lo cierra y vuelve al lugar anterior (el roster)',
            not abierto(pg) and pg.locator('.ccard').count() > 0 and 'on' in pg.get_attribute('nav.topnav [data-a="back"].navlink', 'class'))
         pg.go_forward(); pg.wait_for_timeout(400)
         ok('8 y «Adelante» vuelve a Tier lists', pg.locator('.tlbar').count() == 1 and not abierto(pg))
-        pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(300)
+        menu(pg, 'recorrido'); pg.wait_for_timeout(300)
         for _ in range(3):
             pg.click('#rc-tarjeta [data-a="recSig"]'); pg.wait_for_timeout(200)
         ok('8 terminar el tramo vuelve a Tier lists', not abierto(pg) and pg.locator('.tlbar').count() == 1)
@@ -244,11 +245,11 @@ with sync_playwright() as p:
         pg.locator('.ccard').first.click(); pg.wait_for_selector('.fcab')
         pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(300)
         pg.click('.skill .sktit'); pg.wait_for_selector('#skpop')
-        caja = pg.locator('nav.topnav [data-a="recorrido"]').bounding_box()
+        caja = pg.locator('nav.topnav [data-a="menuToggle"]').bounding_box()
         pg.mouse.click(caja['x'] + 5, caja['y'] + 5); pg.wait_for_timeout(300)
-        ok('9 con el «Cómo funciona» abierto, tocar afuera (sobre «Recorrido») solo lo cierra', pg.locator('#skpop').count() == 0 and not abierto(pg))
-        pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(300)
-        for _ in range(4):
+        ok('9 con el «Cómo funciona» abierto, tocar afuera (sobre el botón del menú) solo lo cierra', pg.locator('#skpop').count() == 0 and not abierto(pg))
+        menu(pg, 'recorrido'); pg.wait_for_timeout(300)
+        for _ in range(5):
             pg.click('#rc-tarjeta [data-a="recSig"]'); pg.wait_for_timeout(250)
         ok('9 en el paso de la skill', pg.evaluate(TARJETA)['tit'] == 'Cada skill, en detalle')
         sk = pg.locator('.skill .sktit').first.bounding_box()
@@ -260,7 +261,6 @@ with sync_playwright() as p:
 
         # 4 y 5. El completo en el escritorio, con la mesa abierta, una búsqueda, uno elegido para comparar y la página bajada
         abrir_mesa(pg); pg.wait_for_timeout(200)
-        pg.click('.plista [data-a="mesaPoner"]') if pg.locator('.plista [data-a="mesaPoner"]').count() else None
         pg.locator('.ccard').first.click(); pg.wait_for_selector('.fcab')
         pg.click('main [data-a="mesaPoner"]'); pg.wait_for_timeout(300)
         pg.click('main [data-a="back"]'); pg.wait_for_selector('.ccard')
@@ -271,7 +271,7 @@ with sync_playwright() as p:
         antes = pg.evaluate("""() => ({ y: scrollY, q: document.getElementById('q').value, mesa: document.querySelector('nav.topnav [data-a="mesaToggle"] b').textContent,
             bandeja: [...document.querySelectorAll('.mesa .mscmp .pltx b')].map(x => x.textContent), n: history.state.n })""")
         capa0 = capa_txt(D)
-        pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(300)
+        menu(pg, 'recorrido'); pg.wait_for_timeout(300)
         pg.click('#rc-tarjeta [data-a="recOtras"]'); pg.click('#rc-tarjeta [data-a="recCompleto"]')
         vistos_es = recorrer(pg, False, 'escritorio')
         ok('4 escritorio: las 12 áreas, en orden, con sus pasos', areas_de(vistos_es) == [(n, c) for _, c, n in AREAS], areas_de(vistos_es))
@@ -284,9 +284,9 @@ with sync_playwright() as p:
         ok('5 los del ejemplo de la comparativa no quedaron en la bandeja', not {'Hulk', 'Wolverine'} & set(despues['bandeja']), despues['bandeja'])
 
         # 10. En inglés
-        pg.click('nav.topnav [data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         capa1 = capa_txt(D)
-        pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(300)
+        menu(pg, 'recorrido'); pg.wait_for_timeout(300)
         pg.click('#rc-tarjeta [data-a="recOtras"]'); pg.click('#rc-tarjeta [data-a="recCompleto"]')
         vistos_en = []
         for _ in range(TOTAL):
@@ -300,14 +300,14 @@ with sync_playwright() as p:
         ok('10 cada paso tiene su título y su texto en inglés, distintos del español', not malos, malos)
         ok('10 la tarjeta en inglés', vistos_en[0]['n'] == f'Step 1 of {TOTAL}' and vistos_en[0]['area'] == 'The top bar', vistos_en[0])
         ok('10 la capa no cambió con el recorrido en inglés', capa_txt(D) == capa1)
-        pg.click('nav.topnav [data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         pg.close()
 
         # 4. El completo en el celular
         pg = b.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True); vigilar(pg)
         pg.goto(url); pg.wait_for_selector('.ccard'); pg.wait_for_timeout(300)
         capa2 = capa_txt(D)
-        pg.click('nav.topnav [data-a="recorrido"]'); pg.wait_for_timeout(300)
+        menu(pg, 'recorrido'); pg.wait_for_timeout(300)
         pg.click('#rc-tarjeta [data-a="recOtras"]'); pg.click('#rc-tarjeta [data-a="recCompleto"]')
         vistos_cel = recorrer(pg, True, 'celular')
         ok('4 celular: las 12 áreas, en orden, con sus pasos', areas_de(vistos_cel) == [(n, c) for _, c, n in AREAS], areas_de(vistos_cel))

@@ -6,7 +6,7 @@ cada etiqueta de efecto, con texto y sin «undefined» ni «NaN». Complementa a
 prueba seis skills a fondo contra un modelo. Los clics van dentro de la página (son miles)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -62,7 +62,7 @@ try:
                 pg.on('pageerror', lambda e: errores_pagina.append(str(e)))
                 pg.goto(url); pg.wait_for_selector('#app main')
                 if pg.inner_text('.langbtn .on').lower() != lang:      # el idioma queda guardado en la capa entre páginas
-                    pg.click('[data-a="lang"]'); pg.wait_for_timeout(200)
+                    menu(pg, 'lang'); pg.wait_for_timeout(200)
                 r = pg.evaluate(BARRIDO, VARS[i:i + 120])
                 skills += r['skills']; ayudas += r['ayudas']; errs += r['errs']; titulos.add(r['titulo'])
                 pg.close()

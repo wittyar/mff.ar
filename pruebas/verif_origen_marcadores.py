@@ -12,7 +12,7 @@ error, no un dato de la wiki. Sin work/: con los datos del repo o los de MFF_DAT
   desconocido: x» y no lo muestra como dato de otro origen"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ, DATOS
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ, DATOS, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -66,7 +66,7 @@ def abrir(pg, p):
     pg.fill('#q', ''); pg.wait_for_timeout(50); pg.fill('#q', nombre); pg.wait_for_timeout(200)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
     if uid:
-        pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(150)
+        uniforme(pg, uid); pg.wait_for_timeout(150)
     pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
 
 
@@ -76,7 +76,7 @@ def leer(pg):
         pend: [...document.querySelectorAll('.fxitems .tpl')].map(e => [e.textContent, e.title]),
         crudo: /\\$HERO/.test(document.querySelector('#fcuerpo').textContent),
         cab: document.querySelector('.fcab h1').textContent,
-        uni: (document.querySelector('select[data-a="uniformSel"]') || {}).value || ''})""")
+        uni: location.hash.split('/')[3]})""")
 
 
 D = carpeta_datos()
@@ -90,7 +90,7 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard')
         for lang in ('es', 'en'):
             if lang == 'en':
-                pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+                menu(pg, 'lang'); pg.wait_for_timeout(300)
             for gs, p in retratos.items():
                 abrir(pg, p)
                 r = leer(pg)
@@ -109,7 +109,7 @@ try:
             bien = [x for x in r['pend'] if x[0] == PEND[lang][0] and PEND[lang][1] in x[1]]
             ok(f'2 [{lang}] {var[pendiente][3]}: sin especificar con el aviso nuevo', len(bien) == n_pend and not r['crudo'],
                (n_pend, r['pend'][:2]))
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('3 sin errores de página', not errores, errores[:3])
         ok('3 sin errores ni avisos de consola', not consola, consola[:3])
 

@@ -11,7 +11,7 @@
   MFF_DATOS=CARPETA python3 verif_cierre.py"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, menu, ir_a_referencia
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -59,16 +59,16 @@ try:
         ok('2 Galactus: las fuentes del artefacto suman el códice de artefactos del juego', 'Artifacts' in fuentes and '아티팩트 도감' in fuentes, fuentes[:200])
         art = armado(pg, ANN)
         ok('2 Annihilus: su artefacto sin marca', art.locator('.corr').count() == 0 and '아티팩트 도감' not in art.locator('xpath=..').locator('.fuentes').last.inner_text())
-        pg.click('[data-a="goGlosario"]'); pg.wait_for_selector('.glitem')
+        ir_a_referencia(pg, 'goGlosario'); pg.wait_for_selector('.glitem')
         pg.locator('#gl-type_amplification > summary').click()
         ta = pg.locator('#gl-type_amplification').inner_text()
         ok('3 Glosario: Type Amplification lo da Judgment', 'Lo da: Justiciero (opción de reforja)' in ta and 'Judgement' not in ta.split('Lo da:')[1].split('\n')[0], ta[:400])
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         art = armado(pg, GAL)
         marca = art.locator('.corr')
         ok('4 en inglés: la línea y la marca', NUEVA in art.locator('.artl').first.inner_text() and marca.count() == 1
            and 'thanosvibs says "Applies to: Self"' in (marca.get_attribute('title') or ''), (art.locator('.artl').first.inner_text(), marca.get_attribute('title') if marca.count() else None, marca.count()))
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         m = b.new_page(viewport={'width': 390, 'height': 844}); m.on('pageerror', lambda e: errores.append(str(e)))
         m.goto(url); m.wait_for_selector('.ccard')
         armado(m, GAL)

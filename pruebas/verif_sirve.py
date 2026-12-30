@@ -6,7 +6,7 @@ Carril J: lo que le da Satana se lee del desglose del «Por qué» (antes, de su
 Carril modal (5 de octubre de 2026): de la tabla de lo que recibe él, en su pestaña de la ventana del «Por qué»."""
 import os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme
 from playwright.sync_api import sync_playwright
 import auditoria_equipos as A
 import modelo_foco as F
@@ -86,7 +86,7 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard')
         pg.fill('#q', 'Abomination'); pg.wait_for_timeout(250)
         pg.click(f'.ccard[data-cid="{abo["cid"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-        pg.select_option('select[data-a="uniformSel"]', abo['uid'])
+        uniforme(pg, abo['uid'])
         t0 = time.time(); pg.click('[data-a="fichaTab"][data-v="equipos"]'); pg.wait_for_selector('#combos .combo', timeout=60000)
         dt = time.time() - t0
         ok('1 Abomination — Infected Bioweapon: misma cantidad y primera página que el modelo', cuenta(pg) == len(fv) and leer_pagina(pg) == esperado(abo, fv),
@@ -129,7 +129,7 @@ try:
             pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
             pg.fill('#q', nombre); pg.wait_for_timeout(250)
             pg.click(f'.ccard[data-cid="{ch["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-            if uid: pg.select_option('select[data-a="uniformSel"]', uid)
+            if uid: uniforme(pg, uid)
             pg.click('[data-a="fichaTab"][data-v="equipos"]'); pg.wait_for_selector('#combos .combo', timeout=60000)
             pg.select_option('select[data-a="eqCon"]', 'satana'); pg.wait_for_timeout(200)
             app = leer_pagina(pg)

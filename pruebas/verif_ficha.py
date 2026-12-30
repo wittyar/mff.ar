@@ -4,7 +4,7 @@ plegadas, enlaces internos, y alturas por pestaña."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme_actual, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 SH = SALIDA
@@ -18,7 +18,7 @@ def abrir(pg, nombre, uid=''):
     if pg.locator('[data-a="back"]').count(): pg.click('[data-a="back"]')
     pg.fill('#q', nombre); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{pj[nombre]["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid: pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(200)
+    if uid: uniforme(pg, uid); pg.wait_for_timeout(200)
 
 def pestana(pg, k): pg.click(f'[data-a="fichaTab"][data-v="{k}"]'); pg.wait_for_timeout(200)
 
@@ -34,21 +34,22 @@ try:
         abrir(pg, 'Wong')
         on = pg.locator('.ftab.on').inner_text()
         # 1.0.27 (#24): primero dónde rinde, qué le da al equipo y qué necesita; después quién es
-        ok('1 abre en Resumen, con la respuesta arriba', on == 'Resumen' and pg.locator('.fid .statgrid').count() == 1
-           and pg.locator('.resumen3 > .bloque h4').all_inner_texts() == ['DÓNDE RINDE', 'QUÉ LE DA AL EQUIPO', 'QUÉ NECESITA']
-           and pg.locator('.skill').count() == 0, (on, pg.locator('.resumen3 > .bloque h4').all_inner_texts()))
+        ok('1 abre en Resumen, con sus puestos, qué le da al equipo y qué necesita arriba', on == 'Resumen' and pg.locator('.fid .statgrid').count() == 1
+           and pg.locator('.fcab .puesto').count() >= 1
+           and pg.locator('.resumen3 > .bloque h2').all_inner_texts() == ['Le da al equipo', 'Necesita']
+           and pg.locator('.skill').count() == 0, (on, pg.locator('.resumen3 > .bloque h2').all_inner_texts()))
         ok('1 cabecera: foto, nombre y selector', pg.locator('.fcab h1').text_content() == 'Wong'
-           and pg.locator('.fcab-face img').count() == 1 and pg.locator('select[data-a="uniformSel"] option').count() == 4)
+           and pg.locator('.fcab-face img').count() == 1 and pg.locator('.funi').count() == 4 and pg.locator('.funi.on').inner_text() == 'Base')
 
         # 2. el selector cambia de uniforme (foto, costo, habilidades)
         ds2 = uid_de('Wong', "Marvel Studios' Doctor Strange 2")
-        pg.select_option('select[data-a="uniformSel"]', ds2); pg.wait_for_timeout(250)
+        uniforme(pg, ds2); pg.wait_for_timeout(250)
         foto = pg.locator('.fcab-face img').get_attribute('src')
         costo = pg.evaluate("[...document.querySelectorAll('.fid .stat')].map(x => x.innerText.replace(/\\s+/g,' ')).find(t => /costo/i.test(t)) || ''")
         hab = pg.locator('.fid .row', has_text='Habilidades').first.inner_text()
         ok('2 uniforme elegido: foto, costo y habilidades del uniforme', 'wong2' in foto and '1750' in costo and 'MAGIA' in hab.upper(),
            (foto, costo, hab.replace('\n', ' ')))
-        ok('2 el selector queda en el uniforme', pg.locator('select[data-a="uniformSel"]').input_value() == ds2)
+        ok('2 el selector queda en el uniforme', uniforme_actual(pg) == ds2)
 
         # 3. Skills
         pestana(pg, 'skills')
@@ -59,15 +60,15 @@ try:
         ok('3 el objetivo de grupo sigue abriendo la lista', pg.locator('.modal.ancho').count() == 1)
         pg.keyboard.press('Escape')
 
-        # 4. pegada: al bajar, la cabecera queda arriba; al cambiar de pestaña, el contenido arranca de arriba
+        # 4. pegada: al bajar, las pestañas quedan arriba; al cambiar de pestaña, el contenido arranca de arriba
         pg.evaluate("window.scrollTo({top: 2500, behavior: 'instant'})"); pg.wait_for_timeout(150)
-        top_cab = pg.evaluate("document.querySelector('.fcab').getBoundingClientRect().top")
+        top_cab = pg.evaluate("document.querySelector('.fpest').getBoundingClientRect().top")
         nav = pg.evaluate("document.querySelector('nav.topnav').offsetHeight")
-        ok('4 cabecera fija bajo la barra', abs(top_cab - nav) <= 1, (top_cab, nav))
+        ok('4 las pestañas, fijas bajo la barra', abs(top_cab - nav) <= 1, (top_cab, nav))
         pestana(pg, 'armado')
-        pos = pg.evaluate("""() => { const c = document.querySelector('.fcab').getBoundingClientRect();
+        pos = pg.evaluate("""() => { const c = document.querySelector('.fpest').getBoundingClientRect();
                                       return [Math.round(c.bottom), Math.round(document.getElementById('fcuerpo').getBoundingClientRect().top)]; }""")
-        ok('4 al cambiar de pestaña, el contenido arranca justo debajo de la cabecera', 0 <= pos[1] - pos[0] <= 20, pos)
+        ok('4 al cambiar de pestaña, el contenido arranca justo debajo de las pestañas', 0 <= pos[1] - pos[0] <= 20, pos)
 
         # 5. Armado: C.T.P. y artefacto a la vista, reglas generales plegadas
         reglas = pg.locator('#fcuerpo details.reglas').filter(has_text='ISO-8')
@@ -111,7 +112,7 @@ try:
         bt = pg.locator('.section [data-a="uniform"]').first
         destino = bt.get_attribute('data-uid'); bt.click(); pg.wait_for_timeout(200)
         ok('10 "rotaciones de otro uniforme" cambia el uniforme del selector',
-           pg.locator('select[data-a="uniformSel"]').input_value() == destino and pg.locator('.ftab.on').inner_text() == 'Skills', destino)
+           uniforme_actual(pg) == destino and pg.locator('.ftab.on').inner_text() == 'Skills', destino)
 
         # 11. alturas por pestaña (compu)
         abrir(pg, 'Wong', ds2)
@@ -127,10 +128,10 @@ try:
         pg.screenshot(path=f'{SH}/ficha_nueva_armado_1300.png')
 
         # 12. inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         tabs = [x.inner_text() for x in pg.locator('.ftab').all()]
         ok('12 pestañas en inglés', tabs == ['Overview', 'Skills', 'Build', 'Teams', 'Sources', 'My account'], tabs)
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('sin errores de página (compu)', not errores, errores[:3])
         b.close()
 
@@ -141,15 +142,15 @@ try:
         abrir(pg, 'Wong', ds2)
         cab = pg.evaluate("Math.round(document.querySelector('.fcab').getBoundingClientRect().height)")
         ancho = pg.evaluate("document.documentElement.scrollWidth")
-        tabs_vis = pg.evaluate("[...document.querySelectorAll('.ftab')].every(t => { const r = t.getBoundingClientRect(); return r.right <= 390 && r.left >= 0; })")
-        ok('13 celular: cabecera compacta, pestañas a la vista y sin desborde', cab <= 190 and ancho <= 390 and tabs_vis, (cab, ancho, tabs_vis))
+        nombre = pg.evaluate("document.querySelector('.fcab h1').getBoundingClientRect().bottom")
+        ok('13 celular: el nombre se ve al abrir y nada desborda', nombre <= 500 and ancho <= 390, (cab, ancho, nombre))
         alt_cel = {}
         for k in ('resumen', 'skills', 'armado', 'equipos', 'fuentes', 'cuenta'):
             pestana(pg, k); alt_cel[k] = pg.evaluate("document.documentElement.scrollHeight")
         print('   alturas en celular (px):', alt_cel)
         pestana(pg, 'skills'); pg.evaluate("window.scrollTo({top: 1800, behavior: 'instant'})"); pg.wait_for_timeout(300)
-        top_cab = pg.evaluate("document.querySelector('.fcab').getBoundingClientRect().top")
-        ok('13 celular: la cabecera queda fija al bajar', abs(top_cab - pg.evaluate("document.querySelector('nav.topnav').offsetHeight")) <= 1, top_cab)
+        top_cab = pg.evaluate("document.querySelector('.fpest').getBoundingClientRect().top")
+        ok('13 celular: las pestañas quedan fijas al bajar', abs(top_cab - pg.evaluate("document.querySelector('nav.topnav').offsetHeight")) <= 1, top_cab)
         pg.screenshot(path=f'{SH}/ficha_nueva_skills_390.png')
         pestana(pg, 'resumen'); pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(500)
         pg.screenshot(path=f'{SH}/ficha_nueva_resumen_390.png')

@@ -29,7 +29,7 @@ Capturas en carril-modal/shots: porque_1300.png, porque_390.png, detalle_pvp_130
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme, menu
 from playwright.sync_api import sync_playwright
 import auditoria_equipos as A
 import modelo_ctx as M
@@ -409,7 +409,7 @@ def ficha(pg, nombre, cid, uid=None, tab='equipos'):
     pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', nombre); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid: pg.select_option('select[data-a="uniformSel"]', uid)
+    if uid: uniforme(pg, uid)
     pg.click(f'[data-a="fichaTab"][data-v="{tab}"]')
     if tab == 'equipos': pg.wait_for_selector('#combos .combo', timeout=90000)
 
@@ -431,7 +431,7 @@ def seguir(pg, enlace, esperado, nombre, tarjeta):
     r = pg.evaluate("""(a) => { const el = document.querySelector('.resaltada'); if (!el) return null;
       const r = el.getBoundingClientRect(), arriba = document.querySelector('.fcab').getBoundingClientRect().bottom;
       return { id: el.id, n: document.querySelectorAll('.resaltada').length, txt: el.textContent, top: r.top, arriba, alto: innerHeight,
-               uni: document.querySelector('select[data-a="uniformSel"]').value }; }""", ancla)
+               uni: location.hash.split('/')[3] }; }""", ancla)
     ok(f'{nombre}: abre la ficha de {cid} ({uid}) en {tabf} y cierra la ventana', e['charId'] == cid and e['uniformId'] == uid and e['fichaTab'] == tabf
        and e['n'] == antes['n'] + 1 and r and r['uni'] == uid and not leer(pg)['abierto'], (e['charId'], e['uniformId'], e['fichaTab'], e['n'], antes['n'], r and r['uni']))
     ok(f'{nombre}: resalta {ancla} ({que}) y lo deja a la vista debajo de la cabecera',
@@ -651,7 +651,7 @@ try:
 
         # 6. Inglés.
         ficha(pg, 'Adam Warlock', 'adam-warlock', ADAM['uid'])
-        pg.click('[data-a="lang"]'); pg.wait_for_selector('#combos .combo', timeout=90000)
+        menu(pg, 'lang'); pg.wait_for_selector('#combos .combo', timeout=90000)
         card = trio_card(pg, 'black-cat', 'jeff-the-land-shark')
         boton = card.locator('[data-a="pqAbrir"]').inner_text()
         abrir(pg, card)
@@ -673,7 +673,7 @@ try:
            and not any(w in sd for w in ('a todos', 'Liderazgo', '(soporte)', '(liderazgo)')), det)
         cerrar(pg)
         pg.select_option('select[data-a="eqOrden"]', 'foco'); pg.wait_for_selector('#combos .combo')
-        pg.click('[data-a="lang"]'); pg.wait_for_selector('#combos .combo', timeout=90000)
+        menu(pg, 'lang'); pg.wait_for_selector('#combos .combo', timeout=90000)
         ok('sin errores de página ni de consola', not errores, errores[:3])
         b.close()
 

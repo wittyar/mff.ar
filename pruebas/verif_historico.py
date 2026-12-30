@@ -19,7 +19,7 @@ acá con MFF_HISTORICO y MFF_SEED_CHARACTERS:
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, menu, ir_a_referencia
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -137,9 +137,7 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard')
 
         # 2. La pestaña, sin filtros.
-        boton = pg.locator('nav.topnav [data-a="goHistorico"]')
-        ok('2 «Histórico» en la barra', boton.count() == 1 and boton.inner_text() == 'Histórico', boton.count())
-        boton.click(); pg.wait_for_selector('.hiversion')
+        ir_a_referencia(pg, 'goHistorico'); pg.wait_for_selector('.hiversion')
         h1 = lambda: pg.evaluate("document.querySelector('main h1').firstChild.textContent.trim()")
         ok('2 título, nota (en el «?») y filtros', h1() == 'Histórico'
            and 'foro oficial' in pg.locator('.page-head h1 details.ayuda').text_content() and pg.locator('select[data-a="hiPj"]').count() == 1
@@ -198,10 +196,11 @@ try:
         mg = grupos(lambda x: x[1] == 'modo')
         ok('7 solo «Modo de juego»: lo del modelo', not comparar(pg.evaluate(LEER), esperado(mg[:20], 'es')), comparar(pg.evaluate(LEER), esperado(mg[:20], 'es'))[:1])
         quien = pg.locator('.hiquien [data-a="verModo"]').first
-        mid = quien.get_attribute('data-id'); quien.click(); pg.wait_for_selector(f'#modo-{mid}.on')
+        mid = quien.get_attribute('data-id'); quien.click(); pg.wait_for_selector(f'#modo-{mid}')
         pg.wait_for_timeout(1000)   # el desplazamiento es suave (html{scroll-behavior}): un modo de más abajo tarda en llegar
         ok('7 el nombre de un modo abre Modos con ese modo abierto y a la vista', pg.evaluate(f"document.getElementById('modo-{mid}').getBoundingClientRect().top") < 400)
         mh = grupos(lambda x: x[0] == 'modo:' + mid)
+        pg.click('#modo-historial > summary')
         app = pg.evaluate(LEER.replace("document.querySelectorAll('.hiversion')", f"document.querySelectorAll('#modo-{mid} .hiversion')"))
         ok(f'7 Modos, {mid}: «Historial» con las {min(5, len(mh))} versiones más recientes del modelo, sin repetir el modo en cada fila',
            not comparar(app, [dict(e, filas=[dict(f, quien=None) for f in e['filas']]) for e in esperado(mh[:5], 'es')]), comparar(app, esperado(mh[:5], 'es'))[:1])
@@ -232,21 +231,21 @@ try:
         ok('sin errores de página ni de consola (castellano)', not errores, errores[:3])
 
         # 6. Inglés.
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
-        pg.click('nav.topnav [data-a="goHistorico"]'); pg.wait_for_selector('.hiversion')
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
+        ir_a_referencia(pg, 'goHistorico'); pg.wait_for_selector('.hiversion')
         app = pg.evaluate(LEER)
         ok('6 inglés: título, botón y lo del modelo (desde la barra, sin filtro de personaje)', h1() == 'History'
-           and pg.locator('nav.topnav [data-a="goHistorico"]').inner_text() == 'History' and not comparar(app, esperado(todos[:20], 'en')))
+           and pg.locator('.cutab[data-a="goHistorico"]').inner_text() == 'History' and not comparar(app, esperado(todos[:20], 'en')))
         tx = pg.locator('main').inner_text()
         ok('6 inglés: sin restos en castellano', all(w not in tx for w in ('Personaje nuevo', 'Histórico', 'versiones con algo', 'Todos')), tx[:200])
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         b.close()
 
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True)
         pg.on('pageerror', lambda e: errores.append(str(e)))
         pg.on('console', lambda m: m.type == 'error' and errores.append('consola: ' + m.text))
         pg.goto(url); pg.wait_for_selector('.ccard')
-        pg.evaluate("document.querySelector('nav.topnav [data-a=\"goHistorico\"]').click()"); pg.wait_for_selector('.hiversion')
+        ir_a_referencia(pg, 'goHistorico'); pg.wait_for_selector('.hiversion')
         pg.evaluate("document.querySelectorAll('.hiversion').forEach((d, i) => { if (i < 3) d.open = true; })")
         for d in pg.locator('.hihecho details').all()[:8]: d.locator('summary').click()
         r = pg.evaluate("""() => ({ doc: document.documentElement.scrollWidth,

@@ -2,7 +2,7 @@
 MCU. La ficha y el filtro de raza usan la del uniforme."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -16,14 +16,14 @@ try:
         pg.on('pageerror', lambda e: errores.append(str(e)))
         pg.goto(url); pg.wait_for_selector('.ccard')
         pg.fill('#q', 'Kamala'); pg.wait_for_timeout(400)
-        pg.click(f'.ccard[data-cid="{ch["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab .ftab'); pg.wait_for_selector('.statgrid')
+        pg.click(f'.ccard[data-cid="{ch["id"]}"][data-uid=""]'); pg.wait_for_selector('main .ftab'); pg.wait_for_selector('.statgrid')
 
         def raza():
             return pg.evaluate("""() => [...document.querySelectorAll('.statgrid > *')].map(x => x.innerText.replace(/\\s+/g, ' ').trim())
                                           .find(t => /^raza/i.test(t)) || ''""")
         r_base = raza()
-        pg.select_option('select[data-a="uniformSel"]', uid["Marvel Studios' Ms. Marvel"]); r_mcu = raza()
-        pg.select_option('select[data-a="uniformSel"]', uid["Karachi Costume"]); r_kar = raza()
+        uniforme(pg, uid["Marvel Studios' Ms. Marvel"]); r_mcu = raza()
+        uniforme(pg, uid["Karachi Costume"]); r_kar = raza()
         ok('ficha: base inhumana', r_base.endswith('Inhumano'), r_base)
         ok('ficha: uniforme del MCU humano', r_mcu.endswith('Humano') and 'Inhumano' not in r_mcu, r_mcu)
         ok('ficha: Karachi Costume inhumana', r_kar.endswith('Inhumano'), r_kar)
@@ -33,7 +33,7 @@ try:
             pg.click('[data-a="toggleFilters"]')
         pg.click('[data-a="filter"][data-cat="race"][data-v="Inhumano"]'); pg.wait_for_timeout(400)
         subs = pg.evaluate(f"""() => [...document.querySelectorAll('.ccard[data-cid="{ch['id']}"]')]
-                                     .map(c => c.querySelector('.nm').innerText)""")
+                                     .map(c => c.querySelector('.of').title)""")
         ok('filtro Inhumano: sin los dos uniformes del MCU', subs and "Marvel Studios' Ms. Marvel" not in subs
            and "Marvel Studios' The Marvels" not in subs and 'Karachi Costume' in subs, subs)
         ok('sin errores de página', not errores, errores[:2])

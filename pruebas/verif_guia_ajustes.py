@@ -4,7 +4,7 @@ cuando hubo rechazo."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import origen_local, carpeta_datos, levantar, Chequeo, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -28,7 +28,7 @@ def carpeta(cambio):
     return d
 
 def ajustes(pg):
-    pg.click('[data-a="goSettings"]'); pg.wait_for_timeout(250)
+    menu(pg, 'goSettings'); pg.wait_for_timeout(250)
     return pg.locator('.section', has=pg.locator('h3', has_text=re.compile('Cynicalex')))
 
 def con_rechazo(G):
@@ -58,10 +58,10 @@ with sync_playwright() as p:
                 ok('compatible: sin filas sin personaje', 'sin personaje' not in tx)
                 ok('Fuentes: nombra la planilla con su enlace', pg.locator('a[href^="https://docs.google.com/spreadsheets/d/1H0Hcl9oVZV9gA266xkJAqPv5bD1qwqhC5NeVbLj_-FE"]').count() >= 1
                    and 'Cynicalex Mega Guides' in fuentes, fuentes[-200:])
-                pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+                menu(pg, 'lang'); pg.wait_for_timeout(300)
                 tx_en = visto(ajustes(pg))
                 ok('compatible, en inglés', all(x.lower() in tx_en for x in [f'Version in use {VERSION} taken on {TOMADA}', f'Last check {COMPROBADA} compatible']), tx_en[:300])
-                pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+                menu(pg, 'lang'); pg.wait_for_timeout(300)
             elif nombre == 'rechazada':
                 av = texto(sec.locator('.ga-rechazo')) if sec.locator('.ga-rechazo').count() else ''
                 ok('rechazada: aviso con fecha, la versión que se sigue usando y los motivos',
@@ -71,7 +71,7 @@ with sync_playwright() as p:
                 # la ficha sigue con la copia en uso
                 pg.click('nav.topnav button'); pg.wait_for_selector('#q'); pg.fill('#q', 'Abomination'); pg.wait_for_timeout(250)
                 pg.click('.ccard[data-cid="abomination"][data-uid=""]'); pg.wait_for_selector('.fcab')
-                bl = pg.locator('.usogrid .bloque', has=pg.locator('h4', has_text=re.compile('Cynicalex')))
+                bl = pg.locator('.plegados > details', has=pg.locator('summary', has_text=re.compile('Cynicalex')))
                 ok('rechazada: la ficha sigue mostrando la versión en uso', 'Lead/Support Gods' in texto(bl) and VERSION in texto(bl))
             else:
                 ok('sin guía: Ajustes lo dice', 'Los datos cargados no traen la guía de armado' in tx, tx)

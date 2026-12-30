@@ -19,7 +19,7 @@ Capturas: capturas/tooltip_1300.png y capturas/tooltip_390.png (Tier-2 de Doctor
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 CAPTURAS = SALIDA
@@ -127,7 +127,7 @@ def abrir_ficha(pg, c):
     pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
     pg.fill('#q', PJ[c['cid']]['name']); pg.wait_for_timeout(250)
     pg.click(f'.ccard[data-cid="{c["cid"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    pg.select_option('select[data-a="uniformSel"]', c['uid']); pg.wait_for_timeout(150)
+    uniforme(pg, c['uid']); pg.wait_for_timeout(150)
     pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
 
 def selector(c, ti=None, fi=None):
@@ -349,14 +349,14 @@ try:
         pg.keyboard.press('Escape')
 
         # -------------------------------------------------- en inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         for c in CASOS:
             abrir_ficha(pg, c)
             ti, fi = c['foco'] or (None, None)
             sel = selector(c, ti, fi); llevar(pg, sel, 300); pg.click(sel); pg.wait_for_timeout(200)
             chequear_contenido(pg, c, 'en', c['nombre'] + ' (inglés)')
             pg.keyboard.press('Escape'); pg.wait_for_timeout(80)
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('compu: sin errores de página ni de consola', not errores, errores[:3])
         b.close()
 

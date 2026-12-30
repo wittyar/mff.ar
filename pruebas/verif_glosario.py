@@ -5,7 +5,7 @@ desborde horizontal, «Atrás» y adelante, y sin errores de página ni de conso
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
 import json, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, menu, ir_a_referencia
 from playwright.sync_api import sync_playwright
 SP = PRUEBAS
 ok = Chequeo()
@@ -43,9 +43,7 @@ try:
         pg.on('pageerror', lambda e: errores.append(str(e)))
         pg.on('console', lambda m: consola.append(m.text) if m.type == 'error' else None)
         pg.goto(url); pg.wait_for_selector('.ccard')
-        nav = pg.locator('[data-a="goGlosario"]')
-        ok('la barra tiene Glosario', nav.count() == 1 and nav.inner_text().strip() == 'Glosario', nav.count())
-        nav.click(); pg.wait_for_selector('.glitem')
+        ir_a_referencia(pg, 'goGlosario'); pg.wait_for_selector('.glitem')
         titulo = lambda: pg.evaluate("document.querySelector('main h1').firstChild.textContent.trim()")
         ok('título', titulo() == 'Glosario', titulo())
         cuenta = lambda sel: pg.locator(sel).count()
@@ -64,7 +62,8 @@ try:
            and f'{N_ERR} errores que se repiten y {N_OTRAS} diferencias más' in errs.locator('summary').inner_text(), errs.locator('summary').inner_text())
         ok('los errores que se repiten', cuenta('.glerr') == N_ERR, cuenta('.glerr'))
         ok('otras diferencias', cuenta('.glotra') == N_OTRAS, cuenta('.glotra'))
-        ok('nav marca Glosario', 'on' in (nav.get_attribute('class') or '') or 'active' in (nav.get_attribute('class') or ''), nav.get_attribute('class'))
+        nav = pg.locator('nav.topnav [data-a="goReferencia"]').get_attribute('class')
+        ok('la barra marca Referencia', 'on' in nav.split(), nav)
         ok('la nota del glosario, en el «?»', pg.locator('main h1 details.ayuda').count() == 1)
         inv = pg.locator('#gl-invincible')
         linea = inv.locator('summary').inner_text()
@@ -106,7 +105,7 @@ try:
         ok('error golpe: enlaza sus términos', err.locator('[data-a="irGlos"]').count() == n_golpe, err.locator('[data-a="irGlos"]').count())
 
         # enlace interno: del término al error (con los errores plegados: los abre)
-        pg.goto(url); pg.wait_for_selector('.ccard'); nav.click(); pg.wait_for_selector('.glitem')
+        pg.goto(url); pg.wait_for_selector('.ccard'); ir_a_referencia(pg, 'goGlosario'); pg.wait_for_selector('.glitem')
         pg.locator('#gl-invincible summary').click()
         pg.locator('#gl-invincible [data-v="gle-golpe"]').click(); esperar_quieto(pg)
         r = pg.evaluate(A_LA_VISTA, 'gle-golpe')
@@ -183,14 +182,14 @@ try:
         pg.click('nav.topnav [data-a="goCuenta"]'); pg.wait_for_timeout(300)      # otra sección, a un paso
         pg.go_back(); pg.wait_for_selector('.glitem')
         ok('Atrás vuelve al glosario', titulo() == 'Glosario', titulo())
-        pg.go_back(); pg.wait_for_selector('.ccard')
+        pg.go_back(); pg.go_back(); pg.wait_for_selector('.ccard')      # la portada de Referencia está en el medio
         ok('Atrás otra vez: el roster', pg.locator('.ccard').count() > 0)
-        pg.go_forward(); pg.wait_for_selector('.glitem')
+        pg.go_forward(); pg.go_forward(); pg.wait_for_selector('.glitem')
         ok('adelante: el glosario', titulo() == 'Glosario', titulo())
 
         # en inglés
-        pg.click('[data-a="lang"]'); pg.wait_for_selector('.glitem')
-        ok('inglés: título y barra', titulo() == 'Glossary' and pg.locator('[data-a="goGlosario"]').text_content().strip() == 'Glossary', titulo())
+        menu(pg, 'lang'); pg.wait_for_selector('.glitem')
+        ok('inglés: título y barra', titulo() == 'Glossary' and pg.locator('.cutab[data-a="goGlosario"]').text_content().strip() == 'Glossary', titulo())
         tx = pg.locator('#gl-invincible summary').text_content().strip()
         ok('inglés: el nombre en inglés primero y la marca', tx.startswith('Invincible') and 'English differs' in tx, tx[:120])
         abrir('details.glitem')
@@ -205,7 +204,7 @@ try:
         ok('inglés: no quedan textos en español (app)', all(s not in pg.locator('main').text_content()
            for s in ('Le sirve:', 'son de la app', 'En las skills')))
         pg.screenshot(path=f'{SP}/glosario_1300_en.png', full_page=False)
-        pg.click('[data-a="lang"]'); pg.wait_for_selector('.glitem')
+        menu(pg, 'lang'); pg.wait_for_selector('.glitem')
         pg.screenshot(path=f'{SP}/glosario_1300_efectos.png', full_page=False)
         tab('juego').click(); pg.screenshot(path=f'{SP}/glosario_1300.png', full_page=False)
         pg.close()
@@ -216,8 +215,7 @@ try:
             pg.on('pageerror', lambda e: errores.append(str(e)))
             pg.on('console', lambda m: consola.append(m.text) if m.type == 'error' else None)
             pg.goto(url); pg.wait_for_selector('.ccard')
-            pg.locator('[data-a="goGlosario"]').scroll_into_view_if_needed()
-            pg.locator('[data-a="goGlosario"]').tap(); pg.wait_for_selector('.glitem')
+            pg.locator('nav.topnav [data-a="goReferencia"]').tap(); pg.locator('.puerta[data-a="goGlosario"]').tap(); pg.wait_for_selector('.glitem')
             r = pg.evaluate(FUERA, ancho)
             ok(f'celular {ancho}: sin desborde horizontal', r['doc'] <= ancho and not r['fuera'], r)
             ok(f'celular {ancho}: el foco no va a la búsqueda al entrar', pg.evaluate("document.activeElement.id") != 'q')

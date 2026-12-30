@@ -18,7 +18,7 @@ qué orden y quiénes le dan algo al que pega:
   9. En el celular, sin desbordar; en inglés, con su texto. Sin errores de página ni de consola."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, menu, ir_a_cuenta
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -150,8 +150,7 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard')
         capa = lambda: pg.evaluate("fetch('/api/capa', { headers: { 'X-MFF': '1' } }).then(r => r.json())")['capa']
         def plan():
-            pg.click('nav.topnav [data-a="goCuenta"]'); pg.wait_for_selector('.cuhub')
-            pg.click('.cutabs [data-a="cuentaTab"][data-v="plan"]'); pg.wait_for_selector('.plpasos')
+            ir_a_cuenta(pg, 'plan'); pg.wait_for_selector('.plpasos')
         def caso_knull():
             pg.select_option('select[data-a="planDif"]', 'leyenda'); pg.wait_for_timeout(200)
             pg.select_option('select[data-a="planJefe"]', 'knull'); pg.wait_for_timeout(200)
@@ -165,7 +164,7 @@ try:
         ok('1 sin roster: el contador de los del juego que la cumplen', f'Del juego, {sum(any(cumple(v, RESTR) for v in versiones(c)) for c in PJ.values())} personajes' in p2.inner_text(), p2.inner_text()[:300])
         ok('1 el texto fijo a la vista', pg.locator('.plaviso').inner_text() == 'Es una consulta sobre tu roster y las listas de la comunidad, no un equipo probado.')
         p2.locator('[data-a="cuentaTab"][data-v="roster"]').click(); pg.wait_for_selector('.roslista')
-        ok('1 el botón lleva a Tu roster', pg.locator('.cutab.on').inner_text().startswith('Tu roster'))
+        ok('1 el botón lleva a Tu roster', pg.locator('.cutab.on').last.inner_text().startswith('A quién tenés'))
 
         # Con el roster de la prueba.
         json.dump(CAPA, open(os.path.join(DIR, 'capa.json'), 'w', encoding='utf-8'), ensure_ascii=False)
@@ -258,12 +257,12 @@ try:
 
         # 8. desde Modos y «Atrás»
         pg.click('nav.topnav [data-a="goModos"]'); pg.wait_for_selector('.modos')
-        pg.click('#modo-world-boss .modohead'); pg.wait_for_timeout(300)
+        pg.click('.lado [data-a="modoAbrir"][data-id="world-boss"]'); pg.wait_for_timeout(300)
         pg.click('#modo-world-boss [data-a="irPlan"]'); pg.wait_for_selector('.plpasos')
         ok('8 «Planificar con tu roster» abre el planificador en Jefe mundial', pg.locator('[data-a="planModoJuego"][data-v="wb"].on').count() == 1)
         pg.go_back(); pg.wait_for_timeout(500)
         ok('8 «Atrás» vuelve a Modos', pg.locator('.modos').count() == 1 and pg.locator('nav.topnav .navlink.on').inner_text() == 'Modos')
-        pg.click('#modo-alliance-battle .modohead'); pg.wait_for_timeout(300)
+        pg.click('.lado [data-a="modoAbrir"][data-id="alliance-battle"]'); pg.wait_for_timeout(300)
         pg.click('#modo-alliance-battle [data-a="irPlan"]'); pg.wait_for_selector('.plpasos')
         ok('8 desde Batalla de alianza, en Batalla de alianza', pg.locator('[data-a="planModoJuego"][data-v="ab"].on').count() == 1)
 
@@ -275,10 +274,10 @@ try:
         ok('9 celular: no se sale del ancho', anchos[0] <= anchos[1], anchos)
         pg.screenshot(path=f'{SALIDA}/plan_wb_390.png', full_page=True)
         pg.set_viewport_size({'width': 1400, 'height': 900})
-        pg.click('nav.topnav [data-a="lang"]'); pg.wait_for_timeout(400)
+        menu(pg, 'lang'); pg.wait_for_timeout(400)
         ok('9 en inglés', pg.locator('.plaviso').inner_text() == 'It is a query over your roster and the community lists, not a tested team.'
            and 'super hero' in pg.locator('.plpaso').nth(0).inner_text().lower().replace('superhero', 'super hero'), pg.locator('.plpaso').nth(0).inner_text()[:200])
-        pg.click('nav.topnav [data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         ok('sin errores de página ni de consola', not errores, errores[:3])
         b.close()
 finally:

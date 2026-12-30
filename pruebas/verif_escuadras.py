@@ -16,10 +16,10 @@ try:
         pg.on('pageerror', lambda e: errores.append(str(e)))
         pg.on('dialog', lambda d: (dialogos.append(d.message), d.dismiss()))
         pg.goto(url); pg.wait_for_selector('.ccard')
-        pg.click('[data-a="goModos"]'); pg.wait_for_selector('.modo')
-        cab = pg.locator('.modohead', has_text='Conquista de alianza').inner_text()
+        pg.click('[data-a="goModos"]'); pg.wait_for_selector('.mod')
+        pg.click('.lado [data-a="modoAbrir"][data-id="alliance-conquest"]'); cab = pg.locator('.moddat').inner_text()
         ok('Modos: Alliance Conquest dice equipo de 3, dos escuadras', '3 × 2' in cab, cab.replace('\n', ' '))
-        otro = pg.locator('.modohead', has_text='Batalla de otro mundo').inner_text()
+        pg.click('.lado [data-a="modoAbrir"][data-id="otherworld-battle"]'); otro = pg.locator('.moddat').inner_text()
         ok('Modos: Otherworld Battle sigue en 5', ' 5' in otro and '×' not in otro, otro.replace('\n', ' '))
 
         # 3. comparar: la quinta no se suma y se dice
@@ -28,7 +28,7 @@ try:
         cards = pg.locator('.ccard')
         elegidas = [f"{cards.nth(i).get_attribute('data-cid')}::{cards.nth(i).get_attribute('data-uid') or 'base'}" for i in range(5)]
         c5 = cards.nth(4)
-        nombre5 = (c5.locator('.of').inner_text() + ' — ' if c5.locator('.of').count() else '') + c5.locator('.nm').inner_text()
+        nombre5 = c5.locator('.nm').text_content() + (' — ' + c5.locator('.of').text_content() if c5.get_attribute('data-uid') else '')
         for i in range(5): cards.nth(i).click(); pg.wait_for_timeout(120)
         sel = pg.evaluate("[...document.querySelectorAll('.ccard.sel')].map(c => c.dataset.cid + '::' + (c.dataset.uid || 'base'))")
         boton = pg.locator('[data-a="pickMode"]').inner_text()

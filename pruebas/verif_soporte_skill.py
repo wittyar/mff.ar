@@ -4,7 +4,7 @@ Buddy) es su Activa 5, que la da. Polaris — Uncanny X-Men: Leads & Supports ll
 1) a su Tier-2; la Activa 1 no la da, así que va en la Tier-2. Se mira en el «Cómo funciona» de cada skill (sus liderazgos
 y soportes, .tipls)."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: E401
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -33,7 +33,7 @@ def abrir(pg, nombre, p):
     pg.fill('#q', nombre); pg.wait_for_timeout(300)
     pg.click(f'.ccard[data-cid="{c["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
     if p != c['p']:
-        pg.select_option('select[data-a="uniformSel"]', next(u['id'] for u in c['uniforms'] if u['p'] == p)); pg.wait_for_timeout(250)
+        uniforme(pg, next(u['id'] for u in c['uniforms'] if u['p'] == p)); pg.wait_for_timeout(250)
     pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(200)
 
 

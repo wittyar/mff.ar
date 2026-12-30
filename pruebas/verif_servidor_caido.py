@@ -8,6 +8,7 @@ D  file://: pantalla que explica cómo abrirla.
 M  ancho de celular con el aviso: sin scroll horizontal.
 """
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
+from harness import menu  # noqa: E402
 import os, subprocess, sys, tempfile, time
 from playwright.sync_api import sync_playwright
 
@@ -79,9 +80,9 @@ with sync_playwright() as p:
     page.click('[data-a="back"]'); page.wait_for_timeout(600)
     en_roster = page.evaluate("!!document.querySelector('#avisos .srvcaido')")
     chequear('B el aviso sigue en otras vistas (roster)', en_roster, '')
-    page.click('[data-a="lang"]'); page.wait_for_timeout(300)
+    menu(page, 'lang'); page.wait_for_timeout(300)
     chequear('B aviso en inglés', 'The app program closed.' in (page.evaluate("document.querySelector('.srvcaido').innerText")), '')
-    page.click('[data-a="lang"]')
+    menu(page, 'lang')
     page.wait_for_timeout(1500)
     chequear('B sin bucle de consultas', len(est) - antes == 1, f'consultas totales tras cerrar: {len(est) - antes}')
     ctx.close()

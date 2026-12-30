@@ -4,7 +4,7 @@ salen de los sitios de la app y con tope de tamaño, una versión nueva abre sin
 los avisos no tapa la vista."""
 import http.server, json, os, shutil, subprocess, sys, tempfile, threading, urllib.request
 from playwright.sync_api import sync_playwright
-from harness import esperar, RAIZ, DATOS, origen_local, carpeta_datos, levantar, Chequeo
+from harness import esperar, RAIZ, DATOS, origen_local, carpeta_datos, levantar, Chequeo, menu, ir_a_referencia
 sys.path.insert(0, os.path.join(RAIZ, 'desktop')); sys.path.insert(0, os.path.join(RAIZ, 'scripts'))
 import actualizador, armar_tipografias  # noqa: E402
 
@@ -24,12 +24,14 @@ with sync_playwright() as pw:
     entradas = pg.locator('nav.topnav .navlink')
     for i in range(entradas.count()):
         entradas.nth(i).click(); pg.wait_for_timeout(150)
-    ok('1 se pasó por las secciones de la barra', entradas.count() >= 8, entradas.count())
+    for a in ('goObjetos', 'goGuia', 'goGlosario', 'goHistorico'): ir_a_referencia(pg, a); pg.wait_for_timeout(150)
+    menu(pg, 'goSettings'); pg.wait_for_timeout(150)
+    ok('1 se pasó por las secciones de la barra', entradas.count() == 5, entradas.count())
     afuera = [u for u in pedidos if not u.startswith((base, 'data:', 'blob:'))]
     ok('1 abrir la app y pasar por todas las secciones no pide nada afuera', not afuera, afuera[:3])
     ok('1 la política de contenido no frena nada de la app', not [c for c in consola if 'Content Security' in c or 'Refused' in c], consola[:3])
     familias = pg.evaluate("""async () => { await document.fonts.ready;
-      const usa = [...new Set(['--font-display', '--font-body', '--font-mono'].map(v =>
+      const usa = [...new Set(['--font-display', '--font-body'].map(v =>
         getComputedStyle(document.documentElement).getPropertyValue(v).split(',')[0].trim().replace(/['"]/g, '')))];
       const caras = [...document.fonts];
       return usa.map(f => [f, caras.some(c => c.family.replace(/['"]/g, '') === f && c.status === 'loaded')]); }""")

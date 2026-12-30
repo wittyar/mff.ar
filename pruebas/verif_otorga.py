@@ -16,7 +16,7 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, uniforme, menu
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -69,7 +69,7 @@ def abrir(pg, p):
     pg.fill('#q', c['name']); pg.wait_for_timeout(200)
     pg.click(f'.ccard[data-cid="{c["id"]}"][data-uid=""]'); pg.wait_for_selector('.fcab')
     if uid:
-        pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(150)
+        uniforme(pg, uid); pg.wait_for_timeout(150)
     pg.wait_for_selector('details.usodet', state='attached'); pg.evaluate("document.querySelector('details.usodet').open = true")
     return pg.locator('details.usodet .usotorga')
 
@@ -112,10 +112,10 @@ try:
         sops = pg.locator('details.usodet .sop').count()
         ok('3 Thanos (par): el aviso y sus slots de Leads & Supports, sin más', sops >= 2 and pg.locator('details.usodet .usotorga').count() == 1, sops)
         # En inglés.
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         av = abrir(pg, 'kang')
         ok('4 en inglés', av.count() == 1 and av.inner_text() == '⚠ ' + EN, av.inner_text() if av.count() else None)
-        pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
+        menu(pg, 'lang'); pg.wait_for_timeout(300)
         # En el celular.
         m = b.new_page(viewport={'width': 390, 'height': 844}); m.on('pageerror', lambda e: errores.append(str(e)))
         m.goto(url); m.wait_for_selector('.ccard')

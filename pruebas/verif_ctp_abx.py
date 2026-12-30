@@ -26,8 +26,8 @@ try:
         pg.goto(url); pg.wait_for_selector('.ccard')
 
         # 1. Modos → Alliance Battle
-        pg.click('nav.topnav [data-a="goModos"]'); pg.wait_for_selector('.modo')
-        pg.click('.modohead[data-id="alliance-battle"]'); pg.wait_for_timeout(300)
+        pg.click('nav.topnav [data-a="goModos"]'); pg.wait_for_selector('.mod')
+        pg.click('.lado [data-a="modoAbrir"][data-id="alliance-battle"]'); pg.wait_for_timeout(300)
         m = pg.locator('#modo-alliance-battle')
         abx = m.locator('.ctpabx')
         txt = ' '.join(abx.all_inner_texts()).lower()
