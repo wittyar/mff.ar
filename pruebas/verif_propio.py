@@ -190,8 +190,9 @@ try:
         # que se espera sale de fuentes/propio/.
         PJ = json.load(open(os.path.join(PROP, 'personajes.json'), encoding='utf-8'))
         v125 = next(v for v in PJ['versiones'] if v['version'] == '12.5')
-        ok('3e la 12.5 es la versión más nueva del histórico, con su nombre y la fecha de la nota',
-           H['versiones'][0][:3] == ['12.5', v125['subtitle'], '2026-12-21'], H['versiones'][0])
+        ok('3e la 12.5 está en el histórico, con su nombre y la fecha de la nota, y antes solo hay más nuevas',
+           [(x[1], x[2]) for x in H['versiones'] if x[0] == '12.5' and v125['subtitle'] in x[1]][0][1] == '2026-12-21'
+           and all(x[2] > '2026-12-21' for x in H['versiones'][:[x[0] for x in H['versiones']].index('12.5')]), H['versiones'][:2])
         for nombre, p, defin, striker in (('Doctor Doom', 'doctordoom3', 'Inevitable Doom', 'High-Tech Science'),
                                           ('Thor', 'thor11', 'Thunder Blow', 'King of the Realms'),
                                           ("M'Baku", 'mbaku2', 'Gorilla Chop', 'The bravery of Jabari'),

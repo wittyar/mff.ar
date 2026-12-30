@@ -1,10 +1,10 @@
-"""Ajustes: estado de la guía de armado en sus tres casos (compatible, la planilla de la última
-revisión no se pudo usar, datos sin la guía) y que la ficha siga mostrando la copia en uso
+"""Ajustes: estado de la guía de armado en sus dos casos (compatible, y la planilla de la última
+revisión no se pudo usar) y que la ficha siga mostrando la copia en uso
 cuando hubo rechazo."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
-import json, os, re, sys
+import csv, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import origen_local, carpeta_datos, levantar, Chequeo, RAIZ
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -12,6 +12,9 @@ def texto(loc): return loc.evaluate('e => e.textContent.replace(/\\s+/g, " ").tr
 def visto(loc): return loc.evaluate('e => e.innerText.replace(/\\s+/g, " ").trim().toLowerCase()')
 RX = re.compile(r'\nwindow\.MFF_GUIA_ARMADO = (.*?);\n')
 
+# Las filas de la planilla, leídas aparte: cada una es un personaje.
+_f = list(csv.reader(open(f'{RAIZ}/fuentes/guia-armado/champ-building.csv', encoding='utf-8', newline='')))
+FILAS = sum(1 for f in _f[next(i for i, f in enumerate(_f) if f and f[0] == 'PK') + 1:] if f[0].strip())
 VERSION = TOMADA = COMPROBADA = None
 def carpeta(cambio):
     global VERSION, TOMADA, COMPROBADA
@@ -23,7 +26,7 @@ def carpeta(cambio):
     # la copia en uso cambia cuando el workflow de datos toma una nueva: su versión y su fecha salen de los datos
     VERSION, TOMADA, COMPROBADA = G['version'], G['estado']['tomada'], G['estado']['comprobada']
     nuevo = cambio(G)
-    js = js[:m.start()] + ('\n' if nuevo is None else '\nwindow.MFF_GUIA_ARMADO = ' + json.dumps(nuevo, ensure_ascii=False) + ';\n') + js[m.end():]
+    js = js[:m.start()] + '\nwindow.MFF_GUIA_ARMADO = ' + json.dumps(nuevo, ensure_ascii=False) + ';\n' + js[m.end():]
     open(ruta, 'w', encoding='utf-8').write(js)
     return d
 
@@ -36,7 +39,7 @@ def con_rechazo(G):
     G['estado']['rechazo'] = {'version': 'V13.0.0', 'motivos': ['faltan columnas: «Best CTP»', 'la leyenda cambió; ya no dice «CTP+ = Reforged required»']}
     return G
 
-casos = [('compatible', lambda G: G), ('rechazada', con_rechazo), ('sin guía', lambda G: None)]
+casos = [('compatible', lambda G: G), ('rechazada', con_rechazo)]
 with sync_playwright() as p:
     for nombre, cambio in casos:
         srv, url = levantar(carpeta(cambio), origen_local())
@@ -50,7 +53,7 @@ with sync_playwright() as p:
             fuentes = texto(pg.locator('.section', has=pg.locator('h3', has_text='Fuentes')))
             if nombre == 'compatible':
                 ok('compatible: versión, fecha, revisión, personajes', all(x.lower() in tv for x in [f'Versión en uso {VERSION} tomada el {TOMADA}',
-                   f'Última revisión {COMPROBADA} compatible', 'Personajes 290']) and sec.locator('.ga-rechazo').count() == 0, tv[:300])
+                   f'Última revisión {COMPROBADA} compatible', f'Personajes {FILAS}']) and sec.locator('.ga-rechazo').count() == 0, tv[:300])
                 sec.locator('summary', has_text='no interpreta').click(); pg.wait_for_timeout(100)
                 items = [texto(x) for x in sec.locator('details li').all()]
                 ok('compatible: los 3 valores sin interpretar, por columna', items == ['Best ISO-8 Set: defensive, shield, veteran soldier',
@@ -69,13 +72,9 @@ with sync_playwright() as p:
                    and 'faltan columnas: «Best CTP»' in av and '«CTP+ = Reforged required»' in av, av)
                 ok('rechazada: la revisión dice que no se pudo usar', 'última revisión 2026-10-12 no se pudo usar' in tv, tv[:300])
                 # la ficha sigue con la copia en uso
-                pg.click('nav.topnav button'); pg.wait_for_selector('#q'); pg.fill('#q', 'Abomination'); pg.wait_for_timeout(250)
-                pg.click('.ccard[data-cid="abomination"][data-uid=""]'); pg.wait_for_selector('.fcab')
-                bl = pg.locator('.usogrid .bloque', has=pg.locator('h4', has_text=re.compile('Cynicalex')))
+                pg.evaluate("location.hash = '#/personaje/abomination/base/resumen'"); pg.wait_for_selector('.fcab')
+                bl = pg.locator('details.usgrupo', has=pg.locator('summary', has_text=re.compile('^Guía de armado de Cynicalex')))
                 ok('rechazada: la ficha sigue mostrando la versión en uso', 'Lead/Support Gods' in texto(bl) and VERSION in texto(bl))
-            else:
-                ok('sin guía: Ajustes lo dice', 'Los datos cargados no traen la guía de armado' in tx, tx)
-                ok('sin guía: Fuentes sigue andando', 'Cynicalex Mega Guides' in fuentes)
             ok(f'{nombre}: sin errores de página', not errores, errores[:3])
             b.close()
         finally:

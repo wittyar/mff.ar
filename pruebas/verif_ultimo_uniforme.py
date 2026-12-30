@@ -5,7 +5,7 @@ agregar un filtro mas en el armado de equipos... El filtro seria. SOLO ultimo un
    uniformes, la base. Desde los datos de formato 9 (1.0.22) todos los uniformes traen versión (el build la saca de
    /api/updates): un uniforme sin versión es un error del modelo. Lo que tiene que dar con los datos del 5 de octubre:
    Deadpool & Wolverine sobre Nicepool (10.2 los dos), Red Skull — The Crimson Fall y Sister Grimm — Princess Tsukimi (12.2.5)
-   como últimos de su personaje, ninguna letra que decida y 17 empates de versión que decide el número. La app (ultimoUniforme) dice lo mismo en los 290 personajes.
+   como últimos de su personaje, ninguna letra que decida y 17 empates de versión que decide el número. La app (ultimoUniforme) dice lo mismo en todos los personajes.
 2. En pantalla (Deadpool — Deadpool & Wolverine, Puntos para él): «Compañeros: Solo el último uniforme», sin marcar; marcada,
    la nota (qué hace y cómo se elige el último, sin avisos de uniformes sin versión), la cuenta
    «N combinaciones (M sin «Solo el último uniforme»)» con M la de antes y, en cada página, solo compañeros en su último
@@ -58,7 +58,7 @@ ok('1 modelo: Deadpool & Wolverine sobre Nicepool (los dos de 10.2, decide el n�
 ok('1 modelo: Red Skull — The Crimson Fall y Sister Grimm — Princess Tsukimi (12.2.5) son los últimos de su personaje',
    MODELO['red-skull'] == {'red-skull::red-skull-10300015'} and MODELO['sister-grimm'] == {'sister-grimm::sister-grimm-10300053'},
    (MODELO['red-skull'], MODELO['sister-grimm']))
-ok('1 modelo: una variante por personaje (290)', len(MODELO) == 290 and all(len(v) == 1 for v in MODELO.values()), len(MODELO))
+ok(f'1 modelo: una variante por personaje ({len(CH)})', len(MODELO) == len(CH) == len({c['p'] for c in CH}) >= 290 and all(len(v) == 1 for v in MODELO.values()), len(MODELO))
 ok(f'1 modelo: ninguna letra decide (pares con el mismo número y otra letra: {LETRA_DECIDE}); {EMPATES} empates de versión decide el número',
    LETRA_DECIDE == 0 and EMPATES == 17, (LETRA_DECIDE, EMPATES))
 print(f'1 modelo: {len(CH)} personajes, {sum(1 for c in CH if not c["uniforms"])} sin uniformes, {len(ULT)} variantes entran')

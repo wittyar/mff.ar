@@ -1,6 +1,6 @@
 """La guía de armado en la ficha (Resumen, Skills y Armado) contra la planilla leída aparte:
 este modelo lee el CSV de la copia en uso con su propio código (no usa guia_armado.py) y
-calcula lo que tiene que mostrarse. Se eligen filas hasta cubrir todos los valores
+calcula lo que tiene que mostrarse. En Resumen, el bloque de la guía va plegado. Se eligen filas hasta cubrir todos los valores
 distintos de cada columna que se muestra. También: inglés, celular y datos sin la guía."""
 import csv, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,12 +23,14 @@ var_de = {}
 for c in D['MFF_SEED_CHARACTERS']:
     var_de[c['p']] = (c['id'], '', c['name'])
     for u in c['uniforms']: var_de[u['p']] = (c['id'], u['id'], c['name'])
-CTP_NOMBRE = {c['id']: c['name'] for c in D['MFF_CTPS']}
+CTP_NOMBRE = {'en': {c['id']: 'C.T.P. of ' + c['name'] for c in D['MFF_CTPS']},
+              'es': {c['id']: c['es']['base'] if c['es'] else 'C.T.P. of ' + c['name'] for c in D['MFF_CTPS']}}
+SET_ES = {k: v['es'] for k, v in json.load(open(f'{RAIZ}/scripts/contenido/objetos.json', encoding='utf-8'))['iso']['sets_es'].items()}
 tl = list(csv.reader(open(f'{CARP}/tier-list.csv', encoding='utf-8', newline='')))
 ley_txt = next(c for f in tl[:5] for c in f if '🤝 =' in c).split('\n')[0]
 EMO = {a: b.strip() for a, b in (p.split(' = ') for p in re.split(r'\s{2,}', ley_txt.strip()))}
 ISO_SETS = {'offensive': ['Power of Angry Hulk', 'Overdrive', "Hawk's Eye"], 'shield': ['Drastic Density Enhancement', 'Binary Power'],
-            'defensive': ['Protect the Captain', 'Tenacious Symbiote', 'Spider Sense']}
+            'defensive': ['Protect the Captain', 'Tenacious Symbiote', 'Spider-Sense']}
 ADQ = {'SLS': 'Shadowland Selectors', 'SS': 'Dimension Mission Support Shop', 'EQ': 'Epic Quest', 'HQ': 'Heroic Quest'}
 OB_OK = {'proc': 'Proc', 'invincible': 'Invincible', 'gbi': 'GBI', 'mini-rage': 'Mini-Rage', 'fire': 'Fire', 'lightning': 'Lightning',
          'mind': 'Mind', 'cold': 'Cold', 'poison': 'Poison', 'hp': 'HP'}
@@ -70,12 +72,13 @@ def esperado(f, lang='es'):
         'adq': [x + (' · ' + ADQ[x] if x in ADQ else '') for x in re.split(r'\s*[,;/]\s*', v_(col(f, 'Acquisition'))) if v_(x)],
         'nota': tr(v_(col(f, 'Notes'))),
         'rot': [v for v in (v_(col(f, 'Proc Rotation')), v_(col(f, 'Best CTP Rotation')), v_(col(f, 'Proc/Frenzy Skill')))],
-        'ctp': [(('C.T.P. of ' + CTP_NOMBRE[n.lower()]) if n.lower() in CTP_NOMBRE else n, r, roles) for (n, r), roles in ctps],
-        'iso': [(tr(t), ISO_SETS.get(t, [])) for t in iso_tok], 'iso_x': iso_x,
+        'ctp': [(CTP_NOMBRE[lang].get(n.lower(), n), r, roles) for (n, r), roles in ctps],
+        'iso': [(tr(t), [SET_ES.get(s, s) if lang == 'es' else s for s in ISO_SETS.get(t, [])]) for t in iso_tok], 'iso_x': iso_x,
         'ob': [tr(OB_OK[x.lower()]) for x in obs if x.lower() in OB_OK], 'ob_x': [x for x in obs if x.lower() not in OB_OK],
         'art': art_txt,
     }
 
+VERSION = json.load(open(f'{CARP}/estado.json', encoding='utf-8'))['version']
 # Filas: hasta cubrir cada valor distinto de lo que se muestra, más casos puntuales.
 cubrir = ['Tier List Rank', 'Tier List Bling', 'Acquisition', 'Best ISO-8 Set', 'Obelisk (SL/AC)', 'Needs Artifact?', 'Notes',
           'Best CTP', '2nd Best CTP', 'Meta CTP (PVE)', 'Off-Meta CTP (PVE)', 'Meta CTP (PVP)', 'Off-Meta CTP (PVP)']
@@ -89,15 +92,10 @@ for pk in ('HULKCHO', 'AGENTVEN', 'ABOM'):       # renombrado por uniforme, base
 print('filas elegidas:', len(elegidas))
 
 def texto(loc): return loc.evaluate('e => e.textContent.replace(/\\s+/g, " ").trim()')
-def bloque_resumen(pg): return pg.locator('.usogrid .bloque', has=pg.locator('h4', has_text=re.compile('Cynicalex')))
+def bloque_resumen(pg): return pg.locator('details.usodet, details.usgrupo', has=pg.locator('summary', has_text=re.compile('^Guía de armado de Cynicalex|^Cynicalex')))
 
 def abrir(pg, cid, uid=''):
-    pg.evaluate("document.querySelector('nav.topnav button').click()"); pg.wait_for_selector('#q')
-    pg.fill('#q', ''); pg.wait_for_timeout(50)
-    nombre = next(c['name'] for c in D['MFF_SEED_CHARACTERS'] if c['id'] == cid)
-    pg.fill('#q', nombre); pg.wait_for_timeout(200)
-    pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
-    if uid: pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(100)
+    pg.evaluate("h => { location.hash = h }", f'#/personaje/{cid}/{uid or "base"}/resumen'); pg.wait_for_selector('.fcab'); pg.wait_for_timeout(200)
 
 def leer_ficha(pg):
     out = {}
@@ -133,7 +131,7 @@ def leer_ficha(pg):
 def comparar(nombre, e, f):
     campos = ['rank', 'emojis', 'bl_x', 'adq', 'nota', 'rot', 'ctp', 'iso', 'iso_x', 'ob', 'ob_x', 'art']
     malos = [c for c in campos if e[c] != f[c]]
-    ok(f'{nombre} ({e["pk"]})', (e['cid'], e['uid']) == f['best'] and not malos and f['version'] == 'V12.2.0',
+    ok(f'{nombre} ({e["pk"]})', (e['cid'], e['uid']) == f['best'] and not malos and f['version'] == VERSION,
        {c: (e[c], f[c]) for c in malos} or f['best'])
 
 srv, url = levantar(carpeta_datos(), origen_local())
@@ -157,7 +155,7 @@ try:
         ok('con la base abierta: la rotación dice de qué uniforme es', texto(pg.locator('.ga-rot .varx').first) == 'Guardians of the Galaxy')
         # tocar el mejor uniforme lo abre, en la misma pestaña
         pg.click('[data-a="fichaTab"][data-v="resumen"]'); pg.wait_for_timeout(100)
-        bloque_resumen(pg).locator('.ga-mejor .minipj').click(); pg.wait_for_timeout(200)
+        bloque_resumen(pg).locator('summary').first.click(); bloque_resumen(pg).locator('.ga-mejor .minipj').click(); pg.wait_for_timeout(200)
         ok('tocar el mejor uniforme abre la ficha con ese uniforme', pg.locator('select[data-a="uniformSel"]').input_value() == e['uid'])
         # inglés
         pg.click('[data-a="lang"]'); pg.wait_for_timeout(300)
@@ -189,7 +187,7 @@ try:
 finally:
     srv.terminate(); srv.wait()
 
-# datos sin la guía (de antes de 1.0.8): la ficha lo dice y no se rompe
+# datos sin la guía: es del formato, así que la app no arranca y dice qué falta
 d = carpeta_datos()
 js = open(os.path.join(d, 'data.js'), encoding='utf-8').read()
 js2 = re.sub(r'\nwindow\.MFF_GUIA_ARMADO = .*?;\n', '\n', js, count=1)
@@ -200,13 +198,8 @@ try:
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1300, 'height': 900}); errores = []
         pg.on('pageerror', lambda e: errores.append(str(e)))
-        pg.goto(url); pg.wait_for_selector('.ccard')
-        abrir(pg, esperado(next(x for x in filas if x[0] == 'AGENTVEN'))['cid'])
-        aviso = 'Los datos cargados no traen la guía de armado'
-        r = aviso in texto(bloque_resumen(pg))
-        pg.click('[data-a="fichaTab"][data-v="skills"]'); pg.wait_for_timeout(100); s_ = aviso in texto(pg.locator('#fcuerpo'))
-        pg.click('[data-a="fichaTab"][data-v="armado"]'); pg.wait_for_timeout(100); a_ = texto(pg.locator('#fcuerpo')).count(aviso)
-        ok('datos sin la guía: lo dicen Resumen, Skills y Armado (C.T.P. e ISO-8), sin errores', r and s_ and a_ == 2 and not errores, (r, s_, a_, errores[:2]))
+        pg.goto(url); pg.wait_for_selector('.fatal')
+        ok('datos sin la guía: la app no arranca a medias, lo dice', 'los datos no traen la guía de armado' in texto(pg.locator('.fatal')) and not errores, (texto(pg.locator('.fatal'))[:200], errores[:2]))
         b.close()
 finally:
     srv.terminate(); srv.wait()

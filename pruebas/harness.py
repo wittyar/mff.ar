@@ -93,16 +93,20 @@ def esperar(pg, expresion, arg=None, timeout=30000):
 
 
 class Chequeo:
+    """Los chequeos de una prueba. fin(), al final de todo, termina el programa con 1 si alguno falló o si no hubo ninguno."""
+
     def __init__(self):
-        self.fallas = []
+        self.n, self.fallas = 0, []
 
     def __call__(self, nombre, cond, detalle=''):
         print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)
+        self.n += 1
         if not cond:
             self.fallas.append(nombre)
 
     def fin(self):
-        print('\nFALLAS:', self.fallas or 'ninguna')
+        print('\nFALLAS:', self.fallas or ('ninguna' if self.n else 'no se corrió ningún chequeo'))
+        sys.exit(1 if self.fallas or not self.n else 0)
 
 
 def datos_js(*globales):

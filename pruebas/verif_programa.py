@@ -2,11 +2,9 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import os, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
+from harness import Chequeo
 PROG = f'{RAIZ}/dist/programa'
-fallas = []
-def chequear(n, c, d=''):
-    print(('OK   ' if c else 'FALLA'), n, '|', d)
-    if not c: fallas.append(n)
+chequear = Chequeo()
 D = tempfile.mkdtemp(prefix='mff-inst-')
 os.symlink(f'{RAIZ}/images', os.path.join(D, 'images'))
 # Con una capa guardada (vacía): sin capa, la app abre la bienvenida del recorrido encima de todo (1.0.54).
@@ -33,4 +31,4 @@ with sync_playwright() as pw:
     chequear('sin errores de página', not errores, errores)
     b.close()
 p.terminate(); p.wait()
-print('FALLAS:', fallas or 'ninguna')
+chequear.fin()

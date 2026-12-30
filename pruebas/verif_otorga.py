@@ -7,16 +7,16 @@
   tienen el liderazgo derivado. Kang the Conqueror entra (antes el análisis tomaba su «Give Power» como envoltorio
   de la suba de ataque para él).
 - La app: en «Lo que le da al equipo» (Resumen), el aviso de que la Leader Skill da un poder que ninguna fuente
-  publica, en las 21 menos Mephisto — Master of Hell, cuyo «Give Power» lo dice el juego (carril de cierre: el liderazgo
-  derivado lo trae, con la fuente del juego), y en ninguna otra de una muestra; en español y en inglés, y en el celular
+  publica, en las 21 menos las que tienen el «Give Power» cargado del juego (Mephisto — Master of Hell y Sentry —
+  Thunderbolts*: el liderazgo derivado lo trae, con esa fuente), y en ninguna otra de una muestra; en español y en inglés, y en el celular
   sin pasarse de ancho.
   En los pares no dice nada más (no se deduce de Leads & Supports): el texto es el mismo.
 
   MFF_DATOS=CARPETA python3 verif_otorga.py"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
-import random, sys
+import json, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -45,11 +45,12 @@ con_ls = {p for p in de_datos if any(k in SO.get(p, {}) and SO[p][k].get('src') 
 ok('1 son 21: 19 con Leads & Supports y Mephisto — Master of Hell y Sentry — Thunderbolts* con el derivado',
    len(de_datos) == 21 and len(con_ls) == 19 and de_datos - con_ls == {'mephisto1', 'sentry2'}, sorted(de_datos - con_ls))
 ok('1 Kang the Conqueror entra (sus dos variantes)', {'kang', 'kang1'} <= de_datos)
-# Carril de cierre (5 de octubre de 2026): el «Give Power» de Mephisto — Master of Hell lo dice el juego, y su liderazgo
-# derivado lo trae con esa fuente (otorga). Ahí no va el aviso.
+# El «Give Power» que dice el juego está cargado a mano con su fuente (liderazgos_api.json, otorga), y el liderazgo derivado
+# lo trae con ella. Ahí no va el aviso.
+DEL_JUEGO = {x['p']: x['fuente'] for x in json.load(open(f'{RAIZ}/scripts/contenido/liderazgos_api.json', encoding='utf-8'))['otorga']}
 resueltos = {p for p in de_datos if any(SO.get(p, {}).get(k, {}).get('otorga') for k in ('leader', 'leader2'))}
-ok('1 el de Mephisto — Master of Hell lo resuelve el juego (liderazgo con otorga)', resueltos == {'mephisto1'}
-   and SO['mephisto1']['leader2'].get('otorga') == ['juego-ficha-ko'], sorted(resueltos))
+ok(f'1 los que resuelve el juego, y solo esos (liderazgo con otorga): {sorted(DEL_JUEGO)}', resueltos == set(DEL_JUEGO)
+   and all(SO[p]['leader2'].get('otorga') == f for p, f in DEL_JUEGO.items()), sorted(resueltos))
 avisan = de_datos - resueltos
 
 # ---- la app ----
@@ -94,7 +95,7 @@ try:
                         && r && r.textContent === a.textContent && d && (r.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING)); }""")
             if txt != '⚠ ' + ES or not dentro:
                 mal.append((p, txt, dentro))
-        ok(f'2 el aviso, en las {len(avisan)}, antes de sus liderazgos', not mal and len(avisan) == 20, mal[:3])
+        ok(f'2 el aviso, en las {len(avisan)}, antes de sus liderazgos', not mal and len(avisan) == len(de_datos) - len(DEL_JUEGO), mal[:3])
         mal = [p for p in sin if abrir(pg, p).count()]
         ok(f'2 en ninguna otra (muestra de {len(sin)})', not mal, mal)
         # Mephisto — Master of Hell: sin aviso; el segundo liderazgo, con su fuente del juego.
@@ -119,7 +120,7 @@ try:
         # En el celular.
         m = b.new_page(viewport={'width': 390, 'height': 844}); m.on('pageerror', lambda e: errores.append(str(e)))
         m.goto(url); m.wait_for_selector('.ccard')
-        av = abrir(m, 'sentry2')
+        av = abrir(m, 'thanos5')
         ancho = m.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
         caja = av.bounding_box() if av.count() else None
         ok('5 en el celular: se ve entero y la página no se pasa de ancho', caja is not None and caja['x'] >= 0

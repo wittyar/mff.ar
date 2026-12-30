@@ -8,10 +8,7 @@ B. Lo que resolvió la wiki, contra la página con código aparte: el valor y el
 C. La ficha (Playwright): valor subrayado con su origen, "sin especificar" con el aviso de
    la tabla a mano, en inglés, y de punta a punta con una tabla a mano de prueba (build
    completo -> data.js -> ficha).
-
-1.0.17: la ficha ya conoce el origen 'l' (Leads & Supports, TITULO). Las cuentas de A y C (78 de la
-wiki, la tabla del repo, AUDITORIA) y los avisos de resolver() son de la 1.0.16: con Leads & Supports
-en marcadores.py cambian, y hay que volver a fijarlas con work/ bajado."""
+"""
 import csv, json, os, re, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js, RAIZ
@@ -40,50 +37,50 @@ def corre(texto, bom=False):
         return None, str(e)
 
 
-CAB = 'id,valor,personaje,skill,efecto\n'
+CAB = 'id,valor,personaje,skill,efecto,fuente\n'
 # ---------------------------------------------------------------- A
 (base, efs, av), err = corre(CAB)
-ok('A0 tabla vacía: 78 de la wiki, sin avisos', err is None and sum(1 for v in base.values() if v[1] == 'w') == 78
-   and not any(av.values()), (len(base), av))
+de_f = {f: sum(1 for v in base.values() if v[1] == f) for f in 'lwm'}
+ok('A0 tabla vacía: resuelven Leads & Supports y la wiki, nada a mano, sin avisos de la tabla', err is None and de_f['w'] and de_f['l'] and not de_f['m']
+   and not av['huerfanos'] and not av['mano_wiki'] and not av['mano_soportes'], (de_f, av))
 clase_de = {e['id']: e['clase'] for e in efs}
-(r, _, av), err = corre(CAB + '1007760012,Superhéroe,,,\n1007760013,Super Villain,,,\n')
+(r, _, av), err = corre(CAB + '1007760012,Superhéroe,,,,prueba\n1007760013,Super Villain,,,,prueba\n')
 ok('A1 a mano en español y en inglés', err is None and r[1007760012] == ('Superhéroe', 'm') and r[1007760013] == ('Supervillano', 'm'),
    (r.get(1007760012), r.get(1007760013), err))
-_, err = corre(CAB + '1007760012,Mutante,,,\n')
+_, err = corre(CAB + '1007760012,Mutante,,,,prueba\n')
 ok('A2 valor de otra clase corta el build y lista los posibles', err is not None and 'fila 2' in err and 'Superhéroe' in err
    and 'Mutante' not in err.split('posibles son:')[1], err)
 _, err = corre('id;valor;personaje;skill;efecto\n1007760012;Superhéroe;;;\n')
 ok('A3 cabecera distinta (separador ;) corta el build', err is not None and 'primera fila' in err, err)
-(r, _, _), err = corre(CAB + '1007760012,Superhéroe,,,\n', bom=True)
+(r, _, _), err = corre(CAB + '1007760012,Superhéroe,,,,prueba\n', bom=True)
 ok('A4 con BOM (Bloc de notas) se lee igual', err is None and r[1007760012] == ('Superhéroe', 'm'), err)
-(r, _, av), err = corre(CAB + '999999999,Superhéroe,,,\n1007760012,,,,\n')
+(r, _, av), err = corre(CAB + '999999999,Superhéroe,,,,prueba\n1007760012,,,,,\n')
 ok('A5 id que la API no trae: aviso, y la fila vacía no cuenta', err is None and av['huerfanos'] == [999999999]
    and 1007760012 not in r, av)
-sq = next(e['id'] for e in efs if e['p'] == 'squirrelgirl' and e['id'] in base)
-(r, _, av), err = corre(CAB + f'{sq},Combate,,,\n')
-ok('A6 a mano distinto de la wiki: gana la tabla y se avisa', err is None and r[sq] == ('Combate', 'm') and av['distintos'] == [sq], (r[sq], av))
+sq = next(e['id'] for e in efs if base.get(e['id'], ('', ''))[1] == 'w' and e['clase'] == 'tipo' and base[e['id']][0] != 'Combate')
+(r, _, av), err = corre(CAB + f'{sq},Combate,,,,prueba\n')
+ok('A6 a mano distinto de la wiki: gana la tabla y se avisa', err is None and r[sq] == ('Combate', 'm') and av['mano_wiki'] == [sq], (r[sq], av))
 fac = next(i for i, k in clase_de.items() if k == 'faccion' and i not in base)
 pjs = next(i for i, k in clase_de.items() if k == 'personajes' and i not in base)
-(r, _, _), err = corre(CAB + f'{fac},Neutral,,,\n{pjs},Neutral,,,\n')
+(r, _, _), err = corre(CAB + f'{fac},Neutral,,,,prueba\n{pjs},Neutral,,,,prueba\n')
 ok('A7 "Neutral" es el bando, no el género (Neutro)', err is None and r[fac] == ('Neutral', 'm') and r[pjs] == ('Neutral', 'm'),
    (r.get(fac), r.get(pjs), err))
-_, err = corre(CAB + f'{pjs},Neutro,,,\n')
+_, err = corre(CAB + f'{pjs},Neutro,,,,prueba\n')
 ok('A8 "Neutro" (género) no sirve en un efecto de personajes', err is not None, err)
 # plantilla: conserva lo cargado, agrega solo lo que falta, no agrega lo que resolvió la wiki
-ruta = con_tabla(CAB + '1007760012,Superhéroe,a mano,x,y\n')
+ruta = con_tabla(CAB + '1007760012,Superhéroe,a mano,x,y,prueba\n')
 M.plantilla()
 filas = list(csv.DictReader(open(ruta, encoding='utf-8')))
 pend = {e['id'] for e in efs if e['id'] not in base}
 ok('A9 plantilla: conserva la fila cargada tal cual y agrega las que faltan',
-   filas[0] == {'id': '1007760012', 'valor': 'Superhéroe', 'personaje': 'a mano', 'skill': 'x', 'efecto': 'y'}
+   filas[0] == {'id': '1007760012', 'valor': 'Superhéroe', 'personaje': 'a mano', 'skill': 'x', 'efecto': 'y', 'fuente': 'prueba'}
    and {int(f['id']) for f in filas} == pend and len(filas) == len(pend) and all(not f['valor'] for f in filas[1:]), len(filas))
 M.plantilla()
 ok('A10 plantilla corrida dos veces no duplica', len(list(csv.DictReader(open(ruta, encoding='utf-8')))) == len(filas))
 real = list(csv.DictReader(open(TABLA_REAL, encoding='utf-8')))
-DEL_JUEGO = {'1012391012', '1029004012', '1029004013'}   # b892477: las tres facciones que muestra el juego
-ok('A11 la tabla del repo: una fila por marcador que la wiki no resuelve; con valor, solo las tres del juego',
-   {int(f['id']) for f in real} == pend and len(real) == len(pend)
-   and {f['id']: f['valor'] for f in real if f['valor']} == {i: 'Supervillano' for i in DEL_JUEGO}, len(real))
+ids = {int(f['id']) for f in real}
+ok('A11 la tabla del repo: una fila por marcador que ninguna fuente resuelve; las demás filas, con su valor y su fuente',
+   len(real) == len(ids) and pend <= ids and all(f['valor'] and f['fuente'] for f in real if int(f['id']) not in pend), (len(real), sorted(pend - ids)))
 M.TABLA = TABLA_REAL
 
 # ---------------------------------------------------------------- B
@@ -200,45 +197,52 @@ def ficha_casos(url, casos, lang_en=True, extra=None):
         b.close()
 
 
-# un retrato por clase de marcador resuelta, y Ebony Maw (lo que pidió el usuario)
+# un retrato por clase de marcador resuelta; y, con la tabla del repo, uno con parte sin resolver y uno con todo sin resolver
+hoy, _, _ = M.resolver()
 por_clase = {}
 for e in efs:
-    if e['id'] in base and e['clase'] not in por_clase:
+    if e['id'] in hoy and e['clase'] not in por_clase and e['p'] in var:
         por_clase[e['clase']] = e['p']
 print('retratos por clase:', por_clase)
+de_p = {}
+for e in efs:
+    if e['p'] in var: de_p.setdefault(e['p'], []).append(e)
+sin_valor = {p_: [e for e in es if e['id'] not in hoy] for p_, es in de_p.items()}
+completo = next(p_ for p_, s in sorted(sin_valor.items()) if not s and p_ != var[p_][0])
+parte = next(p_ for p_, s in sorted(sin_valor.items()) if s and len(s) < len(de_p[p_]))
+nada = next(p_ for p_, s in sorted(sin_valor.items()) if s and len(s) == len(de_p[p_]))
 casos = [(p_, f'{k} ({p_})', None) for k, p_ in por_clase.items()]
-casos += [('ebonymaw1', 'Ebony Maw Infinity War: uniforme resuelto por la wiki', False),
-          ('ebonymaw2', 'Ebony Maw Dark Obsidian Armor: uniforme sí, T2 pendiente', True),
-          ('ebonymaw3', "Ebony Maw General's Hand: todo pendiente", True)]
+casos += [(completo, f'{completo}: todo resuelto', False), (parte, f'{parte}: una parte sin resolver', True), (nada, f'{nada}: todo sin resolver', True)]
 srv, url = levantar(carpeta_datos(), origen_local())
 try:
     ficha_casos(url, casos)
 finally:
     srv.terminate(); srv.wait()
 
-# de punta a punta: tabla a mano de prueba -> build -> ficha (y después se restaura)
-guardada = open(TABLA_REAL, encoding='utf-8').read()
-respaldo = {f: open(f, 'rb').read() for f in ('data.js', 'datos.json', 'docs/AUDITORIA.md', 'mff-thanosvibs-import.json')}
+# De punta a punta, en una copia del repo (con su work/): una tabla con los que faltan de un retrato -> build -> ficha.
+copia = os.path.join(tmp, 'repo')
+shutil.copytree(RAIZ, copia, ignore=lambda d, fs: [f for f in fs if f in ('.git', '__pycache__', 'images', 'dist', 'salida') or f.endswith(('.bundle', '.exe'))])
+os.symlink(os.path.join(RAIZ, 'images'), os.path.join(copia, 'images'))
+VALORES = {'faccion': 'Superhéroe', 'tipo': 'Combate', 'personajes': 'Superhéroe', 'habilidad': None, 'tipos2': None}
+nuevo = next(p_ for p_, s in sorted(sin_valor.items()) if s and all(VALORES[e['clase']] for e in s))
+a_mano = {str(e['id']): VALORES[e['clase']] for e in sin_valor[nuevo]}
+tabla = os.path.join(copia, os.path.relpath(TABLA_REAL, RAIZ) if os.path.isabs(TABLA_REAL) else TABLA_REAL)
+filas = list(csv.DictReader(open(tabla, encoding='utf-8')))
+for f in filas:
+    if f['id'] in a_mano: f.update(valor=a_mano[f['id']], fuente='prueba')
+with open(tabla, 'w', encoding='utf-8', newline='') as f:
+    w = csv.DictWriter(f, M.COLUMNAS, lineterminator='\n'); w.writeheader(); w.writerows(filas)
+antes = open('docs/AUDITORIA.md', encoding='utf-8').read()
+subprocess.run([sys.executable, 'scripts/build.py'], check=True, capture_output=True, cwd=copia)
+aud = open(os.path.join(copia, 'docs', 'AUDITORIA.md'), encoding='utf-8').read()
+ok(f'C build con la tabla: AUDITORIA listaba los {len(a_mano)} de {nuevo} y ya no', all(f'| {i} |' in antes and f'| {i} |' not in aud for i in a_mano), a_mano)
+js = open(os.path.join(copia, 'data.js'), encoding='utf-8').read()
+DJ = {k: json.JSONDecoder().raw_decode(js, js.index(f'window.{k} = ') + len(f'window.{k} = '))[0] for k in DJ}
+d = carpeta_datos(); shutil.copy(os.path.join(copia, 'data.js'), d); shutil.copy(os.path.join(copia, 'datos.json'), d)
+srv, url = levantar(d, origen_local())
 try:
-    lineas = guardada.splitlines(True)
-    lineas = [re.sub(r'^(1007771012|1007771013),,', lambda m: m.group(1) + (',Superhéroe,' if m.group(1).endswith('2') else ',Super Villain,'), l)
-              for l in lineas]
-    open(TABLA_REAL, 'w', encoding='utf-8', newline='').write(''.join(lineas))
-    subprocess.run([sys.executable, 'scripts/build.py'], check=True, capture_output=True)
-    DJ = datos_js('MFF_SEED_CHARACTERS', 'MFF_SKILLS', 'MFF_VOCAB_EN')
-    aud = open('docs/AUDITORIA.md', encoding='utf-8').read()
-    ok('C build con la tabla: AUDITORIA cuenta los 2 nuevos a mano (5 con los del juego) y ya no los lista', '78 de la wiki, 5 a mano y 166 sin resolver' in aud
-       and '| 1007771012 |' not in aud and '| 1007760012 |' in aud)
-    srv, url = levantar(carpeta_datos(), origen_local())
-    try:
-        ficha_casos(url, [('ebonymaw2', 'Ebony Maw Dark Obsidian Armor con la tabla: T2 a mano, uniforme de la wiki', False)])
-    finally:
-        srv.terminate(); srv.wait()
+    ficha_casos(url, [(nuevo, f'{nuevo} con la tabla de prueba: todo a mano o resuelto', False)])
 finally:
-    open(TABLA_REAL, 'w', encoding='utf-8', newline='').write(guardada)
-    for f, b_ in respaldo.items():
-        open(f, 'wb').write(b_)
-ok('restaurado: data.js y la tabla como estaban', open(TABLA_REAL, encoding='utf-8').read() == guardada
-   and open('data.js', 'rb').read() == respaldo['data.js'])
+    srv.terminate(); srv.wait()
 shutil.rmtree(tmp)
 ok.fin()

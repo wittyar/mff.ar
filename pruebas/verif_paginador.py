@@ -2,6 +2,7 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
 import os, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
+from harness import Chequeo
 
 OUT = PRUEBAS
 DATOS = tempfile.mkdtemp(prefix='mff-pag-')
@@ -14,10 +15,7 @@ URL = None
 while not URL:
     linea = srv.stdout.readline()
     if 'abriendo' in linea: URL = linea.split('abriendo')[1].strip()
-fallas = []
-def chequear(nombre, cond, detalle=''):
-    print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)
-    if not cond: fallas.append(nombre)
+chequear = Chequeo()
 
 TILES = "document.querySelectorAll('[data-a=teamToggle]').length"
 SRCS = "[...document.querySelectorAll('[data-a=teamToggle] img')].map(i => i.getAttribute('src'))"
@@ -43,4 +41,4 @@ with sync_playwright() as p:
         page.close()
     b.close()
 srv.terminate()
-print('\nFALLAS:', fallas or 'ninguna')
+chequear.fin()

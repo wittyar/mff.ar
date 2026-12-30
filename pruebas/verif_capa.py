@@ -11,11 +11,9 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, SALIDA  # noqa: E401
 import datetime, json, os, shutil, sys
 from playwright.sync_api import sync_playwright
+from harness import Chequeo
 
-fallas = []
-def chequear(nombre, cond, detalle=''):
-    print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)
-    if not cond: fallas.append(nombre)
+chequear = Chequeo()
 
 # Los datos y el servidor, los del harness (MFF_DATOS y el origen local de los datos publicados): desde la 1.0.30 la app
 # baja los de su formato, y con los datos del repo de otro formato que version.json no arranca en el roster.
@@ -107,4 +105,4 @@ with sync_playwright() as p:
     b.close()
     shutil.rmtree(D)
 
-print('\nFALLAS:', fallas or 'ninguna')
+chequear.fin()

@@ -9,7 +9,7 @@ cuenta aparte); en PvP, vida 2,5, todos los ataques 2, todas las defensas 1,5, i
 los debuffs 0,5, y el condicional a la mitad (la propuesta, que se comprueba acá). El detalle dice cuánto
 suma cada línea del liderazgo, y la suma da el total de su renglón.
 1. 3.000 tríos al azar: entra o no, puntaje, líder y cada parte, en los dos contextos.
-2. Quién tiene función en cada contexto: las 888 variantes, igual que el modelo.
+2. Quién tiene función en cada contexto: todas las variantes, igual que el modelo.
 3. Lista completa de Knull — Ancient History, Black Cat — Queen in Black y Valeria Richards en los
    contextos en que tienen función: cantidad y las primeras 20 (personajes, uniformes y puntaje). El
    vínculo por el liderazgo es con el líder del contexto (carril Q, segunda parte).
@@ -35,7 +35,7 @@ suma cada línea del liderazgo, y la suma da el total de su renglón.
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import PRUEBAS  # noqa: E401
 import random, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 import auditoria_equipos as A
 import modelo_foco as F
@@ -275,7 +275,9 @@ ok('3.000 tríos al azar: igual que el modelo en PvP y PvE', not malos, (entran,
 # 2. función por contexto
 dif = [(k, f, [M.funcion(k, 'pvp'), M.funcion(k, 'pve')]) for k, f in R['funcion'].items() if f != [M.funcion(k, 'pvp'), M.funcion(k, 'pve')]]
 cuantas = [sum(f[i] for f in R['funcion'].values()) for i in (0, 1)]
-ok('función por contexto: las 888 variantes igual que el modelo', not dif and len(R['funcion']) == 888, (cuantas, dif[:3]))
+CH = datos_js('MFF_SEED_CHARACTERS')['MFF_SEED_CHARACTERS']
+claves = {f'{c["id"]}::base' for c in CH} | {f'{c["id"]}::{u["id"]}' for c in CH for u in c['uniforms']}
+ok(f'función por contexto: las {len(claves)} variantes igual que el modelo', not dif and set(R['funcion']) == claves and len(claves) >= 888, (cuantas, dif[:3]))
 ok('función por contexto: Thor base y Agent 13 sin función; Knull con función en los dos',
    R['funcion']['thor::base'] == [False, False] and R['funcion']['agent-13::base'] == [False, False]
    and R['funcion']['knull::knull-10100241'] == [True, True], (R['funcion']['thor::base'], R['funcion']['knull::knull-10100241']))

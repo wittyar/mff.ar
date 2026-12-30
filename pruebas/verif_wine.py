@@ -5,16 +5,13 @@ el Python embebido sin la carpeta del script en el path, y el apagado por falta 
 """
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import datetime, http.server, json, os, shutil, subprocess, threading, time
-from harness import abrir_mesa
+from harness import abrir_mesa, Chequeo
 from playwright.sync_api import sync_playwright
 
 PFX = '/tmp/wine64pfx'
 PROG_WIN = r'C:\users\root\AppData\Local\Programs\TA GUIANAEL MFF'
 DATOS = os.path.join(PFX, 'drive_c/users/root/AppData/Local/TA GUIANAEL MFF')
-fallas = []
-def chequear(n, c, d=''):
-    print(('OK   ' if c else 'FALLA'), n, '|', d)
-    if not c: fallas.append(n)
+chequear = Chequeo()
 
 # origen falso por http (el Python de Windows bajo Wine no confía en el CA del proxy)
 PUB = '/tmp/mff-wine-pub'
@@ -98,4 +95,4 @@ chequear('se apaga solo sin ventanas', p.returncode == 0 and not os.path.exists(
 reg = open(os.path.join(DATOS, 'registro.txt'), encoding='utf-8').read()
 chequear('registro.txt en la carpeta de datos', 'se apaga' in reg, reg.strip().splitlines()[-1][:120])
 srv.shutdown()
-print('\nFALLAS:', fallas or 'ninguna')
+chequear.fin()

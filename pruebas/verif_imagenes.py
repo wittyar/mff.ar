@@ -10,11 +10,9 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import http.server, json, os, shutil, subprocess, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
+from harness import Chequeo
 
-fallas = []
-def chequear(nombre, cond, detalle=''):
-    print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)
-    if not cond: fallas.append(nombre)
+chequear = Chequeo()
 
 MAPA = {'portraits': '', 'items': 'items/', 'attributes': 'icons/', 'cards': 'cards/', 'ui_item': 'emblemas/'}
 ROTAS = set()          # rutas de origen que responden 500
@@ -167,4 +165,4 @@ with sync_playwright() as pw:
     chequear('sin errores de página', not errores, errores[:3])
     b.close()
 srv.shutdown()
-print('\nFALLAS:', fallas or 'ninguna')
+chequear.fin()
