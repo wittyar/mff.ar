@@ -49,7 +49,7 @@ las capturas) y usa thanosvibs como confirmación.
   `fetch_all.py` la deja fuera de `work/characters.json` (y con eso sus skills y su retrato) y la anota en
   `work/adelantos.json`; la auditoría lo dice (sección 4). Cuando le ponen nombre, entra sola. Una fila propia de un
   adelanto entra con lo propio (`_propio.adelanto`), con el retrato de thanosvibs, y se compara cuando tenga nombre.
-- **Filas duplicadas.** `_core.py` corta si un personaje tiene más de una fila sin uniforme, y `build.py` si una tabla
+- **Filas duplicadas.** `personajes.py` corta si un personaje tiene más de una fila sin uniforme, y `build.py` si una tabla
   por retrato trae un retrato que el roster no tiene.
 - **Retratos propios** (`fuentes/propio/retratos/`, a `images/propio/`): solo mientras thanosvibs no publica el suyo
   (el de thanosvibs tiene el fondo transparente de los demás). Cuando lo publica, se sacan a mano: mientras el archivo

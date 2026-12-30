@@ -5,8 +5,7 @@ actualizaciones y no de una tier list: antes se tomaba la versión de la lista g
 que se actualiza a su propio ritmo (el 24/9/2026 esa lista decía 12.2 con el juego ya en
 12.2.5 y sus personajes adentro del snapshot).
 
-Solo biblioteca estándar: lo importa también desktop/servidor.py, que corre con el
-Python embebido.
+Solo biblioteca estándar.
 """
 import datetime
 

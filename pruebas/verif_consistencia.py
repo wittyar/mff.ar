@@ -180,14 +180,16 @@ PREGUNTAS = [
       const f = filaEn(l, v.key), esperado = f ? rankTexto(f).replace(/\s+/g, ' ').trim() : null;   // como lo lee pl()
       if (f && f.todas.length > 1) out.con_mas++;
       const dice = {
-        roster: pl(doc(cardHtml(v)).querySelector('.tag.rank')),
+        roster: pl(doc(cardHtml(v)).querySelector('.pu')),
         tabla: (x => x === '—' ? null : x)(pl(doc(tableHtml([v])).querySelector('tbody tr td:last-child'))),
         // el Resumen (1.0.27) ya no repite la fila de la lista de referencia: dice las cinco principales (Dónde rinde)
         combinacion: (x => x === '—' ? null : x)(pl(doc(puestoHtml(l, v.key)))),
       };
       const td = cmp.get(v.key).listas[l.id];
-      const todas = td ? [...td.querySelectorAll('.tag')].map(pl) : [];
-      if (Object.values(dice).some(x => x !== esperado) || JSON.stringify(todas) !== JSON.stringify(f ? f.todas.map(x => x.replace(/\s+/g, ' ').trim()) : [])) {
+      const todas = td ? [...td.querySelectorAll('.pu')].map(x => x.title.replace(/\s+/g, ' ').trim()) : [];
+      // la placa va con mayúscula inicial y sin el asterisco suelto del final (el rótulo tal cual, en su tooltip)
+      const placa = esperado && (x => x[0].toUpperCase() + x.slice(1))(esperado.replace(/ \*(?= \+\d+$|$)/, ''));
+      if (Object.values(dice).some(x => x !== esperado && x !== placa) || JSON.stringify(todas) !== JSON.stringify(f ? f.todas.map(x => x.replace(/\s+/g, ' ').trim()) : [])) {
         out.mal++; if (out.ejemplos.length < 4) out.ejemplos.push([listName(l), fullLabel(v), esperado, dice, todas]);
       }
     }

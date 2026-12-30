@@ -12,12 +12,10 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
 import os, shutil, signal, subprocess, sys, tempfile, time
 from playwright.sync_api import sync_playwright
+from harness import Chequeo
 
 ESPERA = 6
-fallas = []
-def chequear(nombre, cond, detalle=''):
-    print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)
-    if not cond: fallas.append(nombre)
+chequear = Chequeo()
 
 def lanzar(datos, raiz=RAIZ, extra=()):
     p = subprocess.Popen([sys.executable, os.path.join(raiz, 'desktop', 'lanzador.py'), '--datos', datos,
@@ -99,4 +97,4 @@ with sync_playwright() as pw:
     chequear('8 registro.txt anota arranque y apagado', 'datos en' in reg and 'se apaga' in reg, reg.count('\n'))
     b.close()
 os.remove(os.path.join(D, 'images')); shutil.rmtree(D); shutil.rmtree(otra)
-print('\nFALLAS:', fallas or 'ninguna')
+chequear.fin()

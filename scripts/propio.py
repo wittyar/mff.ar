@@ -119,14 +119,14 @@ def restaurar():
 
 
 # -- comparar con thanosvibs ------------------------------------------------------------------------------------------
-def norm(s):
+def sin_marcas(s):
     return re.sub(r'\s+', ' ', re.sub(r'</?b>|\^', '', s or '')).strip()
 
 
 def huella_skill(sk):
     """Lo que se compara de una skill: nombre, recarga y cada efecto (etiqueta, texto y duración), sin orden ni golpes
     repetidos (thanosvibs repite la etapa de daño por golpe; la ficha de la nota no dice cuántos golpes da)."""
-    fx = sorted({(a.get('abilityId'), norm(a.get('description')), a.get('duration'))
+    fx = sorted({(a.get('abilityId'), sin_marcas(a.get('description')), a.get('duration'))
                  for st in sk.get('stages', []) for a in st.get('abils', [])}, key=str)
     return {'name': sk.get('name'), 'cooldown': sk.get('cooldown'), 'fx': fx}
 
@@ -369,7 +369,7 @@ def main():
 
 
 def retratos():
-    """Los retratos propios (los nombres de fuentes/propio/retratos/), para _core.py."""
+    """Los retratos propios (los nombres de fuentes/propio/retratos/), para personajes.py."""
     return {os.path.basename(f)[:-4] for f in glob.glob(os.path.join(PROPIO, 'retratos', '*.png'))}
 
 

@@ -1,3 +1,4 @@
+"""Los personajes con sus uniformes, su perfil y sus roles, y las tier lists: work/build2.json. Lo corre build.py."""
 import collections, glob, json, os, re, unicodedata
 d = json.load(open('work/characters.json'))
 SK = json.load(open('work/skills_parsed.json'))       # skills por retrato + tablas de texto
@@ -25,13 +26,9 @@ def retrato(r):
         return f'images/propio/{p}.png'
     m = r.get('_propio', {})
     return None if m.get('tv', True) is None and not m.get('adelanto') else f'images/{p}.png'
-def slug(s):
+def id_personaje(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii','ignore').decode()
     return re.sub(r'[^a-z0-9]+','-', s.lower()).strip('-')
-def norm(s):
-    s = unicodedata.normalize('NFKD', s).encode('ascii','ignore').decode().lower()
-    s = re.sub(r"marvel studios'?|marvel'?s|avengers:|\bthe\b", '', s)
-    return re.sub(r'[^a-z0-9]+','', s)
 def tier_of(row):
     if row['tier-4'] == 'True': return 'T4'
     if row['skill6'] != 'False': return 'T3'
@@ -60,7 +57,7 @@ def roles_de(p):
     return modelo.roles(analisis[p], SK['skills'][p], CAT) if p in analisis else modelo.roles({'fx': []}, [], CAT)
 nuevas = sorted({a for r in d for a in r['ability']} - set(ABIL))
 if nuevas:
-    raise SystemExit(f'habilidades sin traducir en ABIL: {nuevas} — agregalas a scripts/_core.py')
+    raise SystemExit(f'habilidades sin traducir en ABIL: {nuevas} — agregalas a scripts/dominio.py')
 byid = {}
 for x in d: byid.setdefault(x['id'], []).append(x)
 characters, images, uindex, seen = [], {}, {}, set()
@@ -74,7 +71,7 @@ for numid, rows in sorted(byid.items(), key=lambda kv: int(kv[0])):
         raise SystemExit(f"/api/characters: el personaje {numid} tiene {len(bases)} filas sin uniforme, no una: "
                          f"{', '.join(r['portrait'] + ' (' + r['uniform'] + ')' for r in bases)}")
     base = bases[0]
-    cid = slug(base['character'])
+    cid = id_personaje(base['character'])
     if cid in seen: cid = f"{cid}-{numid}"
     seen.add(cid)
     ins = INSTINCT[base['instinct']]   # el de thanosvibs, con lo visto en el juego encima (propio.py)
@@ -193,12 +190,11 @@ for fn in TL_FILES:
 # íconos: el mapa valor-ES -> archivo es fijo; los archivos los baja fetch_all y son
 # insumo del build. Si falta alguno el build corta: un data.js sin íconos sería una
 # regresión silenciosa (la app simplemente dejaría de mostrarlos).
-import os as _os
 ICON_ES = {**{v: re.sub(r'[^a-z0-9]','',k.lower()) for k,v in ABIL.items()},
  'Combate':'combat','Detonación':'blast','Velocidad':'speed','Universal':'universal',
  'Humano':'human','Mutante':'mutant','Inhumano':'inhuman','Alienígena':'alien','Criatura':'creature','Otro':'other',
  'Masculino':'male','Femenino':'female','Neutro':'neutral','Superhéroe':'hero','Supervillano':'villain'}
-faltan = sorted({s for s in ICON_ES.values() if not _os.path.exists(f'images/icons/{s}.png')})
+faltan = sorted({s for s in ICON_ES.values() if not os.path.exists(f'images/icons/{s}.png')})
 if faltan:
     raise SystemExit(f'faltan {len(faltan)} iconos en images/icons/ {faltan} — corre scripts/fetch_all.py')
 for val, s in ICON_ES.items():

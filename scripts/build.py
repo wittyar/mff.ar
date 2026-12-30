@@ -5,7 +5,7 @@ fuentes/cafe/. Correr tras fetch_all.py, parse_instinto.py, foro.py y cafe.py.
 
 Orden: propio.py (el contenido propio de fuentes/propio/ sobre work/), skills_api.py (work/skills_parsed.json), fuentes.py (work/fuentes.json),
 catalogo.py (valida el catálogo de efectos contra los datos; docs/CATALOGO.md),
-auditar.py (work/verificacion.json y docs/AUDITORIA.md) y _core.py (personajes y tier
+auditar.py (work/verificacion.json y docs/AUDITORIA.md) y personajes.py (personajes y tier
 lists, work/build2.json); acá se junta todo en data.js, con el histórico de los personajes (historico.py, con
 las notas del foro de fuentes/foro/; lo que no cierra, en docs/HISTORICO.md). Al final, completitud.py lee el
 data.js y el datos.json recién escritos y dice qué le falta a cada variante
@@ -17,13 +17,11 @@ su origen. Se publica en la raíz y, con los archivos que lista, en datos/<forma
 (carpeta_formato.py), que es de donde los baja la app desde la 1.0.30. Por eso data.js y el informe se escriben en UTF-8 con finales de línea \n
 en cualquier sistema, y .gitattributes impide que git los convierta: el hash publicado
 tiene que ser el de lo que se descarga."""
-import hashlib, json, os, re, datetime
+import json, os, re, datetime
 import subprocess, sys
 # Los módulos del pipeline (dominio, version_juego) viven al lado de este script.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-# Sin los insumos de fetch_all no hay nada que construir. Se avisa en una linea en vez
-# de reventar con un traceback: este script lo corre la app de escritorio y el texto
-# va directo a la pantalla del usuario.
+# Sin los insumos de fetch_all no hay nada que construir: se corta y se dice cuáles faltan.
 _faltan = [f for f in ('work/characters.json', 'work/instintos.json', 'work/uniforms.json',
                        'work/updates.json', 'work/ctps.json', 'work/artifacts.json', 'work/abxl.json',
                        'work/supports.json', 'work/rotations.json', 'work/wiki_artifact.json', 'work/cards.json',
@@ -35,8 +33,7 @@ if not os.path.isdir('work/skills_api') or not os.listdir('work/skills_api'):
     _faltan.append('work/skills_api/')
 if _faltan:
     raise SystemExit('Faltan datos para construir: ' + ', '.join(_faltan) +
-                     '\nCorre primero: python scripts/fetch_all.py --datos'
-                     '  (o el boton "Actualizar datos del juego" en Ajustes)')
+                     '\nCorre primero: python scripts/fetch_all.py --datos')
 # El contenido propio (fuentes/propio/) sobre lo bajado de thanosvibs, antes que nada lo lea (propio.py).
 subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'propio.py')], check=True)
 subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'skills_api.py')], check=True)
@@ -45,7 +42,7 @@ subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'catalog
 # Los términos del juego en español mandan sobre las traducciones propias (#32): si no cierran, se corta.
 subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'terminos_es.py')], check=True)
 subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'auditar.py')], check=True)
-exec(open(os.path.join(os.path.dirname(__file__), '_core.py')).read())
+subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'personajes.py')], check=True)
 
 b = json.load(open('work/build2.json'))
 chars, images, assign, tierlists = b['characters'], b['images'], b['assign'], b['tierlists']
@@ -422,11 +419,8 @@ state = {
   },
   'images': images, 'logo': ''}
 json.dump(state, open('mff-thanosvibs-import.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+from comun import huella
 from imagenes import origen
-def huella(ruta):
-    with open(ruta, 'rb') as f:
-        contenido = f.read()
-    return {'sha256': hashlib.sha256(contenido).hexdigest(), 'bytes': len(contenido)}
 manifiesto = {'formato': FORMATO, 'juego': gv, 'generado': hoy,
               'archivos': {r: huella(r) for r in ('data.js', 'docs/AUDITORIA.md')},
               'imagenes': [[r, origen(r)] for r in sorted(set(images.values()))]}

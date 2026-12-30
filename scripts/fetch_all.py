@@ -104,7 +104,7 @@ print('characters:', len(chars), 'filas', f'| AVISO: {len(adelantos)} adelantos 
 if HACER_TIERLISTS:
     # 2) tier lists: todas las listas publicadas en thanosvibs, en work/tierlists/.
     # Son listas de autor: cada una trae sus propias filas rotuladas, que se respetan
-    # tal cual (ver _core.py). Las cinco principales (la general, soportes y las tres de
+    # tal cual (ver personajes.py). Las cinco principales (la general, soportes y las tres de
     # modo) conservan el slug que ya tenían, porque la capa del usuario guarda sus
     # cambios por slug, y se reconocen por id de proyecto y no por título: hay dos listas
     # que se llaman parecido ("THANO$VIB$ Supports Tier List" y "Supports"). Las demás
@@ -311,7 +311,7 @@ if HACER_IMAGENES:
 
 if HACER_DATOS:
     # 6) iconos: tipos + razas + generos + bandos + habilidades (slug del nombre en ingles).
-    # _core.py arma el mapa de iconos leyendo images/icons/, asi que son insumo del build y
+    # personajes.py arma el mapa de iconos leyendo images/icons/, asi que son insumo del build y
     # se bajan siempre: sin ellos data.js saldria sin iconos.
     fixed = ['combat','blast','speed','universal','human','mutant','inhuman','alien','creature','other',
              'male','female','neutral','hero','villain']

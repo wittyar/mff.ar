@@ -3,9 +3,9 @@ español (#43): el «≠» en el glosario (términos y efectos), en el «Cómo f
 stats de Armado, en los C.T.P. y en las notas del histórico; en español y en inglés; el celular sin desborde; sin errores
 de página ni de consola. Datos de formato 11 (MFF_DATOS)."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
-import json, sys
+import json, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, uniforme, menu, ir_a_referencia
+from harness import origen_local, carpeta_datos, levantar, Chequeo, uniforme, menu, ir_a_referencia, DATOS
 from playwright.sync_api import sync_playwright
 SP = PRUEBAS
 ok = Chequeo()
@@ -42,7 +42,13 @@ try:
         ok('datos de formato 11 o más nuevo, con MFF_DUDAS', pg.evaluate('window.MFF_VERSION.formato') >= 11 and pg.evaluate('!!window.MFF_DUDAS'))
         n_datos = pg.evaluate('Object.values(window.MFF_DUDAS).reduce((n, o) => n + Object.values(o).reduce((m, l) => m + l.length, 0), 0)')
         ok('todas las dudas llegan a los datos', n_datos == len(D), (n_datos, len(D)))
-        ok('cada C.T.P. trae sus nombres en español', pg.evaluate('MFF_CTPS.every(c => c.es && c.es.base && c.es.poderoso && c.es.brillante)'))
+        sin_es = set(pg.evaluate('MFF_CTPS.filter(c => !(c.es && c.es.base && c.es.poderoso && c.es.brillante)).map(c => c.id)'))
+        ids = set(pg.evaluate('MFF_CTPS.map(c => c.id)'))
+        ok('cada C.T.P. visto en el juego en español trae sus nombres', not sin_es & set(CTP_ES) and len(CTP_ES) >= 14, sorted(sin_es & set(CTP_ES)))
+        # El que no se vio en español (#69) va en inglés en la app y tiene que estar anotado como faltante en la auditoría.
+        aud = open(os.path.join(DATOS, 'docs', 'AUDITORIA.md'), encoding='utf-8').read()
+        ok(f'los que no se vieron en español están en docs/AUDITORIA.md: {sorted(sin_es)}', sin_es == ids - set(CTP_ES)
+           and all(re.search(rf'- C\.T\.P\. {i}: es', aud, re.I) for i in sin_es), sorted(sin_es))
 
         # ---- Glosario: términos y efectos ----
         ir_a_referencia(pg, 'goGlosario'); pg.wait_for_selector('.glitem')

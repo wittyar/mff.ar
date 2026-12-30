@@ -20,6 +20,7 @@ import argparse, collections, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from codigos import CODIGOS
+from comun import con_numeros, num
 from liderazgos import ROTULOS, derivar, motivo_txt
 
 _RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -259,16 +260,6 @@ NO_INVERTIR = 'dont waste gold'
 # De qué fuentes podría salir cada faltante, como lista (en el JSON), según el texto de su fuente.
 CANALES = (('thanosvibs', r'thanosvibs'), ('wiki', r'la wiki'), ('guia_armado', r'guía de armado'),
            ('juego', r'el juego|capturas del juego'), ('foros', r'foros'), ('a_mano', r'a mano'))
-
-
-def _num(x):
-    return str(x) if isinstance(x, int) else (str(int(x)) if float(x).is_integer() else str(x))
-
-
-def _relleno(patron, nums):
-    """El patrón de la API con sus números en lugar de cada '#'."""
-    vals = list(nums or [])
-    return re.sub('#', lambda m: _num(vals.pop(0)) if vals else '#', patron)
 
 
 def _nombre_igual(a, b):
@@ -544,7 +535,7 @@ def chequear_skills(X, v, sks, out):
             sk = sks[si]
             if sk['sl'] == 'Leader Skill' and any('otorga' in x for x in X.derivados.get(p, {}).values()):
                 continue        # lo dice el juego: el liderazgo derivado lo trae (scripts/contenido/liderazgos_api.json)
-            dice = [f['s'] + (f" ({_num(f['d'])} s)" if f.get('d') is not None else '')
+            dice = [f['s'] + (f" ({num(f['d'])} s)" if f.get('d') is not None else '')
                     for k in X.ls_de_skill(p, sk) for f in X.SO[p][k].get('fx', [])]
             falta(out, 'otorga', f"{SLOT_ES[sk['sl']]} «{X.nombre_skill(sk)}»: otorga un efecto que la API no dice",
                   fuente=f"thanosvibs (Leads & Supports publica el mismo slot: {', '.join(dice)})" if dice else 'la wiki o foros',
@@ -567,7 +558,7 @@ def chequear_skills(X, v, sks, out):
                       slot=sk['sl'], skill=nombre, objetivo=TB['tgt'][st['tg']]['en'])
             for fi, f in enumerate(st['fx']):
                 patron = TB['desc'][f['p']]['en']
-                texto = _relleno(patron, f.get('v')).replace('<br>', ' ')
+                texto = con_numeros(patron, f.get('v')).replace('<br>', ' ')
                 if re.search(r'\$HERO(?:SUBTYPE|CLASS)', patron) and not f.get('g'):
                     falta(out, 'marcador', f"{SLOT_ES[sk['sl']]} «{nombre}»: «{texto}»", slot=sk['sl'], skill=nombre, texto=texto)
                 if ('$TIME' in patron and f.get('d') is None) or ('$TICK' in patron and f.get('t') is None):
@@ -577,8 +568,8 @@ def chequear_skills(X, v, sks, out):
                     otorga_d = sorted({g['d'] for g in st['fx'][fi + 1:] + [g for s2 in sk['st'][ti + 1:] for g in s2['fx']]
                                        if g.get('d') is not None})
                     falta(out, 'duracion', f"{SLOT_ES[sk['sl']]} «{nombre}»: «{texto}»",
-                          fuente=(f"thanosvibs (Leads & Supports publica el mismo slot con {_y(_num(x) + ' s' for x in ls_d)})"
-                                  if ls_d else f"thanosvibs (lo que otorga dura {_y(_num(x) + ' s' for x in otorga_d)}, que "
+                          fuente=(f"thanosvibs (Leads & Supports publica el mismo slot con {_y(f'{num(x)} s' for x in ls_d)})"
+                                  if ls_d else f"thanosvibs (lo que otorga dura {_y(f'{num(x)} s' for x in otorga_d)}, que "
                                   'podría ser la misma), la wiki o foros' if otorga_d else 'la wiki o foros'),
                           slot=sk['sl'], skill=nombre, texto=texto)
                 if patron in CODIGOS and 'cn' not in f:

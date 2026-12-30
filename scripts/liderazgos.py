@@ -55,6 +55,7 @@ publica» de docs/COMPLETITUD.md).
    dice el juego) y el slot derivado lo lleva como Leads & Supports (req), con su fuente (reqf).
 """
 import collections, re
+from comun import con_numeros, num
 from modelo import _mapeo
 
 LIDERAZGOS = ('leader', 'leader2')
@@ -106,16 +107,6 @@ def motivo_txt(m, d):
     return MOTIVOS[m].format(d=d)
 
 
-def _num(x):
-    return int(x) if float(x).is_integer() else x
-
-
-def _texto(patron, nums):
-    """Un patrón de la API (descripción o activación) con sus números en lugar de cada '#'."""
-    vals = list(nums or [])
-    return re.sub('#', lambda m: str(_num(vals.pop(0))) if vals else '#', patron)
-
-
 def _g(x):
     return f'{x:g}'
 
@@ -142,7 +133,7 @@ def slot_txt(x):
 
 def efecto_txt(f, T):
     """Un efecto de la API, para los informes: «Increases all Basic Attacks by 30%» (ALL BASIC ATTACKS INCREASE)."""
-    return f"«{_texto(T['desc'][f['p']]['en'], f.get('v'))}» ({T['ab'][f['a']]['en']})"
+    return f"«{con_numeros(T['desc'][f['p']]['en'], f.get('v'))}» ({T['ab'][f['a']]['en']})"
 
 
 def clave(f, T):
@@ -164,7 +155,7 @@ def sin_publicar(f, T):
     patron = T['desc'][f['p']]['en']
     faltan = [m for m, campo in SIN_PUBLICAR if m in patron and f.get(campo) is None]
     if MARCADOR.search(patron) and not f.get('g'):
-        faltan.append(re.search(r'\$HERO(?:SUBTYPE|CLASS)\d*', _texto(patron, f.get('v'))).group(0))
+        faltan.append(re.search(r'\$HERO(?:SUBTYPE|CLASS)\d*', con_numeros(patron, f.get('v'))).group(0))
     return faltan
 
 
@@ -229,7 +220,7 @@ def _partes_de(grupos, st, sk, T, al_entrar):
     ps = antes + otorgan
     if len(ps) > len(LIDERAZGOS):
         return None, ('partes', str(len(ps)))
-    ac = _texto(T['act'][st['ac']]['en'], st.get('av')) if st.get('ac') is not None else None
+    ac = con_numeros(T['act'][st['ac']]['en'], st.get('av')) if st.get('ac') is not None else None
     for x in ps:
         x.update(ac=ac, act=st.get('ac'), av=st.get('av'), cd=sk['cd'] or None, al_entrar=al_entrar)
     return ps, None
@@ -264,7 +255,7 @@ def partes_soporte(sk, T, nombre):
         return fx, r, (tg if m else None)
 
     def activacion(st):
-        return (_texto(T['act'][st['ac']]['en'], st.get('av')) if st.get('ac') is not None else None), st.get('ac'), st.get('av')
+        return (con_numeros(T['act'][st['ac']]['en'], st.get('av')) if st.get('ac') is not None else None), st.get('ac'), st.get('av')
 
     ps, sts, i = [], sk['st'], 0
     try:
@@ -611,7 +602,7 @@ def _slot(x, nombre_skill, T, C, M, R=None):
         for s, val in plantilla:
             g = {'s': s}
             if val is not None:
-                g['v'] = _num(f['v'][val[0]] * val[1])
+                g['v'] = num(f['v'][val[0]] * val[1])
             if 'd' in f:
                 g['d'] = f['d']
             if cond is not None and i < len(cond) and cond[i] is not None:
@@ -719,7 +710,7 @@ def derivar(sop, skills, T, nombres, manual):
                             fila = (next(f for f in T['act'] if f['en'] == R['ac']) if R is not None
                                     else T['act'][ps[i]['act']])
                             es = fila.get('es')
-                            textos[der['ac']] = _texto(es, None if R is not None else ps[i]['av']) if es else None
+                            textos[der['ac']] = con_numeros(es, None if R is not None else ps[i]['av']) if es else None
             elif k not in e:
                 verificacion.append({'p': p, 'slot': k, 'estado': 'solo_api'} if der is not None else
                                     {'p': p, 'slot': k, 'estado': 'solo_api', 'motivos': [list(x) for x in mal]})

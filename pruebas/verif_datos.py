@@ -15,13 +15,10 @@ Los datos salen de harness.DATOS (el repo, o MFF_DATOS: ver LEEME.md); el format
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import RAIZ, DATOS, menu
+from harness import RAIZ, DATOS, menu, Chequeo
 from playwright.sync_api import sync_playwright
 
-fallas = []
-def chequear(nombre, cond, detalle=''):
-    print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)
-    if not cond: fallas.append(nombre)
+chequear = Chequeo()
 
 # ---- origen falso ----
 ORIGEN = tempfile.mkdtemp(prefix='mff-origen-')
@@ -214,4 +211,4 @@ with sync_playwright() as pw:
     chequear('sin errores de página', not errores, errores[:3])
     b.close()
 srv_origen.shutdown()
-print('\nFALLAS:', fallas or 'ninguna')
+chequear.fin()

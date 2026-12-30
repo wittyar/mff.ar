@@ -18,9 +18,9 @@ combinación de uniformes que las cumple.
 3. En pantalla (Adam Warlock — GotG3, puntos para él): con cada casilla, la cuenta y las páginas 1, 2, 3 y la
    última igual a la referencia, con ✓ en ese grupo. Con «Todas las defensas», parejas que entran con otra
    combinación de uniformes que sin casillas (filtrando después de deduplicar se perderían).
-4. Dos casillas (Ataque e Ignorar esquiva; Vida y Elimina todas las mermas): ✓ en las dos y la referencia; el Y
+4. Dos casillas (las que más parejas distinguen; Vida y Elimina todas las mermas): ✓ en las dos y la referencia; el Y
    es por tarjeta: las parejas de las dos están en las listas de cada una, y las que cumplen cada casilla con
-   otra combinación de uniformes y ninguna las dos no entran (con Ataque e Ignorar esquiva, alguna). Tres (el
+   otra combinación de uniformes y ninguna las dos no entran (con las primeras, alguna). Tres (el
    ejemplo de Ezequiel): todas las páginas contadas = la cuenta.
 5. «Ninguna combinación con estos filtros.» y la cuenta en 0; descartes con casillas (el descartado cuenta solo
    si cumple lo marcado).
@@ -31,7 +31,7 @@ combinación de uniformes que las cumple.
    de consola, en los dos idiomas. Celular: nada se sale.
 Necesita las imágenes (sin ellas la consola da 404): en esta sesión, MFF_DATOS=carril-filtros/datos6."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
-import os, re, sys
+import itertools, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, uniforme, menu
 from playwright.sync_api import sync_playwright
@@ -45,7 +45,7 @@ KNULL = 'knull::knull-10100241'
 FOCOS = ['galactus::base', ADAM, ADAM0, KNULL, 'annihilus::base']
 ORDENES = ['foco', 'pvp', 'pve', 'lista:tv-soportes']
 TRES = ['defensas', 'vida', 'mermas']
-CASILLAS = [[]] + [[g] for g in GRUPOS] + [['vida', 'mermas'], ['defensas', 'vida'], ['ataque', 'evasion'], TRES, GRUPOS]
+CASILLAS = [[]] + [[g] for g in GRUPOS] + [list(x) for x in itertools.combinations(GRUPOS, 2)] + [TRES, GRUPOS]
 CON_CLAVES = [[ADAM, 'foco'], [ADAM, 'pvp'], [ADAM, 'pve'], [ADAM, 'lista:tv-soportes'], [ADAM0, 'foco'], [KNULL, 'foco']]
 
 GANCHO_FIN = '\narrancar();\n})();'
@@ -271,7 +271,13 @@ try:
 
         # 4. dos casillas: intersección por combinación (por tarjeta); tres: la cuenta contando las páginas
         parejas = lambda cl: {par(x) for x in cl}
-        for g1, g2 in (('ataque', 'evasion'), ('vida', 'mermas')):
+        def con_otra(g1, g2):
+            """Las parejas que cumplen cada casilla con otra combinación de uniformes y ninguna las dos."""
+            a_, b_, c_ = (parejas(ref(ADAM, 'foco', gs)['claves']) for gs in ([g1], [g2], [g1, g2]))
+            return (a_ & b_) - c_
+        # La primera, la que más casos de esos tiene con los datos de hoy: es lo que distingue la intersección por tarjeta.
+        mejor = max((x for x in itertools.combinations(GRUPOS, 2) if x != ('vida', 'mermas')), key=lambda x: len(con_otra(*x)))
+        for g1, g2 in (mejor, ('vida', 'mermas')):
             tocar(pg, g1); tocar(pg, g2)
             r2, r1a, r1b = ref(ADAM, 'foco', [g1, g2]), ref(ADAM, 'foco', [g1]), ref(ADAM, 'foco', [g2])
             c, tx = cuenta(pg)
@@ -281,8 +287,8 @@ try:
             pa, pb, p2 = parejas(r1a['claves']), parejas(r1b['claves']), parejas(r2['claves'])
             ok(f'4 intersección: las {len(p2)} parejas de las dos están en las listas de cada una; '
                f'{len((pa & pb) - p2)} cumplen cada una con otra combinación de uniformes y ninguna las dos: no entran',
-               p2 <= (pa & pb) and (g1 != 'ataque' or len((pa & pb) - p2) > 0), sorted((pa & pb) - p2)[:3])
-            if g1 == 'ataque': tocar(pg, g1); tocar(pg, g2)
+               p2 <= (pa & pb) and ((g1, g2) != mejor or len((pa & pb) - p2) > 0), sorted((pa & pb) - p2)[:3])
+            if (g1, g2) == mejor: tocar(pg, g1); tocar(pg, g2)
         tocar(pg, 'defensas')
         r3 = ref(ADAM, 'foco', TRES)
         c, tx = cuenta(pg)

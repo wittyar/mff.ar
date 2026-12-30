@@ -577,26 +577,26 @@ try:
         cerrar(pg)
         pg.select_option('select[data-a="eqOrden"]', 'foco'); pg.wait_for_timeout(200)
 
-        # 4. Condicionales. 4a: Silver Surfer — Void Knight + Yondu + Invisible Woman (First Steps). Silver Surfer e
-        #    Invisible Woman suman lo mismo con su liderazgo y lidera ella, mejor ubicada en la General: el líder del
-        #    equipo es uno, desde la lista de cualquiera (Ezequiel, 4 de octubre de 2026; antes lideraba él en su
-        #    lista). Cada condicional con su condición y un valor de texto (Barrera, 1 golpe).
+        # 4. Condicionales. 4a: Silver Surfer — Void Knight + Yondu + Invisible Woman (First Steps). El líder lo
+        #    dice el modelo (auditoria_equipos.lider_sin_contexto): el que más suma y, a igual puntaje, el mejor ubicado en
+        #    la General, que cambia con los datos. Es uno, desde la lista de cualquiera. Cada condicional con su condición y un valor de texto (Barrera, 1 golpe).
         ficha(pg, 'Silver Surfer', 'silver-surfer', SS['uid'])
         card = trio_card(pg, 'yondu', 'invisible-woman')
         lider = card.locator('.combolider').inner_text()
         abrir(pg, card)
         R = leer(pg)
         vs = [SS, YONDU, IW]
+        LIDERA = vs[A.lider_sin_contexto(vs)]
         COND = ['Barrera (al recibir un golpe, recarga 5 s, dura 2 s)', 'Elimina todas las mermas (al estar mermado, recarga 20 s, dura 12 s)',
                 'Inmunidad a mermas (al estar mermado, recarga 20 s, dura 12 s)']
-        ok('4a el líder es Invisible Woman (empata en puntos con él y está mejor en la General)', lider == 'Líder: ' + full(IW), lider)
-        ok('4a lo que recibe es lo del modelo con ella de líder, sin topes, lo permanente primero', R['suma'] == filas(SS, vs, IW, 'es')
+        ok(f'4a el líder es el del modelo ({full(LIDERA)})', lider == 'Líder: ' + full(LIDERA), lider)
+        ok('4a lo que recibe es lo del modelo con ese líder, sin topes, lo permanente primero', R['suma'] == filas(SS, vs, LIDERA, 'es')
            and all('(' not in R['suma'][i][0] for i in range(3)), R['suma'])
         ok('4a cada condicional con su condición; un valor de texto (1 golpe)', all(x in [f[0] for f in R['suma']] for x in COND)
            and next(f for f in R['suma'] if f[0] == COND[0])[1] == '1 golpe', R['suma'])
-        ok('4a de dónde: primero ella (líder), con su liderazgo', R['suma'][0][2][0].startswith('Invisible Woman: Liderazgo'), R['suma'][0])
-        ok('4a lo que aporta él (el modelo)', (R['aporta'] or []) == da(SS, vs, IW, 'es'), (R['aporta'], da(SS, vs, IW, 'es')))
-        ok('4a las partes de los puntos para él (el modelo)', R['partes'] == partes_sinergia(vs, 0, 2), (R['partes'], partes_sinergia(vs, 0, 2)))
+        ok('4a el liderazgo que cuenta es el de ese líder, y ninguno más', all(d.startswith(full(LIDERA).split(' — ')[0] + ':') for f in R['suma'] for d in f[2] if ': Liderazgo' in d), R['suma'])
+        ok('4a lo que aporta él (el modelo)', (R['aporta'] or []) == da(SS, vs, LIDERA, 'es'), (R['aporta'], da(SS, vs, LIDERA, 'es')))
+        ok('4a las partes de los puntos para él (el modelo)', R['partes'] == partes_sinergia(vs, 0, vs.index(LIDERA)), (R['partes'], partes_sinergia(vs, 0, vs.index(LIDERA))))
         cerrar(pg)
         # 4b. Silver Surfer + Yondu + Sleeper: lidera él. Lo permanente (todos los ataques de Yondu) y lo condicional
         #    (los de su liderazgo, al estar mermado) del mismo stat, en renglones aparte.

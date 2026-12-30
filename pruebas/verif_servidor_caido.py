@@ -11,6 +11,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); 
 from harness import menu  # noqa: E402
 import os, subprocess, sys, tempfile, time
 from playwright.sync_api import sync_playwright
+from harness import Chequeo
 
 OUT = PRUEBAS
 
@@ -50,10 +51,7 @@ def armador(page):
     page.wait_for_timeout(2500)
     return page.evaluate(CONTAR)
 
-fallas = []
-def chequear(nombre, cond, detalle):
-    print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)
-    if not cond: fallas.append(nombre)
+chequear = Chequeo()
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -112,4 +110,4 @@ with sync_playwright() as p:
     page.close()
     b.close()
 
-print('\nFALLAS:', fallas or 'ninguna')
+chequear.fin()

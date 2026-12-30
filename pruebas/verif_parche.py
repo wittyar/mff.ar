@@ -12,13 +12,10 @@ El programa sale de RAIZ; los datos (data.js, datos.json, docs/, images/), de ha
 """
 import hashlib, http.server, io, json, os, shutil, signal, subprocess, sys, tempfile, threading, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import esperar, RAIZ, DATOS
+from harness import esperar, RAIZ, DATOS, Chequeo
 from playwright.sync_api import sync_playwright
 
-fallas = []
-def chequear(nombre, cond, detalle=''):
-    print(('OK   ' if cond else 'FALLA'), nombre, '|', detalle)
-    if not cond: fallas.append(nombre)
+chequear = Chequeo()
 
 PUB = tempfile.mkdtemp(prefix='mff-rel-')        # lo que sirve el "GitHub" falso
 class Origen(http.server.SimpleHTTPRequestHandler):
@@ -192,4 +189,4 @@ with sync_playwright() as pw:
     chequear('sin errores de página', not errores, errores[:3])
     b.close()
 srv.shutdown()
-print('\nFALLAS:', fallas or 'ninguna')
+chequear.fin()
