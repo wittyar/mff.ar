@@ -389,8 +389,8 @@
          "es": "Las Tier lists son las de la comunidad, por modo, cada una con su autor, versión y fecha.",
          "en": "The Tier lists are the community's, by mode, each with its author, version and date."},
         {"k": "app",
-         "es": "En Mi cuenta › Tu roster marcás a quién tenés y hasta dónde llegó; eso usan la ficha y el planificador.",
-         "en": "In My account › Your roster you mark who you have and how far they got; the profile and the planner use it."}
+         "es": "En Mi cuenta › A quién tenés marcás a quién tenés y hasta dónde llegó; eso usan la ficha y el planificador.",
+         "en": "In My account › Who you own you mark who you have and how far they got; the profile and the planner use it."}
        ],
        "ir": [{"a": "vista", "v": "tierlist"}, {"a": "cuenta", "tab": "roster"}]
       },
@@ -398,8 +398,8 @@
        "id": "comparar", "es": "Cómo comparar", "en": "How to compare",
        "partes": [
         {"k": "app",
-         "es": "Desde el Roster, «Comparar» y dos o más personajes; arriba, «Cómo compararlos» propone el método: skill por skill, por efecto, por potenciador, en las listas o para PvP.",
-         "en": "From the Roster, «Compare» and two or more characters; at the top, «How to compare them» suggests the method: skill by skill, by effect, by buff, in the lists or for PvP."}
+         "es": "Desde Personajes, «Comparar» y dos o más personajes; arriba, «Cómo compararlos» propone el método: skill por skill, por efecto, por potenciador, en las listas o para PvP.",
+         "en": "From Characters, «Compare» and two or more characters; at the top, «How to compare them» suggests the method: skill by skill, by effect, by buff, in the lists or for PvP."}
        ],
        "ir": [{"a": "recorrido", "area": "comparativa"}]
       },
@@ -407,8 +407,8 @@
        "id": "armar-equipo", "es": "Cómo armar un equipo", "en": "How to build a team",
        "partes": [
         {"k": "app",
-         "es": "Para Jefe mundial y Batalla de alianza, el planificador parte de tu roster y de la restricción. Para cualquier modo, la mesa (el botón «Mesa» de arriba) arma el equipo y lo guarda en Mi cuenta › Equipos.",
-         "en": "For World Boss and Alliance Battle, the planner starts from your roster and the restriction. For any mode, the desk (the «Desk» button at the top) builds the team and saves it in My account › Teams."}
+         "es": "Para Jefe mundial y Batalla de alianza, «Qué jugar hoy» (en Mi cuenta) parte de tu roster y de la restricción. Para cualquier modo, la mesa (el botón «Mesa» de arriba) arma el equipo y lo guarda en Mi cuenta › Tus equipos.",
+         "en": "For World Boss and Alliance Battle, «What to play today» (in My account) starts from your roster and the restriction. For any mode, the desk (the «Desk» button at the top) builds the team and saves it in My account › Your teams."}
        ],
        "ir": [{"a": "plan", "modo": "wb"}, {"a": "cuenta", "tab": "equipos"}, {"a": "recorrido", "area": "mesa"}]
       },

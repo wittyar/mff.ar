@@ -22,22 +22,25 @@ vez de inventarse.
 
 ## Qué hay en la app
 
-Lo del juego, a la izquierda de la barra; lo tuyo, a la derecha, en **Mi cuenta**.
+La barra tiene cinco secciones y una búsqueda que abre la ficha de cualquiera; en el celular, las secciones van abajo.
 
-- **Roster**: todas las variantes, con filtros (clase, rol, tier, bando, instinto, raza, habilidad, efecto, objetivo, lo que
-  da su liderazgo o su soporte) y orden por la tier list que elijas.
-- **Ficha** de cada personaje y uniforme: *Resumen* (dónde rinde, qué le da al equipo, qué necesita), *Skills* (el kit de un
+- **Personajes**: todas las variantes, con filtros (clase, rol, tier, bando, instinto, raza, habilidad, efecto, objetivo, lo
+  que da su liderazgo o su soporte) y orden por la tier list que elijas.
+- **Ficha** de cada personaje y uniforme, sobre el color de su clase: arriba, en qué puestos está, qué le da al equipo, qué
+  necesita y sus uniformes; abajo, *Resumen* (lo que lo distingue, cuánto pega cada skill, quién es), *Skills* (el kit de un
   vistazo, cada skill con su «Cómo funciona» y las rotaciones), *Armado* (C.T.P., artefacto, ISO-8, obelisco, opciones de
   uniforme), *Equipos* (bonos, strikers y todas las combinaciones de 3 con él, sin contexto, en PvP o en PvE), *Fuentes* y
   *Mi cuenta* (tus equipos, tu progreso, tus cambios).
 - **Comparar** hasta 4 variantes, con seis métodos y uno sugerido según lo elegido.
 - **Tier lists**: las públicas de thanosvibs con sus filas originales, y listas propias.
-- **Modos**, **Objetos**, **Glosario** (el del juego en tres idiomas y los efectos de la app), **Histórico** (qué llegó en
-  cada versión, con las notas oficiales) y **Guía**.
-- **Mi cuenta**: tus equipos, progreso, personajes propios, atributos marcados, cromos y tu capa (exportar, importar, borrar).
-  La **mesa** es el equipo que se está armando: el primero es el líder, como en el juego.
+- **Modos**: qué pide cada uno y a quién ponen las listas; en Batalla de alianza, día por día.
+- **Referencia**: **Objetos**, **Guía**, **Glosario** (el del juego en tres idiomas y los efectos de la app) e **Histórico**
+  (qué llegó en cada versión, con las notas oficiales).
+- **Mi cuenta**, en cuatro lugares: tus personajes (a quién tenés, progreso, propios, atributos marcados), tus equipos, qué
+  jugar hoy, y mazos y copia de seguridad (exportar, importar, borrar). La **mesa** es el equipo que se está armando: el
+  primero es el líder, como en el juego.
 
-El botón **ES / EN** cambia la interfaz y el contenido.
+Ajustes, ayuda, recorrido e idioma (**ES / EN**, la interfaz y el contenido) están en el botón de la derecha de la barra.
 
 ## Instalar y usar
 
