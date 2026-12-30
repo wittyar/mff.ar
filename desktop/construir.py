@@ -27,6 +27,8 @@ Actions en Windows, donde git los entregaba con CRLF: el contenido es el mismo.
 import glob, hashlib, io, json, os, shutil, subprocess, sys, urllib.request, zipfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, 'scripts'))
+from comun import huella
 DIST = os.path.join(RAIZ, 'dist')
 REPO = 'wittyar/mff.ar'
 
@@ -57,12 +59,6 @@ ISCC = r'C:\InnoSetup\ISCC.exe'
 def version():
     with open(os.path.join(RAIZ, 'version.json'), encoding='utf-8') as f:
         return json.load(f)
-
-
-def huella(ruta):
-    with open(ruta, 'rb') as f:
-        contenido = f.read()
-    return {'sha256': hashlib.sha256(contenido).hexdigest(), 'bytes': len(contenido)}
 
 
 def python_embebido(ver):

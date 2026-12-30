@@ -1,6 +1,6 @@
 """Vocabulario del dominio: los valores cerrados de la API de thanosvibs (clase, raza,
 género, bando, origen, instinto, habilidad) y su nombre en la app. Un solo lugar: lo
-usan _core.py (personajes), fuentes.py (restricciones de Alliance Battle, soportes) y
+usan personajes.py (personajes), fuentes.py (restricciones de Alliance Battle, soportes) y
 skills_api.py (objetivos de las skills que son un grupo de aliados)."""
 import re
 

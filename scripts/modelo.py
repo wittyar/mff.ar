@@ -22,7 +22,7 @@ equipo y a qué aliados, al rival o a sus invocaciones), desde qué skills, con 
 si es para él, si le sirve. De ahí salen también sus roles (roles), que no existen en el juego:
 qué le aporta al equipo.
 
-Lo usa _core.py para data.js (MFF_PERFIL y MFF_ANALISIS, por retrato, y los roles de cada
+Lo usa personajes.py para data.js (MFF_PERFIL y MFF_ANALISIS, por retrato, y los roles de cada
 personaje y uniforme)."""
 import json, math, re
 

@@ -37,7 +37,7 @@ filas vacías de los que ya no están sin resolver (los resuelve Leads & Support
 la API ya no los trae). Las filas con valor no las toca."""
 import csv, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from auditar import anclas, limpiar, norm, wslug
+from auditar import anclas, limpiar, letras, wslug
 from dominio import ABIL, ALLIES, GENDER, SIDE, TYPE
 from fuentes import soportes
 
@@ -127,8 +127,8 @@ def bonus_uniforme(wt, uniforme):
     uniforme). La wiki a veces lo nombra más corto ("Infinity War" por "Marvel Studios'
     Avengers: Infinity War"): vale el nombre exacto y, si no está, el único que esté contenido
     en el otro."""
-    bloques = [(norm(m.group(1)), limpiar(m.group(2))) for m in _BONUS.finditer(wt)]
-    u = norm(uniforme)
+    bloques = [(letras(m.group(1)), limpiar(m.group(2))) for m in _BONUS.finditer(wt)]
+    u = letras(uniforme)
     exactos = [t for n, t in bloques if n == u]
     if exactos:
         return exactos
@@ -275,7 +275,7 @@ def resolver():
             wt = json.load(open(ruta, encoding='utf-8'))['wt'] if os.path.exists(ruta) else ''
             paginas[nombre] = (wt, anclas(wt))
         wt, an = paginas[nombre]
-        textos = [limpiar(a['txt']) for a in an if a['n'] == norm(skill)]
+        textos = [limpiar(a['txt']) for a in an if a['n'] == letras(skill)]
         if any(e['slot'] == 'Uniform Passive' for e in es):
             textos += bonus_uniforme(wt, skill)
         if not textos:

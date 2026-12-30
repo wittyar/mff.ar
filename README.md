@@ -95,6 +95,8 @@ efectos), `docs/COMPLETITUD.md` (qué le falta a cada variante), `docs/HISTORICO
 - `data.js`, `datos.json`, `datos/<formato>/`: los datos generados.
 - `scripts/`: el pipeline (`fetch_all` → `parse_instinto` → `foro` → `cafe` → `build`; lo corre `actualizar_datos.py`), con lo
   curado en `contenido/` y las traducciones en `traducciones/`.
+- `tipografias/`: las tipografías de la app y sus licencias; `scripts/armar_tipografias.py` las pasa a
+  `desktop/tipografias.py`, que es lo que viaja en el programa.
 - `fuentes/`: copias versionadas de las fuentes y transcripciones de las capturas.
 - `desktop/`: `lanzador.py` (entrada), `servidor.py` (la app y la API local), `rescate.py`, `actualizador.py` (datos, imágenes
   y parches) y `construir.py` + `instalador.iss` (la release).

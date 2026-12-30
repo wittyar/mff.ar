@@ -17,7 +17,10 @@ lo demás del tablero no se bajan.
 Una consulta por vez, con PAUSA segundos entre una y otra, para no cargar los servidores del foro. La lista corta el
 contenido de cada artículo (203 caracteres), así que cada nota se pide aparte.
 Solo biblioteca estándar."""
-import json, os, re, sys, time, urllib.request
+import json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comun import guardar_indice, pedir_json
 
 API = 'https://forum.netmarble.com/api/game/mherosgb/official/forum/futurefight_en'
 LISTA = API + '/article/list?rows=15&start={}&viewType=pv&menuSeq={}&sort=RECENTLY'
@@ -26,6 +29,7 @@ VER = 'https://forum.netmarble.com/futurefight_en/view/{}/{}'
 UA = {'User-Agent': 'Mozilla/5.0 (mff-comparador; uso personal)'}
 PAUSA = 6
 ESPERA = 60
+INTENTOS = 2
 # Qué es una nota en cada tablero, por el título.
 TABLEROS = {
     2196: re.compile(r'update details|patch details|patch notes|version details', re.I),
@@ -37,23 +41,12 @@ DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fuentes', 
 def pedir(url, negado_ok=False):
     """La respuesta del foro. Con negado_ok, un artículo que el foro no deja leer (51006, NO PERMISSION MEMBER ARTICLE
     ERROR: le pasa a la 1.3.1, de 2015) devuelve None; cualquier otro error corta."""
-    try:
-        d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read())
-    except OSError as e:
-        # Un corte de red o del foro: se espera ESPERA segundos y se pide una vez más; si vuelve a fallar, corta.
-        print(f'  AVISO {url}: {e}; otra vez en {ESPERA} s', flush=True)
-        time.sleep(ESPERA)
-        d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read())
-    time.sleep(PAUSA)
+    d = pedir_json(url, UA, PAUSA, ESPERA, INTENTOS)
     if negado_ok and d.get('code') == 51006:
         return None
     if d.get('code') != 0:
         raise SystemExit(f'el foro contestó {d.get("code")} {d.get("msg")!r} a {url}')
     return d
-
-
-def guardar(indice, ruta):
-    json.dump(sorted(indice.values(), key=lambda n: n['fecha']), open(ruta, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 
 
 def main(todo):
@@ -79,7 +72,7 @@ def main(todo):
             indice[a['id']] = {'id': a['id'], 'titulo': a['title'], 'fecha': a['regDate'], 'url': VER.format(menu, a['id']),
                                'error': 'el foro no deja leerla (51006, NO PERMISSION MEMBER ARTICLE ERROR)'}
             print(f"  AVISO {a['id']} {a['title']}: el foro no deja leerla", flush=True)
-            guardar(indice, ruta_indice)
+            guardar_indice(indice, ruta_indice)
             continue
         x = d['article']
         nota = {'id': x['id'], 'titulo': x['title'], 'fecha': x['regDate'], 'modificada': x.get('modDate'),
@@ -87,8 +80,8 @@ def main(todo):
         json.dump(nota, open(os.path.join(DIR, f"{x['id']}.json"), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
         indice[x['id']] = {k: nota[k] for k in ('id', 'titulo', 'fecha', 'url')}
         print(f"  {x['id']} {x['title']}", flush=True)
-        guardar(indice, ruta_indice)   # después de cada nota: si algo corta, no se vuelve a pedir lo ya bajado
-    guardar(indice, ruta_indice)
+        guardar_indice(indice, ruta_indice)   # después de cada nota: si algo corta, no se vuelve a pedir lo ya bajado
+    guardar_indice(indice, ruta_indice)
     print(f'foro: {len(indice)} notas en fuentes/foro/', flush=True)
 
 

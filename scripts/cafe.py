@@ -17,9 +17,10 @@ HTML: el del editor de Naver pesa unas diez veces más.
 
 Una consulta por vez, con PAUSA segundos entre una y otra, para no cargar los servidores de Naver. Solo biblioteca
 estándar."""
-import json, os, re, sys, time, urllib.request
+import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comun import guardar_indice, pedir_json
 from historico import lineas
 
 CAFE = 27907035
@@ -43,20 +44,8 @@ FORO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fuentes',
 
 
 def pedir(url):
-    """La respuesta de Naver, leída. Un corte de red (Naver corta a veces la conexión: «Connection reset by peer»): se
-    espera ESPERA segundos y se pide otra vez, hasta INTENTOS veces; si sigue fallando, corta."""
-    req = urllib.request.Request(url, headers=UA)
-    for intento in range(1, INTENTOS + 1):
-        try:
-            d = json.loads(urllib.request.urlopen(req, timeout=30).read())
-            break
-        except OSError as e:
-            if intento == INTENTOS:
-                raise
-            print(f'  AVISO {url}: {e}; otra vez en {ESPERA} s', flush=True)
-            time.sleep(ESPERA)
-    time.sleep(PAUSA)
-    return d
+    """La respuesta de Naver, que a veces corta la conexión («Connection reset by peer»)."""
+    return pedir_json(url, UA, PAUSA, ESPERA, INTENTOS)
 
 
 def es_parche_ko(titulo):
@@ -96,10 +85,6 @@ def par(nota_en, vistas):
     return min(cand, key=lambda c: c[0])[1] if cand else None
 
 
-def guardar(indice, ruta):
-    json.dump(sorted(indice.values(), key=lambda n: n['fecha']), open(ruta, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
-
-
 def main(todo):
     os.makedirs(DIR, exist_ok=True)
     ruta_indice = os.path.join(DIR, 'indice.json')
@@ -121,7 +106,7 @@ def main(todo):
         for kid in [k for k in indice if k not in pares]:   # ya no es el par de ninguna nota en inglés
             os.remove(os.path.join(DIR, f'{kid}.json'))
             print(f"  fuera {kid} {indice.pop(kid)['titulo']}", flush=True)
-        guardar(indice, ruta_indice)
+        guardar_indice(indice, ruta_indice)
     print(f'café: {len(vistas)} notas vistas; {len(pares)} pares; {sin} notas en inglés sin par en lo visto', flush=True)
     for kid, (a, ens) in pares.items():
         if kid in indice:
@@ -138,8 +123,8 @@ def main(todo):
         json.dump(nota, open(os.path.join(DIR, f"{x['id']}.json"), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
         indice[x['id']] = {k: nota[k] for k in ('id', 'titulo', 'fecha', 'url', 'en')}
         print(f"  {x['id']} {x['subject']}", flush=True)
-        guardar(indice, ruta_indice)   # después de cada nota: si algo corta, no se vuelve a pedir lo ya bajado
-    guardar(indice, ruta_indice)
+        guardar_indice(indice, ruta_indice)   # después de cada nota: si algo corta, no se vuelve a pedir lo ya bajado
+    guardar_indice(indice, ruta_indice)
     print(f'café: {len(indice)} notas en fuentes/cafe/', flush=True)
 
 

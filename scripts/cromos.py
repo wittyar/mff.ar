@@ -38,6 +38,7 @@ cruce(cards) empareja con la guía y dice qué difiere (también para la auditor
   colecciones [{id, n {es, en}, cromos (ids), premio {s, v}, f (fuentes)}]
 Solo biblioteca estándar."""
 import json, os, re
+from comun import num
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
 PROC = re.compile(r'^(.+) Proc \((when [a-z]+)\)$')
@@ -143,10 +144,6 @@ def efecto(g, L, mal, donde):
             'txt': {'es': e['es'], 'en': e['en']}, 'cu': {'es': e['cuando_es'], 'en': e['cuando_en']}}
 
 
-def _num(x):
-    return int(x) if float(x).is_integer() else x
-
-
 def armar(cards, guia_stats):
     M, C = guia()
     L = C['mffguide']
@@ -183,10 +180,10 @@ def armar(cards, guia_stats):
                 if v == tope:
                     f['cal'] = True
                 else:
-                    f['v'] = _num(v)
+                    f['v'] = num(v)
         a = efecto(g, L, mal, donde)
         if 'act' not in sin_dif and 'prob' in a:
-            x['act'] = {k: _num(a[k]) if isinstance(a[k], float) else a[k] for k in ('prob', 'v', 'dur', 'txt', 'cu')}
+            x['act'] = {k: num(a[k]) if isinstance(a[k], float) else a[k] for k in ('prob', 'v', 'dur', 'txt', 'cu')}
         x['col'] = None if g['coleccion'] is None else f"col{g['coleccion']}"
         x['obt'] = {'o': str(g['obtencion']), 'cl': g['clase'], 'te': g['tienda_envio'], 'sp': g['selector_premium'],
                     'mc': g['mision_creacion']}
@@ -273,7 +270,7 @@ def armar(cards, guia_stats):
     for col in M['colecciones']:
         miembros = [por_guia[g['id_juego']] for g in M['cromos'] if g['coleccion'] == col['n']]
         x = {'id': f"col{col['n']}", 'n': {'es': col['es'], 'en': col['en']}, 'cromos': miembros,
-             'premio': {'s': L['stats'].get(str(col['stat'])), 'v': _num(col['v'])}, 'f': ['mffguide']}
+             'premio': {'s': L['stats'].get(str(col['stat'])), 'v': num(col['v'])}, 'f': ['mffguide']}
         if x['premio']['s'] is None:
             mal.append(f"colección {col['en']}: el stat {col['stat']} no está en mffguide.stats")
         colecciones.append(x)
@@ -309,7 +306,7 @@ def armar(cards, guia_stats):
         raise SystemExit('Los cromos no cierran con scripts/contenido/cromos.json:\n- ' + '\n- '.join(mal))
     return ({'stats': nombres, 'cuando': {v['id']: {'es': v['es'], 'en': v['en']} for v in C['cuando'].values()},
              'tipos': C['tipos'],
-             'valores': {'calidad': [_num(v) for v in V['fijas_6e_por_calidad']], 'casilla': {k: _num(v) for k, v in V['azar'].items()},
+             'valores': {'calidad': [num(v) for v in V['fijas_6e_por_calidad']], 'casilla': {k: num(v) for k, v in V['azar'].items()},
                          'act': {'prob': V['efecto']['prob'], 'dur': V['efecto']['dura_s'], 'rec': V['efecto']['enfria_s']},
                          'f': ['mffguide']},
              'obtencion': M['obtencion'],

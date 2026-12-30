@@ -36,7 +36,7 @@ def cargar(ruta):
     return json.load(open(ruta, encoding='utf-8'))
 
 
-def norm(s):
+def letras(s):
     return re.sub(r'[^a-z0-9]', '', (s or '').casefold())
 
 
@@ -117,7 +117,7 @@ def anclas(wt):
         # las variantes por uniforme van inline, precedidas por el ícono del uniforme.
         txt = wt[m.end():fin]
         corte = txt.find('\n[[File:')
-        out.append({'n': norm(nom), 'u': u, 'txt': txt if corte < 0 else txt[:corte]})
+        out.append({'n': letras(nom), 'u': u, 'txt': txt if corte < 0 else txt[:corte]})
     return out
 
 
@@ -171,15 +171,15 @@ class Auditoria:
                     if not (sk['sl'].startswith('Active') or sk['sl'] == 'Striker Skill'):
                         continue
                     en = self.NAME[sk['n']]['en']
-                    n = norm(en)
+                    n = letras(en)
                     self.res['skills'] += 1
                     cands = [a for a in A if a['n'] == n] or [a for a in A if a['n'] and parecido(a['n'], n) >= 0.85]
                     if not cands:
                         self.res['skills_sin_wiki'] += 1
                         self.por_retrato[p]['nd'] += 1
                         continue
-                    propia = [c for c in cands if c['u'] and (norm(c['u']) == norm(r['uniform'])
-                                                              or parecido(norm(c['u']), norm(r['uniform'])) >= 0.8)]
+                    propia = [c for c in cands if c['u'] and (letras(c['u']) == letras(r['uniform'])
+                                                              or parecido(letras(c['u']), letras(r['uniform'])) >= 0.8)]
                     general = [c for c in cands if not c['u']] if (con_secciones or r['uniformed'] == 'False') else []
                     if not (propia or general):
                         # Solo aparece en la sección de otro uniforme: sus números son de
@@ -249,9 +249,9 @@ class Auditoria:
                 self.res['infobox_sin'] += len(rs)
                 continue
             for r in rs:
-                tab = next((x for x in tabs if x['uniforme'] and norm(x['uniforme']) == norm(r['uniform'])), None)
+                tab = next((x for x in tabs if x['uniforme'] and letras(x['uniforme']) == letras(r['uniform'])), None)
                 if tab is None:
-                    parecidos = [x for x in tabs if x['uniforme'] and parecido(norm(x['uniforme']), norm(r['uniform'])) >= 0.8]
+                    parecidos = [x for x in tabs if x['uniforme'] and parecido(letras(x['uniforme']), letras(r['uniform'])) >= 0.8]
                     # Un infobox sin pestañas describe al personaje base: los uniformes
                     # pueden cambiar clase, bando o género, así que solo vale para el base.
                     tab = parecidos[0] if parecidos else next(
@@ -276,7 +276,7 @@ class Auditoria:
                 w = c.get('atk_type')
                 api = self.ataque_api(r['portrait'])
                 if w and api:
-                    if api == 'Mixed' or norm(w) == norm(api):
+                    if api == 'Mixed' or letras(w) == letras(api):
                         self.res['atk_ok'] += 1
                     else:
                         self.res['atk_dif'] += 1
@@ -368,7 +368,7 @@ class Auditoria:
             if not m:
                 continue
             desc = fila.split('style="text-align:left;" |', 1)[-1]
-            filas[norm(m.group(1))] = sorted({float(x) for x in re.findall(r'(?<![\w.])(\d+(?:\.\d+)?)', limpiar(desc))})
+            filas[letras(m.group(1))] = sorted({float(x) for x in re.findall(r'(?<![\w.])(\d+(?:\.\d+)?)', limpiar(desc))})
         nombres = {r['base_portrait']: r['character'] for r in self.chars}
         for a in cargar('work/artifacts.json'):
             texto = ' '.join(a['text']).replace('&emsp;', ' ')
@@ -384,7 +384,7 @@ class Auditoria:
             def numeros(vals):
                 lleno = re.sub(r'\[P(\d+)\]', lambda m: vals[int(m.group(1)) - 1], texto)
                 return {float(x) for x in re.findall(r'(?<![\w.])(\d+(?:\.\d+)?)', lleno)} - {4.0}
-            w = filas.get(norm(nombres.get(a['portrait'], a['character'])))
+            w = filas.get(letras(nombres.get(a['portrait'], a['character'])))
             if w is None:
                 self.res['artefactos_sin_wiki'] += 1
                 continue

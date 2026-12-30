@@ -35,7 +35,7 @@ from liderazgos import LIDERAZGOS, derivar as derivar_liderazgos, validar as val
 _DIR = os.path.dirname(os.path.abspath(__file__))
 
 
-def slug(s):
+def id_ctp(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())
 
 
@@ -173,7 +173,7 @@ def ctps(guia):
     out = []
     datos = cargar('work/ctps.json')
     for c in datos:
-        cid = slug(c['name'])
+        cid = id_ctp(c['name'])
         nombre, corregido = nombre_ctp(c['name'])
         if corregido:
             print(f"AVISO: C.T.P. {c['name']!r}: el juego lo escribe {nombre!r}, y se usa el del juego")
