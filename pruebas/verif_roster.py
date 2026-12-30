@@ -40,7 +40,7 @@ try:
         pg = ctx.new_page(); errores, alertas = [], []
         pg.on('pageerror', lambda e: errores.append(str(e)))
         pg.on('console', lambda m: errores.append('consola: ' + m.text) if m.type == 'error' and '404' not in m.text else None)
-        pg.on('dialog', lambda d: (alertas.append(d.message), d.accept()))
+        pg.on('dialog', lambda d: (d.type == 'alert' and alertas.append(d.message), d.accept()))
         pg.goto(url); pg.wait_for_selector('.ccard')
         capa = lambda: (pg.wait_for_timeout(300), pg.evaluate("fetch('/api/capa', { headers: { 'X-MFF': '1' } }).then(r => r.json())")['capa'])[1]
         def ir():
@@ -83,7 +83,7 @@ try:
         ok('2 un personaje sin marcar no ofrece uniforme', fila(PJ['wolverine']).locator('select[data-a="rosUni"]').count() == 0)
         # Un paso intermedio (Nv. 70, marcado en la ficha) no se pisa con el toque de su categoría; otro toque sí lo cambia.
         pg.evaluate("""(c) => fetch('/api/capa', { headers: { 'X-MFF': '1' } }).then(r => r.json()).then(x => {
-            x.capa.ruta[c] = 'n70'; return fetch('/api/capa', { method: 'PUT', headers: { 'X-MFF': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(x.capa) }); })""", 'hulk')
+            x.capa.ruta[c] = 'n70'; return fetch('/api/capa', { method: 'PUT', headers: { 'X-MFF': '1', 'X-MFF-Rev': x.rev, 'Content-Type': 'application/json' }, body: JSON.stringify(x.capa) }); })""", 'hulk')
         pg.reload(); pg.wait_for_selector('main'); ir()
         f = fila(PJ['hulk'])
         ok('2 un paso intermedio se ve en su categoría y se dice', f.locator('[data-a="rosPaso"].on').inner_text() == 'T2' and 'Nv. 70' in f.inner_text(), f.inner_text())

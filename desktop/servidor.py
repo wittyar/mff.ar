@@ -11,9 +11,11 @@ Fuera de esas rutas no se sirve nada.
 
 API (solo para la propia página: cabecera X-MFF y Host 127.0.0.1):
   GET  /api/estado            versión de la app y de los datos locales, tareas en curso
-  GET  /api/capa              la capa del usuario ({"capa": null} si todavía no hay)
-  PUT  /api/capa              la guarda; antes de la primera escritura de cada día copia
-                              la anterior a respaldos/ (quedan 7)
+  GET  /api/capa              la capa del usuario y su revisión ({"capa": null, "rev": ""} si todavía no hay)
+  PUT  /api/capa              la guarda si X-MFF-Rev es la revisión que está en disco, y devuelve la nueva; si
+                              otra ventana guardó en el medio, 409 y no escribe. Antes de la primera escritura
+                              de cada día copia la anterior a respaldos/ (quedan 7); con X-MFF-Copia: 1 (importar
+                              o borrar todo) hace además una copia aparte (quedan 7)
   POST /api/latido            la ventana sigue abierta
   GET  /api/novedades         compara datos y versión de la app con lo publicado en GitHub
   POST /api/datos/actualizar  baja los datos publicados (tarea en segundo plano)
@@ -23,18 +25,20 @@ API (solo para la propia página: cabecera X-MFF y Host 127.0.0.1):
   POST /api/arranque          la página avisa que arrancó ({"ok": true}) o por qué no ({"error": "..."})
   GET  /api/rescate           lo que muestra la pantalla de rescate: por qué se abrió, el programa anterior
                               guardado y el final de registro.txt
+  POST /api/rescate/restaurar {"respaldo": nombre}: vuelve a poner una capa de respaldos/ (la que había queda copiada)
   POST /api/rescate/volver    vuelve al programa anterior (programa-anterior/) y pide reiniciar
 
 Pantalla de rescate (#2): GET /rescate es una página propia, hecha acá (rescate.py), sin app.js ni data.js. La
 abre el lanzador si la página no avisa que arrancó a tiempo o avisa un error (motivo_rescate); desde ella se
-actualiza la app, se baja el instalador, se vuelve al programa anterior o se vuelven a bajar los datos.
+actualiza la app, se baja el instalador, se vuelve al programa anterior, se vuelven a bajar los datos o se
+restaura un respaldo de la capa.
 
 No se corre solo: lo arranca desktop/lanzador.py (crear), que también abre la ventana
 y lo apaga cuando ninguna ventana late durante un rato.
 
 Solo biblioteca estándar: corre con el Python embebido del instalador.
 """
-import datetime, glob, json, logging, os, re, shutil, threading, time, urllib.parse
+import datetime, glob, hashlib, json, logging, os, re, shutil, threading, time, urllib.parse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 import actualizador, rescate
@@ -125,7 +129,7 @@ def estado_rescate():
     with open(registro, encoding='utf-8', errors='replace') as f:
         final = f.readlines()[-40:]
     return {'motivo': RESCATE, 'programa_anterior': actualizador.programa_anterior(_respaldo()),
-            'registro': ''.join(final)}
+            'registro': ''.join(final), 'respaldos': respaldos()}
 
 def volver_al_anterior():
     if DESDE_REPO:
@@ -192,39 +196,90 @@ _capa_lock = threading.Lock()
 def _ruta_capa():
     return os.path.join(DATOS, 'capa.json')
 
+class CapaCambiada(Exception):
+    """La capa en disco no es la que editó la ventana: otra guardó en el medio."""
+
+def revision():
+    """La revisión de la capa en disco: su huella ('' si todavía no hay). Sale del archivo, así que vale también después
+    de reiniciar el programa o de restaurar un respaldo."""
+    ruta = _ruta_capa()
+    if not os.path.exists(ruta):
+        return ''
+    with open(ruta, 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
 def leer_capa():
-    """(código, cuerpo): {'capa': null} si todavía no hay capa (primer uso); 500 si el
+    """(código, cuerpo): {'capa': null, 'rev': ''} si todavía no hay capa (primer uso); 500 si el
     archivo no es un objeto JSON válido. En ese caso la página no arranca: guardar
     encima la pisaría."""
     ruta = _ruta_capa()
-    if not os.path.exists(ruta):
-        return 200, {'capa': None}
     try:
-        with open(ruta, encoding='utf-8') as f:
-            capa = json.load(f)
+        with _capa_lock:
+            if not os.path.exists(ruta):
+                return 200, {'capa': None, 'rev': ''}
+            with open(ruta, encoding='utf-8') as f:
+                capa = json.load(f)
+            rev = revision()
         if not isinstance(capa, dict):
             raise ValueError('no es un objeto JSON')
-        return 200, {'capa': capa}
+        return 200, {'capa': capa, 'rev': rev}
     except Exception as e:
         return 500, {'error': f'no se pudo leer {ruta}: {e}'}
 
-def guardar_capa(capa):
-    """Escribe capa.json de forma atómica (archivo temporal + reemplazo). Antes de la
-    primera escritura del día copia la capa vigente a respaldos/capa-AAAA-MM-DD.json."""
-    ruta = _ruta_capa()
+def _copiar_capa(destino, patron):
+    """Copia la capa en disco a respaldos/<destino> y deja las RESPALDOS más nuevas de ese patrón."""
+    carpeta = os.path.join(DATOS, 'respaldos')
+    os.makedirs(carpeta, exist_ok=True)
+    shutil.copy2(_ruta_capa(), os.path.join(carpeta, destino))
+    for viejo in sorted(glob.glob(os.path.join(carpeta, patron)))[:-RESPALDOS]:
+        os.remove(viejo)
+
+def _copia_aparte():
+    """Antes de reemplazar la capa entera (importar, borrar todo o restaurar): la de ahora, con la hora."""
+    if os.path.exists(_ruta_capa()):
+        _copiar_capa(f'antes-{datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S-%f")}.json', 'antes-*.json')
+
+def _escribir_capa(contenido):
+    tmp = _ruta_capa() + '.tmp'
+    with open(tmp, 'wb') as f:
+        f.write(contenido)
+    os.replace(tmp, _ruta_capa())
+
+def guardar_capa(capa, rev, copia):
+    """Escribe capa.json de forma atómica (archivo temporal + reemplazo) y devuelve su revisión; CapaCambiada, sin
+    escribir, si `rev` no es la que está en disco. Antes de la primera escritura del día copia la capa vigente a
+    respaldos/capa-AAAA-MM-DD.json; con `copia`, además, una aparte."""
     with _capa_lock:
-        if os.path.exists(ruta):
-            carpeta = os.path.join(DATOS, 'respaldos')
-            os.makedirs(carpeta, exist_ok=True)
-            hoy = os.path.join(carpeta, f'capa-{datetime.date.today().isoformat()}.json')
-            if not os.path.exists(hoy):
-                shutil.copy2(ruta, hoy)
-                for viejo in sorted(glob.glob(os.path.join(carpeta, 'capa-*.json')))[:-RESPALDOS]:
-                    os.remove(viejo)
-        tmp = ruta + '.tmp'
-        with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(capa, f, ensure_ascii=False)
-        os.replace(tmp, ruta)
+        if rev != revision():
+            raise CapaCambiada()
+        if os.path.exists(_ruta_capa()):
+            hoy = f'capa-{datetime.date.today().isoformat()}.json'
+            if not os.path.exists(os.path.join(DATOS, 'respaldos', hoy)):
+                _copiar_capa(hoy, 'capa-*.json')
+            if copia:
+                _copia_aparte()
+        _escribir_capa(json.dumps(capa, ensure_ascii=False).encode('utf-8'))
+        return revision()
+
+def respaldos():
+    """Los respaldos de la capa, del más nuevo al más viejo: [{nombre, fecha, bytes}]."""
+    rutas = [r for p in ('capa-*.json', 'antes-*.json') for r in glob.glob(os.path.join(DATOS, 'respaldos', p))]
+    return [{'nombre': os.path.basename(r), 'bytes': os.path.getsize(r),
+             'fecha': datetime.datetime.fromtimestamp(os.path.getmtime(r)).isoformat(sep=' ', timespec='minutes')}
+            for r in sorted(rutas, key=os.path.getmtime, reverse=True)]
+
+def restaurar_capa(nombre):
+    """Vuelve a poner un respaldo como capa. La que había queda copiada aparte, aunque no se pueda leer."""
+    if nombre not in [r['nombre'] for r in respaldos()]:
+        raise ValueError(f'no hay un respaldo {nombre!r}')
+    with open(os.path.join(DATOS, 'respaldos', nombre), 'rb') as f:
+        contenido = f.read()
+    if not isinstance(json.loads(contenido.decode('utf-8')), dict):
+        raise ValueError(f'el respaldo {nombre} no es una capa')
+    with _capa_lock:
+        _copia_aparte()
+        _escribir_capa(contenido)
+    logging.info('se restauró la capa de %s', nombre)
 
 class Handler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
@@ -342,10 +397,12 @@ class Handler(SimpleHTTPRequestHandler):
         if not isinstance(capa, dict):
             return self._json({'error': 'la capa tiene que ser un objeto JSON'}, 400)
         try:
-            guardar_capa(capa)
+            rev = guardar_capa(capa, self.headers.get('X-MFF-Rev'), self.headers.get('X-MFF-Copia') == '1')
+        except CapaCambiada:
+            return self._json({'error': 'otra ventana guardó cambios en la cuenta', 'conflicto': True}, 409)
         except OSError as e:
             return self._json({'error': f'no se pudo escribir la capa: {e}'}, 500)
-        return self._json({'ok': True})
+        return self._json({'ok': True, 'rev': rev})
 
     def do_POST(self):
         if not self._host_valido():
@@ -357,14 +414,20 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path == '/api/latido':
             latido()
             return self._json({'ok': True})
-        if self.path == '/api/arranque':
+        if self.path in ('/api/arranque', '/api/rescate/restaurar'):
             largo = int(self.headers.get('Content-Length') or 0)
             if not 0 < largo <= 8192:
                 return self._json({'error': f'tamaño inválido ({largo} bytes)'}, 413)
             try:
-                avisar_arranque(json.loads(self.rfile.read(largo).decode('utf-8')))
-            except ValueError as e:
+                cuerpo = json.loads(self.rfile.read(largo).decode('utf-8'))
+                if self.path == '/api/arranque':
+                    avisar_arranque(cuerpo)
+                else:
+                    restaurar_capa(cuerpo['respaldo'])
+            except (ValueError, KeyError, TypeError) as e:
                 return self._json({'error': str(e)}, 400)
+            except OSError as e:
+                return self._json({'error': f'no se pudo restaurar la capa: {e}'}, 500)
             return self._json({'ok': True})
         if self.path == '/api/rescate/volver':
             try:

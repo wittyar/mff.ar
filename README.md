@@ -51,7 +51,7 @@ cerrar la ventana. La primera vez abre con los datos que trae el instalador y ba
 Sin conexión anda igual con lo que tiene, y lo dice.
 
 - **Programa**: `%LOCALAPPDATA%\Programs\TA GUIANAEL MFF`.
-- **Datos**: `%LOCALAPPDATA%\TA GUIANAEL MFF`: `capa.json` (lo tuyo), `respaldos/` (una copia de la capa por día, quedan 7),
+- **Datos**: `%LOCALAPPDATA%\TA GUIANAEL MFF`: `capa.json` (lo tuyo), `respaldos/` (una copia de la capa por día y otra antes de importar, borrar o restaurar; quedan 7 de cada una),
   los datos del juego, `images/` y `registro.txt` (qué pasó en cada arranque). Desinstalar borra el programa, no los datos.
 
 ### Actualizaciones

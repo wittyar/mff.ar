@@ -38,6 +38,7 @@ with sync_playwright() as p:
     page = ctx.new_page()
     errores = []
     page.on('pageerror', lambda e: errores.append(str(e)))
+    page.on('dialog', lambda d: d.accept())        # importar pide confirmación
     page.goto(url); page.wait_for_selector('.ccard')
     chequear('1 primer uso: arranca sin capa.json y con la bienvenida', not os.path.exists(os.path.join(D, 'capa.json'))
              and page.locator('#rc-tarjeta [data-a="recOmitir"]').count() > 0)

@@ -59,7 +59,7 @@ try:
         pg = ctx.new_page(); errores = []
         pg.on('pageerror', lambda e: errores.append(str(e)))
         alertas = []
-        pg.on('dialog', lambda d: (alertas.append(d.message), d.accept()))
+        pg.on('dialog', lambda d: (d.type == 'alert' and alertas.append(d.message), d.accept()))
         pg.goto(url); pg.wait_for_selector('.ccard')
         capa = lambda: (pg.wait_for_timeout(300), pg.evaluate("fetch('/api/capa', { headers: { 'X-MFF': '1' } }).then(r => r.json())")['capa'])[1]
         def ir():

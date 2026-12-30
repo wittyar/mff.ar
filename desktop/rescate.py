@@ -3,9 +3,9 @@
 Una página propia del servidor (GET /rescate), hecha acá: no usa app.js, styles.css ni data.js, así que abre aunque
 la app no pueda arrancar (la 1.0.22, el 5 de octubre de 2026, quedó trabada hasta reinstalar). La abre el lanzador
 cuando la página no avisa a tiempo que arrancó o avisa un error. Desde ella: actualizar la app (el parche de la última
-versión), bajar el instalador, volver al programa anterior (programa-anterior/, que guarda cada parche) y volver a bajar
-los datos. Usa la API de siempre (/api/estado, /api/novedades, /api/progreso, /api/app/actualizar,
-/api/datos/actualizar, /api/latido) y la suya (/api/rescate, /api/rescate/volver).
+versión), bajar el instalador, volver al programa anterior (programa-anterior/, que guarda cada parche), volver a bajar
+los datos y restaurar un respaldo de la capa (respaldos/). Usa la API de siempre (/api/estado, /api/novedades, /api/progreso, /api/app/actualizar,
+/api/datos/actualizar, /api/latido) y la suya (/api/rescate, /api/rescate/volver, /api/rescate/restaurar).
 
 Solo biblioteca estándar: corre con el Python embebido del instalador.
 """
@@ -14,7 +14,7 @@ import json
 TEXTOS = {
     'es': {
         'titulo': 'Pantalla de rescate',
-        'intro': 'La app no pudo arrancar. Desde acá se puede actualizar, volver a la versión anterior o volver a bajar los datos; tu capa (listas, equipos, ajustes) no se toca.',
+        'intro': 'La app no pudo arrancar. Desde acá se puede actualizar, volver a la versión anterior, volver a bajar los datos o restaurar un respaldo de tu cuenta. Tu cuenta (listas, equipos, ajustes) solo cambia si restaurás un respaldo.',
         'motivo_error': 'La app avisó este error al arrancar:',
         'motivo_tiempo': 'La app no avisó que arrancó en {n} segundos.',
         'motivo_ninguno': 'Se abrió a mano: la app no avisó ningún problema.',
@@ -39,6 +39,11 @@ TEXTOS = {
         'volver_ok': '¿Volver a la versión {v}? La app se reinicia.',
         'datos_bajar': 'Volver a bajar los datos',
         'datos_bajar_t': 'Baja de nuevo los datos publicados para el formato de esta versión.',
+        'restaurar': 'Restaurar este respaldo',
+        'restaurar_t': 'Vuelve a poner tu cuenta como estaba en esa fecha. La de ahora queda copiada en respaldos/.',
+        'restaurar_cual': 'Respaldo de tu cuenta',
+        'restaurar_ok': '¿Restaurar tu cuenta del {f}? Lo que cambiaste después deja de verse (queda una copia en respaldos/).',
+        'restaurar_listo': 'Cuenta restaurada. Ya podés abrir la app.',
         'abrir': 'Abrir la app',
         'repo': 'La app corre desde el repo: el programa se cambia con git (git pull, git checkout).',
         'trabajando': 'Trabajando…',
@@ -49,7 +54,7 @@ TEXTOS = {
     },
     'en': {
         'titulo': 'Rescue screen',
-        'intro': 'The app could not start. From here you can update it, go back to the previous version or download the data again; your layer (lists, teams, settings) is not touched.',
+        'intro': 'The app could not start. From here you can update it, go back to the previous version, download the data again or restore a backup of your account. Your account (lists, teams, settings) only changes if you restore a backup.',
         'motivo_error': 'The app reported this error on startup:',
         'motivo_tiempo': 'The app did not report that it started within {n} seconds.',
         'motivo_ninguno': 'Opened by hand: the app reported no problem.',
@@ -74,6 +79,11 @@ TEXTOS = {
         'volver_ok': 'Go back to version {v}? The app restarts.',
         'datos_bajar': 'Download the data again',
         'datos_bajar_t': 'Downloads again the data published for this version\'s format.',
+        'restaurar': 'Restore this backup',
+        'restaurar_t': 'Puts your account back as it was on that date. The current one is copied to respaldos/.',
+        'restaurar_cual': 'Backup of your account',
+        'restaurar_ok': 'Restore your account from {f}? What you changed later stops showing (a copy stays in respaldos/).',
+        'restaurar_listo': 'Account restored. You can open the app now.',
         'abrir': 'Open the app',
         'repo': 'The app runs from the repo: the program changes with git (git pull, git checkout).',
         'trabajando': 'Working…',
@@ -99,6 +109,7 @@ dt{color:var(--muted)} dd{margin:0;word-break:break-word}
 .accion{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
 .accion:first-of-type{border-top:0}
 .accion span{color:var(--muted);font-size:13px;flex:1 1 260px}
+select{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px}
 button,a.btn{font:inherit;background:var(--accent);color:#1a1408;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;font-weight:600}
 button.sec,a.btn.sec{background:transparent;color:var(--text);border:1px solid var(--line)}
 button:disabled{opacity:.5;cursor:default}
@@ -110,8 +121,9 @@ SCRIPT = r"""
 const T = JSON.parse(document.getElementById('textos').textContent);
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-async function api (ruta, metodo) {
-  const r = await fetch(ruta, { method: metodo || 'GET', headers: { 'X-MFF': '1' }, cache: 'no-store' });
+async function api (ruta, metodo, cuerpo) {
+  const r = await fetch(ruta, { method: metodo || 'GET', headers: { 'X-MFF': '1' }, cache: 'no-store',
+                                body: cuerpo ? JSON.stringify(cuerpo) : undefined });
   const c = await r.json();
   if (!r.ok) throw new Error(c.error || ('HTTP ' + r.status));
   return c;
@@ -141,6 +153,11 @@ async function cargar () {
     $('#volver button').onclick = () => volver(r.programa_anterior);
   }
   $('#datosbajar button').onclick = bajarDatos;
+  if (r.respaldos.length) {
+    $('#restaurar').hidden = false;
+    $('#restaurar select').replaceChildren(...r.respaldos.map(x => new Option(`${x.fecha} · ${Math.ceil(x.bytes / 1024)} KB`, x.nombre)));
+    $('#restaurar button').onclick = restaurar;
+  }
   let n;
   try { n = await api('/api/novedades'); }
   catch (e) { n = { app: { error: e.message } }; }
@@ -189,6 +206,14 @@ async function bajarDatos () {
   catch (e) { aviso(T.error + ' ' + e.message, true); }
   ocupado(false);
 }
+async function restaurar () {
+  const s = $('#restaurar select');
+  if (!confirm(T.restaurar_ok.replace('{f}', s.selectedOptions[0].text))) return;
+  ocupado(true); aviso(T.trabajando);
+  try { await api('/api/rescate/restaurar', 'POST', { respaldo: s.value }); aviso(T.restaurar_listo); }
+  catch (e) { aviso(T.error + ' ' + e.message, true); }
+  ocupado(false);
+}
 cargar().catch(e => aviso(T.error + ' ' + e.message, true));
 """
 
@@ -231,6 +256,7 @@ def pagina(lang):
 {accion('instalador', '<a class="btn sec" target="_blank" rel="noopener"></a>', t['instalador_t'])}
 {accion('volver', '<button class="sec"></button>', t['volver_t'])}
 {accion('datosbajar', f'<button class="sec">{_h(t["datos_bajar"])}</button>', t['datos_bajar_t'], oculta=False)}
+{accion('restaurar', f'<select aria-label="{_h(t["restaurar_cual"])}"></select><button class="sec">{_h(t["restaurar"])}</button>', t['restaurar_t'])}
 {accion('abrir', f'<a class="btn sec" href="/index.html">{_h(t["abrir"])}</a>', '', oculta=False)}
 <p id="aviso"></p>
 <h2>{_h(t['registro'])}</h2>

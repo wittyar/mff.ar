@@ -12,7 +12,9 @@ docstring.
 - `datos/<formato>/`: los mismos, en la carpeta de su formato; de ahí los baja la app instalada. Las de formatos viejos no se
   borran: las usan las versiones viejas.
 - `capa.json` (carpeta de datos del usuario): solo lo del usuario (personajes propios o editados, equipos, favoritos,
-  descartados, tier lists propias, atributos marcados, hojas de ruta, topes, preferencias). Un `capa.json` ilegible frena el
+  descartados, tier lists propias, atributos marcados, hojas de ruta, topes, preferencias). De un personaje del juego que
+  editaste guarda solo lo que cambiaste (`ediciones`), encima de los datos vigentes. Cada ventana guarda con la revisión
+  que leyó: si otra guardó en el medio, el servidor no escribe y la ventana pide recargar. Un `capa.json` ilegible frena el
   arranque en vez de pisarlo.
 - `scripts/contenido/`: lo curado a mano, cada bloque con su fuente. El build corta si no cierra con los datos.
 - `scripts/traducciones/`: las tablas de traducción, editables a mano.

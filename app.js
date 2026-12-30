@@ -58,7 +58,7 @@ const REMOVED        = null; // marca explícita: entrada de una lista importada
 // ============================================================================
 function blankUser () {
   return {
-    charEdits: {},                    // id de data.js -> personaje editado (reemplaza al del seed)
+    ediciones: {},                    // id de data.js -> lo que cambiaste de ese personaje (edicionDe), encima de los datos vigentes
     charNew: [],                      // personajes creados a mano
     teams: [],                        // equipos de tu cuenta: {id, name, members (claves, en orden canónico), lider (la clave del líder declarado), reason, modeId}
     favoritos: [],                    // equipos de 3 marcados con ★ en las combinaciones: {id, members, ctx: 'pvp', 'pve' o null}
@@ -118,6 +118,87 @@ function validarUniformes (x) {
   if (!x || typeof x !== 'object' || Array.isArray(x)) throw new Error('uniformes: tiene que ser {personaje: uniforme}');
   for (const [cid, uid] of Object.entries(x)) if (typeof uid !== 'string' || !uid) throw new Error(`uniformes: el de ${cid} no es un id de uniforme`);
 }
+/** La capa de un archivo importado, normalizada. Error si el archivo no es una capa entera y sana: lo que importa no se
+ *  creó en esta app necesariamente, así que se mira la forma de cada parte, que los ids no traigan más que letras, números
+ *  y «:._-» (van en atributos y en claves) y que las imágenes sean imágenes incluidas en el archivo. */
+const ID_CAPA = /^[\w:.-]+$/, IMAGEN_CAPA = /^data:image\/[\w.+-]+;base64,[A-Za-z0-9+/]+=*$/;
+function capaImportada (texto) {
+  const mal = (x) => { throw new Error(x); };
+  const objeto = (x, de) => { if (!x || typeof x !== 'object' || Array.isArray(x)) mal(`${de}: tiene que ser un objeto`); return x; };
+  const lista = (x, de) => { if (!Array.isArray(x)) mal(`${de}: tiene que ser una lista`); return x; };
+  const cadena = (x, de) => { if (typeof x !== 'string') mal(`${de}: tiene que ser texto`); return x; };
+  const id = (x, de) => { if (typeof x !== 'string' || !ID_CAPA.test(x)) mal(`${de}: «${x}» no es un id válido`); return x; };
+  const claves = (x, de) => { lista(x, de).forEach(k => id(k, de)); return x; };
+  const porId = (x, de) => { Object.keys(objeto(x, de)).forEach(k => id(k, de)); return x; };
+  const entero = (x, min, max, de) => { if (!Number.isInteger(x) || x < min || x > max) mal(`${de}: tiene que ser un número de ${min} a ${max}`); };
+  const cruda = objeto(JSON.parse(texto), 'el archivo'), conocidas = Object.keys(blankUser()).concat('charEdits');
+  if (!Object.keys(cruda).some(k => conocidas.includes(k))) mal('no trae ninguna parte de una cuenta');
+  for (const k of ['teams', 'favoritos', 'modes', 'lists', 'charNew', 'descartados']) if (k in cruda) lista(cruda[k], k).forEach(x => k === 'descartados' ? lista(x, k) : objeto(x, k));
+  for (const k of ['prefs', 'assign', 'mesa', 'images', 'marcas', 'ruta', 'topes', 'ediciones', 'charEdits']) if (k in cruda) objeto(cruda[k], k);
+  (cruda.teams || []).concat(cruda.favoritos || []).forEach(x => lista(x.members, 'un equipo sin su lista de integrantes'));
+  const u = normalizarCapa(cruda);
+  const personaje = (c, de) => {
+    id(c.id, de); cadena(c.name, de);
+    for (const k of ['c', 'f', 't', 'ins', 'race', 'gender', 'origin']) if (c[k] != null) cadena(c[k], `${de} ${c.id}, ${k}`);
+    for (const k of ['r', 'abilities']) lista(c[k], `${de} ${c.id}, ${k}`).forEach(x => cadena(x, `${de} ${c.id}, ${k}`));
+    lista(c.uniforms, `${de} ${c.id}, uniformes`).forEach(x => { id(objeto(x, de).id, `${de} ${c.id}, uniformes`); cadena(x.name, `${de} ${c.id}, uniformes`); });
+  };
+  u.charNew.forEach(c => personaje(c, 'personaje creado'));
+  Object.values(objeto(u.charEdits || {}, 'charEdits')).forEach(c => personaje(objeto(c, 'charEdits'), 'personaje editado'));
+  for (const [cid, e] of Object.entries(porId(u.ediciones, 'ediciones'))) {
+    const de = `edición de ${cid}`, campos = (x, ks) => { for (const k of Object.keys(objeto(x, de))) if (!ks.includes(k)) mal(`${de}: el campo ${k} no se edita`); };
+    campos(objeto(e, de).campos, CAMPOS_ED);
+    const x = objeto(e.uniformes, de);
+    for (const d of Object.values(porId(x.editados, de))) campos(d, CAMPOS_ED_UNI);
+    lista(x.nuevos, de).forEach(n => { id(objeto(n, de).id, de); cadena(n.name, de); });
+    claves(x.quitados, de);
+  }
+  for (const tt of u.teams) {
+    id(tt.id, 'equipo'); cadena(tt.name, 'nombre de equipo');
+    if (!claves(tt.members, `equipo «${tt.name}»`).length) mal(`el equipo «${tt.name}» no tiene integrantes`);
+    if (tt.lider && !tt.members.includes(tt.lider)) mal(`el líder del equipo «${tt.name}» no es de sus integrantes`);
+    if (tt.modeId) id(tt.modeId, `modo del equipo «${tt.name}»`);
+  }
+  for (const f of u.favoritos) {
+    if (!claves(f.members, 'favorito').length) mal('un favorito no tiene integrantes');
+    if (![null, 'pvp', 'pve'].includes(f.ctx)) mal(`favorito: contexto «${f.ctx}»`);
+  }
+  u.descartados.forEach(d => claves(d, 'descartado'));
+  u.modes.forEach(m => { id(m.id, 'modo'); cadena(m.name, 'nombre de modo'); entero(m.teamSize, 1, 8, `modo «${m.name}», tamaño`); });
+  u.lists.forEach(l => { id(l.id, 'lista'); cadena(l.name, 'nombre de lista');
+    lista(l.rows, `lista «${l.name}», filas`).forEach(x => { id(objeto(x, 'fila').id, `lista «${l.name}», fila`); cadena(x.label, `lista «${l.name}», fila`); }); });
+  for (const [l, m] of Object.entries(porId(u.assign, 'ubicaciones'))) for (const [k, fs] of Object.entries(porId(m, `ubicaciones de ${l}`))) if (fs !== null) claves(fs, `ubicación de ${k} en ${l}`);
+  claves(objeto(u.mesa, 'mesa').members, 'mesa'); if (u.mesa.modeId) id(u.mesa.modeId, 'modo de la mesa');
+  for (const m of u.cromos.mazos) for (const x of m) id(x.id, 'cromo');
+  for (const x of Object.values(porId(u.ruta, 'hoja de ruta'))) id(x, 'paso de la hoja de ruta');
+  for (const x of Object.values(porId(u.uniforme, 'uniformes'))) id(x, 'uniforme');
+  for (const x of Object.values(porId(u.topes, 'topes'))) porId(x, 'topes');
+  Object.values(objeto(u.marcas, 'marcas')).forEach(x => objeto(x, 'marcas'));
+  for (const [k, x] of Object.entries(objeto(u.images, 'imágenes'))) if (/[<>"'&]/.test(k) || typeof x !== 'string' || !IMAGEN_CAPA.test(x)) mal(`la imagen ${k} no es una imagen incluida en el archivo`);
+  if (!['es', 'en'].includes(u.prefs.lang)) mal(`idioma «${u.prefs.lang}»`);
+  for (const [k, x] of Object.entries(u.prefs.filters)) lista(x, `filtro ${k}`);
+  return u;
+}
+/** Lo que trae una capa, en una línea, para confirmar antes de reemplazarla. */
+function resumenCapa (u) {
+  const n = { e: u.teams.length, f: u.favoritos.length, l: u.lists.length, r: Object.keys(u.ruta).length, i: Object.keys(u.images).length, c: u.cromos.mazos.flat().length,
+              p: u.charNew.length + Object.keys(u.ediciones).length + Object.keys(u.charEdits || {}).length };
+  return Object.entries(n).reduce((x, [k, v]) => x.replace(`{${k}}`, v), t('st_resumen'));
+}
+/** Reemplaza la capa entera (importar, borrar todo). Primero arma todas las vistas de tu cuenta con la nueva: si alguna
+ *  falla, vuelve la que estaba y no se guarda nada. Al guardar, el servidor copia aparte la que había. */
+function reemplazarCapa (nueva) {
+  const antes = U;
+  try {
+    U = nueva; rebuild();
+    renderTeams(); mesaHtml(); cuentaPropios(); renderSettings(); LISTS.forEach(itemsDeLista);
+  } catch (e) { U = antes; rebuild(); throw e; }
+  LANG = U.prefs.lang;
+  Object.assign(ui, { view: 'cuenta', cuentaTab: 'capa', charId: null, uniformId: 'base', picks: [], edId: null, edDraft: null, tlPick: null,
+                      tierList: (TIERLISTS_SEED[0] || {}).id || '' });
+  GUARDADO.copia = true;
+  saveUser(); render();
+}
 /** Los mazos de cromos de una capa tienen la forma que guarda la app: si no, la capa no se carga (un import roto no pisa
  *  la tuya). Un cromo o una opción que ya no están en los datos sí se cargan: Mi cuenta › Cromos los muestra con aviso. */
 function validarMazos (cr) {
@@ -136,63 +217,140 @@ function validarMazos (cr) {
 /** Lee capa.json. Sin archivo (primer uso) es una capa vacía y abre la bienvenida (RECORRIDO); un archivo ilegible es
  *  un error que corta el arranque: seguir con una capa vacía y guardar la pisaría. */
 async function cargarCapa () {
-  const { capa } = await apiLocal('/api/capa');
+  const { capa, rev } = await apiLocal('/api/capa');
+  GUARDADO.rev = rev;
   ui.bienvenida = !capa;
   return capa ? normalizarCapa(capa) : blankUser();
 }
 /** Guarda la capa. Un PUT a la vez y siempre con el último estado: si llegan cambios
  *  mientras uno viaja, sale uno más al terminar. Un error queda a la vista con un botón
- *  para reintentar, y cerrar la ventana con algo sin guardar pide confirmación. */
-const GUARDADO = { enCurso: false, pendiente: false, error: null };
+ *  para reintentar, y cerrar la ventana con algo sin guardar pide confirmación.
+ *  rev: la revisión de la capa que tiene esta ventana. Si otra guardó en el medio, el servidor no escribe y responde 409
+ *  (conflicto): esta ventana no guarda más y pide recargar (#56). copia: el próximo guardado reemplaza la capa entera
+ *  (importar, borrar todo) y el servidor copia antes la que había. */
+const GUARDADO = { enCurso: false, pendiente: false, error: null, rev: null, conflicto: false, copia: false };
 function saveUser () {
+  if (GUARDADO.conflicto) return;
   if (GUARDADO.enCurso) { GUARDADO.pendiente = true; return; }
   GUARDADO.enCurso = true; GUARDADO.pendiente = false;
-  fetch('/api/capa', { method: 'PUT', headers: { 'X-MFF': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(U) })
-    .then(async r => { if (!r.ok) throw new Error((await r.json()).error || ('HTTP ' + r.status)); GUARDADO.error = null; })
+  const headers = { 'X-MFF': '1', 'Content-Type': 'application/json', 'X-MFF-Rev': GUARDADO.rev };
+  if (GUARDADO.copia) headers['X-MFF-Copia'] = '1';
+  fetch('/api/capa', { method: 'PUT', headers, body: JSON.stringify(U) })
+    .then(async r => {
+      const c = await r.json();
+      if (c.conflicto) { GUARDADO.conflicto = true; GUARDADO.pendiente = false; GUARDADO.error = null; return; }
+      if (!r.ok) throw new Error(c.error || ('HTTP ' + r.status));
+      GUARDADO.error = null; GUARDADO.rev = c.rev;
+      if (headers['X-MFF-Copia']) GUARDADO.copia = false;
+    })
     .catch(e => { GUARDADO.error = e.message; verificarServidor(); })
     .finally(() => { GUARDADO.enCurso = false; pintarAvisos(); if (GUARDADO.pendiente) saveUser(); });
 }
 window.addEventListener('beforeunload', (e) => {
-  if (GUARDADO.enCurso || GUARDADO.pendiente || GUARDADO.error) { e.preventDefault(); e.returnValue = ''; }
+  if (!GUARDADO.conflicto && (GUARDADO.enCurso || GUARDADO.pendiente || GUARDADO.error)) { e.preventDefault(); e.returnValue = ''; }
 });
 
 // ---- vistas derivadas (data.js + capa de usuario) ----
 let CHARS = [], CHAR_BY_ID = {}, LISTS = [];
 let CONSULTA = null;                   // última consulta de combinaciones de 3 (pestaña Equipos); se vacía en rebuild()
+/** Arma las vistas con la capa. Devuelve si le hizo a la capa una conversión de una sola vez, que hay que guardar. */
 function rebuild () {
   CONSULTA = null;
   _ROL.clear();
   _PUESTO_SC.clear();
   _ULTIMO.clear();
-  CHARS = CHARS_SEED.map(c => U.charEdits[c.id] || c).concat(U.charNew);
+  const convertidas = convertirEdiciones();
+  CHARS = CHARS_SEED.map(c => U.ediciones[c.id] ? conEdicion(c, U.ediciones[c.id]) : c).concat(U.charNew);
   CHAR_BY_ID = {}; CHARS.forEach(c => { CHAR_BY_ID[c.id] = c; });
   LISTS = TIERLISTS_SEED.concat(U.lists);
-  declararLideres();
+  return declararLideres() || convertidas;
+}
+// EDICIONES (#59). De un personaje del juego se guarda solo lo que cambiaste, y se aplica sobre los datos vigentes: un
+// uniforme nuevo o un cambio de balance se ven igual. Una edición es { campos: {campo: valor}, uniformes: { editados:
+// {id: {campo: valor}}, nuevos: [uniforme], quitados: [id] } }. Los campos son los que muestra el editor.
+const CAMPOS_ED = ['name', 'c', 'f', 't', 'ins', 'race', 'gender', 'r', 'abilities', 'striker'], CAMPOS_ED_UNI = ['name', 'tier', 'cost'];
+/** ¿El mismo valor? Los campos de texto del editor devuelven texto (el striker es un número) y las listas no tienen orden. */
+function mismoValor (a, b) {
+  const s = (x) => Array.isArray(x) ? x.slice().sort().join('|') : String(x == null ? '' : x);
+  return s(a) === s(b);
+}
+function difCampos (campos, antes, ahora) {
+  return Object.fromEntries(campos.filter(k => !mismoValor(antes[k], ahora[k])).map(k => [k, ahora[k]]));
+}
+/** Lo que `ch` cambia del personaje de los datos, o null si no cambia nada. */
+function edicionDe (seed, ch) {
+  const editados = {};
+  for (const u of seed.uniforms) {
+    const x = ch.uniforms.find(y => y.id === u.id), d = x ? difCampos(CAMPOS_ED_UNI, u, x) : {};
+    if (Object.keys(d).length) editados[u.id] = d;
+  }
+  const campos = difCampos(CAMPOS_ED, seed, ch);
+  const nuevos = ch.uniforms.filter(x => !seed.uniforms.some(u => u.id === x.id));
+  const quitados = seed.uniforms.filter(u => !ch.uniforms.some(x => x.id === u.id)).map(u => u.id);
+  return Object.keys(campos).length || Object.keys(editados).length || nuevos.length || quitados.length
+    ? { campos, uniformes: { editados, nuevos, quitados } } : null;
+}
+function conEdicion (seed, e) {
+  const { editados, nuevos, quitados } = e.uniformes;
+  return Object.assign({}, seed, e.campos, { uniforms: seed.uniforms.filter(u => !quitados.includes(u.id))
+    .map(u => editados[u.id] ? Object.assign({}, u, editados[u.id]) : u).concat(nuevos) });
+}
+/** Hasta la 1.0.66 la capa guardaba (charEdits) el personaje editado entero, congelado: se convierte una vez a lo que
+ *  cambia de los datos de hoy, y Tus personajes dice cuáles fueron. No se puede saber si un uniforme que falta lo quitaste
+ *  vos o salió después: queda a la vista. La de un personaje que no está en los datos espera a que esté. */
+function convertirEdiciones () {
+  const viejas = CHARS_SEED.filter(c => U.charEdits && U.charEdits[c.id]);
+  for (const c of viejas) {
+    const e = edicionDe(c, U.charEdits[c.id]);
+    if (e) { e.uniformes.quitados = []; U.ediciones[c.id] = e; }
+    delete U.charEdits[c.id];
+  }
+  if (U.charEdits && !Object.keys(U.charEdits).length) delete U.charEdits;
+  if (viejas.length) ui.avisoEdiciones = viejas.map(c => c.name);
+  return viejas.length > 0;
 }
 // LÍDER DECLARADO: una de las posiciones es la del líder, declarado como tal para el cálculo de estadísticas. Cada
 // equipo guardado lleva su líder (lider: la clave de un integrante), y todo lo que se calcula del equipo (la sinergia,
 // lo que le llega a cada uno, los C.T.P., cómo entraría otro) usa ese.
 // Los equipos guardados antes de la 1.0.25 no lo traen: se les declara el que mostraba su tarjeta (el de la sinergia de
-// la app; sin ningún liderazgo que sume, el primero en orden canónico), se guarda y Equipos dice cuáles fueron.
+// la app; sin ningún liderazgo que sume, el primero en orden canónico) y Equipos dice cuáles fueron. Devuelve si hubo
+// alguno, para guardarlo.
 function declararLideres () {
-  const sin = U.teams.filter(tt => !tt.lider);
-  if (!sin.length) return;
-  for (const tt of sin) {
-    const vs = tt.members.map(k => variant(...k.split('::'))).filter(Boolean), l = liderDe(vs, null);
-    tt.lider = (l || vs[0]).key;
+  const sin = [];
+  for (const tt of U.teams) {
+    if (tt.lider) continue;
+    const { vs } = integrantes(tt.members), l = liderDe(vs, null) || vs[0];
+    if (!l) continue;                  // ninguno está en los datos: su tarjeta lo dice
+    tt.lider = l.key; sin.push(tt.name);
   }
-  ui.avisoLideres = sin.map(tt => tt.name);
-  saveUser();
+  if (sin.length) ui.avisoLideres = sin;
+  return sin.length > 0;
 }
-/** El líder declarado de un equipo guardado, entre sus integrantes (vs). */
-function liderEquipo (tt, vs) {
-  const l = vs.find(x => x.key === tt.lider);
-  if (!l) throw new Error('equipo guardado con un líder que no es de sus integrantes: ' + tt.name);
-  return l;
+/** Los integrantes de un equipo guardado, un favorito o la mesa (claves): { vs: los que están en los datos, faltan: las
+ *  claves de los que no (el personaje o ese uniforme ya no está) }. Es el único lugar que los resuelve (#58). */
+function integrantes (claves) {
+  const vs = [], faltan = [];
+  for (const k of claves) {
+    const [cid, uid] = k.split('::'), ch = CHAR_BY_ID[cid];
+    if (ch && (uid === 'base' || findUniform(ch, uid))) vs.push(variant(cid, uid)); else faltan.push(k);
+  }
+  return { vs, faltan };
 }
-function commit () { saveUser(); rebuild(); render(); }
-
-function imgUrl (id) { return U.images[id] || IMAGES_SEED[id] || ''; }
+/** Cómo se nombra a un integrante que ya no está: el personaje, si sigue, o su clave. */
+function nombreAusente (k) {
+  const ch = CHAR_BY_ID[k.split('::')[0]];
+  return ch ? t('tm_falta_uni').replace('{x}', ch.name) : k;
+}
+function faltanHtml (faltan) {
+  return faltan.length ? `<div class="avisoeq">⚠ ${h(t('tm_falta').replace('{x}', faltan.map(nombreAusente).join(' · ')))}</div>` : '';
+}
+/** El líder declarado de un equipo guardado, entre sus integrantes (vs). Si ya no está en los datos, el que lideraría
+ *  de los que quedan (la tarjeta dice quién falta); null si no queda ninguno. */
+function liderEquipo (tt, vs) { return vs.find(x => x.key === tt.lider) || liderDe(vs, null) || vs[0] || null; }
+/** Guarda y redibuja. Primero arma las vistas: una capa con la que no se pueden armar no se guarda. */
+function commit () { rebuild(); saveUser(); render(); }
+/** La dirección de una imagen: la tuya, si subiste una (solo una imagen incluida en la capa), o la de los datos. */
+function imgUrl (id) { const mia = U.images[id]; return (mia && IMAGEN_CAPA.test(mia) ? mia : IMAGES_SEED[id]) || ''; }
 function listById (id) { return LISTS.find(l => l.id === id) || null; }
 /** Nombre de la lista en el idioma activo. Las listas propias solo tienen uno. */
 function listName (l) { return l ? ((LANG === 'en' && l.nameEn) || l.name) : ''; }
@@ -232,8 +390,8 @@ function itemsDeLista (list) {
     case 'artefacto': return ARTES.map(a => { const ch = charDeRetrato(a.p);
       return { key: 'art:' + a.p, nom: a.name, sub: ch ? ch.name : a.p, cid: ch && ch.id,
                img: imgUrl('art-' + a.p) || (ch ? imgUrl('portrait-' + ch.id) : '') }; });
-    case 'equipo': return U.teams.map(eq => { const vs = eq.members.map(k => variant(...k.split('::'))).filter(Boolean);
-      return { key: 'eq:' + eq.id, nom: eq.name, sub: vs.map(fullLabel).join(' + '),
+    case 'equipo': return U.teams.map(eq => { const { vs, faltan } = integrantes(eq.members);
+      return { key: 'eq:' + eq.id, nom: eq.name, sub: vs.map(fullLabel).concat(faltan.map(nombreAusente)).join(' + '),
                img: vs[0] ? imgUrl('portrait-' + vs[0].id) : '' }; });
     default: return allVariants().map(v => ({ key: v.key, nom: v.name, sub: v.uid ? v.sub : '', v,
                                               img: imgUrl('portrait-' + v.id) }));
@@ -868,6 +1026,8 @@ const T = {
   cu_prog_paso:      { es:'Paso {i} de {n}',     en:'Step {i} of {n}' },
   cu_prog_topes:     { es:'Topes cargados',      en:'Caps entered' },
   cu_prop_note:      { es:'Personajes que creaste a mano y los del juego a los que les cambiaste algún dato. Viven en tu capa.', en:'Characters you created by hand and game characters whose data you changed. They live in your layer.' },
+  cu_prop_conv:      { es:'Estas ediciones tenían congelados todos los datos del personaje. Ahora guardan solo lo que cambiaste y lo demás sigue al juego. Revisá que cada una diga lo que querías: {x}.',
+                       en:'These edits froze all the data of the character. Now they keep only what you changed and the rest follows the game. Check that each one says what you wanted: {x}.' },
   cu_prop_vacio:     { es:'No creaste ni editaste ningún personaje.', en:'You have not created or edited any character.' },
   cu_prop_creado:    { es:'creado',              en:'created' },
   cu_prop_editado:   { es:'editado',             en:'edited' },
@@ -1755,6 +1915,9 @@ const T = {
                        en:'The ones you saved from the desk, with the synergy the app estimates. You build them on the desk, on the right.' },
   tm_nomode:         { es:'Sin modo (3)',        en:'No mode (3)' },
   tm_lleno:          { es:'El equipo ya tiene {n} de {n}: quitá uno para sumar a {x}.', en:'The team already has {n} of {n}: remove one to add {x}.' },
+  tm_falta:          { es:'Ya no está en los datos: {x}', en:'No longer in the data: {x}' },
+  tm_falta_uni:      { es:'{x} (el uniforme que llevaba)', en:'{x} (the uniform it wore)' },
+  ms_falta:          { es:'Hay integrantes que ya no están: quitalos para guardar.', en:'Some members are no longer there: remove them to save.' },
   tm_sobran:         { es:'Este modo es de {n} y hay {m}: quitá {k} para guardarlo.', en:'This mode takes {n} and there are {m}: remove {k} to save it.' },
   tm_synergy_pts:    { es:'pts de sinergia',     en:'synergy pts' },
   tm_empty:          { es:'Todavía no armaste ningún equipo.', en:'You have not built any team yet.' },
@@ -1873,6 +2036,11 @@ const T = {
   ga_st_raros:       { es:'Valores que la app no interpreta y muestra tal cual ({n})', en:'Values the app does not interpret and shows as is ({n})' },
   st_confirm_reset:  { es:'Se borran tus equipos, listas, ediciones e imágenes. Los datos del juego no se tocan. ¿Seguimos?',
                        en:'This deletes your teams, lists, edits and images. Game data is untouched. Continue?' },
+  st_confirm_import: { es:'Se reemplaza toda tu cuenta por la del archivo.\n\nAhora tenés: {a}.\nEl archivo trae: {b}.\n\nAntes se guarda una copia de la de ahora en la carpeta respaldos. ¿Seguimos?',
+                       en:'Your whole account is replaced by the one in the file.\n\nNow you have: {a}.\nThe file has: {b}.\n\nA copy of the current one is saved first in the respaldos folder. Continue?' },
+  st_no_imagen:      { es:'Ese archivo no es una imagen.', en:'That file is not an image.' },
+  st_resumen:        { es:'{e} equipos, {f} favoritos, {l} listas, {p} personajes creados o editados, {r} en tu roster, {c} cromos, {i} imágenes',
+                       en:'{e} teams, {f} favourites, {l} lists, {p} created or edited characters, {r} in your roster, {c} cards, {i} images' },
   st_bad_import:     { es:'Ese archivo no es una capa de usuario válida: ', en:'That file is not a valid user layer: ' },
   st_translation:    { es:'Traducción',          en:'Translation' },
   st_translation_txt:{ es:'Los efectos y los nombres de skill están traducidos por patrón, con el original a la vista. Los nombres de personaje y de uniforme quedan en inglés a propósito: son el identificador con el que se cruza el juego, la wiki y thanosvibs.',
@@ -1982,6 +2150,7 @@ const T = {
   av_dl_err:          { es:'No se pudieron bajar los datos nuevos:', en:'The new data could not be downloaded:' },
   av_check_err:       { es:'No se pudo buscar actualizaciones:', en:'Could not check for updates:' },
   av_c_srv:          { es:'Programa cerrado', en:'Program closed' },
+  av_c_conflicto:    { es:'Recargá: otra ventana guardó', en:'Reload: another window saved' },
   av_c_guardar:      { es:'Sin guardar', en:'Not saved' },
   av_c_dir:          { es:'Dirección desconocida', en:'Unknown address' },
   av_dir:            { es:'Esa dirección no lleva a nada de la app; quedaste en el Roster:', en:'That address leads nowhere in the app; you are in the Roster:' },
@@ -2027,6 +2196,10 @@ const T = {
   sy_srv_down_note:   { es:'Esta ventana sigue con lo que ya había cargado, pero tus cambios no se guardan, los retratos e íconos que no estaban cargados no aparecen y la sincronización no anda. Cerrala y abrí la app de nuevo; si vuelve a pasar, el motivo queda en registro.txt, en la carpeta de datos.',
                         en:'This window keeps what it had already loaded, but your changes are not saved, portraits and icons that were not loaded yet do not show up and sync does not work. Close it and open the app again; if it happens again, the reason is in registro.txt, in the data folder.' },
   gd_error:           { es:'No se guardó tu último cambio.', en:'Your last change was not saved.' },
+  gd_conflicto:       { es:'Otra ventana cambió tu cuenta.', en:'Another window changed your account.' },
+  gd_conflicto_note:  { es:'Esta tiene una versión vieja: lo último que hiciste acá no se guardó y no se guarda nada más hasta que recargues.',
+                        en:'This one has an old version: the last thing you did here was not saved, and nothing else will be until you reload.' },
+  gd_recargar:        { es:'Recargar', en:'Reload' },
   gd_retry:           { es:'Reintentar',            en:'Retry' },
   ar_file_t:          { es:'Esta app se abre desde su acceso directo', en:'This app opens from its shortcut' },
   ar_file:            { es:'Abrir index.html suelto no funciona: tus listas, equipos y ajustes se guardan a través del programa. Abrila desde su acceso directo (o con MFF.bat, desde el repo).',
@@ -2184,6 +2357,8 @@ function avisos () {
     corto: Object.entries(vars || {}).reduce((x, [k, v]) => x.replace(`{${k}}`, v), t(corto)) });
   const barra = (p) => `<div class="barra"><i style="width:${pct(p)}%"></i></div>`;
   if (SERVIDOR_CAIDO) sumar('error', 'av_c_srv', `<b>${h(t('sy_srv_down'))}</b> ${h(t('sy_srv_down_note'))}`);
+  if (GUARDADO.conflicto) sumar('error', 'av_c_conflicto', `<b>${h(t('gd_conflicto'))}</b> ${h(t('gd_conflicto_note'))}
+    <button class="btn sm primary" data-a="usarDatos">${h(t('gd_recargar'))}</button>`);
   if (GUARDADO.error) sumar('error', 'av_c_guardar', `<b>${h(t('gd_error'))}</b> ${h(GUARDADO.error)}
     <button class="btn sm" data-a="reintentarGuardado">${h(t('gd_retry'))}</button>`);
   if (ui.avisoDireccion) sumar('error', 'av_c_dir', `<b>${h(t('av_dir'))}</b> ${h(ui.avisoDireccion)}
@@ -2257,6 +2432,7 @@ let ui = {
   avisoMesa: null,                   // { txt, ok }: por qué la mesa no sumó al último que se puso, o que se guardó (ok)
   movil: 'centro',                   // ventana angosta: qué panel se ve ('lista', 'centro' o 'mesa')
   plFiltros: false,                  // la lista de la izquierda con el panel de filtros abierto
+  avisoEdiciones: null,              // ediciones de antes que se convirtieron al cargar la capa (convertirEdiciones)
   avisoLideres: null,                // equipos de antes a los que se les declaró el líder al cargar la capa (declararLideres)
   newListName: '', newListTpl: 'rango', newListKind: 'personajes', editRows: false, poolOpen: false, poolSearch: '', marcando: false,
   tlEditar: false,                   // Tier lists: se están editando (crear, duplicar, mover entradas); si no, son de lectura y una entrada abre su ficha
@@ -4438,7 +4614,7 @@ function fichaArmado (ch, v) {
  *  cambios a sus datos. */
 function fichaCuenta (ch, v) {
   const marcadas = v.skills.map(sk => ({ sk, ks: Object.keys(marcasDe(v.p, sk.sl)) })).filter(x => x.ks.length);
-  const creado = U.charNew.some(c => c.id === ch.id), editado = !!U.charEdits[ch.id];
+  const creado = U.charNew.some(c => c.id === ch.id), editado = !!U.ediciones[ch.id];
   return `<p class="muted fcnota">${h(t('fc_note'))}</p>
     ${equiposTuyosHtml(ch, v)}
     <div class="section"><h3>${h(t('ft_progreso'))}</h3>
@@ -5017,7 +5193,7 @@ function strikersHtml (ch) {
  *  piezas): de lo que se gana quedan afuera lo que le llega a v y lo que da él, que el «Por qué» de
  *  la tarjeta dice aparte. */
 function comoEntra (v, tt) {
-  const vs = tt.members.map(k => variant(...k.split('::'))).filter(Boolean), lider = liderEquipo(tt, vs);
+  const { vs } = integrantes(tt.members), lider = liderEquipo(tt, vs);
   // El líder es el declarado; si sale él, el que entra ocupa su lugar y lidera.
   const opciones = vs.map((x, i) => ({ sale: x, vs: vs.map((y, j) => j === i ? v : y), lider: x === lider ? v : lider }));
   if (vs.length < tamModo(tt.modeId)) opciones.push({ sale: null, vs: vs.concat(v), lider });
@@ -8229,36 +8405,38 @@ function modosEquipo () {
 function tamModo (id) { const m = modosEquipo().find(x => x.id === id); return m ? m.tam : 3; }
 /** Un equipo guardado, con su sinergia. En el armador se puede borrar; en la ficha, no. */
 function equipoCard (tt, borrable) {
-  const vs = tt.members.map(k => variant(...k.split('::'))).filter(Boolean), lider = liderEquipo(tt, vs);
+  const { vs, faltan } = integrantes(tt.members), lider = liderEquipo(tt, vs);
   const sc = synergy(vs, { lider }), modo = modosEquipo().find(m => m.id === tt.modeId);
   return `<div class="card" style="position:relative">
     ${borrable ? `<button class="btn sm danger" data-a="teamRemove" data-id="${tt.id}" style="position:absolute;top:10px;right:10px">✕</button>` : ''}
     <div style="font-weight:600;padding-right:34px;margin-bottom:8px">${h(tt.name)}</div>
     ${modo ? `<div class="row" style="margin-bottom:6px"><span class="tag dim">${h(modo.name)}</span></div>` : ''}
     <div class="eqcompacto" style="margin-bottom:8px">${retratosEquipo(vs, null, lider)}</div>
-    <div class="muted">${conLider(vs, lider).map(fullLabel).join(' + ')}</div>
+    <div class="muted">${h(conLider(vs, lider).map(fullLabel).join(' + '))}</div>
+    ${faltanHtml(faltan)}
     ${tt.reason ? `<p class="muted" style="margin-top:6px">${h(tt.reason)}</p>` : ''}
     <div class="muted" style="margin-top:6px">${sc.score}${artPts(sc.art)} ${h(t('tm_synergy_pts'))}</div>
-    ${borrable ? `<label class="row eqlider">${h(t('ms_lider'))}
-      <select data-a="teamLider" data-id="${tt.id}">${vs.map(x => `<option value="${x.key}" ${x === lider ? 'selected' : ''}>${h(fullLabel(x))}</option>`).join('')}</select></label>`
+    ${!lider ? '' : borrable ? `<label class="row eqlider">${h(t('ms_lider'))}
+      <select data-a="teamLider" data-id="${tt.id}">${vs.map(x => `<option value="${h(x.key)}" ${x === lider ? 'selected' : ''}>${h(fullLabel(x))}</option>`).join('')}</select></label>`
       : `<div class="muted">${h(t('eq_leader').replace('{x}', fullLabel(lider)))}</div>`}
     ${ctpsEquipo(conLider(vs, lider), modo ? modo.ctp : null)}
-    ${borrable ? `<div class="row" style="margin-top:8px">${botonArmar(conLider(vs, lider), tt.modeId, tt.name)}</div>` : ''}
+    ${borrable && lider ? `<div class="row" style="margin-top:8px">${botonArmar(conLider(vs, lider), tt.modeId, tt.name)}</div>` : ''}
   </div>`;
 }
 /** Un favorito: equipo de 3 marcado con ★ en las combinaciones de un personaje (el primero). */
 function favoritoCard (f) {
-  const vs = f.members.map(k => variant(...k.split('::'))).filter(Boolean);
+  const { vs, faltan } = integrantes(f.members);
   const sc = synergy(vs);
   return `<div class="card eqsug">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div class="row" style="gap:10px;align-items:flex-start">${estrella(f.members)}${retratosEquipo(vs, vs[0].key, sc.lider)}</div>
+      <div class="row" style="gap:10px;align-items:flex-start">${estrella(f.members)}${retratosEquipo(vs, f.members[0], sc.lider)}</div>
       <div class="eqpts"><b>${sc.score}</b>${artPts(sc.art)} ${h(t('tm_synergy_pts'))}</div>
     </div>
     <div class="muted">${h(conLider(vs, sc.lider).map(fullLabel).join(' + '))}${f.ctx ? ` <span class="tag dim">${h(t('tm_fav_ctx').replace('{c}', t('ctp_ctx_' + f.ctx)))}</span>` : ''}</div>
+    ${faltanHtml(faltan)}
     <div><b>${h(sc.lider ? t('eq_leader').replace('{x}', fullLabel(sc.lider)) : t('tm_no_leader'))}</b></div>
     ${ctpsEquipo(conLider(vs, sc.lider), f.ctx)}
-    <div class="row">${botonArmar(conLider(vs, sc.lider), '', '')}</div>
+    ${vs.length ? `<div class="row">${botonArmar(conLider(vs, sc.lider), '', '')}</div>` : ''}
   </div>`;
 }
 function renderTeams () {
@@ -8291,7 +8469,7 @@ function renderTeams () {
 // se van a comparar. Se guarda en la capa (U.mesa): sigue ahí al cambiar de sección y al volver a abrir la app.
 // En una ventana angosta los paneles se ven de a uno, con pestañas abajo (ui.movil).
 // ============================================================================
-function mesaVs () { return U.mesa.members.map(k => variant(...k.split('::'))).filter(Boolean); }
+function mesaVs () { return integrantes(U.mesa.members).vs; }
 /** La mesa es de tu cuenta (armar un equipo): se ve en Mi cuenta › Equipos y, en las demás pantallas, solo si está abierta
  *  (U.prefs.mesa: el botón «Mesa» de la barra; poner a alguien en la mesa la abre). Con la mesa cerrada, las pantallas del
  *  juego no muestran nada del armado. */
@@ -8358,7 +8536,8 @@ function panelListaHtml () {
     </div>`).join('') : `<p class="muted plvacio">${h(t('no_match'))}</p>`}</div>`;
 }
 function mesaHtml () {
-  const m = U.mesa, vs = mesaVs(), max = tamModo(m.modeId), modos = modosEquipo(), lider = vs[0] || null;
+  const m = U.mesa, claves = m.members, vs = mesaVs(), max = tamModo(m.modeId), modos = modosEquipo();
+  const lider = vs.find(x => x.key === claves[0]) || null;
   const rs = restriccionMesa();
   // Personajes que ya están en otro equipo de tu cuenta del mismo modo: dentro de un modo no se repiten (las dos
   // escuadras de Alliance Conquest). Se avisa; no se impide.
@@ -8369,20 +8548,23 @@ function mesaHtml () {
   const bonos = [];
   for (const a of vs) for (const b of BONOS_DE[a.cid] || []) if (b.m[0] === a.cid && estanTodos(b.m, vs)) bonos.push(b);
   const lugares = [];
-  for (let i = 0; i < Math.max(max, vs.length); i++) {
-    const x = vs[i];
-    lugares.push(x ? `<div class="mslot${i === 0 ? ' lider' : ''}${i >= max ? ' sobra' : ''}">
+  for (let i = 0; i < Math.max(max, claves.length); i++) {
+    const k = claves[i], x = vs.find(y => y.key === k);
+    lugares.push(k && !x ? `<div class="mslot${i >= max ? ' sobra' : ''}"><span class="msfoto"></span>
+        <div class="mstx"><b>${h(nombreAusente(k))}</b><small>${h(t('tm_falta').replace('{x}', k))}</small></div>
+        <div class="msacc"><button class="btn icon sm" data-a="mesaQuitar" data-key="${h(k)}" title="${h(t('ms_quitar'))}" aria-label="${h(t('ms_quitar') + ': ' + nombreAusente(k))}">×</button></div></div>` : x ? `<div class="mslot${i === 0 ? ' lider' : ''}${i >= max ? ' sobra' : ''}">
         <button class="msfoto" data-a="fichaVecina" data-cid="${x.cid}" data-uid="${x.uid || ''}" title="${h(fullLabel(x))}" style="--cc:${classColor(x.c)}">${shot(x.id)}</button>
         <div class="mstx"><span class="msrol">${i === 0 ? h(t('ms_lider')) : '&nbsp;'}</span><b>${h(x.name)}</b><small>${h(x.uid ? x.sub : t('base_word'))}</small></div>
-        <div class="msacc">${i > 0 ? `<button class="btn icon sm" data-a="mesaLider" data-i="${i}" title="${h(t('ms_hacer_lider'))}" aria-label="${h(t('ms_hacer_lider') + ': ' + fullLabel(x))}">↑</button>` : ''}
-          <button class="btn icon sm" data-a="mesaQuitar" data-i="${i}" title="${h(t('ms_quitar'))}" aria-label="${h(t('ms_quitar') + ': ' + fullLabel(x))}">×</button></div>
-      </div>` : `<div class="mslot libre"><span class="msfoto"></span><div class="mstx"><b>${h(t('ms_libre'))}</b>${i === vs.length ? `<small>${h(t('ms_libre_nota'))}</small>` : ''}</div></div>`);
+        <div class="msacc">${i > 0 ? `<button class="btn icon sm" data-a="mesaLider" data-key="${h(k)}" title="${h(t('ms_hacer_lider'))}" aria-label="${h(t('ms_hacer_lider') + ': ' + fullLabel(x))}">↑</button>` : ''}
+          <button class="btn icon sm" data-a="mesaQuitar" data-key="${h(k)}" title="${h(t('ms_quitar'))}" aria-label="${h(t('ms_quitar') + ': ' + fullLabel(x))}">×</button></div>
+      </div>` : `<div class="mslot libre"><span class="msfoto"></span><div class="mstx"><b>${h(t('ms_libre'))}</b>${i === claves.length ? `<small>${h(t('ms_libre_nota'))}</small>` : ''}</div></div>`);
   }
   const dias = [...new Set(ABX.restricciones.map(r => r.d))].sort((a, b) => a - b);
   const avisos = [ui.avisoMesa && !ui.avisoMesa.ok ? ui.avisoMesa.txt : null,
-    vs.length > max ? t('tm_sobran').replace('{n}', max).replace('{m}', vs.length).replace('{k}', vs.length - max) : null,
+    vs.length < claves.length ? t('ms_falta') : null,
+    claves.length > max ? t('tm_sobran').replace('{n}', max).replace('{m}', claves.length).replace('{k}', claves.length - max) : null,
     ...vs.filter(x => enModo.has(x.cid)).map(x => t('tm_dup').replace('{x}', x.name).replace('{e}', enModo.get(x.cid)))].filter(Boolean);
-  return `<div class="panelcab"><span>${h(t('ms_title'))} · ${h(t('ms_team'))}</span><span>${vs.length} / ${max}</span></div>
+  return `<div class="panelcab"><span>${h(t('ms_title'))} · ${h(t('ms_team'))}</span><span>${claves.length} / ${max}</span></div>
     <div class="msbloque">
       <select data-a="mesaModo" aria-label="${h(t('ms_modo'))}">
         <option value="">${h(t('tm_nomode'))}</option>
@@ -8409,8 +8591,8 @@ function mesaHtml () {
         : `<p class="muted">${h(t('ms_sin_bonos'))}</p>`}</div>` : ''}
     <div class="msbloque" data-rec="mesa-guardar">
       <input data-a="mesaNombre" value="${h(m.name)}" placeholder="${h(t('ms_nombre_ph'))}" aria-label="${h(t('ms_nombre_ph'))}">
-      <div class="row"><button class="btn primary" data-a="mesaGuardar" ${vs.length < 2 || vs.length > max ? 'disabled' : ''}>${h(t('ms_guardar'))}</button>
-        <button class="btn" data-a="mesaVaciar" ${vs.length || m.name ? '' : 'disabled'}>${h(t('ms_vaciar'))}</button></div>
+      <div class="row"><button class="btn primary" data-a="mesaGuardar" ${claves.length < 2 || claves.length > max || vs.length < claves.length ? 'disabled' : ''}>${h(t('ms_guardar'))}</button>
+        <button class="btn" data-a="mesaVaciar" ${claves.length || m.name ? '' : 'disabled'}>${h(t('ms_vaciar'))}</button></div>
     </div>`;
 }
 /** Lo que se va a comparar (hasta MAX_COMPARAR), con el botón que lleva a la comparativa. */
@@ -8447,7 +8629,7 @@ function cuentaTabActual () { return ui.view === 'teams' ? 'equipos' : ui.view =
 function cuentaCuentas () {
   const conRuta = Object.keys(U.ruta), conTopes = Object.keys(U.topes);
   return { roster: conRuta.length, equipos: U.teams.length, progreso: new Set(conRuta.concat(conTopes)).size, ruta: conRuta.length, topes: conTopes.length,
-           creados: U.charNew.length, editados: Object.keys(U.charEdits).length, propios: U.charNew.length + Object.keys(U.charEdits).length,
+           creados: U.charNew.length, editados: Object.keys(U.ediciones).length, propios: U.charNew.length + Object.keys(U.ediciones).length,
            marcas: Object.keys(U.marcas).length, listas: U.lists.length, cromos: U.cromos.mazos.reduce((n, m) => n + m.length, 0),
            // Cambios sobre las listas importadas: las ubicaciones de tus listas propias no lo son.
            cambios: Object.entries(U.assign).filter(([id]) => !U.lists.some(l => l.id === id)).reduce((n, [, o]) => n + Object.keys(o).length, 0) };
@@ -8792,14 +8974,22 @@ function planEnMesa () {
   for (const k of orden) ponerEnMesa(k);
   ui.avisoMesa = { txt: t(antes ? 'pl_mesa_reemplaza' : 'pl_mesa_puesto').replace('{n}', antes), ok: true };
 }
+/** Qué cambia una edición tuya: los campos y los uniformes. */
+const NOMBRE_CAMPO_ED = { name:'ed_name', c:'f_class', f:'f_side', t:'f_tier', ins:'f_instinct', race:'f_race', gender:'d_gender',
+                          r:'c_roles', abilities:'cmp_abilities', striker:'ed_striker' };
+function edicionTxt (e) {
+  const u = e.uniformes, n = Object.keys(u.editados).length + u.nuevos.length + u.quitados.length;
+  return Object.keys(e.campos).map(k => t(NOMBRE_CAMPO_ED[k])).concat(n ? `${t('ed_step_unis')} (${n})` : []).join(' · ');
+}
 /** Los personajes que creaste a mano y los del juego que editaste, con el botón para crear otro. */
 function cuentaPropios () {
-  const filas = U.charNew.map(c => [c, 'creado']).concat(Object.values(U.charEdits).map(c => [c, 'editado']))
+  const filas = U.charNew.map(c => [c, 'creado']).concat(Object.keys(U.ediciones).filter(id => CHAR_BY_ID[id]).map(id => [CHAR_BY_ID[id], 'editado']))
     .sort((a, b) => a[0].name.localeCompare(b[0].name));
   return `<div class="page-head"><div><h1>${h(t('cu_tab_propios'))}</h1><div class="sub">${h(t('cu_prop_note'))}</div></div>
       <button class="btn primary" data-a="goEditor">${h(t('nav_new_char'))}</button></div>
+    ${ui.avisoEdiciones ? `<div class="avisoeq">⚠ ${h(t('cu_prop_conv').replace('{x}', ui.avisoEdiciones.join(' · ')))}</div>` : ''}
     ${filas.length ? `<div class="stagewrap"><table class="cutabla"><tbody>${filas.map(([c, tipo]) => `<tr>
-        <td>${miniPj(variant(c.id, null))}</td><td><span class="tag dim">${h(t('cu_prop_' + tipo))}</span></td>
+        <td>${miniPj(variant(c.id, null))}</td><td><span class="tag dim">${h(t('cu_prop_' + tipo))}</span>${tipo === 'editado' ? ` <span class="muted">${h(edicionTxt(U.ediciones[c.id]))}</span>` : ''}</td>
         <td><button class="btn sm" data-a="edit" data-cid="${c.id}">${h(t('edit'))}</button></td></tr>`).join('')}</tbody></table></div>`
     : `<div class="empty"><div class="big">◇</div><div>${h(t('cu_prop_vacio'))}</div></div>`}`;
 }
@@ -8966,7 +9156,7 @@ function renderEditor () {
   <div class="row" style="justify-content:space-between;margin-top:22px">
     <button class="btn" data-a="edPrev" ${ui.edStep === 0 ? 'disabled' : ''}>${h(t('ed_back'))}</button>
     <div class="row">
-      ${ui.edId && U.charEdits[ui.edId] ? `<button class="btn danger" data-a="edRevert">${h(t('ed_discard'))}</button>` : ''}
+      ${ui.edId && U.ediciones[ui.edId] ? `<button class="btn danger" data-a="edRevert">${h(t('ed_discard'))}</button>` : ''}
       ${ui.edStep === 2 ? `<button class="btn primary" data-a="edSave">${h(t('ed_save'))}</button>` : `<button class="btn primary" data-a="edNext">${h(t('ed_next'))}</button>`}
     </div>
   </div>`;
@@ -8990,7 +9180,7 @@ function renderSettings () {
 
   <div class="section"><h3>${h(t('st_brand'))}</h3>
     <div style="width:200px;height:52px;border-radius:var(--r-sm);overflow:hidden;background:var(--surface-2);display:flex;align-items:center;justify-content:center">
-      ${U.images['brand-logo'] ? `<img src="${U.images['brand-logo']}" style="max-width:100%;max-height:100%">` : `<span class="muted">${h(t('st_no_logo'))}</span>`}
+      ${imgUrl('brand-logo') ? `<img src="${imgUrl('brand-logo')}" style="max-width:100%;max-height:100%">` : `<span class="muted">${h(t('st_no_logo'))}</span>`}
     </div>
     <div class="row" style="margin-top:10px">
       <label class="btn sm" style="cursor:pointer">${h(t('st_upload_logo'))}<input type="file" accept="image/*" hidden data-a="upload" data-img="brand-logo"></label>
@@ -9003,7 +9193,7 @@ function renderSettings () {
     <div style="display:flex;flex-direction:column;gap:8px;max-width:520px">
       ${U.modes.map((m, i) => `<div class="row">
         <input value="${h(m.name)}" data-a="modeName" data-i="${i}" style="flex:1">
-        <input type="number" min="1" max="8" value="${m.teamSize}" data-a="modeSize" data-i="${i}" style="width:80px">
+        <input type="number" min="1" max="8" value="${h(m.teamSize)}" data-a="modeSize" data-i="${i}" style="width:80px">
         <button class="btn sm danger" data-a="modeDel" data-i="${i}">✕</button>
       </div>`).join('')}
     </div>
@@ -9099,8 +9289,8 @@ function renderNav () {
   const link = (vistas, clave, act) => `<button class="navlink ${vistas.includes(ui.view) ? 'on' : ''}" data-a="${act}">${h(t(clave))}</button>`;
   const fija = ui.view === 'teams', max = tamModo(U.mesa.modeId);
   return `<nav class="topnav">
-    <span class="brand" data-a="back">${U.images['brand-logo']
-      ? `<img src="${U.images['brand-logo']}" style="height:26px">`
+    <span class="brand" data-a="back">${imgUrl('brand-logo')
+      ? `<img src="${imgUrl('brand-logo')}" style="height:26px">`
       : `<span class="dot"></span><span class="brandtx">TA GUIANAEL</span> <span style="color:var(--accent)">MFF</span>`}</span>
     <div class="navgrupo" role="group" aria-label="${h(t('nav_juego'))}" data-rec="nav-juego">
       ${link(VISTAS_ROSTER, 'nav_roster', 'back')}
@@ -9790,14 +9980,14 @@ document.addEventListener('click', (e) => {
     case 'teamDesde': U.mesa.members = d.m.split(','); U.mesa.modeId = d.modo || ''; U.mesa.name = d.nombre || '';
       U.prefs.mesa = true; ui.avisoMesa = null; if (ui.movil !== 'centro') ui.movil = 'mesa'; saveUser(); render(); break;
     case 'mesaPoner': ponerEnMesa(d.key); saveUser(); render(); break;
-    case 'mesaQuitar': U.mesa.members.splice(+d.i, 1); ui.avisoMesa = null; saveUser(); render(); break;
-    case 'mesaLider': U.mesa.members.unshift(U.mesa.members.splice(+d.i, 1)[0]); saveUser(); render(); break;
+    case 'mesaQuitar': U.mesa.members = U.mesa.members.filter(k => k !== d.key); ui.avisoMesa = null; saveUser(); render(); break;
+    case 'mesaLider': U.mesa.members = [d.key].concat(U.mesa.members.filter(k => k !== d.key)); saveUser(); render(); break;
     case 'mesaVaciar': U.mesa.members = []; U.mesa.name = ''; ui.avisoMesa = null; saveUser(); render(); break;
     // Se guarda en orden canónico (el que lo muestra va con su líder primero): el mismo equipo es uno solo. Si ya está
     // guardado con ese modo, no se repite y se dice.
     case 'mesaGuardar': { const m = U.mesa, max = tamModo(m.modeId);
       if (m.members.length < 2) { ui.avisoMesa = { txt: t('ms_pocos') }; render(); break; }
-      if (m.members.length > max) break;
+      if (m.members.length > max || integrantes(m.members).faltan.length) break;
       const members = m.members.slice().sort(), modeId = m.modeId || '', lider = m.members[0];
       const ya = U.teams.find(x => x.modeId === modeId && x.lider === lider && x.members.join('|') === members.join('|'));
       if (ya) { ui.avisoMesa = { txt: t('tm_ya_esta').replace('{e}', ya.name) }; render(); break; }
@@ -9831,12 +10021,13 @@ document.addEventListener('click', (e) => {
       render(); break; }
     case 'edUniAdd': ui.edDraft.uniforms.push({ id:'u-' + Date.now(), name:'', tier:'T2', cost:'', striker:4 }); render(); break;
     case 'edUniDel': ui.edDraft.uniforms.splice(parseInt(d.i, 10), 1); render(); break;
-    case 'edRevert': delete U.charEdits[ui.edId]; ui.view = 'detail'; ui.charId = ui.edId; ui.edId = null; commit(); break;
+    case 'edRevert': delete U.ediciones[ui.edId]; ui.view = 'detail'; ui.charId = ui.edId; ui.edId = null; commit(); break;
     case 'edSave': { const dr = ui.edDraft;
       if (!dr.name.trim()) { alert(t('ed_need_name')); break; }
       const id = ui.edId || ('mio-' + dr.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now());
       const ch = Object.assign({}, dr, { id, uniforms: dr.uniforms.map((u, i) => Object.assign({}, u, { id: u.id || id + '-u' + i })) });
-      if (ui.edId && CHARS_SEED.some(c => c.id === ui.edId)) U.charEdits[id] = ch;
+      const seed = CHARS_SEED.find(c => c.id === ui.edId);
+      if (seed) { const e = edicionDe(seed, ch); if (e) U.ediciones[id] = e; else delete U.ediciones[id]; }
       else if (ui.edId) U.charNew = U.charNew.map(c => c.id === id ? ch : c);
       else U.charNew.unshift(ch);
       ui.view = 'detail'; ui.charId = id; ui.uniformId = 'base'; ui.edId = null; commit(); break; }
@@ -9854,8 +10045,7 @@ document.addEventListener('click', (e) => {
     case 'modeAdd': U.modes.push({ id:'modo-' + Date.now(), name:t('st_new_mode'), teamSize:3 }); commit(); break;
     case 'modeDel': U.modes.splice(parseInt(d.i, 10), 1); commit(); break;
     case 'clearImg': delete U.images[d.img]; commit(); break;
-    case 'resetUser': if (confirm(t('st_confirm_reset'))) {
-      U = blankUser(); commit(); } break;
+    case 'resetUser': if (confirm(t('st_confirm_reset'))) reemplazarCapa(blankUser()); break;
     case 'reintentarGuardado': saveUser(); pintarAvisos(); break;
     case 'exportUser': download('mff-mi-capa.json', JSON.stringify(U, null, 2), 'application/json'); break;
     case 'exportCsv': exportCsv(); break;
@@ -9953,12 +10143,16 @@ document.addEventListener('change', (e) => {
   if (a === 'marca') { marcar(d.p, d.sl, d.k, el.checked); return; }
   if (a === 'tlFila') { const actuales = filasDe(ui.tierList, ui.tlPick);
     setFilas(ui.tierList, ui.tlPick, el.checked ? actuales.concat(d.row) : actuales.filter(r => r !== d.row)); return; }
-  if (a === 'upload') { const f = el.files[0]; if (f) readFile(f, url => { U.images[d.img] = url; commit(); }); return; }
+  if (a === 'upload') { const f = el.files[0]; if (f) readFile(f, url => {
+    if (!IMAGEN_CAPA.test(url)) { alert(t('st_no_imagen')); return; }
+    U.images[d.img] = url; commit(); }); return; }
   // El campo se vacía al leer: si la capa no entra, elegir otra vez el mismo archivo (ya corregido) vuelve a disparar el cambio.
   if (a === 'importUser') { const f = el.files[0]; if (!f) return;
     el.value = '';
     const r = new FileReader();
-    r.onload = () => { try { U = normalizarCapa(JSON.parse(r.result)); commit(); }
+    r.onload = () => { try {
+      const nueva = capaImportada(r.result);
+      if (confirm(t('st_confirm_import').replace('{a}', resumenCapa(U)).replace('{b}', resumenCapa(nueva)))) reemplazarCapa(nueva); }
                        catch (err) { alert(t('st_bad_import') + err.message); } };
     r.readAsText(f); return; }
 });
@@ -10151,7 +10345,7 @@ async function arrancar () {
   if (!window.MFF_VERSION || window.MFF_VERSION.formato !== ESCRITORIO.formato_datos) return pantallaDatos();
   try {
     iniciarDatos();
-    rebuild();
+    if (rebuild()) saveUser();
     abrirDireccion();
     render();
   } catch (e) { return fallaArranque(t('ar_err_t'), e.message); }
