@@ -30,7 +30,7 @@ la release en su sesión; Ezequiel empuja, publica los datos desde su PC y sube 
 
 `scripts/actualizar_datos.py` los arma y los publica en la PC de Ezequiel (Windows), con la secuencia de
 `.github/workflows/actualizar.yml`: `fetch_all.py --no-portraits`, `parse_instinto.py`, `foro.py`, `cafe.py` y
-`build.py`; el `git add` de las mismas rutas (`RUTAS` en el script) y, si hay cambios, el commit «Datos actualizados
+`build.py`; las comprobaciones de abajo; el `git add` de las mismas rutas (`RUTAS` en el script) y, si hay cambios, el commit «Datos actualizados
 AAAA-MM-DD» (fecha UTC) con su identidad git y `git push`.
 
 - **Antes** exige: la rama main sin cambios en archivos seguidos ni archivos sin seguir en esas rutas (irían al commit),
@@ -39,7 +39,13 @@ AAAA-MM-DD» (fecha UTC) con su identidad git y `git push`.
 - **Corta** con el motivo ante el primer error, sin commitear, y también si el build toca algo fuera de esas rutas; para
   volver atrás dice el comando (`git reset --hard HEAD` y `git clean -fd` solo sobre esas rutas). Lo que muestra queda
   también en `work\actualizar_datos.log`.
-- **Necesita** Python 3.12 o más (de python.org, con el lanzador `py`; los scripts usan solo la biblioteca estándar),
+- **Comprueba los datos nuevos antes del commit**, porque las apps instaladas los bajan solas: que se hayan podido bajar
+  todas las skills, los textos de wiki y los íconos (si no, `fetch_all.py` termina en error y dice cuáles), que las
+  variantes completas de `docs/COMPLETITUD.md` no caigan a menos del 80% de las publicadas, y que la app abra una ficha
+  con ellos (`scripts/probar_datos.py`: Edge sin ventana). Para publicar igual, a sabiendas: `--permitir-faltantes` y
+  `--permitir-menos-completas`.
+- Una imagen que ya está no se vuelve a bajar, ni acá ni en la app instalada: para renovarla se borra su archivo.
+- **Necesita** Microsoft Edge, Python 3.12 o más (de python.org, con el lanzador `py`; los scripts usan solo la biblioteca estándar),
   Git para Windows con la credencial para empujar a GitHub, y red. Los scripts corren en modo UTF-8 (`PYTHONUTF8=1`, que
   pone el script): sin él se caen en cp1252.
 - **Deuda**: los pasos y las rutas están copiados de `actualizar.yml`, que no se toca; si cambia uno, se cambia el otro,

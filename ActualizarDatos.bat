@@ -1,7 +1,7 @@
 @echo off
 REM Actualiza los datos publicados desde esta PC (scripts\actualizar_datos.py): baja las fuentes, corre el build,
 REM commitea "Datos actualizados AAAA-MM-DD" en main y lo empuja. Reemplaza al workflow "Actualizar datos MFF".
-REM Lo que muestra queda tambien en work\actualizar_datos.log. Para el Programador de tareas, ver CLAUDE.md
+REM Lo que muestra queda tambien en work\actualizar_datos.log. Para el Programador de tareas, ver docs\PUBLICAR.md
 REM (seccion "Datos"): la tarea corre el script con Python directamente, sin esta ventana.
 setlocal
 cd /d "%~dp0"
@@ -20,7 +20,7 @@ if not defined PY (
   exit /b 1
 )
 
-%PY% scripts\actualizar_datos.py
+%PY% scripts\actualizar_datos.py %*
 set "CODIGO=%ERRORLEVEL%"
 echo.
 pause

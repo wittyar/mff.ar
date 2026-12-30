@@ -6,9 +6,13 @@ Uso:
   python scripts/fetch_all.py --datos         # personajes, skills, uniformes, instintos, iconos
   python scripts/fetch_all.py --tierlists     # solo las tier lists (todas las públicas)
   python scripts/fetch_all.py --imagenes      # solo los retratos que falten
-  python scripts/fetch_all.py --no-portraits  # todo menos los retratos (lo que usa el CI)
+  python scripts/fetch_all.py --no-portraits  # todo menos los retratos (lo que usa actualizar_datos.py)
+  python scripts/fetch_all.py ... --permitir-faltantes   # no termina en error si algo no se pudo bajar
 
-Las partes se pueden pedir sueltas para que cada boton de Ajustes actualice solo lo suyo.
+Si las skills de un retrato o el texto de wiki de un personaje no se pudieron bajar (quedaría lo viejo o nada), al final
+los lista y termina en error: con eso no se publica. --permitir-faltantes es para seguir igual, a sabiendas. Las imágenes
+que ya están no se vuelven a bajar: para renovar una, se borra su archivo.
+
 Deja: work/characters.json (sin los adelantos, que van a work/adelantos.json), work/updates.json, work/tierlists/*.json,
       work/skills_api/*.json, work/uniforms.json, work/ctps.json, work/artifacts.json,
       work/abxl.json, work/supports.json, work/rotations.json, work/cards.json (los cromos de
@@ -29,17 +33,26 @@ WIKI = 'https://future-fight.fandom.com'
 _flags = {a for a in sys.argv[1:] if a.startswith('--')}
 _sueltos = _flags & {'--datos', '--tierlists', '--imagenes'}
 # Sin flags de parte, se hace todo. Con alguno, solo esas partes.
+PERMITIR_FALTANTES = '--permitir-faltantes' in _flags
 HACER_DATOS     = not _sueltos or '--datos' in _flags
 HACER_TIERLISTS = not _sueltos or '--tierlists' in _flags
 HACER_IMAGENES  = (not _sueltos or '--imagenes' in _flags) and '--no-portraits' not in _flags
 os.makedirs('work/wikitext', exist_ok=True)
 os.makedirs('images/icons', exist_ok=True)
 
+FALTANTES = []      # lo que no se pudo bajar y deja al build con lo viejo o sin nada
+
 def get(url, timeout=30):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
 
 def get_json(url):
     return json.loads(get(url))
+
+def nombre(x):
+    """Un identificador de thanosvibs con el que se arma la ruta de un archivo: letras, números, guiones y nada más."""
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', x):
+        raise SystemExit(f'thanosvibs publica un identificador que no sirve de nombre de archivo: {x!r}')
+    return x
 
 def texto_limpio(x):
     """La respuesta de la API de skills con sus textos sin espacios en las puntas ni antes de los dos puntos. thanosvibs
@@ -79,6 +92,7 @@ chars = get_json(TV + '/api/characters')
 # medias deja tablas con un retrato que el roster no tiene. Van a work/adelantos.json, que el build lista con aviso
 # (auditar.py, docs/AUDITORIA.md sección 4). Si el contenido propio trae esa fila (las notas del juego ya la nombran), entra
 # la propia (propio.py, _propio.adelanto), y se compara con la de thanosvibs cuando tenga nombre.
+for r in chars: nombre(r['portrait']); nombre(r['base_portrait'])
 adelantos = [r for r in chars if re.fullmatch(r'\?+', r['uniform'] or '') or re.fullmatch(r'\?+', r['character'] or '')]
 chars = [r for r in chars if r not in adelantos]
 json.dump(chars, open('work/characters.json', 'w'))
@@ -120,7 +134,7 @@ if HACER_TIERLISTS:
             slug, es, en = PRINCIPALES[p['id']]
             orden, grupo = orden_principal.index(p['id']), 'principal'
         else:
-            slug, es, en = 'tv-' + p['id'], p['title'], p['title']
+            slug, es, en = 'tv-' + nombre(p['id']), p['title'], p['title']
             orden, grupo = 100, 'comunidad'
         json.dump({'slug': slug, 'title': p['title'], 'name_es': es, 'name_en': en, 'order': orden,
                    'group': grupo, 'project': p, 'version': v0},
@@ -140,7 +154,6 @@ if HACER_DATOS:
     for viejo in glob.glob('work/skills_api/*.json'):
         if os.path.basename(viejo)[:-5] not in ports_sk:
             os.remove(viejo)
-    fallos_sk = []
     # Se bajan siempre, aunque ya haya copia: un rebalanceo cambia skills de retratos que
     # ya existían, y saltear los archivos presentes dejaba esos cambios afuera para siempre.
     def get_skills(p):
@@ -151,10 +164,10 @@ if HACER_DATOS:
                           open(fn, 'w', encoding='utf-8'), ensure_ascii=False)
                 return
             except Exception:
-                if intento == 2: fallos_sk.append(p)
+                if intento == 2: FALTANTES.append(f'skills de {p}')
                 time.sleep(1.5)
     with ThreadPoolExecutor(5) as ex: list(ex.map(get_skills, ports_sk))
-    print('skills:', len(os.listdir('work/skills_api')), 'retratos', ('| AVISO fallaron: ' + str(fallos_sk)) if fallos_sk else '')
+    print('skills:', len(os.listdir('work/skills_api')), 'retratos')
 
     # 3b) costos y materiales de cada uniforme
     json.dump(get_json(TV + '/api/uniforms'), open('work/uniforms.json', 'w'))
@@ -189,8 +202,9 @@ if HACER_DATOS:
     # con aviso (la app lo pedía y daba 404); cuando lo publique, se baja en la corrida siguiente.
     os.makedirs('images/items', exist_ok=True)
     items = (['items/ctp_' + re.sub(r'[^a-z0-9]', '', c['name'].lower()) for c in json.load(open('work/ctps.json'))]
-             + ['items/artifact_' + a['portrait'] for a in json.load(open('work/artifacts.json'))])
+             + ['items/artifact_' + nombre(a['portrait']) for a in json.load(open('work/artifacts.json'))])
     with ThreadPoolExecutor(6) as ex: bajadas = list(ex.map(bajar_imagen, items))
+    FALTANTES += [f'ícono {n}' for n, b in zip(items, bajadas) if b is None]
     print('íconos de C.T.P.s y artefactos:', bajadas.count(True), 'de', len(items), '| sin publicar en thanosvibs:', bajadas.count(False))
     os.makedirs('work/guia', exist_ok=True)
     json.dump(get_json(TV + '/api/beginners/changelog'), open('work/guia/changelog.json', 'w'))
@@ -244,11 +258,14 @@ if HACER_DATOS:
     def wslug(s): return re.sub(r'[^A-Za-z0-9]+', '_', s)
     for name, title in resolved.items():
         fn = f'work/wikitext/{wslug(name)}.json'
-        try:
-            d = wiki_api({'action':'parse','page':title,'prop':'wikitext','format':'json'})
-            json.dump({'name': name, 'title': title, 'wt': d['parse']['wikitext']['*']}, open(fn, 'w'))
-        except Exception as e:
-            print('AVISO wikitext fallo:', name, e)
+        for intento in range(3):
+            try:
+                d = wiki_api({'action':'parse','page':title,'prop':'wikitext','format':'json'})
+                json.dump({'name': name, 'title': title, 'wt': d['parse']['wikitext']['*']}, open(fn, 'w'))
+                break
+            except Exception as e:
+                if intento == 2: FALTANTES.append(f'texto de wiki de {name} ({e})')
+                time.sleep(1.5)
         time.sleep(0.1)
     print('wikitexts:', len(os.listdir('work/wikitext')))
 
@@ -262,7 +279,7 @@ if HACER_DATOS:
     d = wiki_api({'action':'parse','page':'ISO-8','prop':'wikitext','format':'json'})
     json.dump({'title': 'ISO-8', 'wt': d['parse']['wikitext']['*']}, open('work/wiki_iso.json', 'w'))
 
-# 5) retratos: arte de terceros, gitignoreado y ajeno al build; se omiten en CI
+# 5) retratos: arte de terceros, gitignoreado y ajeno al build; actualizar_datos.py los omite
 if HACER_IMAGENES:
     ports = sorted({r['portrait'] for r in chars} | {r['base_portrait'] for r in chars})
     def getp(p):
@@ -280,11 +297,11 @@ if HACER_IMAGENES:
         os.makedirs('images/' + carpeta, exist_ok=True)
     items = []
     if os.path.exists('work/cards.json'):
-        items += ['cards/' + c['img'] for c in json.load(open('work/cards.json'))]
+        items += ['cards/' + nombre(c['img']) for c in json.load(open('work/cards.json'))]
     if os.path.exists('work/odins.json'):
-        items += ['items/uru_' + b['name'].lower() for b in json.load(open('work/odins.json'))['blessings']]
+        items += ['items/uru_' + nombre(b['name'].lower()) for b in json.load(open('work/odins.json'))['blessings']]
     if os.path.exists('work/emblems.json'):
-        items += ['emblemas/' + e['icon'] for e in json.load(open('work/emblems.json'))]
+        items += ['emblemas/' + nombre(e['icon']) for e in json.load(open('work/emblems.json'))]
     with ThreadPoolExecutor(6) as ex: bajadas = list(ex.map(bajar_imagen, items))
     if False in bajadas:
         print('AVISO imágenes que thanosvibs no publica (404):', [n for n, b in zip(items, bajadas) if b is False])
@@ -300,12 +317,11 @@ if HACER_DATOS:
              'male','female','neutral','hero','villain']
     abil = sorted({a for r in chars for a in r['ability']})
     slugs = fixed + [re.sub(r'[^a-z0-9]', '', a.lower()) for a in abil]
-    def geti(s):
-        fn = f'images/icons/{s}.png'
-        if os.path.exists(fn): return
-        try:
-            data = get(origen(fn))
-            if data[:4] == b'\x89PNG': open(fn, 'wb').write(data)
-        except Exception as e: print('AVISO icono fallo:', s, e)
-    with ThreadPoolExecutor(6) as ex: list(ex.map(geti, slugs))
-    print('iconos:', len(os.listdir('images/icons')))
+    with ThreadPoolExecutor(6) as ex: bajadas = list(ex.map(bajar_imagen, ['icons/' + s for s in slugs]))
+    FALTANTES += [f'ícono {s}' for s, b in zip(slugs, bajadas) if b is None]
+    print('iconos:', len(os.listdir('images/icons')), '| sin publicar en thanosvibs:', [s for s, b in zip(slugs, bajadas) if b is False])
+
+if FALTANTES:
+    print(f'AVISO: no se pudieron bajar {len(FALTANTES)}:', *FALTANTES, sep='\n  ')
+    if not PERMITIR_FALTANTES:
+        raise SystemExit('Faltan datos: no se sigue. Probá de nuevo más tarde o, para seguir con lo que hay, --permitir-faltantes.')

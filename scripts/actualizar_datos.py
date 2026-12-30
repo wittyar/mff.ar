@@ -6,15 +6,19 @@
 Hace lo mismo que el workflow «Actualizar datos MFF» (.github/workflows/actualizar.yml): baja las fuentes, corre el
 build y, si cambió algo, commitea «Datos actualizados AAAA-MM-DD» (fecha UTC, como el workflow) en main con la
 identidad git de quien lo corre y lo empuja. Los pasos y las rutas del commit son los del workflow, copiados: si
-cambian ahí, cambian acá (CLAUDE.md, «Datos»).
+cambian ahí, cambian acá (docs/PUBLICAR.md, «Datos»).
 
 Antes de empezar: git en el PATH, Python 3.12 o más, la rama main, sin cambios en archivos seguidos ni archivos nuevos
 donde escribe el build (irían al commit), y main igual a origin/main después de `git pull --ff-only`. Los archivos sin
 seguir de otras partes (el bundle de la entrega, por ejemplo) no se tocan: se listan en un aviso. Si algo no está,
 corta diciendo qué. Si un paso falla, corta sin commitear: lo que alcanzó a escribir queda en el árbol para mirarlo.
+Antes del commit comprueba los datos nuevos: que la app abra con ellos (scripts/probar_datos.py) y que las variantes
+completas (docs/COMPLETITUD.md) no caigan a menos del 80% de las publicadas.
 Todo lo que muestra queda también en work/actualizar_datos.log.
+
+Permisos para publicar igual, a sabiendas: --permitir-faltantes (algo no se pudo bajar) y --permitir-menos-completas.
 """
-import datetime, os, shutil, subprocess, sys
+import argparse, datetime, os, re, shutil, subprocess, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PYTHON_MINIMO = (3, 12)          # el del workflow; los scripts no usan nada fuera de la biblioteca estándar
@@ -83,7 +87,19 @@ def en_rutas(ruta):
     return any(ruta == r or ruta.startswith(r + '/') for r in RUTAS)
 
 
+def completas(texto):
+    """(completas, total) de variantes, del resumen de docs/COMPLETITUD.md."""
+    m = re.search(r'^(\d+) de (\d+) variantes completas', texto, re.M)
+    if not m:
+        cortar('docs/COMPLETITUD.md no dice cuántas variantes están completas')
+    return int(m[1]), int(m[2])
+
+
 def main():
+    ap = argparse.ArgumentParser(description='Actualiza y publica los datos')
+    ap.add_argument('--permitir-faltantes', action='store_true', help='seguir aunque algo no se pueda bajar')
+    ap.add_argument('--permitir-menos-completas', action='store_true', help='seguir aunque caigan las variantes completas')
+    args = ap.parse_args()
     if sys.version_info < PYTHON_MINIMO:
         cortar(f'hace falta Python {".".join(map(str, PYTHON_MINIMO))} o más (este es {sys.version.split()[0]}): '
                'instalalo de https://www.python.org/downloads/')
@@ -110,9 +126,21 @@ def main():
         cortar('main tiene commits que origin/main no tiene (empujalos o sacalos antes):\n' + adelante)
 
     for paso in PASOS:
+        if paso[0] == 'scripts/fetch_all.py' and args.permitir_faltantes:
+            paso = [*paso, '--permitir-faltantes']
         codigo = correr([sys.executable, *paso])
         if codigo:
             cortar(f'{paso[0]} terminó con el código {codigo}: no se commitea nada. {VOLVER}.')
+
+    antes_c, _ = completas(git('show', 'HEAD:docs/COMPLETITUD.md'))
+    with open(os.path.join(RAIZ, 'docs', 'COMPLETITUD.md'), encoding='utf-8') as f:
+        ahora_c, total = completas(f.read())
+    decir(f'Variantes completas: {ahora_c} de {total} (publicadas: {antes_c})')
+    if ahora_c < antes_c * 0.8 and not args.permitir_menos_completas:
+        cortar(f'las variantes completas cayeron de {antes_c} a {ahora_c}: una fuente cambió o vino incompleta (mirá '
+               f'docs/COMPLETITUD.md). No se commitea nada. {VOLVER}.')
+    if correr([sys.executable, 'scripts/probar_datos.py']):
+        cortar(f'la app no abre con los datos nuevos: no se commitea nada. {VOLVER}.')
 
     if correr(['git', 'add', '--', *RUTAS]):
         cortar(f'git add falló: no se commitea nada. {VOLVER}.')
