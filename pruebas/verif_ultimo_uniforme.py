@@ -22,7 +22,7 @@ agregar un filtro mas en el armado de equipos... El filtro seria. SOLO ultimo un
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -105,7 +105,7 @@ FUERA = """() => { const lim = document.getElementById('fcuerpo').getBoundingCli
 NOMBRES = {'deadpool': 'Deadpool', 'red-skull': 'Red Skull', 'galactus': 'Galactus'}
 
 def esperar_lista(pg, key):
-    pg.wait_for_function("k => window.__ev('CONSULTA && CONSULTA.clave') === k && !window.__ev('ui.eqCalculando')"
+    esperar(pg, "k => window.__ev('CONSULTA && CONSULTA.clave') === k && !window.__ev('ui.eqCalculando')"
                          " && document.querySelector('#combos .eqfiltros')", arg=key, timeout=120000)
     pg.wait_for_timeout(100)
 def abrir(pg, key):

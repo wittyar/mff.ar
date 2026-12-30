@@ -29,7 +29,7 @@ Capturas en carril-modal/shots: porque_1300.png, porque_390.png, detalle_pvp_130
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 import auditoria_equipos as A
 import modelo_ctx as M
@@ -522,7 +522,7 @@ try:
         pg.click('[data-a="fichaTab"][data-v="equipos"]'); pg.wait_for_selector('#combos .combo', timeout=90000)
         otra = pg.evaluate("() => document.querySelector('#combos .combo [data-a=\"open\"]').dataset.cid")   # la lista de Black Cat
         pg.click('[data-a="atras"]')
-        pg.wait_for_function("() => history.state.charId === 'adam-warlock' && document.querySelector('#combos .combo') && document.querySelector('#pqdlg[open]')",
+        esperar(pg, "() => history.state.charId === 'adam-warlock' && document.querySelector('#combos .combo') && document.querySelector('#pqdlg[open]')",
                              timeout=90000)
         pg.wait_for_timeout(500)
         ok('2 «Atrás» después de mirar las combinaciones de Black Cat: la lista de Adam, recalculada, en su página y con la tarjeta en su lugar, con la ventana',

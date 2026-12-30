@@ -109,21 +109,39 @@ def instancia_abierta(datos, espera=15):
             time.sleep(0.5)
 
 
-def sembrar_datos(datos):
-    """Primer arranque: la carpeta de datos todavía no tiene data.js, así que se copian los
-    datos que trae el programa (el instalador y el repo los traen), con su datos.json.
-    Después se actualizan solos desde GitHub."""
-    if os.path.exists(os.path.join(datos, 'data.js')):
+def formato_de(ruta):
+    """El formato de datos que dice un datos.json; None si no está o no se puede leer (quedó a medias)."""
+    try:
+        with open(ruta, encoding='utf-8') as f:
+            return json.load(f)['formato']
+    except FileNotFoundError:
+        return None
+    except ValueError as e:
+        logging.error('no se pudo leer %s: %s', ruta, e)
+        return None
+
+
+def sembrar_datos(datos, formato):
+    """Copia a la carpeta de datos los que trae el programa (el instalador y el repo los traen) cuando no hay ninguno
+    (primer arranque) o cuando los que hay no son del formato que usa esta versión y los del programa sí: así una versión
+    nueva abre sin red (#62). Después se actualizan solos desde GitHub. datos.json va último: si algo corta en el medio,
+    el próximo arranque los vuelve a copiar."""
+    primero = not os.path.exists(os.path.join(datos, 'data.js'))
+    local, incluido = formato_de(os.path.join(datos, 'datos.json')), formato_de(os.path.join(RAIZ, 'datos.json'))
+    if not primero and (local == formato or incluido != formato):
         return
     for f in ('data.js', 'datos.json'):
-        origen = os.path.join(RAIZ, f)
-        if not os.path.exists(origen):
-            raise RuntimeError(f'el programa no trae los datos iniciales: falta {origen}')
-        shutil.copy2(origen, os.path.join(datos, f))
+        if not os.path.exists(os.path.join(RAIZ, f)):
+            raise RuntimeError(f'el programa no trae los datos iniciales: falta {os.path.join(RAIZ, f)}')
+    shutil.copy2(os.path.join(RAIZ, 'data.js'), datos)
     docs = os.path.join(RAIZ, 'docs')
     if os.path.isdir(docs):
         shutil.copytree(docs, os.path.join(datos, 'docs'), dirs_exist_ok=True)
-    logging.info('primer arranque: datos copiados desde %s', RAIZ)
+    shutil.copy2(os.path.join(RAIZ, 'datos.json'), datos)
+    if primero:
+        logging.info('primer arranque: datos copiados desde %s', RAIZ)
+    else:
+        logging.info('los datos eran de formato %s y esta versión usa el %s: se copiaron los del programa (%s)', local, formato, RAIZ)
 
 
 def abrir_ventana(url, datos):
@@ -174,7 +192,7 @@ def main():
             abrir_ventana(url, datos)
         return 0
 
-    sembrar_datos(datos)
+    sembrar_datos(datos, servidor.VERSION['formato_datos'])
     srv = servidor.crear(datos, args.puerto, args.espera_latido, args.origen_datos, args.origen_app, args.espera_arranque)
     puerto = srv.server_port
     url = f'http://127.0.0.1:{puerto}/index.html'

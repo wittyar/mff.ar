@@ -6,7 +6,9 @@ Los datos (data.js, datos.json, docs/ e images/) salen de DATOS: el repo, o la c
 la variable de entorno MFF_DATOS (una carpeta armada con el build sobre work/, cuando el data.js del
 repo es de un formato anterior al de version.json: ver LEEME.md). El programa sale siempre de RAIZ."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ  # noqa: E401
-import http.server, json, os, shutil, subprocess, sys, tempfile, threading
+import http.server, json, os, shutil, subprocess, sys, tempfile, threading, time
+
+from playwright.sync_api import Error
 
 DATOS = os.environ.get('MFF_DATOS', RAIZ)
 if DATOS != RAIZ:
@@ -23,7 +25,7 @@ def origen_local():
     v = json.load(open(os.path.join(RAIZ, 'version.json'), encoding='utf-8'))
     json.dump({'version': v['version'], 'python': v['python'], 'notas': '', 'formato_datos': v['formato_datos'],
                'parche': {'url': 'x', 'sha256': '0' * 64, 'bytes': 1},
-               'instalador': {'url': 'x', 'sha256': '0' * 64, 'bytes': 1}},
+               'instalador': {'url': 'https://github.com/wittyar/mff.ar/releases/latest', 'sha256': '0' * 64, 'bytes': 1}},
               open(os.path.join(pub, 'latest.json'), 'w'))
 
     class H(http.server.SimpleHTTPRequestHandler):
@@ -48,17 +50,46 @@ def carpeta_datos(primer_uso=False):
     return d
 
 
-def levantar(datos, origen):
+def programa_parchado():
+    """Una copia del programa como queda después de un parche: los archivos nuevos con los datos iniciales de la versión
+    instalada, de un formato anterior. Ahí la app no abre con lo que trae el programa (#62) y baja los publicados."""
+    d = tempfile.mkdtemp(prefix='mffprog-')
+    for f in ('index.html', 'app.js', 'styles.css', 'version.json'):
+        shutil.copy(os.path.join(RAIZ, f), d)
+    shutil.copytree(os.path.join(RAIZ, 'desktop'), os.path.join(d, 'desktop'))
+    m = json.load(open(os.path.join(DATOS, 'datos.json'), encoding='utf-8'))
+    json.dump({**m, 'formato': m['formato'] - 1}, open(os.path.join(d, 'datos.json'), 'w'))
+    shutil.copy(os.path.join(DATOS, 'data.js'), d)
+    return d
+
+
+def levantar(datos, origen, raiz=RAIZ):
     # --espera-latido 900: las pruebas evalúan en la página bloques de minutos (verif_consistencia), y mientras
     # tanto la página no late; con los 180 s de siempre, dos pruebas pesadas a la vez apagaban el servidor.
     srv = subprocess.Popen([sys.executable, 'desktop/lanzador.py', '--datos', datos, '--sin-ventana', '--espera-latido', '900',
                             '--origen-datos', origen, '--origen-app', origen + 'latest.json'],
-                           cwd=RAIZ, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                           cwd=raiz, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     for _ in range(40):
         linea = srv.stdout.readline()
         if 'abriendo' in linea:
             return srv, linea.split('abriendo')[1].strip()
     raise SystemExit('el servidor no arrancó')
+
+
+def esperar(pg, expresion, arg=None, timeout=30000):
+    """Hasta que la expresión dé verdadero en la página. En lugar de page.wait_for_function, que la evalúa con eval desde
+    adentro de la página y la política de contenido del servidor no lo deja."""
+    limite = time.monotonic() + timeout / 1000
+    while True:
+        try:
+            if pg.evaluate(expresion, arg):
+                return
+        except Error as e:
+            if 'context was destroyed' not in str(e) and 'navigation' not in str(e):   # la página se está recargando
+                raise
+        if time.monotonic() > limite:
+            raise TimeoutError(f'no pasó en {timeout / 1000:.0f} s: {expresion[:200]}')
+        pg.wait_for_timeout(100)
 
 
 class Chequeo:

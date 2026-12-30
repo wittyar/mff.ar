@@ -17,9 +17,11 @@ de Python, parche con su sha256 e instalador). Si la versión nueva usa el mismo
 el parche (un zip con los archivos del programa) reemplaza esos archivos y la app se
 reinicia; si cambia Python, hace falta el instalador completo.
 
+Todo sale de una lista cerrada de sitios, por HTTPS y con un tope de tamaño (bajar).
+
 Solo biblioteca estándar: corre con el Python embebido del instalador.
 """
-import hashlib, io, json, os, re, shutil, threading, urllib.error, urllib.request, zipfile
+import hashlib, io, json, os, re, shutil, threading, urllib.error, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 UA = {'User-Agent': 'TA-GUIANAEL-MFF (app de escritorio; uso personal)'}
@@ -27,6 +29,28 @@ UA = {'User-Agent': 'TA-GUIANAEL-MFF (app de escritorio; uso personal)'}
 ARCHIVO_DE_DATOS = re.compile(r'^(?:data\.js|docs/[\w-]+\.md)$')
 IMAGEN = re.compile(r'^images/(?:[\w-]+/)?[\w-]+\.png$')
 PNG = b'\x89PNG'
+# De dónde se baja: GitHub (datos, imágenes propias y releases, que redirigen a sus servidores de archivos) y thanosvibs.
+SITIOS = {'https://raw.githubusercontent.com', 'https://github.com', 'https://objects.githubusercontent.com',
+          'https://release-assets.githubusercontent.com', 'https://thanosvibs.money'}
+MB = 1024 * 1024
+TOPE_JSON, TOPE_DATOS, TOPE_IMAGEN, TOPE_PARCHE = 4 * MB, 64 * MB, 8 * MB, 32 * MB
+
+
+def _sitio(url):
+    p = urllib.parse.urlsplit(url)
+    return f'{p.scheme}://{p.netloc}'.lower()
+
+
+def permitir(*origenes):
+    """Suma el sitio de los orígenes con los que se arrancó el lanzador (--origen-datos, --origen-app): las pruebas
+    publican en un servidor local."""
+    SITIOS.update(_sitio(o) for o in origenes)
+
+
+def exigir_sitio(url):
+    if _sitio(url) not in SITIOS:
+        raise RuntimeError(f'dirección fuera de los sitios de la app: {url[:200]}')
+    return url
 
 
 def explicar(e):
@@ -84,9 +108,18 @@ class Tarea:
             self._estado['hecho'] += 1
 
 
-def bajar(url, timeout=30, progreso=None):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+class _Redireccion(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, exigir_sitio(newurl))
+
+
+_ABRIR = urllib.request.build_opener(_Redireccion)
+
+
+def bajar(url, tope, timeout=30, progreso=None):
+    """El contenido de `url`. Corta si el sitio (o uno al que redirige) no es de SITIOS o si pasa de `tope` bytes."""
+    req = urllib.request.Request(exigir_sitio(url), headers=UA)
+    with _ABRIR.open(req, timeout=timeout) as r:
         partes, hecho = [], 0
         while True:
             bloque = r.read(64 * 1024)
@@ -94,9 +127,18 @@ def bajar(url, timeout=30, progreso=None):
                 break
             partes.append(bloque)
             hecho += len(bloque)
+            if hecho > tope:
+                raise RuntimeError(f'la descarga pasa de lo esperado ({tope} bytes): {url[:200]}')
             if progreso:
                 progreso(hecho)
         return b''.join(partes)
+
+
+def _anunciado(que, info, tope):
+    """Los bytes que anuncia el manifiesto para un archivo; corta si pasan del tope de la app."""
+    if not 0 < info['bytes'] <= tope:
+        raise RuntimeError(f'{que} anuncia un tamaño inválido: {info["bytes"]} bytes (tope {tope})')
+    return info['bytes']
 
 
 def leer_json(ruta):
@@ -126,7 +168,7 @@ def publicados(origen, formato_app):
     publicados de ese formato o si el manifiesto dice otro."""
     base = f'{origen}datos/{formato_app}/'
     try:
-        crudo = bajar(base + 'datos.json', 15)
+        crudo = bajar(base + 'datos.json', TOPE_JSON, 15)
     except urllib.error.HTTPError as e:
         if e.code == 404:
             raise RuntimeError(f'todavía no hay datos publicados de formato {formato_app} ({e.url})') from e
@@ -156,7 +198,7 @@ def actualizar_datos(origen, carpeta, formato_app, tarea):
     listos, hecho = [], 0
     try:
         for rel, info in archivos.items():
-            contenido = bajar(base + rel, 60, lambda h, b=hecho: tarea.avance(b + h))
+            contenido = bajar(base + rel, _anunciado(rel, info, TOPE_DATOS), 60, lambda h, b=hecho: tarea.avance(b + h))
             if len(contenido) != info['bytes'] or hashlib.sha256(contenido).hexdigest() != info['sha256']:
                 raise RuntimeError(f'{rel} llegó distinto de lo que anuncia datos.json (GitHub puede estar '
                                    'terminando de publicar una actualización): no se usa. Probá de nuevo en unos minutos.')
@@ -175,11 +217,11 @@ def actualizar_datos(origen, carpeta, formato_app, tarea):
 # ---- imágenes ----
 
 def imagenes_publicadas(carpeta):
-    """[(ruta, url)] de datos.json local, validadas: solo rutas de images/ y URLs http(s)."""
+    """[(ruta, url)] de datos.json local, validadas: solo rutas de images/ y de los sitios de la app."""
     m = leer_json(os.path.join(carpeta, 'datos.json')) or {}
     lista = m.get('imagenes', [])
     for ruta, url in lista:
-        if not IMAGEN.match(ruta) or not url.startswith(('https://', 'http://')):
+        if not IMAGEN.match(ruta) or _sitio(url) not in SITIOS:
             raise RuntimeError(f'datos.json trae una imagen inválida: {ruta} <- {url}')
     return lista
 
@@ -201,7 +243,7 @@ def bajar_imagenes(carpeta, tarea):
             return
         ruta, url = par
         try:
-            contenido = bajar(url, 30)
+            contenido = bajar(url, TOPE_IMAGEN)
             if contenido[:4] != PNG:
                 raise RuntimeError('lo que llegó no es un PNG')
             destino = os.path.join(carpeta, *ruta.split('/'))
@@ -234,10 +276,10 @@ def version_tupla(v):
 def novedades_app(url, version):
     """Compara latest.json de la última release con la versión instalada. 'aplicable': la
     nueva usa el mismo Python, así que alcanza con el parche."""
-    ult = json.loads(bajar(url, 15))
+    ult = json.loads(bajar(url, TOPE_JSON, 15))
     return {'hay': version_tupla(ult['version']) > version_tupla(version['version']),
             'version': ult['version'], 'notas': ult.get('notas', ''),
-            'aplicable': ult['python'] == version['python'], 'instalador': ult['instalador']['url']}
+            'aplicable': ult['python'] == version['python'], 'instalador': exigir_sitio(ult['instalador']['url'])}
 
 
 def actualizar_app(url, raiz, respaldo, version, tarea):
@@ -245,17 +287,19 @@ def actualizar_app(url, raiz, respaldo, version, tarea):
     programa. Antes de pisar nada copia los actuales a `respaldo`; si un reemplazo falla,
     los vuelve a poner. version.json va último: hasta ahí el programa sigue siendo el
     anterior."""
-    ult = json.loads(bajar(url, 15))
+    ult = json.loads(bajar(url, TOPE_JSON, 15))
     if version_tupla(ult['version']) <= version_tupla(version['version']):
         raise RuntimeError(f'la última versión publicada ({ult["version"]}) no es más nueva que la instalada')
     if ult['python'] != version['python']:
         raise RuntimeError(f'la versión {ult["version"]} necesita el instalador completo (cambia Python)')
     parche = ult['parche']
     tarea.avance(0, parche['bytes'])
-    contenido = bajar(parche['url'], 120, tarea.avance)
+    contenido = bajar(parche['url'], _anunciado('el parche', parche, TOPE_PARCHE), 120, tarea.avance)
     if len(contenido) != parche['bytes'] or hashlib.sha256(contenido).hexdigest() != parche['sha256']:
         raise RuntimeError('el parche llegó distinto de lo que anuncia la release: no se usa')
     with zipfile.ZipFile(io.BytesIO(contenido)) as z:
+        if sum(i.file_size for i in z.infolist()) > TOPE_PARCHE:
+            raise RuntimeError('el parche descomprimido pasa del tope de la app')
         nombres = [n for n in z.namelist() if not n.endswith('/')]
         ajenos = [n for n in nombres if not DEL_PROGRAMA.match(n)]
         if ajenos:

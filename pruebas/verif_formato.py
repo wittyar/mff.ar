@@ -11,7 +11,7 @@ La app baja los de la carpeta de su formato, datos/<formato>/ (#1).
 Los publicados salen de harness.DATOS (el repo, o MFF_DATOS: ver LEEME.md)."""
 import http.server, json, os, subprocess, sys, tempfile, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import levantar, Chequeo, RAIZ, DATOS
+from harness import esperar, levantar, programa_parchado, Chequeo, RAIZ, DATOS
 from playwright.sync_api import sync_playwright
 ok = Chequeo()
 v = json.load(open(os.path.join(RAIZ, 'version.json'), encoding='utf-8'))
@@ -71,13 +71,13 @@ for nombre, rev, formato_viejo in (('datos de formato 1 (1.0.10)', '093cde8', 1)
     d = carpeta(rev)
     if rev:
         assert json.load(open(os.path.join(d, 'datos.json'), encoding='utf-8'))['formato'] == formato_viejo != FORMATO
-    srv, url = levantar(d, ORIGEN)
+    srv, url = levantar(d, ORIGEN, programa_parchado() if rev else RAIZ)
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1300, 'height': 900}); errores = []
             pg.on('pageerror', lambda e: errores.append(str(e)))
             pg.goto(url)
-            pg.wait_for_function(f"window.MFF_VERSION && window.MFF_VERSION.formato === {FORMATO} && document.querySelector('.ccard')", timeout=120000)
+            esperar(pg, f"window.MFF_VERSION && window.MFF_VERSION.formato === {FORMATO} && document.querySelector('.ccard')", timeout=120000)
             local = json.load(open(os.path.join(d, 'datos.json'), encoding='utf-8'))
             n = pg.locator('.ccard').count()
             ok(f'{nombre}: baja los publicados (formato {FORMATO}) y muestra el roster',
@@ -94,7 +94,7 @@ m5, srv_pub5, ORIGEN5 = publicar(lambda rel: git_show(DEL_5, rel))
 assert m5['formato'] == 5 != FORMATO
 d = carpeta(DEL_5)
 antes = {f: open(os.path.join(d, f), 'rb').read() for f in ('data.js', 'datos.json')}
-srv, url = levantar(d, ORIGEN5)
+srv, url = levantar(d, ORIGEN5, programa_parchado())
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1300, 'height': 900}); errores = []
@@ -102,7 +102,7 @@ try:
         pg.goto(url)
         # Desde la 1.0.30 la app pide los de su formato (datos/<formato>/): no están, y lo dice.
         motivo = f'No se pudieron bajar los datos nuevos: todavía no hay datos publicados de formato {FORMATO}'
-        pg.wait_for_function("document.querySelector('.fatal p') && document.querySelector('.fatal p').textContent.includes(%s)"
+        esperar(pg, "document.querySelector('.fatal p') && document.querySelector('.fatal p').textContent.includes(%s)"
                              % json.dumps(motivo), timeout=60000)
         titulo = pg.locator('.fatal h1').inner_text()
         ok('publicados de formato 5: la app queda en la pantalla de datos con el motivo',

@@ -23,7 +23,7 @@ primero, los demás por clave); la otra fuente no suma y se ve atenuada, con de 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright
 import auditoria_equipos as A, modelo_foco as F, modelo_ctx as M
 from analisis_haz import VAR
@@ -89,7 +89,7 @@ def abrir_ficha_trio(pg, foco, otros, ctx):
     pg.click(f'.ccard[data-cid="{cid}"][data-uid=""]'); pg.wait_for_selector('.fcab')
     if uid != 'base': pg.select_option('select[data-a="uniformSel"]', uid); pg.wait_for_timeout(150)
     pg.click('[data-a="fichaTab"][data-v="equipos"]')
-    pg.wait_for_function("k => window.__ev('CONSULTA && CONSULTA.clave') === k && !window.__ev('ui.eqCalculando')", arg=foco, timeout=120000)
+    esperar(pg, "k => window.__ev('CONSULTA && CONSULTA.clave') === k && !window.__ev('ui.eqCalculando')", arg=foco, timeout=120000)
     pg.select_option('#combos select[data-a="eqOrden"]', ctx); pg.wait_for_timeout(300)
     n = pg.evaluate("""([a, b]) => window.__ev(`(() => { const q = CONSULTA, f = vistaConsulta(q).filas;
       const n = f.findIndex(i => [q.pool[q.A[i]].key, q.pool[q.B[i]].key].sort().join('|') === ${JSON.stringify([a, b].sort().join('|'))});

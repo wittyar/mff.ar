@@ -33,7 +33,7 @@ Necesita las imágenes (sin ellas la consola da 404): en esta sesión, MFF_DATOS
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -158,7 +158,7 @@ FUERA = """() => { const lim = document.getElementById('fcuerpo').getBoundingCli
 
 def nombre_de(key): return {'adam-warlock': 'Adam Warlock', 'knull': 'Knull', 'galactus': 'Galactus', 'annihilus': 'Annihilus'}[key.split('::')[0]]
 def esperar_lista(pg, key):
-    pg.wait_for_function("k => window.__ev('CONSULTA && CONSULTA.clave') === k && !window.__ev('ui.eqCalculando')"
+    esperar(pg, "k => window.__ev('CONSULTA && CONSULTA.clave') === k && !window.__ev('ui.eqCalculando')"
                          " && document.querySelector('#combos .eqfiltros')", arg=key, timeout=60000)
     pg.wait_for_timeout(100)
 def abrir(pg, key):

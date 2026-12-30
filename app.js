@@ -2350,7 +2350,7 @@ function verificarServidor () {
     .finally(() => { verificandoServidor = false; });
 }
 /** Los avisos de la app como un estado (#41): cada uno con su tipo ('error', 'curso', 'listo' o 'info'), lo que dice en el
- *  botón de la barra y su detalle, que va en el panel que ese botón abre. No empujan la pantalla. */
+ *  botón de la barra y su detalle, que va en el panel que ese botón abre, debajo de la barra y sin tapar la vista (#67). */
 function avisos () {
   const out = [], pct = (p) => p.total ? Math.round(100 * p.hecho / p.total) : 0;
   const sumar = (tipo, corto, html, vars) => out.push({ tipo, html: `<div class="${tipo === 'error' ? 'srvcaido' : 'aviso-app' + (tipo === 'listo' ? ' ok' : '')}">${html}</div>`,
@@ -10039,7 +10039,10 @@ document.addEventListener('click', (e) => {
     case 'reintentarImagenes': arrancarTarea('imagenes', '/api/imagenes/bajar'); break;
     case 'actualizarApp': actualizarApp(); break;
     case 'usarDatos': location.reload(); break;
-    case 'avisosToggle': PANEL_AVISOS.abierto = !PANEL_AVISOS.abierto; pintarAvisos(); break;
+    case 'avisosToggle':
+      PANEL_AVISOS.abierto = !PANEL_AVISOS.abierto; pintarAvisos();
+      if (PANEL_AVISOS.abierto) $('#avisos').scrollIntoView({ block: 'nearest' });   // la página puede estar desplazada
+      break;
     case 'ocultarDireccion': ui.avisoDireccion = null; pintarAvisos(); break;
     case 'ocultarAviso': NOV.oculto = true; pintarAvisos(); break;
     case 'modeAdd': U.modes.push({ id:'modo-' + Date.now(), name:t('st_new_mode'), teamSize:3 }); commit(); break;

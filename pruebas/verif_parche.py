@@ -12,7 +12,7 @@ El programa sale de RAIZ; los datos (data.js, datos.json, docs/, images/), de ha
 """
 import hashlib, http.server, io, json, os, shutil, signal, subprocess, sys, tempfile, threading, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import RAIZ, DATOS
+from harness import esperar, RAIZ, DATOS
 from playwright.sync_api import sync_playwright
 
 fallas = []
@@ -124,7 +124,7 @@ with sync_playwright() as pw:
     pid_viejo = p.pid
     pg.click('#avisosbtn'); pg.click('#avisos [data-a="actualizarApp"]')
     visto_reinicio = esperar(pg, 'Reiniciando', 100)
-    pg.wait_for_function("window.location && document.querySelector('.ccard')", timeout=30000)
+    esperar(pg, "window.location && document.querySelector('.ccard')", timeout=30000)
     for _ in range(100):
         v = pg.evaluate("fetch('/api/estado', {headers: {'X-MFF': '1'}}).then(r => r.json()).then(e => e.version).catch(() => null)")
         if v == '1.1.0': break

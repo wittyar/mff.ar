@@ -9,7 +9,7 @@ los datos y restaurar un respaldo de la capa (respaldos/). Usa la API de siempre
 
 Solo biblioteca estándar: corre con el Python embebido del instalador.
 """
-import json
+import base64, hashlib, json
 
 TEXTOS = {
     'es': {
@@ -216,6 +216,8 @@ async function restaurar () {
 }
 cargar().catch(e => aviso(T.error + ' ' + e.message, true));
 """
+# Con lo que la política de contenido del servidor deja correr este script y ningún otro en línea.
+HUELLA_SCRIPT = 'sha256-' + base64.b64encode(hashlib.sha256(SCRIPT.encode('utf-8')).digest()).decode('ascii')
 
 
 def _h(s):

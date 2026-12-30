@@ -6,7 +6,7 @@ usuario en disco y bajar actualizaciones (el navegador no puede escribir archivo
 las fuentes no habilitan CORS).
 
 Programa y datos van en carpetas distintas. De la carpeta del programa salen
-index.html, app.js y styles.css; de la carpeta de datos, data.js, docs/ e images/.
+index.html, app.js, styles.css y las tipografías (tipografias.py); de la carpeta de datos, data.js, docs/ e images/.
 Fuera de esas rutas no se sirve nada.
 
 API (solo para la propia página: cabecera X-MFF y Host 127.0.0.1):
@@ -41,7 +41,7 @@ Solo biblioteca estándar: corre con el Python embebido del instalador.
 import datetime, glob, hashlib, json, logging, os, re, shutil, threading, time, urllib.parse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
-import actualizador, rescate
+import actualizador, rescate, tipografias
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = None                          # carpeta de datos; la fija crear()
@@ -282,6 +282,11 @@ def restaurar_capa(nombre):
     logging.info('se restauró la capa de %s', nombre)
 
 class Handler(SimpleHTTPRequestHandler):
+    # Los tipos de lo que se sirve, dichos acá: Python los saca del registro de Windows, que puede decir otra cosa para
+    # .js, y con nosniff el navegador no corre un script que no viene como script.
+    extensions_map = {'.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.ico': 'image/x-icon',
+                      '.md': 'text/plain; charset=utf-8', '': 'application/octet-stream'}
+
     def translate_path(self, path):
         ruta = urllib.parse.unquote(path.split('?', 1)[0].split('#', 1)[0])
         if ruta in PROGRAMA:
@@ -318,6 +323,11 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(cuerpo)
 
+    # Lo que la página puede cargar: solo lo de este servidor. Los estilos en línea los usa la app (barras, colores) y las
+    # imágenes data: son las que sube el usuario. El script de la pantalla de rescate va en línea: entra por su huella.
+    CSP = ("default-src 'none'; script-src 'self'{}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+           "font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+
     def end_headers(self):
         # Todo lo que se sirve (programa, datos, informe, retratos) puede cambiar con un
         # parche o una actualización de datos mientras la ventana sigue en el mismo puerto.
@@ -326,6 +336,10 @@ class Handler(SimpleHTTPRequestHandler):
         # app.js viejo. Con no-cache pregunta siempre; lo que no cambió vuelve como 304.
         if not self.path.startswith('/api/'):
             self.send_header('Cache-Control', 'no-cache')
+        en_linea = f" '{rescate.HUELLA_SCRIPT}'" if self.path.split('?', 1)[0] == '/rescate' else ''
+        self.send_header('Content-Security-Policy', self.CSP.format(en_linea))
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'no-referrer')
         super().end_headers()
 
     def _index(self):
@@ -341,9 +355,16 @@ class Handler(SimpleHTTPRequestHandler):
         self._html(html)
 
     def _html(self, html):
-        cuerpo = html.encode('utf-8')
+        self._cuerpo(html.encode('utf-8'), 'text/html; charset=utf-8')
+
+    def _tipografia(self, nombre):
+        if nombre not in tipografias.ARCHIVOS:
+            return self.send_error(404)
+        self._cuerpo(tipografias.ARCHIVOS[nombre], 'font/woff2')
+
+    def _cuerpo(self, cuerpo, tipo):
         self.send_response(200)
-        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Type', tipo)
         self.send_header('Content-Length', str(len(cuerpo)))
         self.end_headers()
         self.wfile.write(cuerpo)
@@ -364,6 +385,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._index()
             if ruta == '/rescate':
                 return self._html(rescate.pagina(idioma()))
+            if ruta.startswith('/tipografias/'):
+                return self._tipografia(ruta.removeprefix('/tipografias/'))
             return super().do_GET()
         if not self._api():
             return
@@ -465,6 +488,7 @@ def crear(datos, puerto, espera, origen_datos, origen_app, espera_arranque):
     DATOS, ESPERA, _ARRANQUE = os.path.abspath(datos), espera, time.monotonic()
     ESPERA_ARRANQUE, _plazo_arranque = espera_arranque, _ARRANQUE + espera_arranque
     ORIGEN_DATOS, ORIGEN_APP = origen_datos, origen_app
+    actualizador.permitir(origen_datos, origen_app)
     limite = time.monotonic() + 20
     while True:
         try:

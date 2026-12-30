@@ -11,6 +11,7 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import glob, json, subprocess, re
 from playwright.sync_api import sync_playwright
+from harness import esperar
 import harness
 
 ok = harness.Chequeo()
@@ -117,7 +118,7 @@ with sync_playwright() as p:
     r.wait_for_selector('#restaurar:not([hidden])')
     ok('3 el rescate ofrece el respaldo', r.locator('#restaurar option').count() == 1, r.inner_text('#restaurar'))
     r.screenshot(path=f'{SALIDA}/rescate_restaurar.png')
-    r.click('#restaurar button'); r.wait_for_function("document.querySelector('#aviso').textContent.includes('restaurada')")
+    r.click('#restaurar button'); esperar(r, "document.querySelector('#aviso').textContent.includes('restaurada')")
     ok('3 lo restaura y guarda la rota aparte', leer(d) == propia and '"members": 3' in open(copias(d, 'antes-*.json')[-1]).read())
     pg.goto('about:blank'); pg.goto(url); pg.wait_for_selector('.ccard')
     ok('3 la app abre', pg.locator('.ccard').count() > 0)

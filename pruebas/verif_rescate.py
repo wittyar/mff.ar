@@ -18,7 +18,7 @@ un GitHub local (latest.json y datos/<formato>/):
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import functools, http.server, json, os, shutil, subprocess, sys, tempfile, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import RAIZ, DATOS, Chequeo
+from harness import esperar, RAIZ, DATOS, Chequeo
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -126,7 +126,7 @@ def pagina(b, ancho=1100, lang=None):
 
 
 def leer(pg):
-    pg.wait_for_function("document.querySelector('#publicada') && !/consultando|checking/.test(document.querySelector('#publicada').textContent)")
+    esperar(pg, "document.querySelector('#publicada') && !/consultando|checking/.test(document.querySelector('#publicada').textContent)")
     return pg.evaluate("""() => { const vis = (s) => { const e = document.querySelector(s); return !!e && !e.closest('[hidden]'); };
       return { h1: document.querySelector('h1').textContent, motivo: document.querySelector('#motivo').textContent,
         version: document.querySelector('#version').textContent, formato: document.querySelector('#formato').textContent,
@@ -170,12 +170,12 @@ with sync_playwright() as pw:
        and x['volver'] is None and not x['repo'], x)
     pg.screenshot(path=f'{SH}/rescate_1100.png', full_page=True)
     pg.click('#actualizar button')
-    pg.wait_for_function("document.querySelector('#aviso').classList.contains('err')", timeout=20000)
+    esperar(pg, "document.querySelector('#aviso').classList.contains('err')", timeout=20000)
     ok('2 «Actualizar» con un parche que no está: el error a la vista', 'no-existe.zip' in pg.locator('#aviso').inner_text(), pg.locator('#aviso').inner_text())
     time.sleep(26)
     ok('2 la pantalla late: el servidor sigue después de --espera-latido', L.p.poll() is None and pg.evaluate("fetch('/api/estado', {headers: {'X-MFF': '1'}}).then(r => r.ok)"))
     pg.click('#datosbajar button')
-    pg.wait_for_function("/Datos bajados/.test(document.querySelector('#aviso').textContent)", timeout=30000)
+    esperar(pg, "/Datos bajados/.test(document.querySelector('#aviso').textContent)", timeout=30000)
     ok('2 «Volver a bajar los datos»: baja los publicados', json.load(open(os.path.join(D, 'datos.json')))['juego'] == '12.2.7')
     pg.set_viewport_size({'width': 360, 'height': 800})
     ancho = pg.evaluate("[document.documentElement.scrollWidth, innerWidth]")

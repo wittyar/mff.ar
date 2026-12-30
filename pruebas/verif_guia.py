@@ -16,7 +16,7 @@ a las secciones que ya existen, en vez de un texto de un millón de caracteres»
      palabras tiene la Guía en español. Sin errores de página ni 404."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import SALIDA  # noqa: E401
 import re
-from harness import origen_local, carpeta_datos, levantar, Chequeo, datos_js
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo, datos_js
 from playwright.sync_api import sync_playwright
 
 ok = Chequeo()
@@ -51,7 +51,7 @@ try:
         pg.on('response', lambda r: r.status == 404 and recursos.append(r.url))
         pg.goto(url); pg.wait_for_selector('.ccard')
         # Que termine la bajada de retratos e íconos: su aviso de arriba cambia el alto de la página (y la altura a la que vuelve «Atrás»).
-        pg.wait_for_function("!document.querySelector('#avisos').innerText.includes('Bajando')", timeout=120000)
+        esperar(pg, "!document.querySelector('#avisos').innerText.includes('Bajando')", timeout=120000)
 
         # 1. la barra
         juego = pg.locator('nav.topnav .navgrupo:not(.cuenta) .navlink').all_inner_texts()

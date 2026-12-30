@@ -1,5 +1,10 @@
 /* TA GUIANAEL MFF — hoja de estilos única. Sin build, sin dependencias. */
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+/* Las tipografías van con el programa (tipografias/ y scripts/armar_tipografias.py); la app no las pide a internet. */
+@font-face{font-family:'Chakra Petch';font-weight:500;font-display:block;src:url('tipografias/chakra-petch-500.woff2') format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:600;font-display:block;src:url('tipografias/chakra-petch-600.woff2') format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:700;font-display:block;src:url('tipografias/chakra-petch-700.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:400 700;font-display:block;src:url('tipografias/instrument-sans.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400 700;font-display:block;src:url('tipografias/jetbrains-mono.woff2') format('woff2')}
 
 :root{
   /* superficies */
@@ -830,7 +835,7 @@ table.cmpt td.num{font-variant-numeric:tabular-nums;font-weight:600}
 
 /* ---------- sincronización (app de escritorio) ---------- */
 /* Los avisos de la app: un botón en la barra con el que más importa y, al abrirlo, el panel con todos. Va debajo de la
-   barra y encima de la vista, sin empujarla. */
+   barra y ocupa su lugar: no tapa nada de la vista (#67). */
 .avisosbtn{border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--text-2);cursor:pointer;
   padding:5px 10px;margin-left:6px;font-size:12px;font-weight:600;white-space:nowrap}
 .avisosbtn b{font:600 11px var(--font-mono)}
@@ -845,8 +850,7 @@ table.cmpt td.num{font-variant-numeric:tabular-nums;font-weight:600}
 .avisosbtn.error{border-color:var(--danger);color:var(--danger)}
 .avisosbtn.listo{border-color:var(--self);color:var(--self)}
 .avisosbtn.curso{border-color:var(--gold);color:var(--gold)}
-.avisos{position:fixed;top:calc(var(--nav-h) + 8px);right:12px;z-index:61;width:min(460px,calc(100vw - 24px));max-height:70vh;overflow:auto;
-  padding:12px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface-2);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.avisos{padding:12px 20px;border-bottom:1px solid var(--line-2);background:var(--surface-2);scroll-margin-top:var(--nav-h)}
 .avisos > *{overflow-wrap:anywhere}   /* los errores traen URLs largas sin espacios */
 /* Avisos de actualización: descarga en curso, lista para usar, sin conexión. */
 .aviso-app{border:1px solid var(--line-2);border-left:3px solid var(--gold);background:var(--surface);

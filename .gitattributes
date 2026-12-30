@@ -21,3 +21,6 @@ docs/NOTAS_COREANO.md text eol=lf
 mff-thanosvibs-import.json text eol=lf
 fuentes/foro/*.json text eol=lf
 fuentes/cafe/*.json text eol=lf
+
+# Las tipografías (scripts/armar_tipografias.py arma el módulo desde los .woff2).
+*.woff2 binary

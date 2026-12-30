@@ -5,7 +5,7 @@ desborde horizontal, «Atrás» y adelante, y sin errores de página ni de conso
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from rutas import RAIZ, PRUEBAS  # noqa: E401
 import json, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import origen_local, carpeta_datos, levantar, Chequeo
+from harness import esperar, origen_local, carpeta_datos, levantar, Chequeo
 from playwright.sync_api import sync_playwright
 SP = PRUEBAS
 ok = Chequeo()
@@ -29,7 +29,7 @@ A_LA_VISTA = """(id) => { const el = document.getElementById(id); if (!el) retur
 
 def esperar_quieto(pg):
     """Espera que termine el desplazamiento suave."""
-    pg.wait_for_function("""() => new Promise(r => { let y = scrollY, n = 0; const f = () => {
+    esperar(pg, """() => new Promise(r => { let y = scrollY, n = 0; const f = () => {
       if (scrollY === y) { if (++n > 6) return r(true); } else { y = scrollY; n = 0; } requestAnimationFrame(f); }; f(); })""")
 
 
