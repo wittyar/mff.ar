@@ -2209,6 +2209,9 @@ const T = {
   ar_capa:            { es:'La app no arranca para no pisar lo que tenés guardado. Si el archivo capa.json se dañó, en la carpeta respaldos/ hay copias de los últimos días.',
                         en:'The app does not start so it does not overwrite what you have saved. If capa.json got damaged, the respaldos/ folder has copies from the last few days.' },
   lang_title:        { es:'Ver la app en inglés', en:'View the app in Spanish' },
+  sin_retrato:       { es:'SIN RETRATO',         en:'NO PORTRAIT' },
+  tl_ninguna:        { es:'No hay tier lists cargadas.', en:'No tier lists loaded.' },
+  ed_sin_nombre:     { es:'Sin nombre',          en:'No name' },
   untranslated:      { es:'sin traducir',        en:'untranslated' },
 };
 function t (k) {
@@ -2504,7 +2507,7 @@ function rowColor (i, n) {
 function tagSolid (label, color) { return `<span class="tag solid" style="background:${color}">${h(label)}</span>`; }
 function tagGhost (label, color) { return `<span class="tag ghost" style="color:${color}">${h(label)}</span>`; }
 function icon (value) { const u = imgUrl('icon-' + value); return u ? `<img src="${u}" alt="" style="width:15px;height:15px;border-radius:3px;vertical-align:-3px">` : ''; }
-function shot (id, cls) { const u = imgUrl('portrait-' + id); return u ? `<img class="${cls||''}" src="${u}" alt="" loading="lazy">` : `<span class="ph">SIN RETRATO</span>`; }
+function shot (id, cls) { const u = imgUrl('portrait-' + id); return u ? `<img class="${cls||''}" src="${u}" alt="" loading="lazy">` : `<span class="ph">${h(t('sin_retrato'))}</span>`; }
 function pluralUni (n) { return LANG === 'es' ? n + (n === 1 ? ' uniforme' : ' uniformes')
                                                 : n + (n === 1 ? ' uniform' : ' uniforms'); }
 /** Un personaje creado con «+ Personaje» puede no tener instinto: mostrar "Desconocido" es ruido, se omite. */
@@ -7430,7 +7433,7 @@ function lecturaSkillHtml (v, si) {
 // ============================================================================
 function renderTierList () {
   const list = listById(ui.tierList) || LISTS[0];
-  if (!list) return `<div class="empty">No hay tier lists cargadas.</div>`;
+  if (!list) return `<div class="empty">${h(t('tl_ninguna'))}</div>`;
   ui.tierList = list.id;
   const rows = rowsOf(list), a = assignOf(list.id);
   const items = itemsDeLista(list);
@@ -9145,7 +9148,7 @@ function renderEditor () {
     </div>`).join('') + `<button class="btn" data-a="edUniAdd">${h(t('ed_add_uni'))}</button>`
       + `<p class="muted" style="margin-top:12px">${h(t('ed_no_skills'))}</p>`;
   } else {
-    body = `<div class="card"><div style="font-weight:700;font-size:17px">${h(d.name || 'Sin nombre')}</div>
+    body = `<div class="card"><div style="font-weight:700;font-size:17px">${h(d.name || t('ed_sin_nombre'))}</div>
       <div class="muted">${[dom(d.c), dom(d.f), d.t, dom(d.ins), d.r.map(dom).join('/')].filter(Boolean).join(' · ')}</div>
       <div class="muted">${pluralUni(d.uniforms.length)}</div></div>`;
   }
