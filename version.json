@@ -1,6 +1,6 @@
 {
- "version": "1.0.68",
+ "version": "1.0.69",
  "formato_datos": 22,
  "python": "3.14.7",
- "notas": "La app cambia de cara: más épica, con el color de la clase de cada personaje en su ficha y el dorado solo para los primeros puestos. La barra queda en cinco secciones: Personajes, Modos, Tier lists, Referencia (Objetos, Guía, Glosario e Histórico) y Mi cuenta, y en el celular va abajo. La búsqueda está siempre a la vista. La ficha abre con lo que decide (dónde rinde, qué le da al equipo y qué necesita) y el resto va plegado. En Modos, primero qué es y con quién se juega. Las letras son más grandes. Tu cuenta y tus datos no cambian."
+ "notas": "Arreglo: al actualizar, la app ya no te lleva a la pantalla de rescate. Recarga sola con la versión nueva y, si la ventana que tenías abierta no puede, se abre otra. Además, las marcas «≠ dudoso» y «el inglés difiere» ya no llevan fondo."
 }
