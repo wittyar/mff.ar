@@ -24,7 +24,7 @@ os.makedirs(os.path.join(PUB, 'datos', str(m['formato'])))
 json.dump(m, open(os.path.join(PUB, 'datos', str(m['formato']), 'datos.json'), 'w'))
 v = json.load(open(os.path.join(RAIZ, 'version.json'), encoding='utf-8'))
 json.dump({'version': v['version'], 'python': v['python'], 'notas': '', 'formato_datos': v['formato_datos'],
-           'parche': {'url': 'x', 'sha256': '0' * 64, 'bytes': 1}, 'instalador': {'url': 'x', 'sha256': '0' * 64, 'bytes': 1}},
+           'parche': {'url': 'https://github.com/wittyar/mff.ar/releases/latest', 'sha256': '0' * 64, 'bytes': 1}, 'instalador': {'url': 'https://github.com/wittyar/mff.ar/releases/latest', 'sha256': '0' * 64, 'bytes': 1}},
           open(os.path.join(PUB, 'latest.json'), 'w'))
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=PUB, **k)
