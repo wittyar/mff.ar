@@ -67,6 +67,15 @@ def abrir(programa, url, perfil):
         p.wait()
 
 
+def callar_cortes(srv):
+    """abrir() cierra el navegador apenas la app avisa: el corte de sus conexiones no es un error y no se imprime."""
+    anotar = srv.handle_error
+    def solo_los_demas(pedido, quien):
+        if not isinstance(sys.exc_info()[1], ConnectionError):
+            anotar(pedido, quien)
+    srv.handle_error = solo_los_demas
+
+
 def main():
     programa = navegador()
     pj = next(c for c in cargar_datajs(os.path.join(RAIZ, 'data.js'))['MFF_SEED_CHARACTERS'] if c['uniforms'])
@@ -74,6 +83,7 @@ def main():
     fallas = []
     # Sin red: los orígenes no contestan, y la app solo lo avisa.
     srv = servidor.crear(d, 0, ESPERA * 4, 'http://127.0.0.1:9/', 'http://127.0.0.1:9/latest.json', ESPERA * 4)
+    callar_cortes(srv)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         for i, tab in enumerate(('resumen', 'skills')):
