@@ -1,6 +1,6 @@
 {
- "version": "1.0.67",
+ "version": "1.0.68",
  "formato_datos": 22,
  "python": "3.14.7",
- "notas": "Tu cuenta está más segura: si la app está abierta en dos ventanas, la que quedó atrás no pisa lo que guardaste en la otra y te avisa; importar un archivo dañado o que no es de la app ya no toca lo que tenías; y editar un personaje guarda solo lo que cambiaste, así que el resto sigue recibiendo los datos nuevos del juego. Un equipo o favorito con un personaje o uniforme que ya no está no rompe la pantalla. Las tipografías vienen con la app y no se piden a internet. Después de instalar sin conexión, la app usa los datos que trae el instalador. El panel de avisos ya no tapa las pestañas. Las descargas se comprueban mejor."
+ "notas": "La app cambia de cara: más épica, con el color de la clase de cada personaje en su ficha y el dorado solo para los primeros puestos. La barra queda en cinco secciones: Personajes, Modos, Tier lists, Referencia (Objetos, Guía, Glosario e Histórico) y Mi cuenta, y en el celular va abajo. La búsqueda está siempre a la vista. La ficha abre con lo que decide (dónde rinde, qué le da al equipo y qué necesita) y el resto va plegado. En Modos, primero qué es y con quién se juega. Las letras son más grandes. Tu cuenta y tus datos no cambian."
 }
