@@ -16,7 +16,8 @@ sistema, así que las dos usan los mismos datos y la misma capa.
 
 - Tras aplicar un parche de versión (o volver al programa anterior), el proceso se relanza a
   sí mismo en el mismo puerto (--reinicio) y sin abrir otra ventana: la que está abierta se
-  reconecta y recarga.
+  reconecta y recarga. Si en ESPERA_RECONEXION segundos ninguna volvió a pedir la app (se cerró, o
+  es de una versión que no recarga sola: de la 1.0.66 a la 1.0.68), se abre una.
 - Pantalla de rescate (#2): si la página no avisa que arrancó en --espera-arranque segundos
   (sin contar lo que tarde en bajar datos o un parche) o avisa un error, se abre una ventana
   con /rescate, una página del servidor que no depende de app.js ni de data.js.
@@ -38,6 +39,7 @@ sys.path.insert(0, AQUI)
 
 APP = 'TA GUIANAEL MFF'
 RAIZ = os.path.dirname(AQUI)
+ESPERA_RECONEXION = 10
 ORIGEN_DATOS = 'https://raw.githubusercontent.com/wittyar/mff.ar/main/'
 ORIGEN_APP = 'https://github.com/wittyar/mff.ar/releases/latest/download/latest.json'
 
@@ -164,7 +166,7 @@ def main():
     ap.add_argument('--sin-ventana', action='store_true',
                     help='no abrir ventanas (tampoco la de rescate: su dirección va a la salida)')
     ap.add_argument('--reinicio', action='store_true',
-                    help='relanzado tras un parche: no abre la ventana principal (la abierta se reconecta)')
+                    help='relanzado tras un parche: la ventana abierta se reconecta; solo se abre otra si no lo hace')
     ap.add_argument('--espera-arranque', type=int, default=60,
                     help='segundos para que la página avise que arrancó antes de abrir la pantalla de rescate')
     ap.add_argument('--puerto', type=int, default=0, help='puerto fijo (0: lo elige el sistema)')
@@ -207,7 +209,14 @@ def main():
     if not args.sin_ventana and not args.reinicio:
         abrir_ventana(url, datos)
 
+    reconexion = time.monotonic() + ESPERA_RECONEXION if args.reinicio else None
     while not servidor.debe_cerrar() and not servidor.REINICIAR.is_set():
+        if reconexion and time.monotonic() > reconexion:
+            reconexion = None
+            if not servidor.PAGINA_PEDIDA.is_set():
+                logging.info('ninguna ventana volvió a cargar la app en %s s: se abre una', ESPERA_RECONEXION)
+                if not args.sin_ventana:
+                    abrir_ventana(url, datos)
         motivo = servidor.motivo_rescate()
         if motivo:
             rescate = f'http://127.0.0.1:{puerto}/rescate'
@@ -234,10 +243,9 @@ def main():
 
 
 def relanzar(args, datos, puerto):
-    """Otro proceso con el programa ya parchado (o el anterior), en el mismo puerto y sin ventana nueva; la de
-    rescate sí puede abrirse, salvo con --sin-ventana."""
+    """Otro proceso con el programa ya parchado (o el anterior), en el mismo puerto."""
     cmd = [sys.executable, os.path.abspath(__file__), '--datos', datos, '--puerto', str(puerto),
-           '--sin-ventana' if args.sin_ventana else '--reinicio', '--espera-latido', str(args.espera_latido),
+           '--reinicio', *(['--sin-ventana'] if args.sin_ventana else []), '--espera-latido', str(args.espera_latido),
            '--espera-arranque', str(args.espera_arranque), '--origen-datos', args.origen_datos,
            '--origen-app', args.origen_app]
     if sys.platform == 'win32':

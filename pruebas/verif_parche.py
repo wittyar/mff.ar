@@ -6,6 +6,8 @@
 4  parche con un archivo que no es del programa: error, no cambia
 5  versión nueva con otro Python: pide el instalador completo (enlace)
 6  corriendo desde el repo (.git): dice que se actualiza con git pull, sin botón
+8  ventana de una versión que no recarga sola tras el parche (de la 1.0.66 a la 1.0.68): el programa nuevo abre otra,
+   sin pantalla de rescate
 7  sin release publicada (404): el error aparece junto a la búsqueda, la app anda
 
 El programa sale de RAIZ; los datos (data.js, datos.json, docs/, images/), de harness.DATOS.
@@ -78,9 +80,11 @@ def datos():
     json.dump({}, open(os.path.join(d, 'capa.json'), 'w'))   # sin capa, la bienvenida tapa la pantalla
     return d
 
-def lanzar(prog, dat, origen_app=None):
+def registro(dat): return open(os.path.join(dat, 'registro.txt'), encoding='utf-8').read()
+
+def lanzar(prog, dat, origen_app=None, extra=()):
     p = subprocess.Popen([sys.executable, os.path.join(prog, 'desktop', 'lanzador.py'), '--datos', dat, '--sin-ventana',
-                          '--origen-datos', BASE, '--origen-app', origen_app or BASE + 'latest.json'],
+                          '--origen-datos', BASE, '--origen-app', origen_app or BASE + 'latest.json', *extra],
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     while True:
         l = p.stdout.readline()
@@ -114,14 +118,15 @@ with sync_playwright() as pw:
     # 1 y 2
     publicar_release('1.1.0')
     P, D = programa(), datos()
-    p, url = lanzar(P, D)
+    p, url = lanzar(P, D, extra=('--espera-arranque', '15'))
     pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard')
+    pg.evaluate("window.ventanaVieja = true")   # se pierde cuando la ventana recarga
     chequear('1 aviso de versión nueva con botón', aviso_con(pg, 'Versión 1.1.0 disponible') and pg.locator('[data-a="actualizarApp"]').count() == 1,
              avisos(pg)[:120])
     pid_viejo = p.pid
     pg.click('#avisosbtn'); pg.click('#avisos [data-a="actualizarApp"]')
     visto_reinicio = aviso_con(pg, 'Reiniciando', 100)
-    esperar(pg, "window.location && document.querySelector('.ccard')", timeout=30000)
+    esperar(pg, "!window.ventanaVieja && document.querySelector('.ccard')", timeout=30000)
     for _ in range(100):
         v = pg.evaluate("fetch('/api/estado', {headers: {'X-MFF': '1'}}).then(r => r.json()).then(e => e.version).catch(() => null)")
         if v == '1.1.0': break
@@ -135,7 +140,27 @@ with sync_playwright() as pw:
     chequear('2 respaldo del programa anterior', os.path.exists(os.path.join(D, 'programa-anterior', 'app.js'))
              and not open(os.path.join(D, 'programa-anterior', 'app.js'), encoding='utf-8').read().rstrip().endswith('// parche 1.1.0'))
     chequear('2 ya no ofrece la misma versión', aviso_con(pg, '', 1) and 'Versión 1.1.0 disponible' not in avisos(pg), avisos(pg)[:100])
+    pg.wait_for_timeout(17000)
+    chequear('2 la ventana avisó que arrancó: ni otra ventana ni rescate', 'se abre' not in registro(D), registro(D)[-300:])
     pg.close(); apagar(p, D)
+
+    # 8: la ventana abierta es de una versión que no recarga sola
+    P, D = programa(), datos()
+    js = open(os.path.join(P, 'app.js'), encoding='utf-8').read()
+    recarga = 'clearInterval(intento); return location.reload();'
+    assert js.count(recarga) == 1
+    open(os.path.join(P, 'app.js'), 'w', encoding='utf-8').write(js.replace(recarga, 'clearInterval(intento); return;'))
+    p, url = lanzar(P, D, extra=('--espera-arranque', '20'))
+    pg = pagina(); pg.goto(url); pg.wait_for_selector('.ccard'); aviso_con(pg, 'Versión 1.1.0')
+    pg.click('#avisosbtn'); pg.click('#avisos [data-a="actualizarApp"]')
+    for _ in range(150):
+        if 'ninguna ventana volvió a cargar' in registro(D): break
+        pg.wait_for_timeout(200)
+    chequear('8 la ventana no recarga: se abre otra', 'ninguna ventana volvió a cargar la app en 10 s: se abre una' in registro(D), registro(D)[-300:])
+    otra = pagina(); otra.goto(url); otra.wait_for_selector('.ccard')   # la que abre el lanzador (acá corre con --sin-ventana)
+    otra.wait_for_timeout(15000)
+    chequear('8 sin pantalla de rescate', 'rescate' not in registro(D), registro(D)[-300:])
+    otra.close(); pg.close(); apagar(p, D)
 
     # 3: sha que no coincide
     publicar_release('1.2.0', romper_sha=True)

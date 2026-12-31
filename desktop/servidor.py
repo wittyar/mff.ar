@@ -89,6 +89,7 @@ def debe_cerrar():
 ESPERA_ARRANQUE = 60                  # segundos para que la página avise que arrancó; la fija crear()
 ARRANQUE = {'ok': False, 'error': None}
 _plazo_arranque = None
+PAGINA_PEDIDA = threading.Event()     # alguna ventana pidió la app a este proceso
 RESCATE = None                        # por qué se abrió la pantalla de rescate, cuando se abrió
 
 def avisar_arranque(cuerpo):
@@ -352,6 +353,7 @@ class Handler(SimpleHTTPRequestHandler):
                 logging.error('index.html no referencia "%s" una sola vez', f)
                 return self.send_error(500, f'index.html no referencia "{f}" una sola vez')
             html = html.replace(f'"{f}"', f'"{f}?v={VERSION["version"]}"')
+        PAGINA_PEDIDA.set()
         self._html(html)
 
     def _html(self, html):

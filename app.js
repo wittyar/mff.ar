@@ -2337,10 +2337,9 @@ function esperarReinicio (version) {
   REINICIANDO = version; pintarAvisos();
   const limite = Date.now() + 60000;
   const intento = setInterval(async () => {
-    try {
-      const e = await apiLocal('/api/estado');
-      if (e.version === version) { clearInterval(intento); recargar(); }
-    } catch (e) {}
+    let estado = null;
+    try { estado = await apiLocal('/api/estado'); } catch (e) { /* todavía se está reiniciando */ }
+    if (estado && estado.version === version) { clearInterval(intento); return location.reload(); }
     if (Date.now() > limite) { clearInterval(intento); REINICIANDO = null; SERVIDOR_CAIDO = true; pintarAvisos(); }
   }, 1000);
 }
