@@ -1064,8 +1064,8 @@ table.topes input{width:70px;padding:5px 7px}
 .glerr .row{gap:6px}
 .glerr p{margin:0;font-size:15px}
 .glerr{margin-bottom:10px}
-.tag.gldif{background:var(--aviso)}
-.tag.dudatag{background:var(--aviso)}
+.tag.gldif{background:none;color:var(--text-2);padding:0}
+.tag.dudatag{background:none;color:var(--text-2);padding:0}
 .dudacaja{border-left:3px solid var(--aviso);padding:6px 10px;background:var(--aviso-soft);font-size:14px;margin:6px 0}
 .dudatx + .dudatx{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-2)}
 .dudatx p{margin:0 0 4px}
