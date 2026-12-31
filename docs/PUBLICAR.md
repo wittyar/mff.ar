@@ -102,8 +102,8 @@ No probado en Windows. Trade-offs:
 - `subir` verifica el instalador y el parche contra `latest.json` y que el commit esté en origin/main, y corre
   `gh release create`.
 
-No probado en un Windows real: el script de datos (git, la bajada de las fuentes, el Programador de tareas), `subir` y
-el instalador.
+En el Windows de Ezequiel andan el script de datos (con la prueba en Edge) y `subir`. No probados ahí: el Programador de
+tareas y el instalador.
 
 ## Versiones y formatos
 
